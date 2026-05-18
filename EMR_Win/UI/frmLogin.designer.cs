@@ -127,7 +127,6 @@ namespace EMR_Win
             this.lbGolfClub.TabIndex = 20;
             this.lbGolfClub.Text = "Department";
             this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbGolfClub.Visible = false;
             // 
             // cboDepartment
             // 
@@ -146,7 +145,6 @@ namespace EMR_Win
             this.cboDepartment.Name = "cboDepartment";
             this.cboDepartment.Size = new System.Drawing.Size(213, 43);
             this.cboDepartment.TabIndex = 19;
-            this.cboDepartment.Visible = false;
             // 
             // lbPassword
             // 
