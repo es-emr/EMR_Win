@@ -52,6 +52,7 @@ namespace EMR_Win
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.Gray;
             this.lblTitle.Location = new System.Drawing.Point(404, 82);
@@ -116,6 +117,7 @@ namespace EMR_Win
             // lbGolfClub
             // 
             this.lbGolfClub.AutoSize = true;
+            this.lbGolfClub.BackColor = System.Drawing.Color.Transparent;
             this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbGolfClub.ForeColor = System.Drawing.Color.Gray;
             this.lbGolfClub.Location = new System.Drawing.Point(175, 222);
@@ -149,6 +151,7 @@ namespace EMR_Win
             // lbPassword
             // 
             this.lbPassword.AutoSize = true;
+            this.lbPassword.BackColor = System.Drawing.Color.Transparent;
             this.lbPassword.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbPassword.ForeColor = System.Drawing.Color.Gray;
             this.lbPassword.Location = new System.Drawing.Point(177, 157);
@@ -162,6 +165,7 @@ namespace EMR_Win
             // lbUser
             // 
             this.lbUser.AutoSize = true;
+            this.lbUser.BackColor = System.Drawing.Color.Transparent;
             this.lbUser.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbUser.ForeColor = System.Drawing.Color.Gray;
             this.lbUser.Location = new System.Drawing.Point(175, 82);
@@ -222,6 +226,7 @@ namespace EMR_Win
             // 
             // pictureBox1
             // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::EMR_Win.Properties.Resources.ESLogo;
             this.pictureBox1.Location = new System.Drawing.Point(295, 74);
             this.pictureBox1.Name = "pictureBox1";
@@ -233,6 +238,7 @@ namespace EMR_Win
             // lbVersion
             // 
             this.lbVersion.AutoSize = true;
+            this.lbVersion.BackColor = System.Drawing.Color.Transparent;
             this.lbVersion.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbVersion.ForeColor = System.Drawing.Color.Gray;
             this.lbVersion.Location = new System.Drawing.Point(490, 93);

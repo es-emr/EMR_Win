@@ -131,14 +131,16 @@ namespace EMR_Win
                 UtilitySystem.Sys_Date = DateTime.Today.ToShortDateString();
                 //UtilitySystem.Sys_DateFormat_Int = Convert.ToInt32(UtilitySql.fExecSql("select DateFormat from System_Setting"));
                 UtilitySystem.Sys_DateFormat = "dd-MMM-yyyy";
-                UtilitySystem.Sys_UserGroup = Convert.ToInt32(UtilitySql.fExecSql("select UserLevelID from Users Where UserID = " + UtilitySystem.Sys_UserID));                
-                UtilitySystem.Sys_Short = UtilitySql.fExecSql("select ShortName from Golf_Club");
+                UtilitySystem.Sys_UserGroup = Convert.ToInt32(UtilitySql.fExecSql("select UserGroupID from Users Where UserID = " + UtilitySystem.Sys_UserID));                
+                UtilitySystem.Sys_Short = UtilitySql.fExecSql("select OrgShort from System_Setting");
 
-                if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID)) > 0)
-                {
-                    UtilitySystem.Sys_UseDarkMode = Convert.ToInt32(UtilitySql.fExecSql("Select isnull(UseDarkMode,0) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID));
-                    UtilitySystem.Sys_ThemeColor = Convert.ToInt32(UtilitySql.fExecSql("Select isnull(ThemeColor,0) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID));
-                }
+                //if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID)) > 0)
+                //{
+                //    UtilitySystem.Sys_UseDarkMode = Convert.ToInt32(UtilitySql.fExecSql("Select isnull(UseDarkMode,0) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID));
+                //    UtilitySystem.Sys_ThemeColor = Convert.ToInt32(UtilitySql.fExecSql("Select isnull(ThemeColor,0) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID));
+                //}
+                UtilitySystem.Sys_UseDarkMode = 0;
+                UtilitySystem.Sys_ThemeColor = 1;
 
                 if (File.Exists(Application.StartupPath + "\\User.DB") == true)
                 {
@@ -158,7 +160,7 @@ namespace EMR_Win
                 strWriter.Close();
 
                 this.Hide();
-                Form Main = new frmMain();
+                Form Main = new EMR_Win.UI.frmMedicalRecord();
                 Main.Show();
             }
         }
@@ -175,11 +177,11 @@ namespace EMR_Win
 
             if (this.cboDepartment.SelectedIndex == -1)
             {
-                MessageBox.Show("Golf club can't be blank!", "Login", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("Department can't be blank!", "Login", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return false;
             }
 
-            GetPwd = UtilitySql.fExecSql("Select UserPwd From Users Where UserID = " + this.cboUser.SelectedValue);
+            GetPwd = UtilitySql.fExecSql("Select Password From Users Where UserID = " + this.cboUser.SelectedValue);
             if (this.txtPWD.Text == null)
             {
                 this.txtPWD.Text = "";
