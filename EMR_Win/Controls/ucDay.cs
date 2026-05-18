@@ -197,27 +197,7 @@ namespace EMR_Win
         {
             try
             {
-                if ((lbTID.Text != "TID") && (lbRID.Text != "RID") && (lbTID.Text != "") && (lbRID.Text != ""))
-                {
-                    if ((lbTID.Text.Contains(",")) || (lbRID.Text.Contains(",")))
-                    {
-                        frmTRSelect frm = new frmTRSelect(lbTID.Text, lbRID.Text);
-                        frm.ShowDialog();
-                        if ((UtilitySystem.vTID > 0) && (UtilitySystem.vRoundID > 0))
-                        {
-                            _parent.Load_Tournament(UtilitySystem.vTID, UtilitySystem.vRoundID);
-                        }
-                    }
-                    else
-                    {
-                        int TID = 0, RoundID = 0;
-                        TID = Convert.ToInt32(lbTID.Text);
-                        RoundID = Convert.ToInt32(lbRID.Text);
-                        UtilitySystem.vTID = TID;
-                        UtilitySystem.vRoundID = RoundID;
-                        _parent.Load_Tournament(TID, RoundID);
-                    }
-                }
+                
             }
             catch (Exception ex)
             {

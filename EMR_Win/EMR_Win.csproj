@@ -69,6 +69,9 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controls\GradientPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Controls\ImageSlider.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -80,6 +83,15 @@
     </Compile>
     <Compile Include="Controls\ucDay.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucDay.designer.cs">
+      <DependentUpon>ucDay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmHome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHome.designer.cs">
+      <DependentUpon>frmHome.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmLogin.cs">
       <SubType>Form</SubType>
@@ -116,6 +128,9 @@
     <Compile Include="Utilities\UtilityExcel.cs" />
     <Compile Include="Utilities\UtilitySql.cs" />
     <Compile Include="Utilities\UtilitySystem.cs" />
+    <EmbeddedResource Include="Controls\ucDay.resx">
+      <DependentUpon>ucDay.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -124,7 +139,11 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UI\frmHome.resx">
+      <DependentUpon>frmHome.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -360,6 +379,7 @@
     <Content Include="Images\Setting\Unit.png" />
     <Content Include="Images\Setting\User.png" />
     <Content Include="Images\Setting\Village.png" />
+    <None Include="Resources\EMR.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

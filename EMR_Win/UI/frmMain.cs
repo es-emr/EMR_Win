@@ -296,11 +296,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmTournamentSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmTournamentSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
 
             //Form ChildForm = new frmTournamentSetup();
             //ChildForm.Dock = DockStyle.Fill;
@@ -324,11 +324,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmGolfClubSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmGolfClubSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
 
             //Form ChildForm = new frmGolfClubSetup();
             //ChildForm.Dock = DockStyle.Fill;
@@ -352,11 +352,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmTournamentTypeSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmTournamentTypeSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnSettingUser_Click(object sender, EventArgs e)
@@ -398,11 +398,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmAbout();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmAbout();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
 
             //Form ChildForm = new frmAbout();
             //ChildForm.Dock = DockStyle.Fill;
@@ -426,11 +426,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmHelp(this);
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmHelp(this);
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnTEntry_Click(object sender, EventArgs e)
@@ -454,11 +454,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmTournamentEntry();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmTournamentEntry();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         public void Load_Tournament_Entry(int TID, int RoundID)
@@ -484,11 +484,11 @@ namespace EMR_Win
                 {
                     children.Close();
                 }
-                Form ChildForm = new frmTournamentEntry(TID, RoundID);
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
+                //Form ChildForm = new frmTournamentEntry(TID, RoundID);
+                //ChildForm.MdiParent = this;
+                //ChildForm.Dock = DockStyle.Fill;
+                //ChildForm.Show();
+                //ChildForm.WindowState = FormWindowState.Maximized;
             }
             catch (Exception ex)
             {
@@ -517,11 +517,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmEnquiry(this);
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmEnquiry(this);
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnReport_Click(object sender, EventArgs e)
@@ -594,11 +594,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmHandicapRangeSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmHandicapRangeSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnSettingAgeRange_Click(object sender, EventArgs e)
@@ -617,11 +617,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmAgeRangeSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmAgeRangeSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnSettingMemberGuest_Click(object sender, EventArgs e)
@@ -640,11 +640,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmMemberGuestSetup();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmMemberGuestSetup();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void btnSettingTeam_Click(object sender, EventArgs e)
@@ -669,9 +669,9 @@ namespace EMR_Win
             //ChildForm.Show();
             //ChildForm.WindowState = FormWindowState.Maximized;
 
-            Form ChildForm = new frmTeamSetup();
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.ShowDialog();
+            //Form ChildForm = new frmTeamSetup();
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.ShowDialog();
             //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
@@ -708,11 +708,11 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmTournamentEntry();
-            ChildForm.MdiParent = this;
-            ChildForm.Dock = DockStyle.Fill;
-            ChildForm.Show();
-            ChildForm.WindowState = FormWindowState.Maximized;
+            //Form ChildForm = new frmTournamentEntry();
+            //ChildForm.MdiParent = this;
+            //ChildForm.Dock = DockStyle.Fill;
+            //ChildForm.Show();
+            //ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void ExitTimer_Tick(object sender, EventArgs e)

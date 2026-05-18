@@ -1,4 +1,6 @@
-﻿namespace EMR_Win
+﻿using EMR_Win.Controls;
+
+namespace EMR_Win
 {
     partial class frmLogin
     {
@@ -29,19 +31,19 @@
         private void InitializeComponent()
         {
             this.lblTitle = new System.Windows.Forms.Label();
-            this.panelBody = new System.Windows.Forms.Panel();
+            this.panelBody = new EMR_Win.Controls.GradientPanel();
+            this.btnExit = new System.Windows.Forms.Button();
             this.btnLogIn = new System.Windows.Forms.Button();
+            this.lbGolfClub = new System.Windows.Forms.Label();
+            this.cboDepartment = new System.Windows.Forms.ComboBox();
             this.lbPassword = new System.Windows.Forms.Label();
             this.lbUser = new System.Windows.Forms.Label();
             this.cboUser = new System.Windows.Forms.ComboBox();
             this.txtPWD = new System.Windows.Forms.TextBox();
-            this.lbGolfClub = new System.Windows.Forms.Label();
-            this.cboGolfClub = new System.Windows.Forms.ComboBox();
-            this.btnExit = new System.Windows.Forms.Button();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.lbVersion = new System.Windows.Forms.Label();
-            this.panelBottom = new System.Windows.Forms.Panel();
+            this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.lbVersion = new System.Windows.Forms.Label();
+            this.panelBottom = new EMR_Win.Controls.GradientPanel();
             this.panelBody.SuspendLayout();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -62,11 +64,14 @@
             // 
             // panelBody
             // 
+            this.panelBody.Angle = 90F;
             this.panelBody.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(55)))), ((int)(((byte)(60)))));
+            this.panelBody.Color1 = System.Drawing.Color.White;
+            this.panelBody.Color2 = System.Drawing.Color.White;
             this.panelBody.Controls.Add(this.btnExit);
             this.panelBody.Controls.Add(this.btnLogIn);
             this.panelBody.Controls.Add(this.lbGolfClub);
-            this.panelBody.Controls.Add(this.cboGolfClub);
+            this.panelBody.Controls.Add(this.cboDepartment);
             this.panelBody.Controls.Add(this.lbPassword);
             this.panelBody.Controls.Add(this.lbUser);
             this.panelBody.Controls.Add(this.cboUser);
@@ -77,6 +82,21 @@
             this.panelBody.Name = "panelBody";
             this.panelBody.Size = new System.Drawing.Size(883, 363);
             this.panelBody.TabIndex = 1;
+            // 
+            // btnExit
+            // 
+            this.btnExit.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnExit.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.btnExit.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExit.ForeColor = System.Drawing.Color.Black;
+            this.btnExit.Location = new System.Drawing.Point(625, 223);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(0);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Size = new System.Drawing.Size(81, 40);
+            this.btnExit.TabIndex = 16;
+            this.btnExit.Text = "&Exit";
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // btnLogIn
             // 
@@ -92,6 +112,39 @@
             this.btnLogIn.Text = "&Log in";
             this.btnLogIn.UseVisualStyleBackColor = false;
             this.btnLogIn.Click += new System.EventHandler(this.btnLogIn_Click);
+            // 
+            // lbGolfClub
+            // 
+            this.lbGolfClub.AutoSize = true;
+            this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbGolfClub.ForeColor = System.Drawing.Color.Gray;
+            this.lbGolfClub.Location = new System.Drawing.Point(175, 222);
+            this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbGolfClub.Name = "lbGolfClub";
+            this.lbGolfClub.Size = new System.Drawing.Size(117, 35);
+            this.lbGolfClub.TabIndex = 20;
+            this.lbGolfClub.Text = "Department";
+            this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbGolfClub.Visible = false;
+            // 
+            // cboDepartment
+            // 
+            this.cboDepartment.BackColor = System.Drawing.Color.White;
+            this.cboDepartment.DropDownHeight = 217;
+            this.cboDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDepartment.DropDownWidth = 121;
+            this.cboDepartment.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboDepartment.ForeColor = System.Drawing.Color.Black;
+            this.cboDepartment.FormattingEnabled = true;
+            this.cboDepartment.IntegralHeight = false;
+            this.cboDepartment.ItemHeight = 35;
+            this.cboDepartment.Location = new System.Drawing.Point(319, 215);
+            this.cboDepartment.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.cboDepartment.MaxDropDownItems = 5;
+            this.cboDepartment.Name = "cboDepartment";
+            this.cboDepartment.Size = new System.Drawing.Size(213, 43);
+            this.cboDepartment.TabIndex = 19;
+            this.cboDepartment.Visible = false;
             // 
             // lbPassword
             // 
@@ -152,56 +205,11 @@
             this.txtPWD.Size = new System.Drawing.Size(215, 35);
             this.txtPWD.TabIndex = 13;
             // 
-            // lbGolfClub
-            // 
-            this.lbGolfClub.AutoSize = true;
-            this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbGolfClub.ForeColor = System.Drawing.Color.Gray;
-            this.lbGolfClub.Location = new System.Drawing.Point(175, 222);
-            this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lbGolfClub.Name = "lbGolfClub";
-            this.lbGolfClub.Size = new System.Drawing.Size(117, 35);
-            this.lbGolfClub.TabIndex = 20;
-            this.lbGolfClub.Text = "Department";
-            this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbGolfClub.Visible = false;
-            // 
-            // cboGolfClub
-            // 
-            this.cboGolfClub.BackColor = System.Drawing.Color.White;
-            this.cboGolfClub.DropDownHeight = 217;
-            this.cboGolfClub.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboGolfClub.DropDownWidth = 121;
-            this.cboGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboGolfClub.ForeColor = System.Drawing.Color.Black;
-            this.cboGolfClub.FormattingEnabled = true;
-            this.cboGolfClub.IntegralHeight = false;
-            this.cboGolfClub.ItemHeight = 35;
-            this.cboGolfClub.Location = new System.Drawing.Point(319, 215);
-            this.cboGolfClub.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.cboGolfClub.MaxDropDownItems = 5;
-            this.cboGolfClub.Name = "cboGolfClub";
-            this.cboGolfClub.Size = new System.Drawing.Size(213, 43);
-            this.cboGolfClub.TabIndex = 19;
-            this.cboGolfClub.Visible = false;
-            // 
-            // btnExit
-            // 
-            this.btnExit.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnExit.BackColor = System.Drawing.SystemColors.InactiveCaption;
-            this.btnExit.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExit.ForeColor = System.Drawing.Color.Black;
-            this.btnExit.Location = new System.Drawing.Point(625, 223);
-            this.btnExit.Margin = new System.Windows.Forms.Padding(0);
-            this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(81, 40);
-            this.btnExit.TabIndex = 16;
-            this.btnExit.Text = "&Exit";
-            this.btnExit.UseVisualStyleBackColor = false;
-            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
-            // 
             // panelTop
             // 
+            this.panelTop.Angle = 90F;
+            this.panelTop.Color1 = System.Drawing.Color.White;
+            this.panelTop.Color2 = System.Drawing.Color.White;
             this.panelTop.Controls.Add(this.pictureBox1);
             this.panelTop.Controls.Add(this.lbVersion);
             this.panelTop.Controls.Add(this.lblTitle);
@@ -211,6 +219,16 @@
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(883, 151);
             this.panelTop.TabIndex = 17;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::EMR_Win.Properties.Resources.ESLogo;
+            this.pictureBox1.Location = new System.Drawing.Point(295, 74);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(93, 60);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 22;
+            this.pictureBox1.TabStop = false;
             // 
             // lbVersion
             // 
@@ -228,20 +246,15 @@
             // 
             // panelBottom
             // 
+            this.panelBottom.Angle = 90F;
+            this.panelBottom.Color1 = System.Drawing.Color.White;
+            this.panelBottom.Color2 = System.Drawing.Color.White;
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Location = new System.Drawing.Point(0, 514);
             this.panelBottom.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.panelBottom.Name = "panelBottom";
             this.panelBottom.Size = new System.Drawing.Size(883, 70);
             this.panelBottom.TabIndex = 18;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(183, 37);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(129, 97);
-            this.pictureBox1.TabIndex = 22;
-            this.pictureBox1.TabStop = false;
             // 
             // frmLogin
             // 
@@ -270,18 +283,19 @@
         }
 
         #endregion
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Panel panelBody;
+
+        private GradientPanel panelTop;
+        private GradientPanel panelBody;
+        private GradientPanel panelBottom;
+        private System.Windows.Forms.Label lblTitle;        
         private System.Windows.Forms.ComboBox cboUser;
         private System.Windows.Forms.TextBox txtPWD;
         private System.Windows.Forms.Button btnLogIn;
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Label lbPassword;
-        private System.Windows.Forms.Label lbUser;
-        private System.Windows.Forms.Panel panelTop;
-        private System.Windows.Forms.Panel panelBottom;
+        private System.Windows.Forms.Label lbUser;        
         private System.Windows.Forms.Label lbGolfClub;
-        private System.Windows.Forms.ComboBox cboGolfClub;
+        private System.Windows.Forms.ComboBox cboDepartment;
         private System.Windows.Forms.Label lbVersion;
         private System.Windows.Forms.PictureBox pictureBox1;
     }

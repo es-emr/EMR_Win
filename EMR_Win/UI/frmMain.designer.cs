@@ -153,7 +153,7 @@ namespace EMR_Win
             // menuButton
             // 
             this.menuButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.menuButton.Image = global::v1GolfScoring.Properties.Resources.Menu_white;
+            //this.menuButton.Image = global::EMR_Win.Properties.Resources.Menu_white;
             this.menuButton.Location = new System.Drawing.Point(17, 29);
             this.menuButton.Name = "menuButton";
             this.menuButton.Size = new System.Drawing.Size(30, 27);
@@ -191,7 +191,7 @@ namespace EMR_Win
             this.btnReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReport.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReport.ForeColor = System.Drawing.Color.White;
-            this.btnReport.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnReport.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnReport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReport.Location = new System.Drawing.Point(-18, -17);
             this.btnReport.Name = "btnReport";
@@ -218,7 +218,7 @@ namespace EMR_Win
             this.btnEnquiry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEnquiry.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEnquiry.ForeColor = System.Drawing.Color.White;
-            this.btnEnquiry.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnEnquiry.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnEnquiry.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnEnquiry.Location = new System.Drawing.Point(-18, -17);
             this.btnEnquiry.Name = "btnEnquiry";
@@ -245,7 +245,7 @@ namespace EMR_Win
             this.btnTEntry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTEntry.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTEntry.ForeColor = System.Drawing.Color.White;
-            this.btnTEntry.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnTEntry.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnTEntry.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnTEntry.Location = new System.Drawing.Point(-18, -17);
             this.btnTEntry.Name = "btnTEntry";
@@ -271,7 +271,7 @@ namespace EMR_Win
             this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHome.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHome.ForeColor = System.Drawing.Color.White;
-            this.btnHome.Image = global::v1GolfScoring.Properties.Resources.Home_white;
+            //this.btnHome.Image = global::EMR_Win.Properties.Resources.Home_white;
             this.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHome.Location = new System.Drawing.Point(-16, -3);
             this.btnHome.Name = "btnHome";
@@ -335,7 +335,7 @@ namespace EMR_Win
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettings.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSettings.ForeColor = System.Drawing.Color.White;
-            this.btnSettings.Image = global::v1GolfScoring.Properties.Resources.Settings_white;
+            //this.btnSettings.Image = global::EMR_Win.Properties.Resources.Settings_white;
             this.btnSettings.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSettings.Location = new System.Drawing.Point(-18, -12);
             this.btnSettings.Name = "btnSettings";
@@ -361,7 +361,7 @@ namespace EMR_Win
             this.btnSettingGolfClub.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettingGolfClub.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSettingGolfClub.ForeColor = System.Drawing.Color.White;
-            this.btnSettingGolfClub.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnSettingGolfClub.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnSettingGolfClub.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSettingGolfClub.Location = new System.Drawing.Point(-18, -16);
             this.btnSettingGolfClub.Name = "btnSettingGolfClub";
@@ -387,7 +387,7 @@ namespace EMR_Win
             this.btnSettingTournament.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettingTournament.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSettingTournament.ForeColor = System.Drawing.Color.White;
-            this.btnSettingTournament.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnSettingTournament.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnSettingTournament.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSettingTournament.Location = new System.Drawing.Point(-18, -16);
             this.btnSettingTournament.Name = "btnSettingTournament";
@@ -451,7 +451,7 @@ namespace EMR_Win
             this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExit.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.ForeColor = System.Drawing.Color.White;
-            this.btnExit.Image = global::v1GolfScoring.Properties.Resources.Logout_white;
+            //this.btnExit.Image = global::EMR_Win.Properties.Resources.Logout_white;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnExit.Location = new System.Drawing.Point(-18, -12);
             this.btnExit.Name = "btnExit";
@@ -477,7 +477,7 @@ namespace EMR_Win
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnLogout.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnLogout.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogout.Location = new System.Drawing.Point(-18, -16);
             this.btnLogout.Name = "btnLogout";
@@ -503,7 +503,7 @@ namespace EMR_Win
             this.btnIExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIExit.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIExit.ForeColor = System.Drawing.Color.White;
-            this.btnIExit.Image = global::v1GolfScoring.Properties.Resources.Bullets_circle_white;
+            //this.btnIExit.Image = global::EMR_Win.Properties.Resources.Bullets_circle_white;
             this.btnIExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnIExit.Location = new System.Drawing.Point(-18, -16);
             this.btnIExit.Name = "btnIExit";
@@ -529,7 +529,7 @@ namespace EMR_Win
             this.btnHelp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHelp.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHelp.ForeColor = System.Drawing.Color.White;
-            this.btnHelp.Image = global::v1GolfScoring.Properties.Resources.Help_white;
+            //this.btnHelp.Image = global::EMR_Win.Properties.Resources.Help_white;
             this.btnHelp.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHelp.Location = new System.Drawing.Point(-18, -11);
             this.btnHelp.Name = "btnHelp";

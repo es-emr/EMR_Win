@@ -251,7 +251,7 @@ namespace EMR_Win
             this.btnClose.BackColor = System.Drawing.SystemColors.Control;
             this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.btnClose.Image = global::v1GolfScoring.Properties.Resources.Close;
+            //this.btnClose.Image = global::EMR_Win.Properties.Resources.Close;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(1119, 19);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
@@ -268,7 +268,7 @@ namespace EMR_Win
             this.btnSave.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Image = global::v1GolfScoring.Properties.Resources.Save;
+            this.btnSave.Image = global::EMR_Win.Properties.Resources.Save;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSave.Location = new System.Drawing.Point(1000, 19);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
@@ -285,7 +285,7 @@ namespace EMR_Win
             this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.ForeColor = System.Drawing.Color.Black;
-            this.btnDelete.Image = global::v1GolfScoring.Properties.Resources.Delete;
+            //this.btnDelete.Image = global::EMR_Win.Properties.Resources.Delete;
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDelete.Location = new System.Drawing.Point(874, 19);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);

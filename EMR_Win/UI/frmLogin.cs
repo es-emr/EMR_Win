@@ -18,56 +18,64 @@ namespace EMR_Win
             InitializeComponent();
         }
 
-        //public void Customize_Theme()
-        //{
-        //    try
-        //    {
-        //        PrivateFontCollection pfcBold = new PrivateFontCollection();
-        //        pfcBold.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_BOLD.ttf");
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
 
-        //        PrivateFontCollection pfc = new PrivateFontCollection();
-        //        pfc.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_REGULAR.ttf");
+                // panelBody
+                panelBody.Color1 = Color.Azure;
+                panelBody.Color2 = Color.CadetBlue;
+                panelBody.Angle = 90f;
 
-        //        //Label clbTitle = (Label)this.Controls.Find($"lblTitle", true).FirstOrDefault();
-        //        //clbTitle.Font = new Font(pfcBold.Families[0], 18, FontStyle.Bold);
-        //        //clbTitle.BackColor = Color.Transparent;
-        //        //clbTitle.ForeColor = Color.Gray;
+                // panelBottom same as Top
+                panelBottom.Color1 = Color.FromArgb(75, 178, 249);
+                panelBottom.Color2 = Color.FromArgb(130, 220, 212);
+                panelBottom.Angle = 90f;
 
-        //        lblTitle.Font = new Font(pfcBold.Families[0], 18, FontStyle.Bold);
-        //        lblTitle.BackColor = Color.Transparent;
-        //        lblTitle.ForeColor = Color.Gray;
+                //PrivateFontCollection pfcBold = new PrivateFontCollection();
+                //pfcBold.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_BOLD.ttf");
 
-        //        lbUser.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-        //        lbUser.BackColor = Color.Transparent;
-        //        lbUser.ForeColor = Color.Gray;
+                //PrivateFontCollection pfc = new PrivateFontCollection();
+                //pfc.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_REGULAR.ttf");
 
-        //        cboUser.Font = new Font(pfcBold.Families[0], 14, FontStyle.Regular);
-        //        cboUser.ForeColor = Color.Gray;
+                ////Label clbTitle = (Label)this.Controls.Find($"lblTitle", true).FirstOrDefault();
+                ////clbTitle.Font = new Font(pfcBold.Families[0], 18, FontStyle.Bold);
+                ////clbTitle.BackColor = Color.Transparent;
+                ////clbTitle.ForeColor = Color.Gray;
 
-        //        lbPassword.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-        //        lbPassword.BackColor = Color.Transparent;
-        //        lbPassword.ForeColor = Color.Gray;
+                //lblTitle.Font = new Font(pfcBold.Families[0], 18, FontStyle.Bold);
+                //lblTitle.BackColor = Color.Transparent;
+                //lblTitle.ForeColor = Color.Gray;
 
-        //        txtPWD.Font = new Font(pfcBold.Families[0], 14, FontStyle.Regular);
-        //        txtPWD.ForeColor = Color.Gray;
+                //lbUser.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
+                //lbUser.BackColor = Color.Transparent;
+                //lbUser.ForeColor = Color.Gray;
 
-        //        lbGolfClub.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-        //        lbGolfClub.BackColor = Color.Transparent;
-        //        lbGolfClub.ForeColor = Color.Gray;
+                //cboUser.Font = new Font(pfcBold.Families[0], 14, FontStyle.Regular);
+                //cboUser.ForeColor = Color.Gray;
 
-        //        cboGolfClub.Font = new Font(pfcBold.Families[0], 14, FontStyle.Regular);
-        //        cboGolfClub.ForeColor = Color.Gray;
+                //lbPassword.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
+                //lbPassword.BackColor = Color.Transparent;
+                //lbPassword.ForeColor = Color.Gray;
 
-        //        panelTop.BackColor = Color.FromArgb(35, 40, 45);
-        //        panelBottom.BackColor = Color.FromArgb(35, 40, 45);
-        //        panelBody.BackColor = Color.FromArgb(50, 55, 60);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
-        //    }
+                //txtPWD.Font = new Font(pfcBold.Families[0], 14, FontStyle.Regular);
+                //txtPWD.ForeColor = Color.Gray;
 
-        //}
+                //panelTop.BackColor = Color.FromArgb(35, 40, 45);
+                //panelBottom.BackColor = Color.FromArgb(35, 40, 45);
+                //panelBody.BackColor = Color.FromArgb(50, 55, 60);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
 
         //public void Customize_Theme_2()
         //{
@@ -92,9 +100,9 @@ namespace EMR_Win
 
         private void Startup_Load(object sender, EventArgs e)
         {
-            //Customize_Theme_2();
+            Customize_Theme();
 
-            this.lblTitle.Text = UtilitySql.fExecSql("Select SysTitle From System");
+            this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
             this.cboUser.DataSource = UtilitySql.GetDataTable("Select UserID, UserName From Users Order By UserName", 0);
             this.cboUser.ValueMember = "UserID";
             this.cboUser.DisplayMember = "UserName";
@@ -105,9 +113,9 @@ namespace EMR_Win
                 this.cboUser.SelectedValue = UtilitySystem.Sys_LastUserID;
             }
 
-            this.cboGolfClub.DataSource = UtilitySql.GetDataTable("Select ClubID, ClubName From Golf_Club Order By ClubName", 0);
-            this.cboGolfClub.ValueMember = "ClubID";
-            this.cboGolfClub.DisplayMember = "ClubName";
+            this.cboDepartment.DataSource = UtilitySql.GetDataTable("Select DeptID, Name From Department Order By Name", 0);
+            this.cboDepartment.ValueMember = "DeptID";
+            this.cboDepartment.DisplayMember = "Name";
         }
 
         private void btnLogIn_Click(object sender, EventArgs e)
@@ -116,7 +124,7 @@ namespace EMR_Win
             {                
                 UtilitySystem.vUserID = Convert.ToInt32(cboUser.SelectedValue);
                 UtilitySystem.Sys_LastUserID = Convert.ToInt32(cboUser.SelectedValue);
-                UtilitySystem.Sys_DeptID = Convert.ToInt32(cboGolfClub.SelectedValue);
+                UtilitySystem.Sys_DeptID = Convert.ToInt32(cboDepartment.SelectedValue);
                 UtilitySystem.Sys_UserID = Convert.ToInt32(cboUser.SelectedValue);
                 UtilitySystem.Sys_UserName = Convert.ToString(cboUser.Text);
                 UtilitySystem.LoginTime = DateTime.Now.ToShortTimeString();
@@ -142,7 +150,7 @@ namespace EMR_Win
                 strWriter.Write(",");
                 strWriter.Write(this.txtPWD.Text);
                 strWriter.Write(",");
-                strWriter.Write(cboGolfClub.SelectedValue.ToString());
+                strWriter.Write(cboDepartment.SelectedValue.ToString());
                 strWriter.Write(",");
                 strWriter.Write(UtilitySystem.Sys_UseDarkMode.ToString());
                 strWriter.Write(",");
@@ -165,7 +173,7 @@ namespace EMR_Win
                 return false;
             }
 
-            if (this.cboGolfClub.SelectedIndex == -1)
+            if (this.cboDepartment.SelectedIndex == -1)
             {
                 MessageBox.Show("Golf club can't be blank!", "Login", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return false;
