@@ -1,0 +1,187 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+using System.IO;
+
+namespace EMR_Win
+{
+    public partial class frmUserSetup : Form
+    {
+        BindingSource bsUser;
+        DataTable dtUser;
+
+        public frmUserSetup()
+        {
+            InitializeComponent();
+        }
+
+        private void frmUserSetup_Load(object sender, EventArgs e)
+        {
+            dgvUser.AutoGenerateColumns = false;
+
+            //Btn_Reset(true, false, false);
+            //Set_Enable(false);
+
+            UtilitySql.AppendProcedure("Users_All_EditInsert", UtilitySystem.Sys_UserID);
+
+            UtilitySql.FillDgvCombo(dgvUserCboUserLevelID, "UserLevelID", "Description", "Select UserLevelID, Description From User_Level Order By UserLevelID");
+
+            bsUser = new BindingSource();
+
+            Reload_Data();
+            Btn_Reset(true, false);
+            Set_Enable(true);
+        }
+
+        private void Btn_Reset(bool vSave, bool vDelete)
+        {
+            this.btnSave.Enabled = vSave;
+            //if (this.btnSave.Enabled == true) { this.btnSave.ForeColor = Color.White; } else { this.btnSave.ForeColor = Color.Gray; }
+
+            this.btnDelete.Enabled = vDelete;
+            //if (this.btnDelete.Enabled == true) { this.btnDelete.ForeColor = Color.White; } else { this.btnDelete.ForeColor = Color.Gray; }
+        }
+
+        private void Set_Enable(bool vEnable)
+        {
+            this.dgvUser.Enabled = vEnable;
+        }
+
+        private void Reload_Data()
+        {
+            dtUser = UtilitySql.GetDataTable("Select * From Users_Tmp Where EditUserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsUser.DataSource = dtUser;
+            dgvUser.DataSource = bsUser;
+
+            this.txtID.Text = "";
+        }
+
+        private void dgvUser_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+
+        }
+
+        private void dgvUser_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dgvUser[0, e.RowIndex].Value.ToString() != "")
+            {
+                this.txtID.Text = dgvUser[0, e.RowIndex].Value.ToString();
+
+                Btn_Reset(true, true);
+            }
+            else
+            {
+                this.txtID.Text = "";
+
+                Btn_Reset(true, false);
+            }
+        }
+
+        private void dgvUser_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
+        {
+            //if (this.txtID.Text == "" || this.txtID.Text == "0") { return; }
+
+            if (dgvUser[0, e.RowIndex].Value.ToString() == "")
+            {
+                int vNewID = 0;
+
+                Object[] param = { "UserID", vNewID };
+                UtilitySql.ReturnProcedure("GetLastID", param);
+                
+                dgvUser[0, e.RowIndex].Value = vNewID;
+                this.txtID.Text = vNewID.ToString();
+            }
+
+            dgvUser[6, e.RowIndex].Value = true;
+            dgvUser[7, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+
+            this.chkUpdated.Checked = true;
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            //this.Validate();
+
+            bsUser.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM Users_Tmp WHERE EditUserID = " + UtilitySystem.Sys_UserID, dtUser);
+
+            UtilitySql.AppendProcedure("Users_All_Confirm", UtilitySystem.Sys_UserID);
+
+            this.Invalidate();
+
+            MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            Btn_Reset(true, false);
+            Set_Enable(true);
+
+            this.chkUpdated.Checked = false;
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (this.txtID.Text == "" || this.txtID.Text == "0") { return; }
+
+            if (this.txtID.Text == UtilitySystem.Sys_UserID.ToString())
+            {
+                MessageBox.Show("Can't delete current using user!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            else
+            {
+                if (MessageBox.Show("Are you sure to delete this user?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From Users Where UserID=" + txtID.Text);
+                    UtilitySql.ExecSql("Delete From User_Status Where UserID=" + txtID.Text);
+
+                    UtilitySql.ExecSql("Delete From Users_Tmp Where UserID=" + txtID.Text + " And EditUserID=" + UtilitySystem.Sys_UserID);
+                }
+            }
+
+            Reload_Data();
+
+            Btn_Reset(true, false);
+            //Set_Enable(false);
+        }
+
+        private void frmUserSetup_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (this.chkUpdated.Checked == true)
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
+                {
+                    btnSave_Click(null, null);
+                }
+            }
+        }
+
+        private void dgvUser_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (dgvUser.CurrentRow.Tag != null)
+            {
+                e.Control.Text = dgvUser.CurrentRow.Tag.ToString();
+                e.Control.Text = new String('*', e.Control.Text.ToString().Length);
+            }
+        }
+
+        private void dgvUser_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvUser.Columns[e.ColumnIndex].Name == "dgvUserTxtUserPwd" && e.Value != null)
+            {
+                dgvUser.Rows[e.RowIndex].Tag = e.Value;
+                e.Value = new String('*', e.Value.ToString().Length);
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}

@@ -1,0 +1,579 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Data.OleDb;
+using System.Data.SqlClient;
+using System.Configuration;
+using System.Windows.Forms;
+using System.IO;
+
+namespace EMR_Win
+{
+    class UtilitySystem
+    {
+        public static string CnnStr;
+        public static int vTID;
+        public static int vClubID;
+        public static int vTTypeID;
+        public static int vGenderID;
+        public static int vRoundID;
+        public static int vUserID;
+        public static string Sys_ImagePath;
+
+        #region sys_Variables
+
+        public static string _Msg_Title;
+        public static string Msg_Title
+        {
+            get { return _Msg_Title; }
+            set { _Msg_Title = value; }
+        }
+
+        public static string _Sys_Title;
+        public static string Sys_Title
+        {
+            get { return _Sys_Title; }
+            set { _Sys_Title = value; }
+        }
+
+        public static string _Sys_Short;
+        public static string Sys_Short
+        {
+            get { return _Sys_Short; }
+            set { _Sys_Short = value; }
+        }
+
+        public static string _LogoPath;
+        public static string LogoPath
+        {
+            get { return _LogoPath; }
+            set { _LogoPath = value; }
+        }
+
+        public static string _LogoPath2;
+        public static string LogoPath2
+        {
+            get { return _LogoPath2; }
+            set { _LogoPath2 = value; }
+        }
+
+        public static string _LogoPath3;
+        public static string LogoPath3
+        {
+            get { return _LogoPath3; }
+            set { _LogoPath3 = value; }
+        }
+
+        public static string _CurrentComputerName = SystemInformation.ComputerName;
+        public static string CurrentComputerName
+        {
+            get { return _CurrentComputerName; }
+            set { _CurrentComputerName = value; }
+        }
+
+        public static string _Sys_ServerName;
+        public static string Sys_ServerName
+        {
+            get { return _Sys_ServerName; }
+            set { _Sys_ServerName = value; }
+        }
+
+        public static string _Sys_DateFormat;
+        public static string Sys_DateFormat
+        {
+            get { return _Sys_DateFormat; }
+            set { _Sys_DateFormat = value; }
+        }
+
+        public static int _Sys_UseDarkMode;
+        public static int Sys_UseDarkMode
+        {
+            get { return _Sys_UseDarkMode; }
+            set { _Sys_UseDarkMode = value; }
+        }
+
+        public static int _Sys_ThemeColor;
+        public static int Sys_ThemeColor
+        {
+            get { return _Sys_ThemeColor; }
+            set { _Sys_ThemeColor = value; }
+        }
+
+        public static int _Sys_DateFormat_Int;
+        public static int Sys_DateFormat_Int
+        {
+            get { return _Sys_DateFormat_Int; }
+            set { _Sys_DateFormat_Int = value; }
+        }
+
+        public static int _Sys_UserGroup;
+        public static int Sys_UserGroup
+        {
+            get { return _Sys_UserGroup; }
+            set { _Sys_UserGroup = value; }
+        }
+
+        public static int _Sys_Language;
+        public static int Sys_Language
+        {
+            get { return _Sys_Language; }
+            set { _Sys_Language = value; }
+        }
+
+        public static bool _Sys_ServerAct;
+        public static bool Sys_ServerAct
+        {
+            get { return _Sys_ServerAct; }
+            set { _Sys_ServerAct = value; }
+        }
+
+        public static int _Sys_Setting1;
+        public static int Sys_Setting1
+        {
+            get { return _Sys_Setting1; }
+            set { _Sys_Setting1 = value; }
+        }
+
+        public static int _Sys_Setting2;
+        public static int Sys_Setting2
+        {
+            get { return _Sys_Setting2; }
+            set { _Sys_Setting2 = value; }
+        }
+
+        public static int _Sys_Setting3;
+        public static int Sys_Setting3
+        {
+            get { return _Sys_Setting3; }
+            set { _Sys_Setting3 = value; }
+        }
+
+        public static int _Sys_LastUserID;
+        public static int Sys_LastUserID
+        {
+            get { return _Sys_LastUserID; }
+            set { _Sys_LastUserID = value; }
+        }
+
+        public static string _Sys_LastUserPWD;
+        public static string Sys_LastUserPWD
+        {
+            get { return _Sys_LastUserPWD; }
+            set { _Sys_LastUserPWD = value; }
+        }
+
+        public static int _Sys_UserID;
+        public static int Sys_UserID
+        {
+            get { return _Sys_UserID; }
+            set { _Sys_UserID = value; }
+        }
+
+        public static int _Sys_DeptID;
+        public static int Sys_DeptID
+        {
+            get { return _Sys_DeptID; }
+            set { _Sys_DeptID = value; }
+        }
+
+        public static string _Sys_UserName;
+        public static string Sys_UserName
+        {
+            get { return _Sys_UserName; }
+            set { _Sys_UserName = value; }
+        }
+
+        public static string _Sys_Date;
+        public static string Sys_Date
+        {
+            get { return _Sys_Date; }
+            set { _Sys_Date = value; }
+        }
+
+        public static string _LoginTime;
+        public static string LoginTime
+        {
+            get { return _LoginTime; }
+            set { _LoginTime = value; }
+        }
+
+        public static string _strReferencePath;
+        public static string strReferencePath
+        {
+            get { return _strReferencePath; }
+            set { _strReferencePath = value; }
+        }
+
+        #endregion
+
+        public static bool StartUp()
+        {
+            bool vResult = false;
+            try
+            {
+                string vUsrName, vPwd, vDbName, vSvrName;
+                int vClubID;
+                
+                if (File.Exists("System.DB") == true)
+                {
+                    StreamReader strReader = new StreamReader("System.DB");
+                    string strRecord = strReader.ReadLine();
+                    string[] strArray = strRecord.Split(',');
+                    vUsrName = strArray[0];
+                    vPwd = strArray[1];
+                    vDbName = strArray[2];
+                    vSvrName = strArray[3];
+                    vClubID = strArray[4] != "" ? Convert.ToInt32(strArray[4]) : 1;
+                    Sys_DeptID = vClubID;
+                    Sys_UseDarkMode = strArray[5] != "" ? Convert.ToInt32(strArray[5]) : 0;
+                    Sys_ThemeColor = strArray[6] != "" ? Convert.ToInt32(strArray[6]) : 0;
+                    
+                    strReader.Close();
+
+                    CnnStr = @"Data Source=" + vSvrName + ";Initial Catalog=" + vDbName + ";Persist Security Info=True;User ID=" + vUsrName + ";Password=" + vPwd + ";";
+
+                    UtilitySql.SqlConn = new SqlConnection(CnnStr);
+
+                    UtilitySql.SqlConn.Open();
+                    UtilitySql.SqlConn.Close();
+                    vResult = true;
+
+                }
+               
+                return vResult;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return vResult;
+            }
+        }
+
+        public static void Set_Default_Value()
+        {
+            Msg_Title = "EMR";
+            Sys_Title = "EMR v2";
+            LogoPath = Application.StartupPath + "\\Photo\\Logo.png";
+            CurrentComputerName = SystemInformation.ComputerName;
+
+            Sys_DateFormat_Int = 1;
+            Sys_UserGroup = 1;
+
+            UtilitySql.Oledb_CnnStr = System.Configuration.ConfigurationManager.ConnectionStrings["EMR_Win.Properties.Settings.Oledb_Con"].ConnectionString;
+            UtilitySql.Sql_CnnStr = System.Configuration.ConfigurationManager.ConnectionStrings["EMR_Win.Properties.Settings.Sql_Con"].ConnectionString;
+
+            UtilitySql.OleDBConn = new OleDbConnection(UtilitySql.Oledb_CnnStr);
+            UtilitySql.SqlConn = new SqlConnection(UtilitySql.Sql_CnnStr);
+            UtilitySql.SqlConn_Reader = new SqlConnection(UtilitySql.Sql_CnnStr);
+
+            string vUsrID, vPwd;
+            if (File.Exists(Application.StartupPath + "\\User.DB") == true)
+            {
+                StreamReader strReader = new StreamReader("User.DB");
+                string strRecord = strReader.ReadLine();
+                string[] strArray = strRecord.Split(',');
+                vUsrID = strArray[0];
+                if (strArray.Count() > 1)
+                {
+                    vPwd = strArray[1];
+                    Sys_LastUserPWD = vPwd;
+                }
+
+                if (vUsrID != "")
+                {
+                    Sys_LastUserID = Convert.ToInt32(vUsrID);
+                }
+                else
+                {
+                    Sys_LastUserID = 0;
+                }
+
+                if (strArray.Count() > 2)
+                {
+                    Sys_DeptID = strArray[2] != "" ? Convert.ToInt32(strArray[2]) : 1;
+                }
+                else
+                {
+                    Sys_DeptID = 1;
+                }
+
+                if (strArray.Count() > 3)
+                {
+                    Sys_UseDarkMode = strArray[3] != "" ? Convert.ToInt32(strArray[3]) : 0;
+                }
+                else
+                {
+                    Sys_UseDarkMode = 0;
+                }
+
+                if (strArray.Count() > 4)
+                {
+                    Sys_ThemeColor = strArray[4] != "" ? Convert.ToInt32(strArray[4]) : 0;
+                }
+                else
+                {
+                    Sys_ThemeColor = 0;
+                }
+
+                strReader.Close();
+            }
+            else
+            {
+                Sys_LastUserID = 0;
+            }
+
+            Sys_ImagePath = UtilitySql.fExecSql("Select ScanFolderPath From System_Setting");
+            Sys_Language = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Language,0) from System_Setting"));
+            //Sys_Setting1 = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Setting1,0) from System_Setting"));
+            //Sys_Setting2 = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Setting2,0) from System_Setting"));
+            //Sys_Setting3 = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Setting3,0) from System_Setting"));
+
+            string strSvrAct = UtilitySql.fExecSql("select isnull(Registered,'') from System_Setting");
+            string strSvr = UtilitySql.GetServerNameFromConnectionString();
+            Sys_ServerName = strSvr;
+
+            if (strSvr.ToUpper() == strSvrAct.ToUpper())
+            {
+                Sys_ServerAct = true;
+            }
+            else
+            {
+                Sys_ServerAct = false;
+            }
+        }
+
+        public static bool Registration_Check()
+        {
+            bool vResult = false;
+            try
+            {
+                string vComputerName, vKey, vKey2;
+
+                if (File.Exists("C:\\Windows\\System\\Sys.DB") == true)
+                {
+                    StreamReader strReader = new StreamReader("Sys.DB");
+                    string strRecord = strReader.ReadLine();
+                    strReader.Close();
+
+                    string[] strArray = strRecord.Split(',');
+                    vComputerName = strArray[0];
+                    vKey = strArray[1];
+
+                    //vKey2 = UtilitySql.fExecSql("Select LicenseKey From System");
+
+                    //if ((vComputerName == CurrentComputerName) || (vKey != ""))
+                    //{
+                    //    vResult = true;
+                    //}
+                    //else
+                    //{
+                    //    vResult = false;
+                    //}
+
+                    bool chkErr = false;
+                    string ErrMsg = "", strDueDate = "", strShortName = "";
+                    DateTime dtDueDate;
+
+                    string vCompany_Short = UtilitySql.fExecSql("Select ShortName From Golf_Club");
+                    string strLicense = UtilitySql.fExecSql("Select LicenseKey From [System]");
+                    string strTmp = UtilitySql.fExecSql("select dbo.Web_Decrypt_Text('Os|0}', dbo.Generate_From_License_Key('" + strLicense + "'))");
+                    if (strTmp.Length < 11)
+                    {
+                        ErrMsg = "Illegal license found! Pls, contact your administrator!";
+                        chkErr = true;
+                    }
+                    else
+                    {
+                        strDueDate = strTmp.Substring(strTmp.Length - 6, 6);
+                        strShortName = strTmp.Substring(0, strTmp.Length - 9);
+
+                        if (vCompany_Short != strShortName)
+                        {
+                            ErrMsg = "Illegal license found! Pls, contact your administrator!";
+                            chkErr = true;
+                        }
+
+                        dtDueDate = Convert.ToDateTime(strDueDate.Substring(0, 2) + "-" + UtilitySql.fExecSql("Select Left(Month_Name,3) From Month_Day Where Month_ID = " + strDueDate.Substring(2, 2)) + "-20" + strDueDate.Substring(4, 2));
+
+                        if (Convert.ToDateTime(UtilitySql.fExecSql("Select convert(char(11),getdate(),13)")) > dtDueDate)
+                        {
+                            ErrMsg = "Software License period is expired! Pls, contact your administrator!!";
+                            chkErr = true;
+                        }
+                    }
+                    vResult = !chkErr;
+
+                }
+                else
+                {
+                    //UtilitySql.Sql_CnnStr = Properties.Settings.Default.Sql_ServerConnection.ToString();
+                    //UtilitySql.OleDBCnnStr = Properties.Settings.Default.Sql_ServerConnection.ToString();
+
+                    //UtilitySql.cnn = new SqlConnection(Properties.Settings.Default.Sql_ServerConnection);
+                    //UtilitySql.OleDBConn = new OleDbConnection(Properties.Settings.Default.OleDb_ServerConnection);
+                    //UtilitySql.conUser = new SqlConnection(Properties.Settings.Default.Sql_ServerConnection);
+                    //UtilitySql.cnn.Open();
+                    vResult = false;
+                }
+                return vResult;
+                //this.Hide();
+                //Form frm = new User_LogIn();
+                //frm.Show();
+            }
+            catch
+            {
+                //this.Hide();
+                //Form frm = new Server_Db_Name();
+                //frm.ShowDialog();
+                return vResult;
+            }
+        }
+
+        public static int GetID()
+        {
+            int vID;
+            vID = Convert.ToInt32(UtilitySql.fExecSql("Select ISNULL(TranID, 0) From SystemID"));
+            if (vID == 0)
+            {
+                UtilitySql.ExecSql("Update SystemID Set TranID = TranID + 1");
+                vID = 1;
+            }
+            else
+            {
+                UtilitySql.ExecSql("Update SystemID Set TranID = TranID + 1");
+            }
+            return vID;
+        }
+
+        public static string GetSvrNameFromFile()
+        {
+            string vSvrName = "";
+            try
+            {
+                if (File.Exists("Sys.DB") == true)
+                {
+                    StreamReader strReader = new StreamReader("Sys.DB");
+                    string strRecord = strReader.ReadLine();
+                    string[] strArray = strRecord.Split(',');
+                    vSvrName = strArray[3];
+                }
+
+                return vSvrName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return vSvrName;
+            }
+        }
+
+        public static string GetPhotoFilePath()
+        {
+            string SvrName, CurName, vPhotoFilePath;
+
+            SvrName = GetSvrNameFromFile();
+            CurName = CurrentComputerName;
+
+            if (SvrName.ToUpper() != CurName.ToUpper())
+            {
+                vPhotoFilePath = @"\\" + SvrName + @"\d$\Photo\";
+            }
+            else
+            {
+                vPhotoFilePath = @"D:\Photo\";
+            }
+
+            return vPhotoFilePath;
+        }
+
+        public static string ServerName()
+        {
+            string SvrName;
+            //int SIndex, EIndex;
+            //SvrName = ConfigurationManager.ConnectionStrings["SqlServerConnection"].ConnectionString.ToString();
+            //SIndex = SvrName.IndexOf("=");
+            //EIndex = SvrName.IndexOf(";");
+            //SvrName = SvrName.Substring(SIndex + 1, EIndex - SIndex - 1);
+            SvrName = "";
+            if (File.Exists("System.DB"))
+            {
+                StreamReader strRead = new StreamReader("System.DB");
+                string strRecord = strRead.ReadLine();
+                String[] strArray = strRecord.Split(',');
+                SvrName = strArray[3];
+                strRead.Close();
+            }
+            return SvrName;
+        }
+
+        public static string ServerMachineName()
+        {
+            int nStart = 0, nEnd1 = 0, nEnd2 = 0, nEnd3 = 0;
+            string cServerName;
+
+            nStart = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_1('" + UtilitySql.Sql_CnnStr + "', 'Data Source=')"));
+            nEnd1 = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_2(" + nStart + ", '" + UtilitySql.Sql_CnnStr + "', ';')"));
+            nEnd2 = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_2(" + (nEnd1 + 1) + ", '" + UtilitySql.Sql_CnnStr + "', ';')"));
+
+            //nStart = UtilitySql.Sql_CnnStr.IndexOf("Data Source=");
+            //nEnd1 = UtilitySql.Sql_CnnStr.Substring(nStart).IndexOf(@"\Data");
+            //nEnd2 = UtilitySql.Sql_CnnStr.IndexOf(@"\");
+
+            if (nEnd2 < nEnd1)
+            {
+                nEnd1 = nEnd2;
+            }
+
+            if (nEnd1 > 0)
+            {
+                nEnd3 = nEnd1 - (nStart + 16);
+            }
+            else
+            {
+                nEnd3 = 500;
+            }
+
+            //cServerName = UtilitySql.Sql_CnnStr.Substring(nStart + 12, nEnd1 - 12);
+
+            cServerName = UtilitySql.fExecSql("Select dbo.Get_Mid('" + UtilitySql.Sql_CnnStr + "', " + (nStart + 12) + ", " + nEnd3 + ")");
+            return cServerName;
+
+        }
+
+        public static string DatabaseName()
+        {
+            int nStart = 0, nEnd1 = 0, nEnd2 = 0, nEnd3 = 0;
+            string cDBName = "";
+
+            nStart = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_1('" + UtilitySql.Sql_CnnStr + "', 'Initial Catalog=')"));
+            nEnd1 = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_2(" + nStart + ", '" + UtilitySql.Sql_CnnStr + "', ';')"));
+            nEnd2 = Convert.ToInt32(UtilitySql.fExecSql("Select dbo.Get_InStr_2(" + (nEnd1 + 1) + ", '" + UtilitySql.Sql_CnnStr + "', ';')"));
+
+            //nStart = UtilitySql.Sql_CnnStr.IndexOf(@"\Data\");
+            //nEnd1 = UtilitySql.Sql_CnnStr.Substring(nStart).IndexOf(@";");
+            //nEnd2 = UtilitySql.Sql_CnnStr.IndexOf(@"\");
+
+            if (nEnd2 < nEnd1)
+            {
+                nEnd1 = nEnd2;
+            }
+
+            if (nEnd1 > 0)
+            {
+                nEnd3 = nEnd1 - (nStart + 16);
+            }
+            else
+            {
+                nEnd3 = 500;
+            }
+
+            //cDBName = UtilitySql.Sql_CnnStr.Substring(nStart + 6, nEnd1 -6);
+
+            cDBName = UtilitySql.fExecSql("Select dbo.Get_Mid('" + UtilitySql.Sql_CnnStr + "', " + (nStart + 16) + ", " + nEnd3 + ")");
+            return cDBName;
+
+        }
+    }
+}
