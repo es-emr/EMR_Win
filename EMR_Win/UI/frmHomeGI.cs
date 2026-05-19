@@ -35,6 +35,11 @@ namespace EMR_Win.UI
                 panelBody.Color1 = Color.Azure;
                 panelBody.Color2 = Color.CadetBlue;
                 panelBody.Angle = 90f;
+
+                // panelFilter
+                panelFilter.Color1 = Color.Azure;
+                panelFilter.Color2 = Color.CadetBlue;
+                panelFilter.Angle = 90f;
             }
             catch (Exception ex)
             {
@@ -54,6 +59,8 @@ namespace EMR_Win.UI
             this.dtpStartDate.Value = DateTime.Today;
             this.dtpEndDate.Value = DateTime.Today;
 
+            this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
+
             this.cboFilAge.DataSource = UtilitySql.GetDataTable("Select AgeRangeID, Desp From Age_Range Order By AgeRangeID", 0);
             this.cboFilAge.ValueMember = "AgeRangeID";
             this.cboFilAge.DisplayMember = "Desp";
@@ -63,8 +70,8 @@ namespace EMR_Win.UI
             this.cboFilDoctor.DisplayMember = "Person_Name";
 
             this.cboFilProcedure.DataSource = UtilitySql.GetDataTable("Select Procedure_ID, Procedure_Name From [Procedures] Where isnull(Active,0)<>0 Order By Procedure_Name", 0);
-            this.cboFilProcedure.ValueMember = "Person_ID";
-            this.cboFilProcedure.DisplayMember = "Person_Name";
+            this.cboFilProcedure.ValueMember = "Procedure_ID";
+            this.cboFilProcedure.DisplayMember = "Procedure_Name";
 
             this.dgvDocument.AutoGenerateColumns = false;
 
@@ -97,6 +104,7 @@ namespace EMR_Win.UI
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            /*
             string strWhere = "";
             
             if (rdoByDocumentDate.Checked)
@@ -136,22 +144,29 @@ namespace EMR_Win.UI
             {
                 strWhere = strWhere + " And Procedure_ID = " + cboFilProcedure.SelectedValue.ToString();
             }
+            */
 
             string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
             string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
-            string vRegNo = (this.txtFilRegNo.Text != "") ? this.txtFilRegNo.Text : "";
-            string vName = (this.txtFilPatientName.Text != "") ? this.txtFilPatientName.Text : "";
-            string vAge = (this.cboFilAge.Text != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
-            string vPhone = (this.txtFilPhone.Text != "") ? this.txtFilPhone.Text : "";
-            string vDoctor = (this.cboFilDoctor.Text != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
-            string vProcedure = (this.cboFilProcedure.Text != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";            
-            string vDiagnosis = (this.txtFilDiagnosis.Text != "") ? this.txtFilDiagnosis.Text : "";
+            string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
+            string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
+            string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
+            string vDoctor = (this.cboFilDoctor.Text.Trim() != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
+            string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";            
+            string vDiagnosis = (this.txtFilDiagnosis.Text.Trim() != "") ? this.txtFilDiagnosis.Text.Trim() : "";
             string vStatus = "-9";
             string vDeleted = "0";
             
             if (rdoByDocumentDate.Checked)
             {
                 UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
+
+                dtDocument = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+                bsDocument.DataSource = dtDocument;
+                dgvDocument.DataSource = bsDocument;
+                dgvDocument.Invalidate();
+                dgvDocument.Refresh();
             }
             else
             {
@@ -169,6 +184,12 @@ namespace EMR_Win.UI
                 }
 
                 UtilitySql.AppendProcedure("Booking_EditInsert", vStart, vEnd, vName, vDoctor, vProcedure, vDiagnosis, vDeleted, vStatus, UtilitySystem.Sys_UserID);
+
+                dtBooking = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                bsBooking.DataSource = dtBooking;
+                dgvBooking.DataSource = bsBooking;
+                dgvBooking.Invalidate();
+                dgvBooking.Refresh();
             }
         }
 
@@ -177,14 +198,21 @@ namespace EMR_Win.UI
             btnSearch.Focus();
             if (rdoByDocumentDate.Checked)
             {
+                this.lblRegNo.Visible = true;
                 this.txtFilRegNo.Visible = true;
                 this.gboxStatus.Visible = false;
             }
             else
             {
+                this.lblRegNo.Visible = false;
                 this.txtFilRegNo.Visible = false;
                 this.gboxStatus.Visible = true;
             }
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
