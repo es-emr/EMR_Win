@@ -160,8 +160,17 @@ namespace EMR_Win
                 strWriter.Close();
 
                 this.Hide();
-                Form Main = new EMR_Win.UI.frmMedicalRecord();
-                Main.Show();
+
+                if (this.cboDepartment.SelectedValue.ToString() == "1")
+                {
+                    Form Main = new EMR_Win.UI.frmHomeGI();
+                    Main.Show();
+                }
+                else
+                {
+                    Form Main = new EMR_Win.UI.frmMedicalRecord();
+                    Main.Show();
+                }                
             }
         }
 
