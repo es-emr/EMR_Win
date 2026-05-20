@@ -111,6 +111,24 @@
     <Compile Include="UI\frmMain.designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmHomeGI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHomeGI.Designer.cs">
+      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGI.Designer.cs">
+      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGITmp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGITmp.Designer.cs">
+      <DependentUpon>frmMedicalRecordGITmp.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmMedicalRecord.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -167,6 +185,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHomeGI.resx">
+      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
+      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordGITmp.resx">
+      <DependentUpon>frmMedicalRecordGITmp.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecord.resx">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>

@@ -178,6 +178,83 @@ namespace EMR_Win
             set { _Sys_DeptID = value; }
         }
 
+        public static int _Sys_BranchID;
+        public static int Sys_BranchID
+        {
+            get { return _Sys_BranchID; }
+            set { _Sys_BranchID = value; }
+        }
+
+        public static int _Sys_PatientID;
+        public static int Sys_PatientID
+        {
+            get { return _Sys_PatientID; }
+            set { _Sys_PatientID = value; }
+        }
+
+        public static string _Sys_PatientName;
+        public static string Sys_PatientName
+        {
+            get { return _Sys_PatientName; }
+            set { _Sys_PatientName = value; }
+        }
+
+        public static int _Sys_ConsultID;
+        public static int Sys_ConsultID
+        {
+            get { return _Sys_ConsultID; }
+            set { _Sys_ConsultID = value; }
+        }
+
+        public static string _Sys_ConsultNo;
+        public static string Sys_ConsultNo
+        {
+            get { return _Sys_ConsultNo; }
+            set { _Sys_ConsultNo = value; }
+        }
+
+        public static int _Sys_CategoryID;
+        public static int Sys_CategoryID
+        {
+            get { return _Sys_CategoryID; }
+            set { _Sys_CategoryID = value; }
+        }
+
+        public static int _Sys_DocTypeID;
+        public static int Sys_DocTypeID
+        {
+            get { return _Sys_DocTypeID; }
+            set { _Sys_DocTypeID = value; }
+        }
+
+        public static int _Sys_DocID;
+        public static int Sys_DocID
+        {
+            get { return _Sys_DocID; }
+            set { _Sys_DocID = value; }
+        }
+
+        public static string _Sys_DocNo;
+        public static string Sys_DocNo
+        {
+            get { return _Sys_DocNo; }
+            set { _Sys_DocNo = value; }
+        }
+
+        public static int _Sys_PhotoID;
+        public static int Sys_PhotoID
+        {
+            get { return _Sys_PhotoID; }
+            set { _Sys_PhotoID = value; }
+        }
+
+        public static string _Sys_Description;
+        public static string Sys_Description
+        {
+            get { return _Sys_Description; }
+            set { _Sys_Description = value; }
+        }
+
         public static string _Sys_UserName;
         public static string Sys_UserName
         {
@@ -342,6 +419,20 @@ namespace EMR_Win
             {
                 Sys_ServerAct = false;
             }
+
+            Sys_DeptID = 1;
+            Sys_BranchID = 1;
+
+            Sys_PatientID = 0;
+            Sys_PatientName = "";
+            Sys_ConsultID = 0;
+            Sys_ConsultNo = "";
+            Sys_CategoryID = 0;
+            Sys_DocTypeID = 0;
+            Sys_DocID = 0;
+            Sys_DocNo = "";
+            Sys_PhotoID = 0;
+            Sys_Description = "";
         }
 
         public static bool Registration_Check()
