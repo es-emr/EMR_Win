@@ -127,7 +127,7 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 77);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1775, 729);
+            this.panelBody.Size = new System.Drawing.Size(1775, 721);
             this.panelBody.TabIndex = 1;
             // 
             // dgvDocument
@@ -169,7 +169,7 @@ namespace EMR_Win.UI
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
-            this.dgvDocument.Size = new System.Drawing.Size(1775, 502);
+            this.dgvDocument.Size = new System.Drawing.Size(1775, 494);
             this.dgvDocument.TabIndex = 1;
             // 
             // dgvDTxtDocID
@@ -291,7 +291,7 @@ namespace EMR_Win.UI
             dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvBooking.RowTemplate.Height = 24;
-            this.dgvBooking.Size = new System.Drawing.Size(1775, 502);
+            this.dgvBooking.Size = new System.Drawing.Size(1775, 494);
             this.dgvBooking.TabIndex = 2;
             this.dgvBooking.Visible = false;
             // 
@@ -549,6 +549,7 @@ namespace EMR_Win.UI
             this.btnNew.TabIndex = 21;
             this.btnNew.Text = "&New";
             this.btnNew.UseVisualStyleBackColor = false;
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
             // 
             // btnPrint
             // 
@@ -912,7 +913,7 @@ namespace EMR_Win.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1775, 806);
+            this.ClientSize = new System.Drawing.Size(1775, 798);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Name = "frmHomeGI";

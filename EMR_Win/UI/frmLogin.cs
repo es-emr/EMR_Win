@@ -125,6 +125,7 @@ namespace EMR_Win
                 UtilitySystem.vUserID = Convert.ToInt32(cboUser.SelectedValue);
                 UtilitySystem.Sys_LastUserID = Convert.ToInt32(cboUser.SelectedValue);
                 UtilitySystem.Sys_DeptID = Convert.ToInt32(cboDepartment.SelectedValue);
+                UtilitySystem.Sys_BranchID = Convert.ToInt32(UtilitySql.fExecSql("Select BranchID From Department Where DeptID=" + UtilitySystem.Sys_DeptID));
                 UtilitySystem.Sys_UserID = Convert.ToInt32(cboUser.SelectedValue);
                 UtilitySystem.Sys_UserName = Convert.ToString(cboUser.Text);
                 UtilitySystem.LoginTime = DateTime.Now.ToShortTimeString();

@@ -214,5 +214,12 @@ namespace EMR_Win.UI
         {
             Application.Exit();
         }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
+            frmMain.Show();
+        }
     }
 }
