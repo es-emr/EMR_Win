@@ -41,6 +41,9 @@ namespace EMR_Win.UI
         {
             this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
 
+            this.lbName.Visible = false;
+            this.lbGenderAge.Visible = false;
+
             this.dgvEGD.AutoGenerateColumns = false;
             this.dgvColono.AutoGenerateColumns = false;
             this.dgvERCP.AutoGenerateColumns = false;
@@ -106,6 +109,11 @@ namespace EMR_Win.UI
                 int iPatientID = Convert.ToInt32(txtPatientID.Text);
                 Search_Patient(iPatientID);
             }
+            else
+            {
+                MessageBox.Show("Patient record not found!", UtilitySystem.Msg_Title);
+                return;
+            }
         }
 
         private void Search_Patient(int iPatientID) {
@@ -116,6 +124,9 @@ namespace EMR_Win.UI
             string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
             string strGA = strGender + " / " + strAge + " Yrs";
             this.lbGenderAge.Text = strGA;
+
+            this.lbName.Visible = true;
+            this.lbGenderAge.Visible = true;
 
             dtEGD = UtilitySql.GetDataTable("Select * From PD_Gastroscopy_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
             bsEGD.DataSource = dtEGD;

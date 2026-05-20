@@ -127,11 +127,12 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 77);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1775, 721);
+            this.panelBody.Size = new System.Drawing.Size(1444, 721);
             this.panelBody.TabIndex = 1;
             // 
             // dgvDocument
             // 
+            this.dgvDocument.AllowUserToAddRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
@@ -165,11 +166,12 @@ namespace EMR_Win.UI
             this.dgvDocument.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDocument.Location = new System.Drawing.Point(0, 227);
             this.dgvDocument.Name = "dgvDocument";
+            this.dgvDocument.ReadOnly = true;
             this.dgvDocument.RowHeadersWidth = 51;
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
-            this.dgvDocument.Size = new System.Drawing.Size(1775, 494);
+            this.dgvDocument.Size = new System.Drawing.Size(1444, 494);
             this.dgvDocument.TabIndex = 1;
             // 
             // dgvDTxtDocID
@@ -178,6 +180,7 @@ namespace EMR_Win.UI
             this.dgvDTxtDocID.HeaderText = "DocID";
             this.dgvDTxtDocID.MinimumWidth = 6;
             this.dgvDTxtDocID.Name = "dgvDTxtDocID";
+            this.dgvDTxtDocID.ReadOnly = true;
             this.dgvDTxtDocID.Visible = false;
             this.dgvDTxtDocID.Width = 125;
             // 
@@ -187,6 +190,7 @@ namespace EMR_Win.UI
             this.dgvDTxtPatientID.HeaderText = "Patient ID";
             this.dgvDTxtPatientID.MinimumWidth = 6;
             this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
+            this.dgvDTxtPatientID.ReadOnly = true;
             this.dgvDTxtPatientID.Visible = false;
             this.dgvDTxtPatientID.Width = 125;
             // 
@@ -196,6 +200,7 @@ namespace EMR_Win.UI
             this.dgvDTxtDate.HeaderText = "Date";
             this.dgvDTxtDate.MinimumWidth = 6;
             this.dgvDTxtDate.Name = "dgvDTxtDate";
+            this.dgvDTxtDate.ReadOnly = true;
             this.dgvDTxtDate.Width = 125;
             // 
             // dgvDTxtDocNo
@@ -204,6 +209,7 @@ namespace EMR_Win.UI
             this.dgvDTxtDocNo.HeaderText = "Doc No.";
             this.dgvDTxtDocNo.MinimumWidth = 6;
             this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
+            this.dgvDTxtDocNo.ReadOnly = true;
             this.dgvDTxtDocNo.Width = 125;
             // 
             // dgvDTxtRegNo
@@ -212,6 +218,7 @@ namespace EMR_Win.UI
             this.dgvDTxtRegNo.HeaderText = "Reg No.";
             this.dgvDTxtRegNo.MinimumWidth = 6;
             this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
+            this.dgvDTxtRegNo.ReadOnly = true;
             this.dgvDTxtRegNo.Width = 125;
             // 
             // dgvDTxtName
@@ -220,6 +227,7 @@ namespace EMR_Win.UI
             this.dgvDTxtName.HeaderText = "Patient Name";
             this.dgvDTxtName.MinimumWidth = 6;
             this.dgvDTxtName.Name = "dgvDTxtName";
+            this.dgvDTxtName.ReadOnly = true;
             this.dgvDTxtName.Width = 125;
             // 
             // dgvDTxtEndoscopist
@@ -228,6 +236,7 @@ namespace EMR_Win.UI
             this.dgvDTxtEndoscopist.HeaderText = "Endoscopist";
             this.dgvDTxtEndoscopist.MinimumWidth = 6;
             this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
+            this.dgvDTxtEndoscopist.ReadOnly = true;
             this.dgvDTxtEndoscopist.Width = 125;
             // 
             // dgvDTxtProcedure
@@ -236,6 +245,7 @@ namespace EMR_Win.UI
             this.dgvDTxtProcedure.HeaderText = "Procedure";
             this.dgvDTxtProcedure.MinimumWidth = 6;
             this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
+            this.dgvDTxtProcedure.ReadOnly = true;
             this.dgvDTxtProcedure.Width = 125;
             // 
             // dgvDTxtDiagnosis
@@ -244,10 +254,12 @@ namespace EMR_Win.UI
             this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
             this.dgvDTxtDiagnosis.MinimumWidth = 6;
             this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
+            this.dgvDTxtDiagnosis.ReadOnly = true;
             this.dgvDTxtDiagnosis.Width = 125;
             // 
             // dgvBooking
             // 
+            this.dgvBooking.AllowUserToAddRows = false;
             dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
             dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
@@ -287,11 +299,12 @@ namespace EMR_Win.UI
             this.dgvBooking.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvBooking.Location = new System.Drawing.Point(0, 227);
             this.dgvBooking.Name = "dgvBooking";
+            this.dgvBooking.ReadOnly = true;
             this.dgvBooking.RowHeadersWidth = 51;
             dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvBooking.RowTemplate.Height = 24;
-            this.dgvBooking.Size = new System.Drawing.Size(1775, 494);
+            this.dgvBooking.Size = new System.Drawing.Size(1444, 494);
             this.dgvBooking.TabIndex = 2;
             this.dgvBooking.Visible = false;
             // 
@@ -301,6 +314,7 @@ namespace EMR_Win.UI
             this.dgvBTxtBookID.HeaderText = "Book_ID";
             this.dgvBTxtBookID.MinimumWidth = 6;
             this.dgvBTxtBookID.Name = "dgvBTxtBookID";
+            this.dgvBTxtBookID.ReadOnly = true;
             this.dgvBTxtBookID.Visible = false;
             this.dgvBTxtBookID.Width = 125;
             // 
@@ -310,6 +324,7 @@ namespace EMR_Win.UI
             this.dgvBTxtBranchID.HeaderText = "BranchID";
             this.dgvBTxtBranchID.MinimumWidth = 6;
             this.dgvBTxtBranchID.Name = "dgvBTxtBranchID";
+            this.dgvBTxtBranchID.ReadOnly = true;
             this.dgvBTxtBranchID.Visible = false;
             this.dgvBTxtBranchID.Width = 125;
             // 
@@ -319,6 +334,7 @@ namespace EMR_Win.UI
             this.dgvBTxtDeptID.HeaderText = "DeptID";
             this.dgvBTxtDeptID.MinimumWidth = 6;
             this.dgvBTxtDeptID.Name = "dgvBTxtDeptID";
+            this.dgvBTxtDeptID.ReadOnly = true;
             this.dgvBTxtDeptID.Visible = false;
             this.dgvBTxtDeptID.Width = 125;
             // 
@@ -328,6 +344,7 @@ namespace EMR_Win.UI
             this.dgvBTxtGenderID.HeaderText = "Gender_ID";
             this.dgvBTxtGenderID.MinimumWidth = 6;
             this.dgvBTxtGenderID.Name = "dgvBTxtGenderID";
+            this.dgvBTxtGenderID.ReadOnly = true;
             this.dgvBTxtGenderID.Visible = false;
             this.dgvBTxtGenderID.Width = 125;
             // 
@@ -337,6 +354,7 @@ namespace EMR_Win.UI
             this.dgvBTxtProcedureID.HeaderText = "Procedure_ID";
             this.dgvBTxtProcedureID.MinimumWidth = 6;
             this.dgvBTxtProcedureID.Name = "dgvBTxtProcedureID";
+            this.dgvBTxtProcedureID.ReadOnly = true;
             this.dgvBTxtProcedureID.Visible = false;
             this.dgvBTxtProcedureID.Width = 125;
             // 
@@ -346,6 +364,7 @@ namespace EMR_Win.UI
             this.dgvBTxtPersonID.HeaderText = "Person_ID";
             this.dgvBTxtPersonID.MinimumWidth = 6;
             this.dgvBTxtPersonID.Name = "dgvBTxtPersonID";
+            this.dgvBTxtPersonID.ReadOnly = true;
             this.dgvBTxtPersonID.Visible = false;
             this.dgvBTxtPersonID.Width = 125;
             // 
@@ -355,6 +374,7 @@ namespace EMR_Win.UI
             this.dgvBTxtAppDate.HeaderText = "Appoint Date";
             this.dgvBTxtAppDate.MinimumWidth = 6;
             this.dgvBTxtAppDate.Name = "dgvBTxtAppDate";
+            this.dgvBTxtAppDate.ReadOnly = true;
             this.dgvBTxtAppDate.Width = 125;
             // 
             // dgvBTxtName
@@ -363,6 +383,7 @@ namespace EMR_Win.UI
             this.dgvBTxtName.HeaderText = "Patient Name";
             this.dgvBTxtName.MinimumWidth = 6;
             this.dgvBTxtName.Name = "dgvBTxtName";
+            this.dgvBTxtName.ReadOnly = true;
             this.dgvBTxtName.Width = 125;
             // 
             // dgvBTxtSex
@@ -371,6 +392,7 @@ namespace EMR_Win.UI
             this.dgvBTxtSex.HeaderText = "Sex";
             this.dgvBTxtSex.MinimumWidth = 6;
             this.dgvBTxtSex.Name = "dgvBTxtSex";
+            this.dgvBTxtSex.ReadOnly = true;
             this.dgvBTxtSex.Width = 125;
             // 
             // dgvBTxtAge
@@ -379,6 +401,7 @@ namespace EMR_Win.UI
             this.dgvBTxtAge.HeaderText = "Age";
             this.dgvBTxtAge.MinimumWidth = 6;
             this.dgvBTxtAge.Name = "dgvBTxtAge";
+            this.dgvBTxtAge.ReadOnly = true;
             this.dgvBTxtAge.Width = 125;
             // 
             // dgvBTxtPhone
@@ -387,6 +410,7 @@ namespace EMR_Win.UI
             this.dgvBTxtPhone.HeaderText = "Phone";
             this.dgvBTxtPhone.MinimumWidth = 6;
             this.dgvBTxtPhone.Name = "dgvBTxtPhone";
+            this.dgvBTxtPhone.ReadOnly = true;
             this.dgvBTxtPhone.Width = 125;
             // 
             // dgvBTxtEndoscopist
@@ -395,6 +419,7 @@ namespace EMR_Win.UI
             this.dgvBTxtEndoscopist.HeaderText = "Endoscopist";
             this.dgvBTxtEndoscopist.MinimumWidth = 6;
             this.dgvBTxtEndoscopist.Name = "dgvBTxtEndoscopist";
+            this.dgvBTxtEndoscopist.ReadOnly = true;
             this.dgvBTxtEndoscopist.Width = 125;
             // 
             // dgvBTxtProcedure
@@ -403,6 +428,7 @@ namespace EMR_Win.UI
             this.dgvBTxtProcedure.HeaderText = "Procedure";
             this.dgvBTxtProcedure.MinimumWidth = 6;
             this.dgvBTxtProcedure.Name = "dgvBTxtProcedure";
+            this.dgvBTxtProcedure.ReadOnly = true;
             this.dgvBTxtProcedure.Width = 125;
             // 
             // dgvBTxtDiagnosis
@@ -411,6 +437,7 @@ namespace EMR_Win.UI
             this.dgvBTxtDiagnosis.HeaderText = "Diagnosis";
             this.dgvBTxtDiagnosis.MinimumWidth = 6;
             this.dgvBTxtDiagnosis.Name = "dgvBTxtDiagnosis";
+            this.dgvBTxtDiagnosis.ReadOnly = true;
             this.dgvBTxtDiagnosis.Width = 125;
             // 
             // dgvBBtnAction
@@ -418,6 +445,7 @@ namespace EMR_Win.UI
             this.dgvBBtnAction.HeaderText = "Action";
             this.dgvBBtnAction.MinimumWidth = 6;
             this.dgvBBtnAction.Name = "dgvBBtnAction";
+            this.dgvBBtnAction.ReadOnly = true;
             this.dgvBBtnAction.Width = 125;
             // 
             // panelFilter
@@ -452,7 +480,7 @@ namespace EMR_Win.UI
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
             this.panelFilter.Name = "panelFilter";
-            this.panelFilter.Size = new System.Drawing.Size(1775, 227);
+            this.panelFilter.Size = new System.Drawing.Size(1444, 227);
             this.panelFilter.TabIndex = 0;
             // 
             // gboxByType
@@ -784,7 +812,7 @@ namespace EMR_Win.UI
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1775, 77);
+            this.panelTop.Size = new System.Drawing.Size(1444, 77);
             this.panelTop.TabIndex = 0;
             // 
             // label14
@@ -913,11 +941,12 @@ namespace EMR_Win.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1775, 798);
+            this.ClientSize = new System.Drawing.Size(1444, 798);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Name = "frmHomeGI";
             this.Text = "Home";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmHomeGI_Load);
             this.panelBody.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocument)).EndInit();
