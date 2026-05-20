@@ -42,5 +42,12 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
         }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        
     }
 }
