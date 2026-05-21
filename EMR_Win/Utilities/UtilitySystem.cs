@@ -666,5 +666,84 @@ namespace EMR_Win
             return cDBName;
 
         }
+
+        private static bool _ChkSkip;
+        public static bool ChkSkip
+        {
+            get { return _ChkSkip; }
+            set { _ChkSkip = value; }
+        }
+
+        private static Boolean _Sys_ChkEntry;
+        public static Boolean Sys_ChkEntry
+        {
+            get { return _Sys_ChkEntry; }
+            set { _Sys_ChkEntry = value; }
+        }
+
+        private static Int64 _Sys_SelectedPatientID;
+        public static Int64 Sys_SelectedPatientID
+        {
+            get { return _Sys_SelectedPatientID; }
+            set { _Sys_SelectedPatientID = value; }
+        }
+
+        private static String _Sys_SelectedRegNo;
+        public static String Sys_SelectedRegNo
+        {
+            get { return _Sys_SelectedRegNo; }
+            set { _Sys_SelectedRegNo = value; }
+        }
+
+        private static String _Sys_SelectedUPregNo;
+        public static String Sys_SelectedUPregNo
+        {
+            get { return _Sys_SelectedUPregNo; }
+            set { _Sys_SelectedUPregNo = value; }
+        }
+
+        private static Int64 _Sys_SelectedAdmissionID;
+        public static Int64 Sys_SelectedAdmissionID
+        {
+            get { return _Sys_SelectedAdmissionID; }
+            set { _Sys_SelectedAdmissionID = value; }
+        }
+
+        private static String _Sys_SelectedUCode;
+        public static String Sys_SelectedUCode
+        {
+            get { return _Sys_SelectedUCode; }
+            set { _Sys_SelectedUCode = value; }
+        }
+
+        private static Int64 _Sys_SelectedConsultID;
+        public static Int64 Sys_SelectedConsultID
+        {
+            get { return _Sys_SelectedConsultID; }
+            set { _Sys_SelectedConsultID = value; }
+        }
+
+        private static Int64 _Sys_SelectedConsultNo;
+        public static Int64 Sys_SelectedConsultNo
+        {
+            get { return _Sys_SelectedConsultNo; }
+            set { _Sys_SelectedConsultNo = value; }
+        }
+
+        private static string _Sys_SelectedText;
+        public static string Sys_SelectedText
+        {
+            get { return _Sys_SelectedText; }
+            set { _Sys_SelectedText = value; }
+        }
+
+        private static Int64 _Sys_SelectedID;
+        public static Int64 Sys_SelectedID
+        {
+            get { return _Sys_SelectedID; }
+            set { _Sys_SelectedID = value; }
+        }
+
+       
     }
 }
