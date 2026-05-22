@@ -87,11 +87,11 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGastroscopyMain.cs">
+    <Compile Include="UI\frmGastroscopy.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmGastroscopyMain.Designer.cs">
-      <DependentUpon>frmGastroscopyMain.cs</DependentUpon>
+    <Compile Include="UI\frmGastroscopy.Designer.cs">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmGeneral.cs">
       <SubType>Form</SubType>
@@ -183,8 +183,8 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UI\frmGastroscopyMain.resx">
-      <DependentUpon>frmGastroscopyMain.cs</DependentUpon>
+    <EmbeddedResource Include="UI\frmGastroscopy.resx">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmHome.resx">
       <DependentUpon>frmHome.cs</DependentUpon>
