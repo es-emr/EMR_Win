@@ -87,6 +87,12 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Consultation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Consultation.designer.cs">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmEUS.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -182,7 +188,7 @@
     <Compile Include="UI\Registration.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Registration.Designer.cs">
+    <Compile Include="UI\Registration.designer.cs">
       <DependentUpon>Registration.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\frmUserSetup.cs">
@@ -207,6 +213,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UI\Consultation.resx">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmEUS.resx">
       <DependentUpon>frmEUS.cs</DependentUpon>
     </EmbeddedResource>

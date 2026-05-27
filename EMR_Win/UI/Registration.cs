@@ -16,5 +16,10 @@ namespace EMR_Win.UI
         {
             InitializeComponent();
         }
+
+        private void tabDocuments_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
