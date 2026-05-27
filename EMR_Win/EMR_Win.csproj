@@ -87,11 +87,17 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmEUS.cs">
+    <Compile Include="UI\Consultation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmEUS.Designer.cs">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <Compile Include="UI\Consultation.Designer.cs">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.Designer.cs">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmDBE.cs">
       <SubType>Form</SubType>
@@ -105,11 +111,11 @@
     <Compile Include="UI\frmERCP.Designer.cs">
       <DependentUpon>frmERCP.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.cs">
+    <Compile Include="UI\frmEUS.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.Designer.cs">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <Compile Include="UI\frmEUS.Designer.cs">
+      <DependentUpon>frmEUS.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmGastroscopy.cs">
       <SubType>Form</SubType>
@@ -207,8 +213,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UI\frmEUS.resx">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Consultation.resx">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmColonoscopy.resx">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmDBE.resx">
       <DependentUpon>frmDBE.cs</DependentUpon>
@@ -216,8 +225,8 @@
     <EmbeddedResource Include="UI\frmERCP.resx">
       <DependentUpon>frmERCP.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmColonoscopy.resx">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <EmbeddedResource Include="UI\frmEUS.resx">
+      <DependentUpon>frmEUS.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmGastroscopy.resx">
       <DependentUpon>frmGastroscopy.cs</DependentUpon>
