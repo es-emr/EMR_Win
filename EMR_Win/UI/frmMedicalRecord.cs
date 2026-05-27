@@ -340,17 +340,17 @@ namespace EMR_Win.UI
 
             UtilitySystem.Sys_SelectedText = txtSearchPatient.Text;
 
-           //MongoDatabase md = cn.database();
-           // MongoCollection<DataClass.Patient> coll_Patient = md.GetCollection<DataClass.Patient>("patient");
+            //MongoDatabase md = cn.database();
+            // MongoCollection<DataClass.Patient> coll_Patient = md.GetCollection<DataClass.Patient>("patient");
 
-           // var patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
-           //                where p.REGNO == txtPatient.Text
-           //                select p;
+            // var patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
+            //                where p.REGNO == txtPatient.Text
+            //                select p;
 
             long vID;
             Int64.TryParse(txtSearchPatient.Text, out vID);
 
-            
+
 
             //patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
             //           where (p.REGNO == txtPatient.Text) || (p.U_PREG_NO == txtPatient.Text) || (p.UCode == txtPatient.Text)
@@ -602,116 +602,117 @@ namespace EMR_Win.UI
 
                 //}
 
-            //    MongoCollection<DataClass.Patient_Infection> coll_PI = md.GetCollection<DataClass.Patient_Infection>("Patient_Infection");
-            //    MongoCollection<DataClass.Infection> coll_I = md.GetCollection<DataClass.Infection>("Infection");
+                //    MongoCollection<DataClass.Patient_Infection> coll_PI = md.GetCollection<DataClass.Patient_Infection>("Patient_Infection");
+                //    MongoCollection<DataClass.Infection> coll_I = md.GetCollection<DataClass.Infection>("Infection");
 
-            //    var vPi = from pi in coll_PI.AsQueryable<DataClass.Patient_Infection>()
-            //              where pi.PatientID == Convert.ToInt64(FormSetting.IsNull(txtPatientID.Text, "0"))
-            //              select pi;
+                //    var vPi = from pi in coll_PI.AsQueryable<DataClass.Patient_Infection>()
+                //              where pi.PatientID == Convert.ToInt64(FormSetting.IsNull(txtPatientID.Text, "0"))
+                //              select pi;
 
-            //    string strInfection = "";
+                //    string strInfection = "";
 
-            //    foreach (var rPi in vPi)
-            //    {
-            //        if (rPi != null)
-            //        {
-            //            if (strInfection == "")
-            //                strInfection = coll_I.FindAll().ToList().Where(y => y.InfectionID == rPi.InfectionID).Single().Name;
-            //            else
-            //                strInfection += "," + coll_I.FindAll().ToList().Where(y => y.InfectionID == rPi.InfectionID).Single().Name;
-            //        }
-            //    }
-            //    lblInfections.Content = "Infections:(" + strInfection + ")";
+                //    foreach (var rPi in vPi)
+                //    {
+                //        if (rPi != null)
+                //        {
+                //            if (strInfection == "")
+                //                strInfection = coll_I.FindAll().ToList().Where(y => y.InfectionID == rPi.InfectionID).Single().Name;
+                //            else
+                //                strInfection += "," + coll_I.FindAll().ToList().Where(y => y.InfectionID == rPi.InfectionID).Single().Name;
+                //        }
+                //    }
+                //    lblInfections.Content = "Infections:(" + strInfection + ")";
 
-            //    MongoCollection<DataClass.Patient_Allergy> _allergies = md.GetCollection<Patient_Allergy>("Patient_Allergy");
-            //    BindingList<DataClass.Patient_Allergy> blPA = new BindingList<Patient_Allergy>(_allergies.FindAll().Where(y => y.PatientID == Convert.ToInt64(txtPatientID.Text)).ToList());
-            //    blPA.RaiseListChangedEvents = true;
+                //    MongoCollection<DataClass.Patient_Allergy> _allergies = md.GetCollection<Patient_Allergy>("Patient_Allergy");
+                //    BindingList<DataClass.Patient_Allergy> blPA = new BindingList<Patient_Allergy>(_allergies.FindAll().Where(y => y.PatientID == Convert.ToInt64(txtPatientID.Text)).ToList());
+                //    blPA.RaiseListChangedEvents = true;
 
-            //    if (blPA.Count() > 0)
-            //    {
-            //        Binding bind = new Binding();
-            //        dgvAllergies.DataContext = blPA;
-            //        dgvAllergies.SetBinding(DataGrid.ItemsSourceProperty, bind);
-            //    }
-            //    blPA.ResetBindings();
+                //    if (blPA.Count() > 0)
+                //    {
+                //        Binding bind = new Binding();
+                //        dgvAllergies.DataContext = blPA;
+                //        dgvAllergies.SetBinding(DataGrid.ItemsSourceProperty, bind);
+                //    }
+                //    blPA.ResetBindings();
 
-            //    //FlowDocument mcFlowDoc3 = new FlowDocument();
-            //    //Paragraph para3 = new Paragraph();
+                //    //FlowDocument mcFlowDoc3 = new FlowDocument();
+                //    //Paragraph para3 = new Paragraph();
 
-            //    //foreach (var ptns3 in historys)
-            //    //{
-            //    //    count += 1;
-            //    //    var query5 = Query<DataClass.History>.EQ(his => his.HistoryID, ptns3.HistoryID);
-            //    //    DataClass.History history = coll_His.FindOne(query5);
+                //    //foreach (var ptns3 in historys)
+                //    //{
+                //    //    count += 1;
+                //    //    var query5 = Query<DataClass.History>.EQ(his => his.HistoryID, ptns3.HistoryID);
+                //    //    DataClass.History history = coll_His.FindOne(query5);
 
-            //    //    para3.Inlines.Add(new Run(history.Name));
-            //    //    mcFlowDoc3.Blocks.Add(para3);                    
-            //    //}
-            //    //// Set contents  
-            //    //txtHistory.Document = mcFlowDoc3;
+                //    //    para3.Inlines.Add(new Run(history.Name));
+                //    //    mcFlowDoc3.Blocks.Add(para3);                    
+                //    //}
+                //    //// Set contents  
+                //    //txtHistory.Document = mcFlowDoc3;
 
-            //    //foreach (var ptns4 in vitals)
-            //    //{
-            //    //    var query6 = Query<DataClass.Vitals>.EQ(v => v.AdmissionID, ptns4.AdmissionID);
-            //    //    DataClass.Vitals vital = coll_Vitals.FindOne(query6);
-            //    //    lblPulseData.Content = Convert.ToString(vital.Pulse);
-            //    //    lblTemData.Content = Convert.ToString(vital.Temperature);
-            //    //    lblPRData.Content = Convert.ToString(vital.Respiratory_rate);
-            //    //    lblBloodData1.Content = Convert.ToString(vital.Systolic_blood_pressure);
-            //    //    lblBloodData2.Content = Convert.ToString(vital.Diastolic_blood_pressure);
-            //    //    lblHeightData.Content = Convert.ToString(vital.Height);
-            //    //    lblWeightData.Content = Convert.ToString(vital.Weight);
+                //    //foreach (var ptns4 in vitals)
+                //    //{
+                //    //    var query6 = Query<DataClass.Vitals>.EQ(v => v.AdmissionID, ptns4.AdmissionID);
+                //    //    DataClass.Vitals vital = coll_Vitals.FindOne(query6);
+                //    //    lblPulseData.Content = Convert.ToString(vital.Pulse);
+                //    //    lblTemData.Content = Convert.ToString(vital.Temperature);
+                //    //    lblPRData.Content = Convert.ToString(vital.Respiratory_rate);
+                //    //    lblBloodData1.Content = Convert.ToString(vital.Systolic_blood_pressure);
+                //    //    lblBloodData2.Content = Convert.ToString(vital.Diastolic_blood_pressure);
+                //    //    lblHeightData.Content = Convert.ToString(vital.Height);
+                //    //    lblWeightData.Content = Convert.ToString(vital.Weight);
 
 
-            //    //}
-            //    //foreach (var ptns5 in Medication)
-            //    //{
-            //    //    var query7 = Query<DataClass.Patient>.EQ(p => p.ADMISSION_ID, ptns5.AdmissionID);
-            //    //    DataClass.Patient patient = coll_Patient.FindOne(query7);
-            //    //    var query8 = Query<DataClass.Medicine>.EQ(me => me.Medicine_ID, ptns5.MedicineID.ToString());
-            //    //    DataClass.Medicine medicine = coll_Medicine.FindOne(query8);
+                //    //}
+                //    //foreach (var ptns5 in Medication)
+                //    //{
+                //    //    var query7 = Query<DataClass.Patient>.EQ(p => p.ADMISSION_ID, ptns5.AdmissionID);
+                //    //    DataClass.Patient patient = coll_Patient.FindOne(query7);
+                //    //    var query8 = Query<DataClass.Medicine>.EQ(me => me.Medicine_ID, ptns5.MedicineID.ToString());
+                //    //    DataClass.Medicine medicine = coll_Medicine.FindOne(query8);
 
-            //    //    List<DataClass.Medication> m = new List<DataClass.Medication>();
-            //    //    foreach (DataClass.Medication item in Medication)
-            //    //    {
-            //    //        m.Add(new DataClass.Medication() { MedicineID = item.MedicineID, bd = item.bd, od = item.od, NumOfDay = item.NumOfDay });
-            //    //    }
-            //    //    //dataGridMedi.DataSource = v.ToList();
-            //    //    dataGridMedication.ItemsSource = m.ToList();
-            //    //    dataGridMedication.Columns[0].Visibility = Visibility.Collapsed; // _id
-            //    //    dataGridMedication.Columns[1].Visibility = Visibility.Collapsed; // MedicationID
+                //    //    List<DataClass.Medication> m = new List<DataClass.Medication>();
+                //    //    foreach (DataClass.Medication item in Medication)
+                //    //    {
+                //    //        m.Add(new DataClass.Medication() { MedicineID = item.MedicineID, bd = item.bd, od = item.od, NumOfDay = item.NumOfDay });
+                //    //    }
+                //    //    //dataGridMedi.DataSource = v.ToList();
+                //    //    dataGridMedication.ItemsSource = m.ToList();
+                //    //    dataGridMedication.Columns[0].Visibility = Visibility.Collapsed; // _id
+                //    //    dataGridMedication.Columns[1].Visibility = Visibility.Collapsed; // MedicationID
 
-            //    //    dataGridMedication.Columns[6].Visibility = Visibility.Collapsed; // AdmissionID
-            //    //    dataGridMedication.Columns[7].Visibility = Visibility.Collapsed; // Date
-            //    //}
+                //    //    dataGridMedication.Columns[6].Visibility = Visibility.Collapsed; // AdmissionID
+                //    //    dataGridMedication.Columns[7].Visibility = Visibility.Collapsed; // Date
+                //    //}
 
-            //    //Medication
-            //    MongoCollection<DataClass.Medication> coll_Med = md.GetCollection<DataClass.Medication>("Medication");
-            //    var queryMed = Query<DataClass.Medication>.EQ(p => p.PatientID, Convert.ToInt64(txtPatientID.Text));
-            //    //var queryMed = Query.And(Query<DataClass.Medication>.EQ(p => p.PatientID, Convert.ToInt64(FormSetting.IsNull(txtPatientID.Text, "0"))), Query<DataClass.Medication>.EQ(p => p.ConsultID, Convert.ToInt64(FormSetting.IsNull(txtConsultID.Text, "0"))));
-            //    BindingList<DataClass.Medication> blMed = new BindingList<Medication>(coll_Med.Find(queryMed).ToList());
-            //    blMed.RaiseListChangedEvents = true;
+                //    //Medication
+                //    MongoCollection<DataClass.Medication> coll_Med = md.GetCollection<DataClass.Medication>("Medication");
+                //    var queryMed = Query<DataClass.Medication>.EQ(p => p.PatientID, Convert.ToInt64(txtPatientID.Text));
+                //    //var queryMed = Query.And(Query<DataClass.Medication>.EQ(p => p.PatientID, Convert.ToInt64(FormSetting.IsNull(txtPatientID.Text, "0"))), Query<DataClass.Medication>.EQ(p => p.ConsultID, Convert.ToInt64(FormSetting.IsNull(txtConsultID.Text, "0"))));
+                //    BindingList<DataClass.Medication> blMed = new BindingList<Medication>(coll_Med.Find(queryMed).ToList());
+                //    blMed.RaiseListChangedEvents = true;
 
-            //    //if (blMed.Count() > 0)
-            //    //{
-            //    Binding bindMed = new Binding();
-            //    dataGridMedication.DataContext = blMed;
-            //    dataGridMedication.SetBinding(DataGrid.ItemsSourceProperty, bindMed);
-            //    //}
-            //    //blMed.ResetBindings();
-            //}
+                //    //if (blMed.Count() > 0)
+                //    //{
+                //    Binding bindMed = new Binding();
+                //    dataGridMedication.DataContext = blMed;
+                //    dataGridMedication.SetBinding(DataGrid.ItemsSourceProperty, bindMed);
+                //    //}
+                //    //blMed.ResetBindings();
+                //}
 
-            //else
-            //{
-            //    MessageBox.Show("Text Box Is Empty");
-            //}
+                //else
+                //{
+                //    MessageBox.Show("Text Box Is Empty");
+                //}
+            }
+
+
+
+
+
+
+
         }
-
-
-
-
-
-
-
     }
 }
