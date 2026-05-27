@@ -30,19 +30,85 @@ namespace EMR_Win.UI
         public frmMedicalRecordGI()
         {
             InitializeComponent();
+            Default_Load();
+        }
+
+        public frmMedicalRecordGI(int iPatientID, int iDocID, int iDocTypeID)
+        {
+            InitializeComponent();
+            Default_Load();
+            this.txtPatient.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + iPatientID);
+            if (this.txtPatient.Text != "")
+            {
+                btnPatientSearch_Click(null, null);
+                this.lbName.Visible = true;
+                this.lbGenderAge.Visible = true;
+
+                this.txtDocID.Text = iDocID.ToString();
+                this.txtDocTypeID.Text = iDocTypeID.ToString();
+
+                if (iDocTypeID == 100)
+                {
+                    this.tabCtrlDoc.SelectedIndex = 0;
+                }
+                else if (iDocTypeID == 101)
+                {
+                    this.tabCtrlDoc.SelectedIndex = 1;
+                }
+                else if (iDocTypeID == 102)
+                {
+                    this.tabCtrlDoc.SelectedIndex = 2;
+                }
+                else if (iDocTypeID == 103)
+                {
+                    this.tabCtrlDoc.SelectedIndex = 3;
+                }
+                else if (iDocTypeID == 104)
+                {
+                    this.tabCtrlDoc.SelectedIndex = 4;
+                }
+
+                Set_Entry_Form();
+            }
         }
 
         private void frmMedicalRecordGI_Load(object sender, EventArgs e)
         {
+            Customize_Theme();
             Default_Load();
+        }
+
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
+
+                // panelLeft
+                panelLeft.Color1 = Color.Azure;
+                panelLeft.Color2 = Color.CadetBlue;
+                panelLeft.Angle = 90f;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
         }
 
         private void Default_Load()
         {
             this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
 
-            this.lbName.Visible = false;
-            this.lbGenderAge.Visible = false;
+            if (this.txtPatient.Text == "")
+            {
+                this.lbName.Visible = false;
+                this.lbGenderAge.Visible = false;
+            }
 
             this.dgvEGD.AutoGenerateColumns = false;
             this.dgvColono.AutoGenerateColumns = false;
@@ -128,6 +194,12 @@ namespace EMR_Win.UI
             this.lbName.Visible = true;
             this.lbGenderAge.Visible = true;
 
+            this.dgvEGD.AutoGenerateColumns = false;
+            this.dgvColono.AutoGenerateColumns = false;
+            this.dgvERCP.AutoGenerateColumns = false;
+            this.dgvDBE.AutoGenerateColumns = false;
+            this.dgvEUS.AutoGenerateColumns = false;
+
             dtEGD = UtilitySql.GetDataTable("Select * From PD_Gastroscopy_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
             bsEGD.DataSource = dtEGD;
             dgvEGD.DataSource = bsEGD;
@@ -157,6 +229,156 @@ namespace EMR_Win.UI
             dgvEUS.DataSource = bsEUS;
             dgvEUS.Invalidate();
             dgvEUS.Refresh();
+        }
+
+        private void tabCtrlDoc_TabIndexChanged(object sender, EventArgs e)
+        {
+            if (this.tabCtrlDoc.SelectedIndex == 0)
+            {
+                this.txtDocTypeID.Text = "100";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 1)
+            {
+                this.txtDocTypeID.Text = "101";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 2)
+            {
+                this.txtDocTypeID.Text = "102";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 3)
+            {
+                this.txtDocTypeID.Text = "103";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 4)
+            {
+                this.txtDocTypeID.Text = "104";
+            }
+            Set_Entry_Form();
+        }
+
+        private void Set_Entry_Form() {
+            if (this.txtDocTypeID.Text == "100")
+            {
+                foreach (Form children in this.MdiChildren)
+                {
+                    children.Close();
+                }
+                Form ChildForm = new frmGastroscopy();
+                ChildForm.MdiParent = this;
+                ChildForm.Dock = DockStyle.Fill;
+                ChildForm.Show();
+                ChildForm.WindowState = FormWindowState.Maximized;
+            }
+            else if (this.txtDocTypeID.Text == "101")
+            {
+                foreach (Form children in this.MdiChildren)
+                {
+                    children.Close();
+                }
+                Form ChildForm = new frmColonoscopy();
+                ChildForm.MdiParent = this;
+                ChildForm.Dock = DockStyle.Fill;
+                ChildForm.Show();
+                ChildForm.WindowState = FormWindowState.Maximized;
+            }
+            else if (this.txtDocTypeID.Text == "102")
+            {
+                foreach (Form children in this.MdiChildren)
+                {
+                    children.Close();
+                }
+                Form ChildForm = new frmERCP();
+                ChildForm.MdiParent = this;
+                ChildForm.Dock = DockStyle.Fill;
+                ChildForm.Show();
+                ChildForm.WindowState = FormWindowState.Maximized;
+            }
+            else if (this.txtDocTypeID.Text == "103")
+            {
+                foreach (Form children in this.MdiChildren)
+                {
+                    children.Close();
+                }
+                Form ChildForm = new frmDBE();
+                ChildForm.MdiParent = this;
+                ChildForm.Dock = DockStyle.Fill;
+                ChildForm.Show();
+                ChildForm.WindowState = FormWindowState.Maximized;
+            }
+            else if (this.txtDocTypeID.Text == "104")
+            {
+                foreach (Form children in this.MdiChildren)
+                {
+                    children.Close();
+                }
+                Form ChildForm = new frmEUS();
+                ChildForm.MdiParent = this;
+                ChildForm.Dock = DockStyle.Fill;
+                ChildForm.Show();
+                ChildForm.WindowState = FormWindowState.Maximized;
+            }
+        }
+
+        private void dgvEGD_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvEGD[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            this.txtDocID.Text = strDocID;
+
+            UtilitySql.AppendProcedure("PD_Gastroscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+
+            Set_Entry_Form();
+        }
+
+        private void dgvColono_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvColono[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            this.txtDocID.Text = strDocID;
+
+            UtilitySql.AppendProcedure("PD_Colonoscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+
+            Set_Entry_Form();
+        }
+
+        private void dgvERCP_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvERCP[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            this.txtDocID.Text = strDocID;
+
+            UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+
+            Set_Entry_Form();
+        }
+
+        private void dgvDBE_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvDBE[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            this.txtDocID.Text = strDocID;
+
+            UtilitySql.AppendProcedure("PD_DBE_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+
+            Set_Entry_Form();
+        }
+
+        private void dgvEUS_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvEUS[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            this.txtDocID.Text = strDocID;
+
+            UtilitySql.AppendProcedure("PD_EUS_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+
+            Set_Entry_Form();
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            Form Main = new EMR_Win.UI.frmHomeGI();
+            Main.Show();
+            this.Close();
         }
     }
 }

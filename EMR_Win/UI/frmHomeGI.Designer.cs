@@ -41,6 +41,7 @@ namespace EMR_Win.UI
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
             this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -50,21 +51,6 @@ namespace EMR_Win.UI
             this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBooking = new System.Windows.Forms.DataGridView();
-            this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtDeptID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtGenderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtProcedureID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtPersonID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtAppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtSex = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvBBtnAction = new System.Windows.Forms.DataGridViewButtonColumn();
             this.panelFilter = new EMR_Win.Controls.GradientPanel();
             this.gboxByType = new System.Windows.Forms.GroupBox();
             this.rdoByBookingDate = new System.Windows.Forms.RadioButton();
@@ -96,16 +82,33 @@ namespace EMR_Win.UI
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
+            this.lbHome = new System.Windows.Forms.Label();
+            this.btnHome = new System.Windows.Forms.Button();
+            this.lbSetting = new System.Windows.Forms.Label();
+            this.btnSetting = new System.Windows.Forms.Button();
+            this.lbBooking = new System.Windows.Forms.Label();
+            this.btnBooking = new System.Windows.Forms.Button();
+            this.lbRegister = new System.Windows.Forms.Label();
+            this.btnRegister = new System.Windows.Forms.Button();
             this.label14 = new System.Windows.Forms.Label();
             this.btnExit = new System.Windows.Forms.Button();
-            this.label13 = new System.Windows.Forms.Label();
-            this.btnSetting = new System.Windows.Forms.Button();
-            this.label12 = new System.Windows.Forms.Label();
-            this.btnBooking = new System.Windows.Forms.Button();
-            this.label11 = new System.Windows.Forms.Label();
-            this.btnRegister = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtDeptID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtGenderID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtProcedureID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtPersonID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtAppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtSex = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBBtnAction = new System.Windows.Forms.DataGridViewButtonColumn();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocument)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBooking)).BeginInit();
@@ -133,7 +136,7 @@ namespace EMR_Win.UI
             // dgvDocument
             // 
             this.dgvDocument.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -147,6 +150,7 @@ namespace EMR_Win.UI
             this.dgvDocument.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDocument.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvDTxtDocID,
+            this.dgvDDocTypeID,
             this.dgvDTxtPatientID,
             this.dgvDTxtDate,
             this.dgvDTxtDocNo,
@@ -173,6 +177,7 @@ namespace EMR_Win.UI
             this.dgvDocument.RowTemplate.Height = 24;
             this.dgvDocument.Size = new System.Drawing.Size(1444, 494);
             this.dgvDocument.TabIndex = 1;
+            this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
             // 
             // dgvDTxtDocID
             // 
@@ -183,6 +188,16 @@ namespace EMR_Win.UI
             this.dgvDTxtDocID.ReadOnly = true;
             this.dgvDTxtDocID.Visible = false;
             this.dgvDTxtDocID.Width = 125;
+            // 
+            // dgvDDocTypeID
+            // 
+            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
+            this.dgvDDocTypeID.HeaderText = "DocTypeID";
+            this.dgvDDocTypeID.MinimumWidth = 6;
+            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
+            this.dgvDDocTypeID.ReadOnly = true;
+            this.dgvDDocTypeID.Visible = false;
+            this.dgvDDocTypeID.Width = 125;
             // 
             // dgvDTxtPatientID
             // 
@@ -228,7 +243,7 @@ namespace EMR_Win.UI
             this.dgvDTxtName.MinimumWidth = 6;
             this.dgvDTxtName.Name = "dgvDTxtName";
             this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 125;
+            this.dgvDTxtName.Width = 200;
             // 
             // dgvDTxtEndoscopist
             // 
@@ -237,7 +252,7 @@ namespace EMR_Win.UI
             this.dgvDTxtEndoscopist.MinimumWidth = 6;
             this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
             this.dgvDTxtEndoscopist.ReadOnly = true;
-            this.dgvDTxtEndoscopist.Width = 125;
+            this.dgvDTxtEndoscopist.Width = 200;
             // 
             // dgvDTxtProcedure
             // 
@@ -246,7 +261,7 @@ namespace EMR_Win.UI
             this.dgvDTxtProcedure.MinimumWidth = 6;
             this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
             this.dgvDTxtProcedure.ReadOnly = true;
-            this.dgvDTxtProcedure.Width = 125;
+            this.dgvDTxtProcedure.Width = 150;
             // 
             // dgvDTxtDiagnosis
             // 
@@ -255,12 +270,12 @@ namespace EMR_Win.UI
             this.dgvDTxtDiagnosis.MinimumWidth = 6;
             this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
             this.dgvDTxtDiagnosis.ReadOnly = true;
-            this.dgvDTxtDiagnosis.Width = 125;
+            this.dgvDTxtDiagnosis.Width = 550;
             // 
             // dgvBooking
             // 
             this.dgvBooking.AllowUserToAddRows = false;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
             dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -307,146 +322,6 @@ namespace EMR_Win.UI
             this.dgvBooking.Size = new System.Drawing.Size(1444, 494);
             this.dgvBooking.TabIndex = 2;
             this.dgvBooking.Visible = false;
-            // 
-            // dgvBTxtBookID
-            // 
-            this.dgvBTxtBookID.DataPropertyName = "Book_ID";
-            this.dgvBTxtBookID.HeaderText = "Book_ID";
-            this.dgvBTxtBookID.MinimumWidth = 6;
-            this.dgvBTxtBookID.Name = "dgvBTxtBookID";
-            this.dgvBTxtBookID.ReadOnly = true;
-            this.dgvBTxtBookID.Visible = false;
-            this.dgvBTxtBookID.Width = 125;
-            // 
-            // dgvBTxtBranchID
-            // 
-            this.dgvBTxtBranchID.DataPropertyName = "BranchID";
-            this.dgvBTxtBranchID.HeaderText = "BranchID";
-            this.dgvBTxtBranchID.MinimumWidth = 6;
-            this.dgvBTxtBranchID.Name = "dgvBTxtBranchID";
-            this.dgvBTxtBranchID.ReadOnly = true;
-            this.dgvBTxtBranchID.Visible = false;
-            this.dgvBTxtBranchID.Width = 125;
-            // 
-            // dgvBTxtDeptID
-            // 
-            this.dgvBTxtDeptID.DataPropertyName = "DeptID";
-            this.dgvBTxtDeptID.HeaderText = "DeptID";
-            this.dgvBTxtDeptID.MinimumWidth = 6;
-            this.dgvBTxtDeptID.Name = "dgvBTxtDeptID";
-            this.dgvBTxtDeptID.ReadOnly = true;
-            this.dgvBTxtDeptID.Visible = false;
-            this.dgvBTxtDeptID.Width = 125;
-            // 
-            // dgvBTxtGenderID
-            // 
-            this.dgvBTxtGenderID.DataPropertyName = "Gender_ID";
-            this.dgvBTxtGenderID.HeaderText = "Gender_ID";
-            this.dgvBTxtGenderID.MinimumWidth = 6;
-            this.dgvBTxtGenderID.Name = "dgvBTxtGenderID";
-            this.dgvBTxtGenderID.ReadOnly = true;
-            this.dgvBTxtGenderID.Visible = false;
-            this.dgvBTxtGenderID.Width = 125;
-            // 
-            // dgvBTxtProcedureID
-            // 
-            this.dgvBTxtProcedureID.DataPropertyName = "Procedure_ID";
-            this.dgvBTxtProcedureID.HeaderText = "Procedure_ID";
-            this.dgvBTxtProcedureID.MinimumWidth = 6;
-            this.dgvBTxtProcedureID.Name = "dgvBTxtProcedureID";
-            this.dgvBTxtProcedureID.ReadOnly = true;
-            this.dgvBTxtProcedureID.Visible = false;
-            this.dgvBTxtProcedureID.Width = 125;
-            // 
-            // dgvBTxtPersonID
-            // 
-            this.dgvBTxtPersonID.DataPropertyName = "Person_ID";
-            this.dgvBTxtPersonID.HeaderText = "Person_ID";
-            this.dgvBTxtPersonID.MinimumWidth = 6;
-            this.dgvBTxtPersonID.Name = "dgvBTxtPersonID";
-            this.dgvBTxtPersonID.ReadOnly = true;
-            this.dgvBTxtPersonID.Visible = false;
-            this.dgvBTxtPersonID.Width = 125;
-            // 
-            // dgvBTxtAppDate
-            // 
-            this.dgvBTxtAppDate.DataPropertyName = "Appoint_Date";
-            this.dgvBTxtAppDate.HeaderText = "Appoint Date";
-            this.dgvBTxtAppDate.MinimumWidth = 6;
-            this.dgvBTxtAppDate.Name = "dgvBTxtAppDate";
-            this.dgvBTxtAppDate.ReadOnly = true;
-            this.dgvBTxtAppDate.Width = 125;
-            // 
-            // dgvBTxtName
-            // 
-            this.dgvBTxtName.DataPropertyName = "Patient_Name";
-            this.dgvBTxtName.HeaderText = "Patient Name";
-            this.dgvBTxtName.MinimumWidth = 6;
-            this.dgvBTxtName.Name = "dgvBTxtName";
-            this.dgvBTxtName.ReadOnly = true;
-            this.dgvBTxtName.Width = 125;
-            // 
-            // dgvBTxtSex
-            // 
-            this.dgvBTxtSex.DataPropertyName = "Gender_Name";
-            this.dgvBTxtSex.HeaderText = "Sex";
-            this.dgvBTxtSex.MinimumWidth = 6;
-            this.dgvBTxtSex.Name = "dgvBTxtSex";
-            this.dgvBTxtSex.ReadOnly = true;
-            this.dgvBTxtSex.Width = 125;
-            // 
-            // dgvBTxtAge
-            // 
-            this.dgvBTxtAge.DataPropertyName = "Age";
-            this.dgvBTxtAge.HeaderText = "Age";
-            this.dgvBTxtAge.MinimumWidth = 6;
-            this.dgvBTxtAge.Name = "dgvBTxtAge";
-            this.dgvBTxtAge.ReadOnly = true;
-            this.dgvBTxtAge.Width = 125;
-            // 
-            // dgvBTxtPhone
-            // 
-            this.dgvBTxtPhone.DataPropertyName = "Phone";
-            this.dgvBTxtPhone.HeaderText = "Phone";
-            this.dgvBTxtPhone.MinimumWidth = 6;
-            this.dgvBTxtPhone.Name = "dgvBTxtPhone";
-            this.dgvBTxtPhone.ReadOnly = true;
-            this.dgvBTxtPhone.Width = 125;
-            // 
-            // dgvBTxtEndoscopist
-            // 
-            this.dgvBTxtEndoscopist.DataPropertyName = "Person_Name";
-            this.dgvBTxtEndoscopist.HeaderText = "Endoscopist";
-            this.dgvBTxtEndoscopist.MinimumWidth = 6;
-            this.dgvBTxtEndoscopist.Name = "dgvBTxtEndoscopist";
-            this.dgvBTxtEndoscopist.ReadOnly = true;
-            this.dgvBTxtEndoscopist.Width = 125;
-            // 
-            // dgvBTxtProcedure
-            // 
-            this.dgvBTxtProcedure.DataPropertyName = "Procedure_Name";
-            this.dgvBTxtProcedure.HeaderText = "Procedure";
-            this.dgvBTxtProcedure.MinimumWidth = 6;
-            this.dgvBTxtProcedure.Name = "dgvBTxtProcedure";
-            this.dgvBTxtProcedure.ReadOnly = true;
-            this.dgvBTxtProcedure.Width = 125;
-            // 
-            // dgvBTxtDiagnosis
-            // 
-            this.dgvBTxtDiagnosis.DataPropertyName = "Diagnosis";
-            this.dgvBTxtDiagnosis.HeaderText = "Diagnosis";
-            this.dgvBTxtDiagnosis.MinimumWidth = 6;
-            this.dgvBTxtDiagnosis.Name = "dgvBTxtDiagnosis";
-            this.dgvBTxtDiagnosis.ReadOnly = true;
-            this.dgvBTxtDiagnosis.Width = 125;
-            // 
-            // dgvBBtnAction
-            // 
-            this.dgvBBtnAction.HeaderText = "Action";
-            this.dgvBBtnAction.MinimumWidth = 6;
-            this.dgvBBtnAction.Name = "dgvBBtnAction";
-            this.dgvBBtnAction.ReadOnly = true;
-            this.dgvBBtnAction.Width = 125;
             // 
             // panelFilter
             // 
@@ -799,14 +674,16 @@ namespace EMR_Win.UI
             this.panelTop.Angle = 90F;
             this.panelTop.Color1 = System.Drawing.Color.White;
             this.panelTop.Color2 = System.Drawing.Color.White;
+            this.panelTop.Controls.Add(this.lbHome);
+            this.panelTop.Controls.Add(this.btnHome);
+            this.panelTop.Controls.Add(this.lbSetting);
+            this.panelTop.Controls.Add(this.btnSetting);
+            this.panelTop.Controls.Add(this.lbBooking);
+            this.panelTop.Controls.Add(this.btnBooking);
+            this.panelTop.Controls.Add(this.lbRegister);
+            this.panelTop.Controls.Add(this.btnRegister);
             this.panelTop.Controls.Add(this.label14);
             this.panelTop.Controls.Add(this.btnExit);
-            this.panelTop.Controls.Add(this.label13);
-            this.panelTop.Controls.Add(this.btnSetting);
-            this.panelTop.Controls.Add(this.label12);
-            this.panelTop.Controls.Add(this.btnBooking);
-            this.panelTop.Controls.Add(this.label11);
-            this.panelTop.Controls.Add(this.btnRegister);
             this.panelTop.Controls.Add(this.lblTitle);
             this.panelTop.Controls.Add(this.pictureBox1);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
@@ -814,6 +691,109 @@ namespace EMR_Win.UI
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1444, 77);
             this.panelTop.TabIndex = 0;
+            // 
+            // lbHome
+            // 
+            this.lbHome.AutoSize = true;
+            this.lbHome.BackColor = System.Drawing.Color.Transparent;
+            this.lbHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbHome.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbHome.Location = new System.Drawing.Point(597, 28);
+            this.lbHome.Name = "lbHome";
+            this.lbHome.Size = new System.Drawing.Size(62, 33);
+            this.lbHome.TabIndex = 46;
+            this.lbHome.Text = "Home";
+            this.lbHome.Visible = false;
+            // 
+            // btnHome
+            // 
+            this.btnHome.BackColor = System.Drawing.Color.Transparent;
+            this.btnHome.BackgroundImage = global::EMR_Win.Properties.Resources.Village;
+            this.btnHome.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnHome.FlatAppearance.BorderSize = 0;
+            this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHome.Location = new System.Drawing.Point(540, 16);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(51, 49);
+            this.btnHome.TabIndex = 45;
+            this.btnHome.UseVisualStyleBackColor = false;
+            this.btnHome.Visible = false;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            // 
+            // lbSetting
+            // 
+            this.lbSetting.AutoSize = true;
+            this.lbSetting.BackColor = System.Drawing.Color.Transparent;
+            this.lbSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbSetting.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbSetting.Location = new System.Drawing.Point(1127, 28);
+            this.lbSetting.Name = "lbSetting";
+            this.lbSetting.Size = new System.Drawing.Size(71, 33);
+            this.lbSetting.TabIndex = 44;
+            this.lbSetting.Text = "Setting";
+            // 
+            // btnSetting
+            // 
+            this.btnSetting.BackColor = System.Drawing.Color.Transparent;
+            this.btnSetting.BackgroundImage = global::EMR_Win.Properties.Resources.Setting;
+            this.btnSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnSetting.FlatAppearance.BorderSize = 0;
+            this.btnSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSetting.Location = new System.Drawing.Point(1070, 18);
+            this.btnSetting.Name = "btnSetting";
+            this.btnSetting.Size = new System.Drawing.Size(51, 49);
+            this.btnSetting.TabIndex = 43;
+            this.btnSetting.UseVisualStyleBackColor = false;
+            // 
+            // lbBooking
+            // 
+            this.lbBooking.AutoSize = true;
+            this.lbBooking.BackColor = System.Drawing.Color.Transparent;
+            this.lbBooking.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbBooking.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbBooking.Location = new System.Drawing.Point(947, 29);
+            this.lbBooking.Name = "lbBooking";
+            this.lbBooking.Size = new System.Drawing.Size(80, 33);
+            this.lbBooking.TabIndex = 42;
+            this.lbBooking.Text = "Booking";
+            // 
+            // btnBooking
+            // 
+            this.btnBooking.BackColor = System.Drawing.Color.Transparent;
+            this.btnBooking.BackgroundImage = global::EMR_Win.Properties.Resources.History;
+            this.btnBooking.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnBooking.FlatAppearance.BorderSize = 0;
+            this.btnBooking.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBooking.Location = new System.Drawing.Point(890, 19);
+            this.btnBooking.Name = "btnBooking";
+            this.btnBooking.Size = new System.Drawing.Size(51, 49);
+            this.btnBooking.TabIndex = 41;
+            this.btnBooking.UseVisualStyleBackColor = false;
+            // 
+            // lbRegister
+            // 
+            this.lbRegister.AutoSize = true;
+            this.lbRegister.BackColor = System.Drawing.Color.Transparent;
+            this.lbRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbRegister.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRegister.Location = new System.Drawing.Point(767, 29);
+            this.lbRegister.Name = "lbRegister";
+            this.lbRegister.Size = new System.Drawing.Size(80, 33);
+            this.lbRegister.TabIndex = 40;
+            this.lbRegister.Text = "Register";
+            // 
+            // btnRegister
+            // 
+            this.btnRegister.BackColor = System.Drawing.Color.Transparent;
+            this.btnRegister.BackgroundImage = global::EMR_Win.Properties.Resources.Register;
+            this.btnRegister.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnRegister.FlatAppearance.BorderSize = 0;
+            this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegister.Location = new System.Drawing.Point(710, 19);
+            this.btnRegister.Name = "btnRegister";
+            this.btnRegister.Size = new System.Drawing.Size(51, 49);
+            this.btnRegister.TabIndex = 39;
+            this.btnRegister.UseVisualStyleBackColor = false;
             // 
             // label14
             // 
@@ -841,81 +821,6 @@ namespace EMR_Win.UI
             this.btnExit.UseVisualStyleBackColor = false;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label13.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(1171, 28);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(71, 33);
-            this.label13.TabIndex = 14;
-            this.label13.Text = "Setting";
-            // 
-            // btnSetting
-            // 
-            this.btnSetting.BackColor = System.Drawing.Color.Transparent;
-            this.btnSetting.BackgroundImage = global::EMR_Win.Properties.Resources.Setting;
-            this.btnSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSetting.FlatAppearance.BorderSize = 0;
-            this.btnSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSetting.Location = new System.Drawing.Point(1114, 18);
-            this.btnSetting.Name = "btnSetting";
-            this.btnSetting.Size = new System.Drawing.Size(51, 49);
-            this.btnSetting.TabIndex = 13;
-            this.btnSetting.UseVisualStyleBackColor = false;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label12.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(1014, 25);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(80, 33);
-            this.label12.TabIndex = 12;
-            this.label12.Text = "Booking";
-            // 
-            // btnBooking
-            // 
-            this.btnBooking.BackColor = System.Drawing.Color.Transparent;
-            this.btnBooking.BackgroundImage = global::EMR_Win.Properties.Resources.History;
-            this.btnBooking.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnBooking.FlatAppearance.BorderSize = 0;
-            this.btnBooking.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBooking.Location = new System.Drawing.Point(957, 15);
-            this.btnBooking.Name = "btnBooking";
-            this.btnBooking.Size = new System.Drawing.Size(51, 49);
-            this.btnBooking.TabIndex = 11;
-            this.btnBooking.UseVisualStyleBackColor = false;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label11.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(825, 25);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(80, 33);
-            this.label11.TabIndex = 10;
-            this.label11.Text = "Register";
-            // 
-            // btnRegister
-            // 
-            this.btnRegister.BackColor = System.Drawing.Color.Transparent;
-            this.btnRegister.BackgroundImage = global::EMR_Win.Properties.Resources.Register;
-            this.btnRegister.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnRegister.FlatAppearance.BorderSize = 0;
-            this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRegister.Location = new System.Drawing.Point(768, 15);
-            this.btnRegister.Name = "btnRegister";
-            this.btnRegister.Size = new System.Drawing.Size(51, 49);
-            this.btnRegister.TabIndex = 2;
-            this.btnRegister.UseVisualStyleBackColor = false;
-            // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
@@ -936,6 +841,147 @@ namespace EMR_Win.UI
             this.pictureBox1.Size = new System.Drawing.Size(71, 59);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // dgvBTxtBookID
+            // 
+            this.dgvBTxtBookID.DataPropertyName = "Book_ID";
+            this.dgvBTxtBookID.HeaderText = "Book_ID";
+            this.dgvBTxtBookID.MinimumWidth = 6;
+            this.dgvBTxtBookID.Name = "dgvBTxtBookID";
+            this.dgvBTxtBookID.ReadOnly = true;
+            this.dgvBTxtBookID.Visible = false;
+            this.dgvBTxtBookID.Width = 125;
+            // 
+            // dgvBTxtBranchID
+            // 
+            this.dgvBTxtBranchID.DataPropertyName = "BranchID";
+            this.dgvBTxtBranchID.HeaderText = "BranchID";
+            this.dgvBTxtBranchID.MinimumWidth = 6;
+            this.dgvBTxtBranchID.Name = "dgvBTxtBranchID";
+            this.dgvBTxtBranchID.ReadOnly = true;
+            this.dgvBTxtBranchID.Visible = false;
+            this.dgvBTxtBranchID.Width = 125;
+            // 
+            // dgvBTxtDeptID
+            // 
+            this.dgvBTxtDeptID.DataPropertyName = "DeptID";
+            this.dgvBTxtDeptID.HeaderText = "DeptID";
+            this.dgvBTxtDeptID.MinimumWidth = 6;
+            this.dgvBTxtDeptID.Name = "dgvBTxtDeptID";
+            this.dgvBTxtDeptID.ReadOnly = true;
+            this.dgvBTxtDeptID.Visible = false;
+            this.dgvBTxtDeptID.Width = 125;
+            // 
+            // dgvBTxtGenderID
+            // 
+            this.dgvBTxtGenderID.DataPropertyName = "Gender_ID";
+            this.dgvBTxtGenderID.HeaderText = "Gender_ID";
+            this.dgvBTxtGenderID.MinimumWidth = 6;
+            this.dgvBTxtGenderID.Name = "dgvBTxtGenderID";
+            this.dgvBTxtGenderID.ReadOnly = true;
+            this.dgvBTxtGenderID.Visible = false;
+            this.dgvBTxtGenderID.Width = 125;
+            // 
+            // dgvBTxtProcedureID
+            // 
+            this.dgvBTxtProcedureID.DataPropertyName = "Procedure_ID";
+            this.dgvBTxtProcedureID.HeaderText = "Procedure_ID";
+            this.dgvBTxtProcedureID.MinimumWidth = 6;
+            this.dgvBTxtProcedureID.Name = "dgvBTxtProcedureID";
+            this.dgvBTxtProcedureID.ReadOnly = true;
+            this.dgvBTxtProcedureID.Visible = false;
+            this.dgvBTxtProcedureID.Width = 125;
+            // 
+            // dgvBTxtPersonID
+            // 
+            this.dgvBTxtPersonID.DataPropertyName = "Person_ID";
+            this.dgvBTxtPersonID.HeaderText = "Person_ID";
+            this.dgvBTxtPersonID.MinimumWidth = 6;
+            this.dgvBTxtPersonID.Name = "dgvBTxtPersonID";
+            this.dgvBTxtPersonID.ReadOnly = true;
+            this.dgvBTxtPersonID.Visible = false;
+            this.dgvBTxtPersonID.Width = 125;
+            // 
+            // dgvBTxtAppDate
+            // 
+            this.dgvBTxtAppDate.DataPropertyName = "Appoint_Date";
+            this.dgvBTxtAppDate.HeaderText = "Appoint Date";
+            this.dgvBTxtAppDate.MinimumWidth = 6;
+            this.dgvBTxtAppDate.Name = "dgvBTxtAppDate";
+            this.dgvBTxtAppDate.ReadOnly = true;
+            this.dgvBTxtAppDate.Width = 125;
+            // 
+            // dgvBTxtName
+            // 
+            this.dgvBTxtName.DataPropertyName = "Patient_Name";
+            this.dgvBTxtName.HeaderText = "Patient Name";
+            this.dgvBTxtName.MinimumWidth = 6;
+            this.dgvBTxtName.Name = "dgvBTxtName";
+            this.dgvBTxtName.ReadOnly = true;
+            this.dgvBTxtName.Width = 200;
+            // 
+            // dgvBTxtSex
+            // 
+            this.dgvBTxtSex.DataPropertyName = "Gender_Name";
+            this.dgvBTxtSex.HeaderText = "Sex";
+            this.dgvBTxtSex.MinimumWidth = 6;
+            this.dgvBTxtSex.Name = "dgvBTxtSex";
+            this.dgvBTxtSex.ReadOnly = true;
+            this.dgvBTxtSex.Width = 75;
+            // 
+            // dgvBTxtAge
+            // 
+            this.dgvBTxtAge.DataPropertyName = "Age";
+            this.dgvBTxtAge.HeaderText = "Age";
+            this.dgvBTxtAge.MinimumWidth = 6;
+            this.dgvBTxtAge.Name = "dgvBTxtAge";
+            this.dgvBTxtAge.ReadOnly = true;
+            this.dgvBTxtAge.Width = 75;
+            // 
+            // dgvBTxtPhone
+            // 
+            this.dgvBTxtPhone.DataPropertyName = "Phone";
+            this.dgvBTxtPhone.HeaderText = "Phone";
+            this.dgvBTxtPhone.MinimumWidth = 6;
+            this.dgvBTxtPhone.Name = "dgvBTxtPhone";
+            this.dgvBTxtPhone.ReadOnly = true;
+            this.dgvBTxtPhone.Width = 150;
+            // 
+            // dgvBTxtEndoscopist
+            // 
+            this.dgvBTxtEndoscopist.DataPropertyName = "Person_Name";
+            this.dgvBTxtEndoscopist.HeaderText = "Endoscopist";
+            this.dgvBTxtEndoscopist.MinimumWidth = 6;
+            this.dgvBTxtEndoscopist.Name = "dgvBTxtEndoscopist";
+            this.dgvBTxtEndoscopist.ReadOnly = true;
+            this.dgvBTxtEndoscopist.Width = 200;
+            // 
+            // dgvBTxtProcedure
+            // 
+            this.dgvBTxtProcedure.DataPropertyName = "Procedure_Name";
+            this.dgvBTxtProcedure.HeaderText = "Procedure";
+            this.dgvBTxtProcedure.MinimumWidth = 6;
+            this.dgvBTxtProcedure.Name = "dgvBTxtProcedure";
+            this.dgvBTxtProcedure.ReadOnly = true;
+            this.dgvBTxtProcedure.Width = 125;
+            // 
+            // dgvBTxtDiagnosis
+            // 
+            this.dgvBTxtDiagnosis.DataPropertyName = "Diagnosis";
+            this.dgvBTxtDiagnosis.HeaderText = "Diagnosis";
+            this.dgvBTxtDiagnosis.MinimumWidth = 6;
+            this.dgvBTxtDiagnosis.Name = "dgvBTxtDiagnosis";
+            this.dgvBTxtDiagnosis.ReadOnly = true;
+            this.dgvBTxtDiagnosis.Width = 450;
+            // 
+            // dgvBBtnAction
+            // 
+            this.dgvBBtnAction.HeaderText = "Action";
+            this.dgvBBtnAction.MinimumWidth = 6;
+            this.dgvBBtnAction.Name = "dgvBBtnAction";
+            this.dgvBBtnAction.ReadOnly = true;
+            this.dgvBBtnAction.Text = "Register";
+            this.dgvBBtnAction.Width = 70;
             // 
             // frmHomeGI
             // 
@@ -995,7 +1041,25 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblRegNo;
         private System.Windows.Forms.TextBox txtFilRegNo;
         private System.Windows.Forms.DataGridView dgvDocument;
+        private System.Windows.Forms.DataGridView dgvBooking;
+        private System.Windows.Forms.GroupBox gboxStatus;
+        private System.Windows.Forms.RadioButton rdoAll;
+        private System.Windows.Forms.RadioButton rdoRegistered;
+        private System.Windows.Forms.RadioButton rdoNew;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Button btnExit;
+        private System.Windows.Forms.Label lbHome;
+        private System.Windows.Forms.Button btnHome;
+        private System.Windows.Forms.Label lbSetting;
+        private System.Windows.Forms.Button btnSetting;
+        private System.Windows.Forms.Label lbBooking;
+        private System.Windows.Forms.Button btnBooking;
+        private System.Windows.Forms.Label lbRegister;
+        private System.Windows.Forms.Button btnRegister;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDocID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDDocTypeID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtPatientID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDocNo;
@@ -1004,7 +1068,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtEndoscopist;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtProcedure;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDiagnosis;
-        private System.Windows.Forms.DataGridView dgvBooking;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBTxtBookID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBTxtBranchID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBTxtDeptID;
@@ -1020,19 +1083,5 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBTxtProcedure;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBTxtDiagnosis;
         private System.Windows.Forms.DataGridViewButtonColumn dgvBBtnAction;
-        private System.Windows.Forms.GroupBox gboxStatus;
-        private System.Windows.Forms.RadioButton rdoAll;
-        private System.Windows.Forms.RadioButton rdoRegistered;
-        private System.Windows.Forms.RadioButton rdoNew;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Button btnExit;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button btnSetting;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Button btnBooking;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Button btnRegister;
     }
 }

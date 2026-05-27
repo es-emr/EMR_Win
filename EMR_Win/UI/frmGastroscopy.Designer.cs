@@ -36,15 +36,18 @@ namespace EMR_Win.UI
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.txtDocID = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
-            this.richTextBox9 = new System.Windows.Forms.RichTextBox();
+            this.rtxtFollowup = new System.Windows.Forms.RichTextBox();
             this.label25 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.txtComplication = new System.Windows.Forms.TextBox();
             this.rtxtTherapeuticProcedure = new System.Windows.Forms.RichTextBox();
             this.label23 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.txtBiopsiesSite = new System.Windows.Forms.TextBox();
             this.rtxtDiagnosis = new System.Windows.Forms.RichTextBox();
             this.label21 = new System.Windows.Forms.Label();
             this.rtxtDuodenum = new System.Windows.Forms.RichTextBox();
@@ -94,8 +97,8 @@ namespace EMR_Win.UI
             this.dtpDocDT = new System.Windows.Forms.DateTimePicker();
             this.txtAssistant = new System.Windows.Forms.TextBox();
             this.cboAssistant = new System.Windows.Forms.ComboBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lbAssistant = new System.Windows.Forms.Label();
+            this.lbEndoscopist = new System.Windows.Forms.Label();
             this.txtEndoscopist = new System.Windows.Forms.TextBox();
             this.cboEndoscopist = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -116,10 +119,13 @@ namespace EMR_Win.UI
             this.gradientPanel1.Color2 = System.Drawing.Color.White;
             this.gradientPanel1.Controls.Add(this.lstPhoto);
             this.gradientPanel1.Controls.Add(this.panelTop);
+            this.gradientPanel1.Controls.Add(this.txtDocID);
+            this.gradientPanel1.Controls.Add(this.txtPatientID);
+            this.gradientPanel1.Controls.Add(this.chkUpdated);
             this.gradientPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.gradientPanel1.Location = new System.Drawing.Point(0, 0);
             this.gradientPanel1.Name = "gradientPanel1";
-            this.gradientPanel1.Size = new System.Drawing.Size(1233, 144);
+            this.gradientPanel1.Size = new System.Drawing.Size(1233, 166);
             this.gradientPanel1.TabIndex = 0;
             // 
             // lstPhoto
@@ -128,7 +134,7 @@ namespace EMR_Win.UI
             this.lstPhoto.HideSelection = false;
             this.lstPhoto.Location = new System.Drawing.Point(0, 50);
             this.lstPhoto.Name = "lstPhoto";
-            this.lstPhoto.Size = new System.Drawing.Size(1233, 94);
+            this.lstPhoto.Size = new System.Drawing.Size(1233, 116);
             this.lstPhoto.TabIndex = 1;
             this.lstPhoto.UseCompatibleStateImageBehavior = false;
             // 
@@ -156,6 +162,7 @@ namespace EMR_Win.UI
             this.btnSave.Size = new System.Drawing.Size(60, 44);
             this.btnSave.TabIndex = 32;
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnPrint
             // 
@@ -166,6 +173,7 @@ namespace EMR_Win.UI
             this.btnPrint.Size = new System.Drawing.Size(60, 44);
             this.btnPrint.TabIndex = 31;
             this.btnPrint.UseVisualStyleBackColor = true;
+            this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
             // btnAdd
             // 
@@ -176,6 +184,7 @@ namespace EMR_Win.UI
             this.btnAdd.Size = new System.Drawing.Size(60, 44);
             this.btnAdd.TabIndex = 30;
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // lblTitle
             // 
@@ -188,19 +197,46 @@ namespace EMR_Win.UI
             this.lblTitle.TabIndex = 29;
             this.lblTitle.Text = "Gastrointestinal Unit (EGD Report)";
             // 
+            // txtDocID
+            // 
+            this.txtDocID.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDocID.Location = new System.Drawing.Point(43, 82);
+            this.txtDocID.Name = "txtDocID";
+            this.txtDocID.Size = new System.Drawing.Size(15, 33);
+            this.txtDocID.TabIndex = 79;
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPatientID.Location = new System.Drawing.Point(358, 82);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(22, 33);
+            this.txtPatientID.TabIndex = 80;
+            // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(669, 88);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(84, 21);
+            this.chkUpdated.TabIndex = 81;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            // 
             // panelBody
             // 
             this.panelBody.Angle = 90F;
+            this.panelBody.AutoScroll = true;
             this.panelBody.Color1 = System.Drawing.Color.White;
             this.panelBody.Color2 = System.Drawing.Color.White;
-            this.panelBody.Controls.Add(this.richTextBox9);
+            this.panelBody.Controls.Add(this.rtxtFollowup);
             this.panelBody.Controls.Add(this.label25);
             this.panelBody.Controls.Add(this.label24);
             this.panelBody.Controls.Add(this.txtComplication);
             this.panelBody.Controls.Add(this.rtxtTherapeuticProcedure);
             this.panelBody.Controls.Add(this.label23);
             this.panelBody.Controls.Add(this.label22);
-            this.panelBody.Controls.Add(this.textBox6);
+            this.panelBody.Controls.Add(this.txtBiopsiesSite);
             this.panelBody.Controls.Add(this.rtxtDiagnosis);
             this.panelBody.Controls.Add(this.label21);
             this.panelBody.Controls.Add(this.rtxtDuodenum);
@@ -246,8 +282,8 @@ namespace EMR_Win.UI
             this.panelBody.Controls.Add(this.dtpDocDT);
             this.panelBody.Controls.Add(this.txtAssistant);
             this.panelBody.Controls.Add(this.cboAssistant);
-            this.panelBody.Controls.Add(this.label4);
-            this.panelBody.Controls.Add(this.label3);
+            this.panelBody.Controls.Add(this.lbAssistant);
+            this.panelBody.Controls.Add(this.lbEndoscopist);
             this.panelBody.Controls.Add(this.txtEndoscopist);
             this.panelBody.Controls.Add(this.cboEndoscopist);
             this.panelBody.Controls.Add(this.label2);
@@ -255,19 +291,19 @@ namespace EMR_Win.UI
             this.panelBody.Controls.Add(this.label1);
             this.panelBody.Controls.Add(this.txtDocNo);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 144);
+            this.panelBody.Location = new System.Drawing.Point(0, 166);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1233, 911);
+            this.panelBody.Size = new System.Drawing.Size(1233, 889);
             this.panelBody.TabIndex = 1;
             // 
-            // richTextBox9
+            // rtxtFollowup
             // 
-            this.richTextBox9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.richTextBox9.Location = new System.Drawing.Point(589, 823);
-            this.richTextBox9.Name = "richTextBox9";
-            this.richTextBox9.Size = new System.Drawing.Size(533, 75);
-            this.richTextBox9.TabIndex = 78;
-            this.richTextBox9.Text = "";
+            this.rtxtFollowup.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rtxtFollowup.Location = new System.Drawing.Point(589, 823);
+            this.rtxtFollowup.Name = "rtxtFollowup";
+            this.rtxtFollowup.Size = new System.Drawing.Size(533, 75);
+            this.rtxtFollowup.TabIndex = 78;
+            this.rtxtFollowup.Text = "";
             // 
             // label25
             // 
@@ -330,13 +366,13 @@ namespace EMR_Win.UI
             this.label22.TabIndex = 72;
             this.label22.Text = "Biopsies. (site)";
             // 
-            // textBox6
+            // txtBiopsiesSite
             // 
-            this.textBox6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox6.Location = new System.Drawing.Point(590, 562);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(533, 33);
-            this.textBox6.TabIndex = 71;
+            this.txtBiopsiesSite.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtBiopsiesSite.Location = new System.Drawing.Point(590, 562);
+            this.txtBiopsiesSite.Name = "txtBiopsiesSite";
+            this.txtBiopsiesSite.Size = new System.Drawing.Size(533, 33);
+            this.txtBiopsiesSite.TabIndex = 71;
             // 
             // rtxtDiagnosis
             // 
@@ -386,6 +422,7 @@ namespace EMR_Win.UI
             this.cboDuodenumSubType.Name = "cboDuodenumSubType";
             this.cboDuodenumSubType.Size = new System.Drawing.Size(127, 34);
             this.cboDuodenumSubType.TabIndex = 66;
+            this.cboDuodenumSubType.SelectedValueChanged += new System.EventHandler(this.cboDuodenumSubType_SelectedValueChanged);
             // 
             // label19
             // 
@@ -406,6 +443,7 @@ namespace EMR_Win.UI
             this.cboDuodenumType.Name = "cboDuodenumType";
             this.cboDuodenumType.Size = new System.Drawing.Size(127, 34);
             this.cboDuodenumType.TabIndex = 64;
+            this.cboDuodenumType.SelectedValueChanged += new System.EventHandler(this.cboDuodenumType_SelectedValueChanged);
             // 
             // label20
             // 
@@ -446,6 +484,7 @@ namespace EMR_Win.UI
             this.cboStomachSubType.Name = "cboStomachSubType";
             this.cboStomachSubType.Size = new System.Drawing.Size(127, 34);
             this.cboStomachSubType.TabIndex = 60;
+            this.cboStomachSubType.SelectedValueChanged += new System.EventHandler(this.cboStomachSubType_SelectedValueChanged);
             // 
             // label16
             // 
@@ -466,6 +505,7 @@ namespace EMR_Win.UI
             this.cboStomachType.Name = "cboStomachType";
             this.cboStomachType.Size = new System.Drawing.Size(127, 34);
             this.cboStomachType.TabIndex = 58;
+            this.cboStomachType.SelectedValueChanged += new System.EventHandler(this.cboStomachType_SelectedValueChanged);
             // 
             // label17
             // 
@@ -506,6 +546,7 @@ namespace EMR_Win.UI
             this.cboOesophagusSubType.Name = "cboOesophagusSubType";
             this.cboOesophagusSubType.Size = new System.Drawing.Size(127, 34);
             this.cboOesophagusSubType.TabIndex = 54;
+            this.cboOesophagusSubType.SelectedValueChanged += new System.EventHandler(this.cboOesophagusSubType_SelectedValueChanged);
             // 
             // label13
             // 
@@ -526,6 +567,7 @@ namespace EMR_Win.UI
             this.cboOesophagusType.Name = "cboOesophagusType";
             this.cboOesophagusType.Size = new System.Drawing.Size(127, 34);
             this.cboOesophagusType.TabIndex = 52;
+            this.cboOesophagusType.SelectedValueChanged += new System.EventHandler(this.cboOesophagusType_SelectedValueChanged);
             // 
             // label12
             // 
@@ -589,57 +631,62 @@ namespace EMR_Win.UI
             // chkOther
             // 
             this.chkOther.AutoSize = true;
+            this.chkOther.BackColor = System.Drawing.Color.Transparent;
             this.chkOther.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkOther.Location = new System.Drawing.Point(640, 248);
             this.chkOther.Name = "chkOther";
             this.chkOther.Size = new System.Drawing.Size(69, 30);
             this.chkOther.TabIndex = 45;
             this.chkOther.Text = "Other";
-            this.chkOther.UseVisualStyleBackColor = true;
+            this.chkOther.UseVisualStyleBackColor = false;
             // 
             // chkLocalSpray
             // 
             this.chkLocalSpray.AutoSize = true;
+            this.chkLocalSpray.BackColor = System.Drawing.Color.Transparent;
             this.chkLocalSpray.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkLocalSpray.Location = new System.Drawing.Point(1015, 203);
             this.chkLocalSpray.Name = "chkLocalSpray";
             this.chkLocalSpray.Size = new System.Drawing.Size(108, 30);
             this.chkLocalSpray.TabIndex = 44;
             this.chkLocalSpray.Text = "Local Spray";
-            this.chkLocalSpray.UseVisualStyleBackColor = true;
+            this.chkLocalSpray.UseVisualStyleBackColor = false;
             // 
             // chkPropofol
             // 
             this.chkPropofol.AutoSize = true;
+            this.chkPropofol.BackColor = System.Drawing.Color.Transparent;
             this.chkPropofol.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkPropofol.Location = new System.Drawing.Point(883, 202);
             this.chkPropofol.Name = "chkPropofol";
             this.chkPropofol.Size = new System.Drawing.Size(104, 30);
             this.chkPropofol.TabIndex = 43;
             this.chkPropofol.Text = "IV Propofol";
-            this.chkPropofol.UseVisualStyleBackColor = true;
+            this.chkPropofol.UseVisualStyleBackColor = false;
             // 
             // chkFentanyl
             // 
             this.chkFentanyl.AutoSize = true;
+            this.chkFentanyl.BackColor = System.Drawing.Color.Transparent;
             this.chkFentanyl.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkFentanyl.Location = new System.Drawing.Point(773, 203);
             this.chkFentanyl.Name = "chkFentanyl";
             this.chkFentanyl.Size = new System.Drawing.Size(104, 30);
             this.chkFentanyl.TabIndex = 42;
             this.chkFentanyl.Text = "IV Fentanyl";
-            this.chkFentanyl.UseVisualStyleBackColor = true;
+            this.chkFentanyl.UseVisualStyleBackColor = false;
             // 
             // chkMidazolam
             // 
             this.chkMidazolam.AutoSize = true;
+            this.chkMidazolam.BackColor = System.Drawing.Color.Transparent;
             this.chkMidazolam.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkMidazolam.Location = new System.Drawing.Point(640, 203);
             this.chkMidazolam.Name = "chkMidazolam";
             this.chkMidazolam.Size = new System.Drawing.Size(119, 30);
             this.chkMidazolam.TabIndex = 41;
             this.chkMidazolam.Text = "IV Midazolam";
-            this.chkMidazolam.UseVisualStyleBackColor = true;
+            this.chkMidazolam.UseVisualStyleBackColor = false;
             // 
             // label9
             // 
@@ -675,24 +722,26 @@ namespace EMR_Win.UI
             // chkBody
             // 
             this.chkBody.AutoSize = true;
+            this.chkBody.BackColor = System.Drawing.Color.Transparent;
             this.chkBody.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkBody.Location = new System.Drawing.Point(883, 138);
             this.chkBody.Name = "chkBody";
             this.chkBody.Size = new System.Drawing.Size(66, 30);
             this.chkBody.TabIndex = 37;
             this.chkBody.Text = "Body";
-            this.chkBody.UseVisualStyleBackColor = true;
+            this.chkBody.UseVisualStyleBackColor = false;
             // 
             // chkAntrum
             // 
             this.chkAntrum.AutoSize = true;
+            this.chkAntrum.BackColor = System.Drawing.Color.Transparent;
             this.chkAntrum.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkAntrum.Location = new System.Drawing.Point(883, 98);
             this.chkAntrum.Name = "chkAntrum";
             this.chkAntrum.Size = new System.Drawing.Size(80, 30);
             this.chkAntrum.TabIndex = 36;
             this.chkAntrum.Text = "Antrum";
-            this.chkAntrum.UseVisualStyleBackColor = true;
+            this.chkAntrum.UseVisualStyleBackColor = false;
             // 
             // groupBox2
             // 
@@ -708,24 +757,26 @@ namespace EMR_Win.UI
             // rdoNegative
             // 
             this.rdoNegative.AutoSize = true;
+            this.rdoNegative.BackColor = System.Drawing.Color.Transparent;
             this.rdoNegative.Location = new System.Drawing.Point(18, 45);
             this.rdoNegative.Name = "rdoNegative";
             this.rdoNegative.Size = new System.Drawing.Size(89, 30);
             this.rdoNegative.TabIndex = 1;
             this.rdoNegative.TabStop = true;
             this.rdoNegative.Text = "Negative";
-            this.rdoNegative.UseVisualStyleBackColor = true;
+            this.rdoNegative.UseVisualStyleBackColor = false;
             // 
             // rdoPositive
             // 
             this.rdoPositive.AutoSize = true;
+            this.rdoPositive.BackColor = System.Drawing.Color.Transparent;
             this.rdoPositive.Location = new System.Drawing.Point(19, 18);
             this.rdoPositive.Name = "rdoPositive";
             this.rdoPositive.Size = new System.Drawing.Size(83, 30);
             this.rdoPositive.TabIndex = 0;
             this.rdoPositive.TabStop = true;
             this.rdoPositive.Text = "Positive";
-            this.rdoPositive.UseVisualStyleBackColor = true;
+            this.rdoPositive.UseVisualStyleBackColor = false;
             // 
             // label7
             // 
@@ -752,24 +803,26 @@ namespace EMR_Win.UI
             // rdoNotDone
             // 
             this.rdoNotDone.AutoSize = true;
+            this.rdoNotDone.BackColor = System.Drawing.Color.Transparent;
             this.rdoNotDone.Location = new System.Drawing.Point(18, 45);
             this.rdoNotDone.Name = "rdoNotDone";
             this.rdoNotDone.Size = new System.Drawing.Size(92, 30);
             this.rdoNotDone.TabIndex = 1;
             this.rdoNotDone.TabStop = true;
             this.rdoNotDone.Text = "Not Done";
-            this.rdoNotDone.UseVisualStyleBackColor = true;
+            this.rdoNotDone.UseVisualStyleBackColor = false;
             // 
             // rdoDone
             // 
             this.rdoDone.AutoSize = true;
+            this.rdoDone.BackColor = System.Drawing.Color.Transparent;
             this.rdoDone.Location = new System.Drawing.Point(19, 18);
             this.rdoDone.Name = "rdoDone";
             this.rdoDone.Size = new System.Drawing.Size(65, 30);
             this.rdoDone.TabIndex = 0;
             this.rdoDone.TabStop = true;
             this.rdoDone.Text = "Done";
-            this.rdoDone.UseVisualStyleBackColor = true;
+            this.rdoDone.UseVisualStyleBackColor = false;
             // 
             // lbFileCount
             // 
@@ -791,6 +844,7 @@ namespace EMR_Win.UI
             this.btnReload.Size = new System.Drawing.Size(37, 35);
             this.btnReload.TabIndex = 32;
             this.btnReload.UseVisualStyleBackColor = true;
+            this.btnReload.Click += new System.EventHandler(this.btnReload_Click);
             // 
             // btnBrowse
             // 
@@ -801,6 +855,7 @@ namespace EMR_Win.UI
             this.btnBrowse.Size = new System.Drawing.Size(60, 44);
             this.btnBrowse.TabIndex = 31;
             this.btnBrowse.UseVisualStyleBackColor = true;
+            this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
             // 
             // label5
             // 
@@ -828,6 +883,7 @@ namespace EMR_Win.UI
             this.txtAssistant.Name = "txtAssistant";
             this.txtAssistant.Size = new System.Drawing.Size(156, 33);
             this.txtAssistant.TabIndex = 9;
+            this.txtAssistant.DoubleClick += new System.EventHandler(this.txtAssistant_DoubleClick);
             // 
             // cboAssistant
             // 
@@ -837,28 +893,32 @@ namespace EMR_Win.UI
             this.cboAssistant.Name = "cboAssistant";
             this.cboAssistant.Size = new System.Drawing.Size(156, 34);
             this.cboAssistant.TabIndex = 8;
+            this.cboAssistant.Visible = false;
+            this.cboAssistant.SelectedValueChanged += new System.EventHandler(this.cboAssistant_SelectedValueChanged);
             // 
-            // label4
+            // lbAssistant
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(312, 79);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(68, 26);
-            this.label4.TabIndex = 7;
-            this.label4.Text = "Assistant";
+            this.lbAssistant.AutoSize = true;
+            this.lbAssistant.BackColor = System.Drawing.Color.Transparent;
+            this.lbAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbAssistant.Location = new System.Drawing.Point(312, 79);
+            this.lbAssistant.Name = "lbAssistant";
+            this.lbAssistant.Size = new System.Drawing.Size(68, 26);
+            this.lbAssistant.TabIndex = 7;
+            this.lbAssistant.Text = "Assistant";
+            this.lbAssistant.DoubleClick += new System.EventHandler(this.lbAssistant_DoubleClick);
             // 
-            // label3
+            // lbEndoscopist
             // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(13, 79);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(88, 26);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "Endoscopist";
+            this.lbEndoscopist.AutoSize = true;
+            this.lbEndoscopist.BackColor = System.Drawing.Color.Transparent;
+            this.lbEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbEndoscopist.Location = new System.Drawing.Point(13, 79);
+            this.lbEndoscopist.Name = "lbEndoscopist";
+            this.lbEndoscopist.Size = new System.Drawing.Size(88, 26);
+            this.lbEndoscopist.TabIndex = 6;
+            this.lbEndoscopist.Text = "Endoscopist";
+            this.lbEndoscopist.DoubleClick += new System.EventHandler(this.lbEndoscopist_DoubleClick);
             // 
             // txtEndoscopist
             // 
@@ -867,6 +927,7 @@ namespace EMR_Win.UI
             this.txtEndoscopist.Name = "txtEndoscopist";
             this.txtEndoscopist.Size = new System.Drawing.Size(156, 33);
             this.txtEndoscopist.TabIndex = 5;
+            this.txtEndoscopist.DoubleClick += new System.EventHandler(this.txtEndoscopist_DoubleClick);
             // 
             // cboEndoscopist
             // 
@@ -876,6 +937,8 @@ namespace EMR_Win.UI
             this.cboEndoscopist.Name = "cboEndoscopist";
             this.cboEndoscopist.Size = new System.Drawing.Size(156, 34);
             this.cboEndoscopist.TabIndex = 4;
+            this.cboEndoscopist.Visible = false;
+            this.cboEndoscopist.SelectedValueChanged += new System.EventHandler(this.cboEndoscopist_SelectedValueChanged);
             // 
             // label2
             // 
@@ -924,8 +987,10 @@ namespace EMR_Win.UI
             this.Controls.Add(this.gradientPanel1);
             this.Name = "frmGastroscopy";
             this.Text = "EGD";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmGastroscopy_FormClosing);
             this.Load += new System.EventHandler(this.frmGastroscopy_Load);
             this.gradientPanel1.ResumeLayout(false);
+            this.gradientPanel1.PerformLayout();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             this.panelBody.ResumeLayout(false);
@@ -964,8 +1029,8 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DateTimePicker dtpDocDT;
         private System.Windows.Forms.TextBox txtAssistant;
         private System.Windows.Forms.ComboBox cboAssistant;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lbAssistant;
+        private System.Windows.Forms.Label lbEndoscopist;
         private System.Windows.Forms.TextBox txtEndoscopist;
         private System.Windows.Forms.ComboBox cboEndoscopist;
         private System.Windows.Forms.Label label2;
@@ -985,14 +1050,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.RichTextBox rtxtConsent;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.RichTextBox richTextBox9;
+        private System.Windows.Forms.RichTextBox rtxtFollowup;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.TextBox txtComplication;
         private System.Windows.Forms.RichTextBox rtxtTherapeuticProcedure;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.TextBox txtBiopsiesSite;
         private System.Windows.Forms.RichTextBox rtxtDiagnosis;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.RichTextBox rtxtDuodenum;
@@ -1013,5 +1078,8 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.ComboBox cboOesophagusType;
         private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.TextBox txtDocID;
+        private System.Windows.Forms.TextBox txtPatientID;
+        private System.Windows.Forms.CheckBox chkUpdated;
     }
 }

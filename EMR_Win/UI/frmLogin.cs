@@ -108,14 +108,16 @@ namespace EMR_Win
             this.cboUser.DisplayMember = "UserName";
             this.cboUser.Focus();
 
-            if (UtilitySystem.Sys_LastUserID > 0)
-            {
-                this.cboUser.SelectedValue = UtilitySystem.Sys_LastUserID;
-            }
-
             this.cboDepartment.DataSource = UtilitySql.GetDataTable("Select DeptID, Name From Department Order By Name", 0);
             this.cboDepartment.ValueMember = "DeptID";
             this.cboDepartment.DisplayMember = "Name";
+
+            if (UtilitySystem.Sys_LastUserID != 0)
+            {
+                this.cboUser.SelectedValue = UtilitySystem.Sys_LastUserID;
+                this.txtPWD.Text = UtilitySystem.Sys_LastUserPWD;
+                this.cboDepartment.SelectedValue = UtilitySystem.Sys_LastDeptID;
+            }
         }
 
         private void btnLogIn_Click(object sender, EventArgs e)

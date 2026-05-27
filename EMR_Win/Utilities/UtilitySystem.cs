@@ -80,6 +80,13 @@ namespace EMR_Win
             set { _Sys_ServerName = value; }
         }
 
+        public static string _Sys_DBName;
+        public static string Sys_DBName
+        {
+            get { return _Sys_DBName; }
+            set { _Sys_DBName = value; }
+        }
+
         public static string _Sys_DateFormat;
         public static string Sys_DateFormat
         {
@@ -162,6 +169,13 @@ namespace EMR_Win
         {
             get { return _Sys_LastUserPWD; }
             set { _Sys_LastUserPWD = value; }
+        }
+
+        public static int _Sys_LastDeptID;
+        public static int Sys_LastDeptID
+        {
+            get { return _Sys_LastDeptID; }
+            set { _Sys_LastDeptID = value; }
         }
 
         public static int _Sys_UserID;
@@ -376,6 +390,8 @@ namespace EMR_Win
                     Sys_DeptID = 1;
                 }
 
+                Sys_LastDeptID = Sys_DeptID;
+
                 if (strArray.Count() > 3)
                 {
                     Sys_UseDarkMode = strArray[3] != "" ? Convert.ToInt32(strArray[3]) : 0;
@@ -419,6 +435,9 @@ namespace EMR_Win
             {
                 Sys_ServerAct = false;
             }
+
+            string strDB = UtilitySql.GetDBNameFromConnectionString();
+            Sys_DBName = strDB;
 
             Sys_DeptID = 1;
             Sys_BranchID = 1;
