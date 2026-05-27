@@ -32,6 +32,7 @@ namespace EMR_Win
         {
             this.lblTitle = new System.Windows.Forms.Label();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
+            this.chkKeep = new System.Windows.Forms.CheckBox();
             this.btnExit = new System.Windows.Forms.Button();
             this.btnLogIn = new System.Windows.Forms.Button();
             this.lbGolfClub = new System.Windows.Forms.Label();
@@ -54,7 +55,7 @@ namespace EMR_Win
             this.lblTitle.AutoSize = true;
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.ForeColor = System.Drawing.Color.Gray;
+            this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
             this.lblTitle.Location = new System.Drawing.Point(404, 82);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
@@ -69,6 +70,7 @@ namespace EMR_Win
             this.panelBody.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(55)))), ((int)(((byte)(60)))));
             this.panelBody.Color1 = System.Drawing.Color.White;
             this.panelBody.Color2 = System.Drawing.Color.White;
+            this.panelBody.Controls.Add(this.chkKeep);
             this.panelBody.Controls.Add(this.btnExit);
             this.panelBody.Controls.Add(this.btnLogIn);
             this.panelBody.Controls.Add(this.lbGolfClub);
@@ -84,13 +86,26 @@ namespace EMR_Win
             this.panelBody.Size = new System.Drawing.Size(883, 363);
             this.panelBody.TabIndex = 1;
             // 
+            // chkKeep
+            // 
+            this.chkKeep.AutoSize = true;
+            this.chkKeep.BackColor = System.Drawing.Color.Transparent;
+            this.chkKeep.Checked = true;
+            this.chkKeep.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkKeep.Location = new System.Drawing.Point(317, 270);
+            this.chkKeep.Name = "chkKeep";
+            this.chkKeep.Size = new System.Drawing.Size(123, 39);
+            this.chkKeep.TabIndex = 21;
+            this.chkKeep.Text = "Keep User";
+            this.chkKeep.UseVisualStyleBackColor = false;
+            // 
             // btnExit
             // 
             this.btnExit.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnExit.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.btnExit.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.ForeColor = System.Drawing.Color.Black;
-            this.btnExit.Location = new System.Drawing.Point(625, 223);
+            this.btnExit.Location = new System.Drawing.Point(625, 207);
             this.btnExit.Margin = new System.Windows.Forms.Padding(0);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(81, 40);
@@ -105,7 +120,7 @@ namespace EMR_Win
             this.btnLogIn.BackColor = System.Drawing.Color.ForestGreen;
             this.btnLogIn.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogIn.ForeColor = System.Drawing.Color.Gainsboro;
-            this.btnLogIn.Location = new System.Drawing.Point(625, 149);
+            this.btnLogIn.Location = new System.Drawing.Point(625, 133);
             this.btnLogIn.Margin = new System.Windows.Forms.Padding(0);
             this.btnLogIn.Name = "btnLogIn";
             this.btnLogIn.Size = new System.Drawing.Size(81, 40);
@@ -119,8 +134,8 @@ namespace EMR_Win
             this.lbGolfClub.AutoSize = true;
             this.lbGolfClub.BackColor = System.Drawing.Color.Transparent;
             this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbGolfClub.ForeColor = System.Drawing.Color.Gray;
-            this.lbGolfClub.Location = new System.Drawing.Point(175, 222);
+            this.lbGolfClub.ForeColor = System.Drawing.Color.Black;
+            this.lbGolfClub.Location = new System.Drawing.Point(175, 206);
             this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbGolfClub.Name = "lbGolfClub";
             this.lbGolfClub.Size = new System.Drawing.Size(117, 35);
@@ -139,7 +154,7 @@ namespace EMR_Win
             this.cboDepartment.FormattingEnabled = true;
             this.cboDepartment.IntegralHeight = false;
             this.cboDepartment.ItemHeight = 35;
-            this.cboDepartment.Location = new System.Drawing.Point(319, 215);
+            this.cboDepartment.Location = new System.Drawing.Point(319, 199);
             this.cboDepartment.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.cboDepartment.MaxDropDownItems = 5;
             this.cboDepartment.Name = "cboDepartment";
@@ -151,8 +166,8 @@ namespace EMR_Win
             this.lbPassword.AutoSize = true;
             this.lbPassword.BackColor = System.Drawing.Color.Transparent;
             this.lbPassword.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbPassword.ForeColor = System.Drawing.Color.Gray;
-            this.lbPassword.Location = new System.Drawing.Point(177, 157);
+            this.lbPassword.ForeColor = System.Drawing.Color.Black;
+            this.lbPassword.Location = new System.Drawing.Point(177, 141);
             this.lbPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbPassword.Name = "lbPassword";
             this.lbPassword.Size = new System.Drawing.Size(96, 35);
@@ -165,8 +180,8 @@ namespace EMR_Win
             this.lbUser.AutoSize = true;
             this.lbUser.BackColor = System.Drawing.Color.Transparent;
             this.lbUser.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbUser.ForeColor = System.Drawing.Color.Gray;
-            this.lbUser.Location = new System.Drawing.Point(175, 82);
+            this.lbUser.ForeColor = System.Drawing.Color.Black;
+            this.lbUser.Location = new System.Drawing.Point(175, 66);
             this.lbUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbUser.Name = "lbUser";
             this.lbUser.Size = new System.Drawing.Size(53, 35);
@@ -185,7 +200,7 @@ namespace EMR_Win
             this.cboUser.FormattingEnabled = true;
             this.cboUser.IntegralHeight = false;
             this.cboUser.ItemHeight = 35;
-            this.cboUser.Location = new System.Drawing.Point(317, 79);
+            this.cboUser.Location = new System.Drawing.Point(317, 63);
             this.cboUser.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.cboUser.MaxDropDownItems = 5;
             this.cboUser.Name = "cboUser";
@@ -198,7 +213,7 @@ namespace EMR_Win
             this.txtPWD.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPWD.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPWD.ForeColor = System.Drawing.Color.Black;
-            this.txtPWD.Location = new System.Drawing.Point(317, 149);
+            this.txtPWD.Location = new System.Drawing.Point(317, 133);
             this.txtPWD.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtPWD.MaxLength = 50;
             this.txtPWD.Multiline = true;
@@ -238,7 +253,7 @@ namespace EMR_Win
             this.lbVersion.AutoSize = true;
             this.lbVersion.BackColor = System.Drawing.Color.Transparent;
             this.lbVersion.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbVersion.ForeColor = System.Drawing.Color.Gray;
+            this.lbVersion.ForeColor = System.Drawing.Color.DimGray;
             this.lbVersion.Location = new System.Drawing.Point(490, 93);
             this.lbVersion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbVersion.Name = "lbVersion";
@@ -302,5 +317,6 @@ namespace EMR_Win
         private System.Windows.Forms.ComboBox cboDepartment;
         private System.Windows.Forms.Label lbVersion;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.CheckBox chkKeep;
     }
 }

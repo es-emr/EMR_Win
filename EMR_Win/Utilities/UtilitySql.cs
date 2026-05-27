@@ -60,6 +60,12 @@ namespace EMR_Win
             return builder.DataSource;
         }
 
+        public static string GetDBNameFromConnectionString()
+        {
+            var builder = new System.Data.SqlClient.SqlConnectionStringBuilder(Sql_CnnStr);
+            return builder.InitialCatalog;
+        }
+
         public static Boolean OpenConnection()
         {
             try
@@ -374,7 +380,7 @@ namespace EMR_Win
                 int vLen = 1;
 
                 SqlDataReader sReader = GetReader("Select p.Name as ParameterName, t.Name as ParameterType, p.Max_Length as ParameterLength, p.Is_Output " +
-                                    " From GolfScore.sys.parameters as p Join GolfScore.sys.types as t ON t.user_type_id = p.user_type_id " +
+                                    " From " + UtilitySystem.Sys_DBName + ".sys.parameters as p Join " + UtilitySystem.Sys_DBName + ".sys.types as t ON t.user_type_id = p.user_type_id " +
                                     " Where object_id = OBJECT_ID('" + SPName.Trim() + "')");
                 while (sReader.Read())
                 {
@@ -422,7 +428,7 @@ namespace EMR_Win
                 int vLen = 1;
 
                 sReader = GetReader("Select p.Name as ParameterName, t.Name as ParameterType, p.Max_Length as ParameterLength, p.Is_Output " +
-                                    " From GolfScore.sys.parameters as p Join GolfScore.sys.types as t ON t.user_type_id = p.user_type_id " +
+                                    " From " + UtilitySystem.Sys_DBName + ".sys.parameters as p Join " + UtilitySystem.Sys_DBName + ".sys.types as t ON t.user_type_id = p.user_type_id " +
                                     " Where object_id = OBJECT_ID('" + SPName.Trim() + "')");
                 while (sReader.Read())
                 {

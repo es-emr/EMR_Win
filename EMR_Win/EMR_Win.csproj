@@ -87,6 +87,36 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmEUS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmEUS.Designer.cs">
+      <DependentUpon>frmEUS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmDBE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmDBE.Designer.cs">
+      <DependentUpon>frmDBE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmERCP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmERCP.Designer.cs">
+      <DependentUpon>frmERCP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.Designer.cs">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmGastroscopy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmGastroscopy.Designer.cs">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmGeneral.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -177,6 +207,21 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UI\frmEUS.resx">
+      <DependentUpon>frmEUS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmDBE.resx">
+      <DependentUpon>frmDBE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmERCP.resx">
+      <DependentUpon>frmERCP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmColonoscopy.resx">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmGastroscopy.resx">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmHome.resx">
       <DependentUpon>frmHome.cs</DependentUpon>
     </EmbeddedResource>

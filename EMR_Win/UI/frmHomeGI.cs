@@ -65,11 +65,11 @@ namespace EMR_Win.UI
             this.cboFilAge.ValueMember = "AgeRangeID";
             this.cboFilAge.DisplayMember = "Desp";
 
-            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where isnull(Is_Endoscopist,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
+            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select 0 As Person_ID, '' As Person_Name Union All Select Person_ID, Person_Name From Person Where isnull(Is_Endoscopist,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
             this.cboFilDoctor.ValueMember = "Person_ID";
             this.cboFilDoctor.DisplayMember = "Person_Name";
 
-            this.cboFilProcedure.DataSource = UtilitySql.GetDataTable("Select Procedure_ID, Procedure_Name From [Procedures] Where isnull(Active,0)<>0 Order By Procedure_Name", 0);
+            this.cboFilProcedure.DataSource = UtilitySql.GetDataTable("Select 0 As Procedure_ID, '' As Procedure_Name Union All Select Procedure_ID, Procedure_Name From [Procedures] Where isnull(Active,0)<>0 Order By Procedure_Name", 0);
             this.cboFilProcedure.ValueMember = "Procedure_ID";
             this.cboFilProcedure.DisplayMember = "Procedure_Name";
 
@@ -162,7 +162,7 @@ namespace EMR_Win.UI
             {
                 UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
 
-                dtDocument = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+                dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
                 bsDocument.DataSource = dtDocument;
                 dgvDocument.DataSource = bsDocument;
                 dgvDocument.Invalidate();
@@ -185,7 +185,7 @@ namespace EMR_Win.UI
 
                 UtilitySql.AppendProcedure("Booking_EditInsert", vStart, vEnd, vName, vDoctor, vProcedure, vDiagnosis, vDeleted, vStatus, UtilitySystem.Sys_UserID);
 
-                dtBooking = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
                 bsBooking.DataSource = dtBooking;
                 dgvBooking.DataSource = bsBooking;
                 dgvBooking.Invalidate();
@@ -201,12 +201,16 @@ namespace EMR_Win.UI
                 this.lblRegNo.Visible = true;
                 this.txtFilRegNo.Visible = true;
                 this.gboxStatus.Visible = false;
+                this.dgvDocument.Visible = true;
+                this.dgvBooking.Visible = false;
             }
             else
             {
                 this.lblRegNo.Visible = false;
                 this.txtFilRegNo.Visible = false;
                 this.gboxStatus.Visible = true;
+                this.dgvDocument.Visible = false;
+                this.dgvBooking.Visible = true;
             }
         }
 
@@ -220,6 +224,55 @@ namespace EMR_Win.UI
             this.Hide();
             Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
             frmMain.Show();
+        }
+
+        private void dgvDocument_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvDocument[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+
+            string strDocTypeID = this.dgvDocument[1, e.RowIndex].Value.ToString();
+            int iDocTypeID = strDocTypeID != "" ? Convert.ToInt32(strDocTypeID) : 0;
+
+            if (strDocTypeID == "100")
+            {
+                UtilitySql.AppendProcedure("PD_Gastroscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "101")
+            {
+                UtilitySql.AppendProcedure("PD_Colnoscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "102")
+            {
+                UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "103")
+            {
+                UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "104")
+            {
+                UtilitySql.AppendProcedure("PD_DBE_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "105")
+            {
+                UtilitySql.AppendProcedure("PD_EUS_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+
+            string strPatientID = this.dgvDocument[2, e.RowIndex].Value.ToString();
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+
+            this.Hide();
+            Form frmMain = new EMR_Win.UI.frmMedicalRecordGI(iPatientID, iDocID, iDocTypeID);
+            frmMain.Show();
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            //Form Main = new EMR_Win.UI.frmHomeGI();
+            //Main.Show();
+            //this.Close();
         }
     }
 }
