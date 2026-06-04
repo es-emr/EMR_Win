@@ -274,5 +274,11 @@ namespace EMR_Win.UI
             //Main.Show();
             //this.Close();
         }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            //Form frmMain = new EMR_Win.UI.frmReport();
+            //frmMain.ShowDialog();
+        }
     }
 }
