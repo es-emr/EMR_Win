@@ -15,6 +15,8 @@ namespace EMR_Win.Reports
     {
         BindingSource bsTmp;
         DataTable dtTmp;
+        BindingSource bsDetTmp;
+        DataTable dtDetTmp;
         //ReportDocument rpt = new ReportDocument();
 
         public Report_Viewer()
@@ -32,20 +34,31 @@ namespace EMR_Win.Reports
 
             switch(rptName)
             {
-                // Asset Control
-
-                case "Asset Detail List (Specification)":
+                case "PD_Gastroscopy_Print":
                     bsTmp = new BindingSource();
                     dtTmp = new DataTable();
-                    //Asset.Asset_Detail_Specification rptADListSpec = new Asset.Asset_Detail_Specification();
-                    //dtTmp = UtilitySQL.GetDataTable(" Select * From [Table] Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    EMR_Win.Reports.CR_Rpt_Gastroscopy_Main rptEndo = new EMR_Win.Reports.CR_Rpt_Gastroscopy_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Gastroscopy Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
 
                     bsTmp.DataSource = dtTmp;
 
-                    Set_Logo();
+                    //Set_Logo();
 
-                    //rptADListSpec.SetDataSource(dtTmp);
-                    //RptViewer.ReportSource = rptADListSpec;                    
+                    rptEndo.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_Gastroscopy Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptEndo.Subreports[0].SetDataSource(dtTmp);
+                    rptEndo.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptEndo;
+                    RptViewer.Refresh();
+
                     break;
 
                 default:

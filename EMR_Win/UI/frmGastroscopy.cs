@@ -394,8 +394,8 @@ namespace EMR_Win.UI
 
             UtilitySql.AppendProcedure("PD_Gastroscopy_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-            //EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_Gastroscopy_Multi");
-            //rptPrint.ShowDialog();
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_Gastroscopy_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmGastroscopy_FormClosing(object sender, FormClosingEventArgs e)

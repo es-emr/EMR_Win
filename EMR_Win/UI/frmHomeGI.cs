@@ -96,6 +96,7 @@ namespace EMR_Win.UI
         {
             this.txtFilPatientName.Text = "";
             this.txtFilRegNo.Text = "";
+            this.txtFilDocNo.Text = "";
             this.txtFilDiagnosis.Text = "";
             this.cboFilAge.Text = "";
             this.cboFilDoctor.Text = "";
@@ -149,6 +150,7 @@ namespace EMR_Win.UI
             string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
             string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
             string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vDocNo = (this.txtFilDocNo.Text.Trim() != "") ? this.txtFilDocNo.Text.Trim() : "";
             string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
             string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
             string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
@@ -160,7 +162,7 @@ namespace EMR_Win.UI
             
             if (rdoByDocumentDate.Checked)
             {
-                UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("Document_Search_New", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
 
                 dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
                 bsDocument.DataSource = dtDocument;
@@ -200,6 +202,7 @@ namespace EMR_Win.UI
             {
                 this.lblRegNo.Visible = true;
                 this.txtFilRegNo.Visible = true;
+                this.txtFilDocNo.Visible = true;
                 this.gboxStatus.Visible = false;
                 this.dgvDocument.Visible = true;
                 this.dgvBooking.Visible = false;
@@ -208,6 +211,7 @@ namespace EMR_Win.UI
             {
                 this.lblRegNo.Visible = false;
                 this.txtFilRegNo.Visible = false;
+                this.txtFilDocNo.Visible = false;
                 this.gboxStatus.Visible = true;
                 this.dgvDocument.Visible = false;
                 this.dgvBooking.Visible = true;
