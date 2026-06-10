@@ -12,8 +12,31 @@ namespace EMR_Win.UI
 {
     public partial class Consultation : Form
     {
+
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                //gradientPanel1.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                //panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                //panelTop.Angle = 90f;
+
+                //// panelBody
+                //panelBody.Color1 = Color.Azure;
+                //panelBody.Color2 = Color.CadetBlue;
+                //panelBody.Angle = 90f;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
+
         public Consultation()
         {
+            Customize_Theme();
             InitializeComponent();
         }
     }
