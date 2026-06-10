@@ -176,6 +176,12 @@
     <Compile Include="UI\frmHome.designer.cs">
       <DependentUpon>frmHome.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmHomeNext.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHomeNext.Designer.cs">
+      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -232,11 +238,29 @@
     <Compile Include="UI\Registration.Designer.cs">
       <DependentUpon>Registration.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Risk_Factor_Disease.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
+      <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\frmUserSetup.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Setting\frmUserSetup.designer.cs">
       <DependentUpon>frmUserSetup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.Designer.cs">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Person.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Person.Designer.cs">
+      <DependentUpon>Setting_Person.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\UtilityExcel.cs" />
     <Compile Include="Utilities\UtilitySql.cs" />
@@ -293,6 +317,9 @@
     <EmbeddedResource Include="UI\frmHome.resx">
       <DependentUpon>frmHome.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHomeNext.resx">
+      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -317,8 +344,17 @@
     <EmbeddedResource Include="UI\Registration.resx">
       <DependentUpon>Registration.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
+      <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\frmUserSetup.resx">
       <DependentUpon>frmUserSetup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine.resx">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Person.resx">
+      <DependentUpon>Setting_Person.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Fonts\PYIDAUNGSU-1.8.3_BOLD.TTF" />
     <None Include="Fonts\PYIDAUNGSU-1.8.3_NUMBERS.TTF" />

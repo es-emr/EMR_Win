@@ -40,6 +40,17 @@ namespace EMR_Win.UI
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
+            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBooking = new System.Windows.Forms.DataGridView();
             this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -57,6 +68,8 @@ namespace EMR_Win.UI
             this.dgvBTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBBtnAction = new System.Windows.Forms.DataGridViewButtonColumn();
             this.panelFilter = new EMR_Win.Controls.GradientPanel();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txtFilDocNo = new System.Windows.Forms.TextBox();
             this.gboxByType = new System.Windows.Forms.GroupBox();
             this.rdoByBookingDate = new System.Windows.Forms.RadioButton();
             this.rdoByDocumentDate = new System.Windows.Forms.RadioButton();
@@ -101,19 +114,6 @@ namespace EMR_Win.UI
             this.btnExit = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.label10 = new System.Windows.Forms.Label();
-            this.txtFilDocNo = new System.Windows.Forms.TextBox();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocument)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBooking)).BeginInit();
@@ -184,6 +184,108 @@ namespace EMR_Win.UI
             this.dgvDocument.Size = new System.Drawing.Size(1638, 494);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
+            // 
+            // dgvDTxtDocID
+            // 
+            this.dgvDTxtDocID.DataPropertyName = "DocID";
+            this.dgvDTxtDocID.HeaderText = "DocID";
+            this.dgvDTxtDocID.MinimumWidth = 6;
+            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
+            this.dgvDTxtDocID.ReadOnly = true;
+            this.dgvDTxtDocID.Visible = false;
+            this.dgvDTxtDocID.Width = 125;
+            // 
+            // dgvDDocTypeID
+            // 
+            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
+            this.dgvDDocTypeID.HeaderText = "DocTypeID";
+            this.dgvDDocTypeID.MinimumWidth = 6;
+            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
+            this.dgvDDocTypeID.ReadOnly = true;
+            this.dgvDDocTypeID.Visible = false;
+            this.dgvDDocTypeID.Width = 125;
+            // 
+            // dgvDTxtPatientID
+            // 
+            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvDTxtPatientID.HeaderText = "Patient ID";
+            this.dgvDTxtPatientID.MinimumWidth = 6;
+            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
+            this.dgvDTxtPatientID.ReadOnly = true;
+            this.dgvDTxtPatientID.Visible = false;
+            this.dgvDTxtPatientID.Width = 125;
+            // 
+            // dgvDTxtDate
+            // 
+            this.dgvDTxtDate.DataPropertyName = "DocDate";
+            this.dgvDTxtDate.HeaderText = "Date";
+            this.dgvDTxtDate.MinimumWidth = 6;
+            this.dgvDTxtDate.Name = "dgvDTxtDate";
+            this.dgvDTxtDate.ReadOnly = true;
+            this.dgvDTxtDate.Width = 125;
+            // 
+            // dgvDTxtDocNo
+            // 
+            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
+            this.dgvDTxtDocNo.HeaderText = "Doc No.";
+            this.dgvDTxtDocNo.MinimumWidth = 6;
+            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
+            this.dgvDTxtDocNo.ReadOnly = true;
+            this.dgvDTxtDocNo.Width = 125;
+            // 
+            // dgvDTxtRegNo
+            // 
+            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
+            this.dgvDTxtRegNo.HeaderText = "Reg No.";
+            this.dgvDTxtRegNo.MinimumWidth = 6;
+            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
+            this.dgvDTxtRegNo.ReadOnly = true;
+            this.dgvDTxtRegNo.Width = 125;
+            // 
+            // dgvDTxtName
+            // 
+            this.dgvDTxtName.DataPropertyName = "PatientName";
+            this.dgvDTxtName.HeaderText = "Patient Name";
+            this.dgvDTxtName.MinimumWidth = 6;
+            this.dgvDTxtName.Name = "dgvDTxtName";
+            this.dgvDTxtName.ReadOnly = true;
+            this.dgvDTxtName.Width = 200;
+            // 
+            // dgvDTxtEndoscopist
+            // 
+            this.dgvDTxtEndoscopist.DataPropertyName = "Endoscopist";
+            this.dgvDTxtEndoscopist.HeaderText = "Endoscopist";
+            this.dgvDTxtEndoscopist.MinimumWidth = 6;
+            this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
+            this.dgvDTxtEndoscopist.ReadOnly = true;
+            this.dgvDTxtEndoscopist.Width = 200;
+            // 
+            // dgvDTxtProcedure
+            // 
+            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
+            this.dgvDTxtProcedure.HeaderText = "Procedure";
+            this.dgvDTxtProcedure.MinimumWidth = 6;
+            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
+            this.dgvDTxtProcedure.ReadOnly = true;
+            this.dgvDTxtProcedure.Width = 150;
+            // 
+            // dgvDTxtPhotoCount
+            // 
+            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
+            this.dgvDTxtPhotoCount.HeaderText = "Photo";
+            this.dgvDTxtPhotoCount.MinimumWidth = 6;
+            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
+            this.dgvDTxtPhotoCount.ReadOnly = true;
+            this.dgvDTxtPhotoCount.Width = 125;
+            // 
+            // dgvDTxtDiagnosis
+            // 
+            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
+            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
+            this.dgvDTxtDiagnosis.MinimumWidth = 6;
+            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
+            this.dgvDTxtDiagnosis.ReadOnly = true;
+            this.dgvDTxtDiagnosis.Width = 550;
             // 
             // dgvBooking
             // 
@@ -413,6 +515,26 @@ namespace EMR_Win.UI
             this.panelFilter.Name = "panelFilter";
             this.panelFilter.Size = new System.Drawing.Size(1638, 227);
             this.panelFilter.TabIndex = 0;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(763, 147);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(66, 26);
+            this.label10.TabIndex = 24;
+            this.label10.Text = "Doc: No.";
+            // 
+            // txtFilDocNo
+            // 
+            this.txtFilDocNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilDocNo.Location = new System.Drawing.Point(768, 176);
+            this.txtFilDocNo.Name = "txtFilDocNo";
+            this.txtFilDocNo.Size = new System.Drawing.Size(95, 33);
+            this.txtFilDocNo.TabIndex = 23;
             // 
             // gboxByType
             // 
@@ -828,6 +950,7 @@ namespace EMR_Win.UI
             this.btnSetting.Size = new System.Drawing.Size(51, 49);
             this.btnSetting.TabIndex = 43;
             this.btnSetting.UseVisualStyleBackColor = false;
+            this.btnSetting.Click += new System.EventHandler(this.btnSetting_Click);
             // 
             // lbBooking
             // 
@@ -925,128 +1048,6 @@ namespace EMR_Win.UI
             this.pictureBox1.Size = new System.Drawing.Size(71, 59);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
-            // 
-            // dgvDTxtDocID
-            // 
-            this.dgvDTxtDocID.DataPropertyName = "DocID";
-            this.dgvDTxtDocID.HeaderText = "DocID";
-            this.dgvDTxtDocID.MinimumWidth = 6;
-            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
-            this.dgvDTxtDocID.ReadOnly = true;
-            this.dgvDTxtDocID.Visible = false;
-            this.dgvDTxtDocID.Width = 125;
-            // 
-            // dgvDDocTypeID
-            // 
-            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
-            this.dgvDDocTypeID.HeaderText = "DocTypeID";
-            this.dgvDDocTypeID.MinimumWidth = 6;
-            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
-            this.dgvDDocTypeID.ReadOnly = true;
-            this.dgvDDocTypeID.Visible = false;
-            this.dgvDDocTypeID.Width = 125;
-            // 
-            // dgvDTxtPatientID
-            // 
-            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
-            this.dgvDTxtPatientID.HeaderText = "Patient ID";
-            this.dgvDTxtPatientID.MinimumWidth = 6;
-            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
-            this.dgvDTxtPatientID.ReadOnly = true;
-            this.dgvDTxtPatientID.Visible = false;
-            this.dgvDTxtPatientID.Width = 125;
-            // 
-            // dgvDTxtDate
-            // 
-            this.dgvDTxtDate.DataPropertyName = "DocDate";
-            this.dgvDTxtDate.HeaderText = "Date";
-            this.dgvDTxtDate.MinimumWidth = 6;
-            this.dgvDTxtDate.Name = "dgvDTxtDate";
-            this.dgvDTxtDate.ReadOnly = true;
-            this.dgvDTxtDate.Width = 125;
-            // 
-            // dgvDTxtDocNo
-            // 
-            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
-            this.dgvDTxtDocNo.HeaderText = "Doc No.";
-            this.dgvDTxtDocNo.MinimumWidth = 6;
-            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
-            this.dgvDTxtDocNo.ReadOnly = true;
-            this.dgvDTxtDocNo.Width = 125;
-            // 
-            // dgvDTxtRegNo
-            // 
-            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
-            this.dgvDTxtRegNo.HeaderText = "Reg No.";
-            this.dgvDTxtRegNo.MinimumWidth = 6;
-            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
-            this.dgvDTxtRegNo.ReadOnly = true;
-            this.dgvDTxtRegNo.Width = 125;
-            // 
-            // dgvDTxtName
-            // 
-            this.dgvDTxtName.DataPropertyName = "PatientName";
-            this.dgvDTxtName.HeaderText = "Patient Name";
-            this.dgvDTxtName.MinimumWidth = 6;
-            this.dgvDTxtName.Name = "dgvDTxtName";
-            this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 200;
-            // 
-            // dgvDTxtEndoscopist
-            // 
-            this.dgvDTxtEndoscopist.DataPropertyName = "Endoscopist";
-            this.dgvDTxtEndoscopist.HeaderText = "Endoscopist";
-            this.dgvDTxtEndoscopist.MinimumWidth = 6;
-            this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
-            this.dgvDTxtEndoscopist.ReadOnly = true;
-            this.dgvDTxtEndoscopist.Width = 200;
-            // 
-            // dgvDTxtProcedure
-            // 
-            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
-            this.dgvDTxtProcedure.HeaderText = "Procedure";
-            this.dgvDTxtProcedure.MinimumWidth = 6;
-            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
-            this.dgvDTxtProcedure.ReadOnly = true;
-            this.dgvDTxtProcedure.Width = 150;
-            // 
-            // dgvDTxtPhotoCount
-            // 
-            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
-            this.dgvDTxtPhotoCount.HeaderText = "Photo";
-            this.dgvDTxtPhotoCount.MinimumWidth = 6;
-            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
-            this.dgvDTxtPhotoCount.ReadOnly = true;
-            this.dgvDTxtPhotoCount.Width = 125;
-            // 
-            // dgvDTxtDiagnosis
-            // 
-            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
-            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
-            this.dgvDTxtDiagnosis.MinimumWidth = 6;
-            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
-            this.dgvDTxtDiagnosis.ReadOnly = true;
-            this.dgvDTxtDiagnosis.Width = 550;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(763, 147);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(83, 33);
-            this.label10.TabIndex = 24;
-            this.label10.Text = "Doc: No.";
-            // 
-            // txtFilDocNo
-            // 
-            this.txtFilDocNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilDocNo.Location = new System.Drawing.Point(768, 176);
-            this.txtFilDocNo.Name = "txtFilDocNo";
-            this.txtFilDocNo.Size = new System.Drawing.Size(95, 33);
-            this.txtFilDocNo.TabIndex = 23;
             // 
             // frmHomeGI
             // 

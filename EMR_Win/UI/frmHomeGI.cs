@@ -225,9 +225,15 @@ namespace EMR_Win.UI
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
-            frmMain.Show();
+            UtilitySystem.ChkSkip = false;
+            Form frmNext = new EMR_Win.UI.frmHomeNext();
+            frmNext.ShowDialog();
+
+            if (!UtilitySystem.ChkSkip)
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
+                frmMain.ShowDialog();
+            }
         }
 
         private void dgvDocument_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -283,6 +289,12 @@ namespace EMR_Win.UI
         {
             //Form frmMain = new EMR_Win.UI.frmReport();
             //frmMain.ShowDialog();
+        }
+
+        private void btnSetting_Click(object sender, EventArgs e)
+        {
+            Form frmSetup = new EMR_Win.UI.Setting.Setting_Medicine();
+            frmSetup.ShowDialog();
         }
     }
 }

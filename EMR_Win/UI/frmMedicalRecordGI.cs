@@ -104,6 +104,12 @@ namespace EMR_Win.UI
         {
             this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
 
+            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+            if (this.txtPatientID.Text == "")
+            {
+                this.txtPatient.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + this.txtPatientID.Text);
+            }
+
             if (this.txtPatient.Text == "")
             {
                 this.lbName.Visible = false;
@@ -150,6 +156,11 @@ namespace EMR_Win.UI
             dtEUS = UtilitySql.GetDataTable("Select * From PD_EUS_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
             bsEUS.DataSource = dtEUS;
             dgvEUS.DataSource = bsEUS;
+
+            if (this.txtPatient.Text == "")
+            {
+                btnPatientSearch_Click(null, null);
+            }
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -379,6 +390,40 @@ namespace EMR_Win.UI
             Form Main = new EMR_Win.UI.frmHomeGI();
             Main.Show();
             this.Close();
+        }
+
+        private void lbRegister_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRegister_Click(object sender, EventArgs e)
+        {
+            if (this.txtPatientID.Text != "")
+            {
+                UtilitySql.AppendProcedure("Patient_EditInsert", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+            }
+            else
+            {
+                UtilitySql.AppendProcedure("Patient_EditInsert", 0, UtilitySystem.Sys_UserID);
+
+                // New Patient
+
+                int vNewID = 0;
+
+                Object[] param = { "PatientID", vNewID };
+                UtilitySql.ReturnProcedure("GetLastID", param);
+                UtilitySystem.vTID = Int32.Parse(param[1].ToString());
+                vNewID = Int32.Parse(param[1].ToString());
+
+                UtilitySql.ExecSql("Delete From Patient_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
+
+                UtilitySql.ExecSql("Insert Into Patient_Tmp (PatientID, RegNo, Reg_Date, Reg_Time, User_ID, Deleted) " +
+                                " Values (" + vNewID + ", 'R" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+            }
+
+            Form frm = new Registration();
+            frm.ShowDialog();
         }
     }
 }
