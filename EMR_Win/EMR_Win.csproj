@@ -176,6 +176,12 @@
     <Compile Include="UI\frmHome.designer.cs">
       <DependentUpon>frmHome.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmHomeImaging.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHomeImaging.Designer.cs">
+      <DependentUpon>frmHomeImaging.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmHomeNext.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -199,6 +205,18 @@
     </Compile>
     <Compile Include="UI\frmHomeGI.Designer.cs">
       <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmImage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmImage.Designer.cs">
+      <DependentUpon>frmImage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordImaging.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordImaging.Designer.cs">
+      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmMedicalRecordGI.cs">
       <SubType>Form</SubType>
@@ -317,6 +335,9 @@
     <EmbeddedResource Include="UI\frmHome.resx">
       <DependentUpon>frmHome.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHomeImaging.resx">
+      <DependentUpon>frmHomeImaging.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmHomeNext.resx">
       <DependentUpon>frmHomeNext.cs</DependentUpon>
     </EmbeddedResource>
@@ -328,6 +349,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmHomeGI.resx">
       <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmImage.resx">
+      <DependentUpon>frmImage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordImaging.resx">
+      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
       <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>

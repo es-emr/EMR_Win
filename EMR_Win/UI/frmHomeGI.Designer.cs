@@ -135,7 +135,7 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 77);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1638, 721);
+            this.panelBody.Size = new System.Drawing.Size(1444, 721);
             this.panelBody.TabIndex = 1;
             // 
             // dgvDocument
@@ -181,7 +181,7 @@ namespace EMR_Win.UI
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
-            this.dgvDocument.Size = new System.Drawing.Size(1638, 494);
+            this.dgvDocument.Size = new System.Drawing.Size(1444, 494);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
             // 
@@ -334,7 +334,7 @@ namespace EMR_Win.UI
             dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvBooking.RowTemplate.Height = 24;
-            this.dgvBooking.Size = new System.Drawing.Size(1638, 494);
+            this.dgvBooking.Size = new System.Drawing.Size(1444, 494);
             this.dgvBooking.TabIndex = 2;
             this.dgvBooking.Visible = false;
             // 
@@ -513,7 +513,7 @@ namespace EMR_Win.UI
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
             this.panelFilter.Name = "panelFilter";
-            this.panelFilter.Size = new System.Drawing.Size(1638, 227);
+            this.panelFilter.Size = new System.Drawing.Size(1444, 227);
             this.panelFilter.TabIndex = 0;
             // 
             // label10
@@ -869,7 +869,7 @@ namespace EMR_Win.UI
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1638, 77);
+            this.panelTop.Size = new System.Drawing.Size(1444, 77);
             this.panelTop.TabIndex = 0;
             // 
             // label6
@@ -1053,7 +1053,7 @@ namespace EMR_Win.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1638, 798);
+            this.ClientSize = new System.Drawing.Size(1444, 798);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Name = "frmHomeGI";

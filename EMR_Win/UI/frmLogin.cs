@@ -169,6 +169,11 @@ namespace EMR_Win
                     Form Main = new EMR_Win.UI.frmHomeGI();
                     Main.Show();
                 }
+                else if (this.cboDepartment.SelectedValue.ToString() == "2")
+                {
+                    Form Main = new EMR_Win.UI.frmHomeImaging();
+                    Main.Show();
+                }
                 else
                 {
                     Form Main = new EMR_Win.UI.frmMedicalRecord();

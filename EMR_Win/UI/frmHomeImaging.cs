@@ -1,0 +1,301 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EMR_Win.UI
+{
+    public partial class frmHomeImaging : Form
+    {
+        BindingSource bsDocument;
+        DataTable dtDocument;
+        BindingSource bsBooking;
+        DataTable dtBooking;
+
+        public frmHomeImaging()
+        {
+            InitializeComponent();
+        }
+
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
+
+                // panelBody
+                panelBody.Color1 = Color.Azure;
+                panelBody.Color2 = Color.CadetBlue;
+                panelBody.Angle = 90f;
+
+                // panelFilter
+                panelFilter.Color1 = Color.Azure;
+                panelFilter.Color2 = Color.CadetBlue;
+                panelFilter.Angle = 90f;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
+
+        private void frmHomeImaging_Load(object sender, EventArgs e)
+        {
+            Customize_Theme();
+            Default_Load();
+        }
+
+        private void Default_Load()
+        {
+            this.dtpStartDate.Value = DateTime.Today;
+            this.dtpEndDate.Value = DateTime.Today;
+
+            this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
+
+            this.cboFilAge.DataSource = UtilitySql.GetDataTable("Select AgeRangeID, Desp From Age_Range Order By AgeRangeID", 0);
+            this.cboFilAge.ValueMember = "AgeRangeID";
+            this.cboFilAge.DisplayMember = "Desp";
+
+            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select 0 As Person_ID, '' As Person_Name Union All Select Person_ID, Person_Name From Person Where isnull(Is_Endoscopist,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
+            this.cboFilDoctor.ValueMember = "Person_ID";
+            this.cboFilDoctor.DisplayMember = "Person_Name";
+
+            this.cboFilProcedure.DataSource = UtilitySql.GetDataTable("Select 0 As Procedure_ID, '' As Procedure_Name Union All Select Procedure_ID, Procedure_Name From [Procedures] Where isnull(Active,0)<>0 Order By Procedure_Name", 0);
+            this.cboFilProcedure.ValueMember = "Procedure_ID";
+            this.cboFilProcedure.DisplayMember = "Procedure_Name";
+
+            this.dgvDocument.AutoGenerateColumns = false;
+
+            bsDocument = new BindingSource();
+            dtDocument = new DataTable();
+
+            dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+            bsDocument.DataSource = dtDocument;
+            dgvDocument.DataSource = bsDocument;
+
+            this.dgvBooking.AutoGenerateColumns = false;
+
+            bsBooking = new BindingSource();
+            dtBooking = new DataTable();
+
+            dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+            bsBooking.DataSource = dtBooking;
+            dgvBooking.DataSource = bsBooking;
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            this.txtFilPatientName.Text = "";
+            this.txtFilRegNo.Text = "";
+            this.txtFilDocNo.Text = "";
+            this.txtFilDiagnosis.Text = "";
+            this.cboFilAge.Text = "";
+            this.cboFilDoctor.Text = "";
+            this.cboFilProcedure.Text = "";
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            /*
+            string strWhere = "";
+            
+            if (rdoByDocumentDate.Checked)
+            {
+                strWhere = " Where DocDate Between '" + dtpStartDate.Value.ToString("dd-MMM-yyyy") + "' And '" + dtpEndDate.Value.ToString("dd-MMM-yyyy") + "'";
+            }
+            else
+            {
+                strWhere = " Where Appoint_Date Between '" + dtpStartDate.Value.ToString("dd-MMM-yyyy") + "' And '" + dtpEndDate.Value.ToString("dd-MMM-yyyy") + "'";
+            }
+
+            if (this.txtFilPatientName.Text != "")
+            {
+                strWhere = strWhere + " And PatientName Like N'" + txtFilPatientName.Text + "'";
+            }
+            if (this.txtFilRegNo.Text != "")
+            {
+                strWhere = strWhere + " And RegNo='" + txtFilRegNo.Text + "'";
+            }
+            if (this.txtFilPhone.Text != "")
+            {
+                strWhere = strWhere + " And Phone Like '" + txtFilPhone.Text + "'";
+            }
+            if (this.txtFilDiagnosis.Text != "")
+            {
+                strWhere = strWhere + " And Diagnosis Like '" + txtFilDiagnosis.Text + "'";
+            }
+            if (this.cboFilAge.Text != "")
+            {
+                strWhere = strWhere + " And Age_Range = " + cboFilAge.SelectedValue.ToString();
+            }            
+            if (this.cboFilDoctor.Text != "")
+            {
+                strWhere = strWhere + " And EndoscopistID = " + cboFilDoctor.SelectedValue.ToString();
+            }
+            if (this.cboFilProcedure.Text != "")
+            {
+                strWhere = strWhere + " And Procedure_ID = " + cboFilProcedure.SelectedValue.ToString();
+            }
+            */
+
+            string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
+            string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
+            string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vDocNo = (this.txtFilDocNo.Text.Trim() != "") ? this.txtFilDocNo.Text.Trim() : "";
+            string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
+            string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
+            string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
+            string vDoctor = (this.cboFilDoctor.Text.Trim() != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
+            string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";            
+            string vDiagnosis = (this.txtFilDiagnosis.Text.Trim() != "") ? this.txtFilDiagnosis.Text.Trim() : "";
+            string vStatus = "-9";
+            string vDeleted = "0";
+            
+            if (rdoByDocumentDate.Checked)
+            {
+                UtilitySql.AppendProcedure("Document_Search_New", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
+
+                dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                bsDocument.DataSource = dtDocument;
+                dgvDocument.DataSource = bsDocument;
+                dgvDocument.Invalidate();
+                dgvDocument.Refresh();
+            }
+            else
+            {
+                if (this.rdoNew.Checked)
+                {
+                    vStatus = "0";
+                }
+                else if (this.rdoRegistered.Checked)
+                {
+                    vStatus = "1";
+                }
+                else if (this.rdoAll.Checked)
+                {
+                    vStatus = "-9";
+                }
+
+                UtilitySql.AppendProcedure("Booking_EditInsert", vStart, vEnd, vName, vDoctor, vProcedure, vDiagnosis, vDeleted, vStatus, UtilitySystem.Sys_UserID);
+
+                dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+                bsBooking.DataSource = dtBooking;
+                dgvBooking.DataSource = bsBooking;
+                dgvBooking.Invalidate();
+                dgvBooking.Refresh();
+            }
+        }
+
+        private void gboxByType_Validated(object sender, EventArgs e)
+        {
+            btnSearch.Focus();
+            if (rdoByDocumentDate.Checked)
+            {
+                this.lblRegNo.Visible = true;
+                this.txtFilRegNo.Visible = true;
+                this.txtFilDocNo.Visible = true;
+                this.gboxStatus.Visible = false;
+                this.dgvDocument.Visible = true;
+                this.dgvBooking.Visible = false;
+            }
+            else
+            {
+                this.lblRegNo.Visible = false;
+                this.txtFilRegNo.Visible = false;
+                this.txtFilDocNo.Visible = false;
+                this.gboxStatus.Visible = true;
+                this.dgvDocument.Visible = false;
+                this.dgvBooking.Visible = true;
+            }
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.ChkSkip = true;
+            Form frmNext = new EMR_Win.UI.frmHomeNext();
+            frmNext.ShowDialog();
+
+            if (!UtilitySystem.ChkSkip)
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordImaging();
+                frmMain.Show();
+                this.Close();
+            }
+        }
+
+        private void dgvDocument_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strDocID = this.dgvDocument[0, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+
+            string strDocTypeID = this.dgvDocument[1, e.RowIndex].Value.ToString();
+            int iDocTypeID = strDocTypeID != "" ? Convert.ToInt32(strDocTypeID) : 0;
+
+            if (strDocTypeID == "100")
+            {
+                UtilitySql.AppendProcedure("PD_Gastroscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "101")
+            {
+                UtilitySql.AppendProcedure("PD_Colnoscopy_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "102")
+            {
+                UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "103")
+            {
+                UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "104")
+            {
+                UtilitySql.AppendProcedure("PD_DBE_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+            else if (strDocTypeID == "105")
+            {
+                UtilitySql.AppendProcedure("PD_EUS_EditInsert", 0, iDocID, UtilitySystem.Sys_UserID);
+            }
+
+            string strPatientID = this.dgvDocument[2, e.RowIndex].Value.ToString();
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+
+            this.Hide();
+            Form frmMain = new EMR_Win.UI.frmMedicalRecordGI(iPatientID, iDocID, iDocTypeID);
+            frmMain.Show();
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            //Form Main = new EMR_Win.UI.frmHomeImaging();
+            //Main.Show();
+            //this.Close();
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            //Form frmMain = new EMR_Win.UI.frmReport();
+            //frmMain.ShowDialog();
+        }
+
+        private void btnSetting_Click(object sender, EventArgs e)
+        {
+            Form frmSetup = new EMR_Win.UI.Setting.Setting_Medicine();
+            frmSetup.ShowDialog();
+        }
+    }
+}
