@@ -297,6 +297,20 @@ namespace EMR_Win
             set { _strReferencePath = value; }
         }
 
+        public static int _Sys_SelectedValue;
+        public static int Sys_SelectedValue
+        {
+            get { return _Sys_SelectedValue; }
+            set { _Sys_SelectedValue = value; }
+        }
+
+        public static bool _Sys_AutoLink_iCare;
+        public static bool Sys_AutoLink_iCare
+        {
+            get { return _Sys_AutoLink_iCare; }
+            set { _Sys_AutoLink_iCare = value; }
+        }
+
         #endregion
 
         public static bool StartUp()

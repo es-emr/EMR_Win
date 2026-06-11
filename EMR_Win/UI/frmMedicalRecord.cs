@@ -7,11 +7,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
+using System.IO;
+
+
 
 namespace EMR_Win.UI
 {
     public partial class frmMedicalRecord : Form
     {
+
+        int count = 0;
+
         BindingSource bsVisit;
         DataTable dtVisit;
 
@@ -23,6 +30,9 @@ namespace EMR_Win.UI
 
         BindingSource bsAllergies;
         DataTable dtAllergies;
+
+        DataTable dtEntryTmp;
+        BindingSource bsEntryTmp;
 
         public frmMedicalRecord()
         {
@@ -53,7 +63,7 @@ namespace EMR_Win.UI
         private void frmMedicalRecord_Load(object sender, EventArgs e)
         {
             Customize_Theme();
-
+            Default_Load();
 
 
 
@@ -128,6 +138,10 @@ namespace EMR_Win.UI
                 string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
                 string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
                 string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
+                string strUPregNo = UtilitySql.fExecSql("Select U_PREG_NO From Patient Where PatientID=" + iPatientID);
+                string strUAdmissionID = UtilitySql.fExecSql("Select ADMISSION_ID From Patient Where PatientID= " + iPatientID);
+                string strConsultID = UtilitySql.fExecSql("Select ConsultID From Visit_His Where PatientID= " + iPatientID);
+
                 string strGA = strGender + " / " + strAge + " Yrs";
                 this.lblGender.Text = strGA;
                 this.lblAge.Text = strAge;
@@ -138,6 +152,10 @@ namespace EMR_Win.UI
                 this.richTextHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where PatientID=" + iPatientID);
                 this.richTextTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where PatientID=" + iPatientID);
                 this.richTextNote.Text = UtilitySql.fExecSql("Select Note From Consult_His Where PatientID=" + iPatientID);
+                this.txtUPregNo.Text = strUPregNo.ToString();
+                this.txtAdmissionID.Text = strUAdmissionID.ToString();
+                this.txtConsultID.Text = strConsultID.ToString();
+
 
 
 
@@ -153,7 +171,7 @@ namespace EMR_Win.UI
                 dgvMedication.Invalidate();
                 dgvMedication.Refresh();
 
-                dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where Patient_ID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
                 bsAllergies.DataSource = dtAllergies;
                 dgvAllergies.DataSource = bsAllergies;
                 dgvAllergies.Invalidate();
@@ -176,7 +194,11 @@ namespace EMR_Win.UI
         {
             if (dgvVisitConsult.SelectedRows == null) return;
             if (dgvVisitConsult.SelectedRows.ToString() == "{NewItemPlaceholder}") return;
-            //var _Select = (DataClass.Consult_His)dataGridVisits.SelectedItem;
+
+            //string strDocID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            //int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+            //this.txtDocID.Text = strDocID;
+            //var _Select = (DataClass.Consult_His)dgvVisitConsult.SelectedItem;
 
             //if ((txtSearchPatient.Text == "" && PatientID.ToString() != "") || (_Select.PatientID != UtilitySystem.Sys_SelectedPatientID))
             {
@@ -279,151 +301,1042 @@ namespace EMR_Win.UI
                 Registration window = new Registration();
                 window.ShowDialog();
 
-                if ((UtilitySystem.Sys_SelectedRegNo ?? "-9") != "-9")
+                if ((string.IsNullOrEmpty(UtilitySystem.Sys_SelectedUPregNo) ? "-9" : UtilitySystem.Sys_SelectedUPregNo) != "-9")
+                {
                     lblPatientRegNo.Text = UtilitySystem.Sys_SelectedRegNo;
-                txtSearchPatient.Text = UtilitySystem.Sys_SelectedRegNo;
-                chkFind = true;
-            }
-
-            //if ((UtilitySystem.Sys_SelectedRegNo ?? "-9") != "-9")
-            //{
-            //    txtUPregNo.Text = UtilitySystem.Sys_SelectedUPregNo;
-            //    txtPatient.Text = UtilitySystem.Sys_SelectedUPregNo;
-            //    chkFind = true;
-            //}
-
-            if ((UtilitySystem.Sys_SelectedRegNo ?? "-0") != "-0")
-            {
-                txtSearchPatient.Text = UtilitySystem.Sys_SelectedPatientID.ToString();
-                chkFind = true;
-            }
-
-            if ((UtilitySystem.Sys_SelectedRegNo ?? "-0") != "-0")
-            {
-                //txtAdmissionID.Text = UtilitySystem.Sys_SelectedAdmissionID.ToString();
-                //chkFind = true;
-            }
-
-            if ((UtilitySystem.Sys_SelectedRegNo ?? "-0") != "-0")
-            {
-                //txtUCode.Text = UtilitySystem.Sys_SelectedUCode.ToString();
-                //chkFind = true;
-            }
-
-            //if (chkFind == true)
-            //{
-            //    btnSearch_Click(sender, e);
-            //}
-
-            UtilitySystem.Sys_SelectedID = 0;
-
-            if (UtilitySystem.ChkSkip == false)
-            {
-                if ((txtSearchPatient.Text == "") || (txtSearchPatient.Text == "0"))
-                {
-                    MessageBox.Show("Pls fill Patient ID!");
-                    txtSearchPatient.Text = "";
-                    //clearFunction();
-                    return;
+                    txtSearchPatient.Text = UtilitySystem.Sys_SelectedRegNo;
+                    chkFind = true;
                 }
-            }
-            else
-            {
-                UtilitySystem.ChkSkip = false;
-                if ((txtSearchPatient.Text == "") || (txtSearchPatient.Text == "0"))
+
+                if ((string.IsNullOrEmpty(UtilitySystem.Sys_SelectedPatientID.ToString()) ? "0" : UtilitySystem.Sys_SelectedPatientID.ToString()) != "0")
                 {
-                    txtSearchPatient.Text = "";
-                    //txtSearchPatient();
-                    return;
+                    txtSearchPatient.Text = UtilitySystem.Sys_SelectedPatientID.ToString();
+                    chkFind = true;
+                }
+
+                if ((string.IsNullOrEmpty(UtilitySystem.Sys_SelectedAdmissionID.ToString()) ? "0" : UtilitySystem.Sys_SelectedAdmissionID.ToString()) != "0")
+                {
+                    txtAdmissionID.Text = UtilitySystem.Sys_SelectedAdmissionID.ToString();
+                    chkFind = true;
+                }
+
+                if ((string.IsNullOrEmpty(UtilitySystem.Sys_SelectedUCode.ToString()) ? "0" : UtilitySystem.Sys_SelectedUCode.ToString()) != "0")
+                {
+                    lblUCode.Text = UtilitySystem.Sys_SelectedUCode.ToString();
+                    chkFind = true;
+                }
+
+                UtilitySystem.Sys_SelectedID = 0;
+
+                if (UtilitySystem.ChkSkip == false)
+                {
+                    if ((txtSearchPatient.Text == "") || (txtSearchPatient.Text == "0"))
+                    {
+                        MessageBox.Show("Pls fill Patient ID!");
+                        txtSearchPatient.Text = "";
+                        clearFunction();
+                        return;
+                    }
+                }
+                else
+                {
+                    UtilitySystem.ChkSkip = false;
+                    if ((txtSearchPatient.Text == "") || (txtSearchPatient.Text == "0"))
+                    {
+                        txtSearchPatient.Text = "";
+                        clearFunction();
+                        return;
+                    }
                 }
             }
 
             UtilitySystem.Sys_SelectedText = txtSearchPatient.Text;
 
-            //MongoDatabase md = cn.database();
-            // MongoCollection<DataClass.Patient> coll_Patient = md.GetCollection<DataClass.Patient>("patient");
+            string connectionString = UtilitySql.Sql_CnnStr;
 
-            // var patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
-            //                where p.REGNO == txtPatient.Text
-            //                select p;
+
+
+            using (SqlConnection cmd = new SqlConnection(connectionString))
+            {
+                cmd.Open();
+
+                string query = "SELECT * FROM patient WHERE REGNO = @RegNo";
+                using (SqlCommand command = new SqlCommand(query, cmd))
+                {
+                    command.Parameters.AddWithValue("@RegNo", txtSearchPatient.Text);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+
+                        if (reader.Read())
+                        {
+
+                            txtSearchPatient.Text = reader["REGNO"].ToString();
+
+                        }
+                        else
+                        {
+
+                            MessageBox.Show("Patient not found!");
+                        }
+                    }
+                }
+            }
+
+
 
             long vID;
             Int64.TryParse(txtSearchPatient.Text, out vID);
 
+            int count = 0;
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
 
 
-            //patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
-            //           where (p.REGNO == txtPatient.Text) || (p.U_PREG_NO == txtPatient.Text) || (p.UCode == txtPatient.Text)
-            //           select p;
+                string query = "SELECT COUNT(*) FROM patient WHERE REGNO = @Regno OR U_PREG_NO = @upregno OR UCode = @ucode";
 
-            //count = patients.ToList().Count();
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
 
-            //if (vID != 0)
-            //{
-            //    if (count < 1)
-            //    {
-            //        patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
-            //                   where (p.PATIENTID == vID) || (p.ADMISSION_ID == vID)
-            //                   select p;
+                    cmd.Parameters.AddWithValue("@Regno", txtSearchPatient.Text);
+                    cmd.Parameters.AddWithValue("@upregno", txtUPregNo.Text);
+                    cmd.Parameters.AddWithValue("@ucode", lblUCode.Text);
 
-            //        count = patients.ToList().Count();
-            //    }
-            //}
 
-            //if (count < 1)
-            //{
-            //    if (UtilitySystem.Sys_AutoLink_iCare == true)
-            //    {
-            //        try
-            //        {
-            //            OracleSearch();
-            //            //Oracle_Search_Lab_His();
-            //        }
-            //        catch (InvalidOperationException i)
-            //        {
-            //            MessageBox.Show("Patient Not Found!");
-            //            return;
-            //        }
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show("Patient Not Found!");
-            //        clearFunction();
-            //        return;
-            //    }
-            //    patients = from p in coll_Patient.AsQueryable<DataClass.Patient>()
-            //               where p.REGNO == txtPatient.Text
-            //               select p;
-            //}
+                    count = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
 
-            //foreach (var ptns in patients)
-            //{
-            //    UtilitySystem.Sys_SelectedPatientID = ptns.PATIENTID;
-            //    UtilitySystem.Sys_SelectedRegNo = ptns.REGNO;
-            //    UtilitySystem.Sys_SelectedUPregNo = ptns.U_PREG_NO;
-            //    UtilitySystem.Sys_SelectedAdmissionID = ptns.ADMISSION_ID;
-            //    UtilitySystem.Sys_SelectedUCode = ptns.UCode;
-            //}
 
-            //txtPatientID.Text = UtilitySystem.Sys_SelectedPatientID.ToString();
-            //txtRegNo.Text = UtilitySystem.Sys_SelectedRegNo;
-            //txtUPregNo.Text = UtilitySystem.Sys_SelectedUPregNo;
-            //txtAdmissionID.Text = UtilitySystem.Sys_SelectedAdmissionID.ToString();
-            //txtUCode.Text = UtilitySystem.Sys_SelectedUCode;
 
-            //clearFunction();
-            //txtConsultID.Text = "";
-            //UtilitySystem.Sys_SelectedConsultID = 0;
-            //Search();
+            if (vID != 0)
+            {
+                if (count < 1)
+                {
+                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    {
+                        conn.Open();
 
-            //if (chkVisit == true)
-            //{
-            //    VisitGridSearch();
+                        // SQL query checking if vID matches PATIENTID OR ADMISSION_ID
+                        string query = "SELECT COUNT(*) FROM patient WHERE PATIENTID = @vID OR ADMISSION_ID = @vID";
 
-            //    lblPrevHistory_MouseUp(null, null);
-            //}
+                        using (SqlCommand cmd = new SqlCommand(query, conn))
+                        {
+                            cmd.Parameters.AddWithValue("@vID", vID);
+
+                            // Execute scalar to get the matching number of records directly
+                            count = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                    }
+                }
+            }
+
+            if (count < 1)
+            {
+                if (UtilitySystem.Sys_AutoLink_iCare == true)
+                {
+                    try
+                    {
+                        OracleSearch();
+                        //Oracle_Search_Lab_His();
+                    }
+                    catch (InvalidOperationException i)
+                    {
+                        MessageBox.Show("Patient Not Found!");
+                        return;
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Patient Not Found!");
+                    clearFunction();
+                    return;
+                }
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+
+                    // 1. Select all columns for the matching registration number
+                    string query = "SELECT PATIENTID, REGNO, U_PREG_NO, ADMISSION_ID, UCode FROM patient WHERE REGNO = @RegNo";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@RegNo", txtSearchPatient.Text);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            // 2. Instead of a foreach loop, 'if (reader.Read())' gets the matching record directly
+                            if (reader.Read())
+                            {
+                                // Populate global SysUtility variables directly from database columns
+                                UtilitySystem.Sys_SelectedPatientID = Convert.ToInt64(reader["PATIENTID"]);
+                                UtilitySystem.Sys_SelectedRegNo = reader["REGNO"].ToString();
+                                UtilitySystem.Sys_SelectedUPregNo = reader["U_PREG_NO"].ToString();
+                                UtilitySystem.Sys_SelectedAdmissionID = Convert.ToInt64(reader["ADMISSION_ID"]);
+                                UtilitySystem.Sys_SelectedUCode = reader["UCode"].ToString();
+                            }
+                        }
+                    }
+                }
+
+                txtSearchPatient.Text = UtilitySystem.Sys_SelectedPatientID.ToString();
+                lblPatientRegNo.Text = UtilitySystem.Sys_SelectedRegNo;
+                txtUPregNo.Text = UtilitySystem.Sys_SelectedUPregNo;
+                txtAdmissionID.Text = UtilitySystem.Sys_SelectedAdmissionID.ToString();
+                lblUCode.Text = UtilitySystem.Sys_SelectedUCode;
+
+                clearFunction();
+                txtConsultID.Text = "";
+                UtilitySystem.Sys_SelectedConsultID = 0;
+                Search();
+
+                if (chkVisit == true)
+                {
+                    VisitGridSearch();
+
+                    //lblPrevHis_MouseUp(null, null);
+                }
+
+
+            }
 
         }
 
+        public void clearFunction()
+        {
+
+        }
+
+        public void OracleSearch()
+        {
+
+            //Oracle.ManagedDataAccess.Client.OracleConnection conn = new Oracle.ManagedDataAccess.Client.OracleConnection(oradb.Connection());
+            //conn.Open();
+            //OracleCommand cmd = new OracleCommand();
+            //cmd.Connection = conn;
+            ////cmd.CommandText = "select a.u_admission_id,a.admission_id,a.u_preg_no,p.patient_name, a.u_admission_id, p.age, p.sex,p.father_name,"
+            ////                    + "a. admission_date,a.admission_date,a.discharge_date,pp.address,d.doctor_name "
+            ////                    + "from admitted_patient a "
+            ////                    + "join patient p on a.preg_no = p.preg_no "
+            ////                    + "join patient_personal pp on a.preg_no = pp.preg_no "
+            ////                    + "join doctors d on a.doctor_id = d.doctor_id "
+            ////                    + "where a.u_preg_no = :para";
+
+            //cmd.CommandText = " select p.preg_no,p.reg_date,p.patient_name,p.age, p.sex,p.body_weight,p.blood_group,p.date_of_birth,p.u_preg_no,"
+            //                    + " p.spouse_name,p.city_id,p.reg_time,p.opd_no,p.doctor_id,p.visit_id,p.deposit,p.father_name,null as age_month,null as age_day,null as dis_id,null as dis_date,null as vlg_id,null as tsp_id,null as email,null as admission_id,null as u_admission_id,"
+            //                    + " pp.address,pp.NRC_CITY_CODE,pp.NRC_TSP_ID,pp.NRC_CITIZEN_ID,pp.NRC_NO,pp.nrc,pp.married,null as village,pp.tsp_id as township,pp.phone,pp.height,pp.r_address,pp.r_phone,null as city, p.passport_no, p.nation_id "
+            //                    + " from patient p "
+            //                    + " left join patient_personal pp on p.preg_no = pp.preg_no "
+            //                    + " where p.U_Preg_No = :para";
+            //cmd.CommandType = CommandType.Text;
+
+            //cmd.Parameters.Add(new OracleParameter("para", txtPatient.Text));
+            //OracleDataReader dr = cmd.ExecuteReader();
+
+            //dr.Read();
+
+            //var vpreg_no = dr["preg_no"].ToString();
+
+            //var vreg_date = dr["reg_date"].ToString();
+            //var vPname = dr["patient_name"].ToString();
+
+            //var vage = "";
+            //if (FormSetting.IsNull(dr["date_of_birth"], "") != "")
+            //    vage = SysUtility.Calculate_Age_Year(Convert.ToDateTime(dr["date_of_birth"].ToString())).ToString();
+            //else
+            //    vage = dr["Age"].ToString();
+
+            //var vsex = dr["sex"].ToString();
+            //var vbodyweight = dr["body_weight"].ToString();
+
+
+            //var vblood = dr["blood_group"].ToString();
+            //var vdob = dr["date_of_birth"].ToString();
+            //var vu_preg_no = dr["u_preg_no"].ToString();
+
+
+            //var vspouse_name = dr["spouse_name"].ToString();
+            //var vcity_id = dr["city_id"].ToString();
+            //var vreg_time = dr["reg_time"].ToString();
+
+
+            //var vopd_no = dr["opd_no"].ToString();
+            //var vdoctorid = dr["doctor_id"].ToString();
+            //var vVisitid = dr["visit_id"].ToString();
+
+            //var vdeposit = dr["deposit"].ToString();
+            //var vfather = dr["father_name"].ToString();
+
+            //var vagemonth = "";
+            //if (FormSetting.IsNull(dr["date_of_birth"], "") != "")
+            //    vagemonth = SysUtility.Calculate_Age_Month(Convert.ToDateTime(dr["date_of_birth"].ToString())).ToString();
+
+            //var vageday = "";
+            //if (FormSetting.IsNull(dr["date_of_birth"], "") != "")
+            //    vageday = SysUtility.Calculate_Age_Day(Convert.ToDateTime(dr["date_of_birth"].ToString())).ToString();
+
+            //var vdisid = dr["dis_id"].ToString();
+            //var vdisdate = dr["dis_date"].ToString();
+
+            //var vVlgid = dr["vlg_id"].ToString();
+            //var vtspid = dr["tsp_id"].ToString();
+            //var vemail = dr["email"].ToString();
+
+            //var vadmissionid = dr["admission_id"].ToString();
+            //var vreg_no = dr["admission_id"].ToString();
+            //var vpatient_id = dr["admission_id"].ToString();
+            //var vuadmissionid = dr["u_admission_id"].ToString();
+            //var vaddress = dr["address"].ToString();
+
+            //Int32 vNRC_CITY_CODE = Convert.ToInt32(FormSetting.IsNull(dr["NRC_CITY_CODE"].ToString(), "0"));
+            //Int32 vNRC_TSP_ID = Convert.ToInt32(FormSetting.IsNull(dr["NRC_TSP_ID"].ToString(), "0"));
+            //Int32 vNRC_CITIZEN_ID = Convert.ToInt32(FormSetting.IsNull(dr["NRC_NO"].ToString(), "0"));
+            //String vNRC_NO = FormSetting.IsNull(dr["NRC_CITY_CODE"].ToString(), "");
+            //var vnrc = dr["nrc"].ToString();
+
+            //var vmarried = dr["married"].ToString();
+            //var vvlg = dr["village"].ToString();
+            //var vtsp = dr["township"].ToString();
+            //var vphone = dr["phone"].ToString();
+
+            //var vheight = dr["height"].ToString();
+            //var vr_address = dr["r_address"].ToString();
+            //var vr_phone = dr["r_phone"].ToString();
+            //var vcity = dr["city"].ToString();
+            //var vpassport = dr["passport_no"].ToString();
+            //var vnation = dr["nation_id"].ToString();
+
+            //dr.Dispose();
+            //cmd.Dispose();
+
+            //conn.Dispose();
+
+            //string vVillageData;
+            //if (vVlgid == "" || vVlgid == null)
+            //{
+            //    vVillageData = vvlg;
+            //}
+
+            //else
+            //{
+            //    vVillageData = vVlgid;
+            //}
+
+            //string vTspData;
+            //if (vtspid == "" || vtspid == null)
+            //{
+            //    vTspData = vtsp;
+            //}
+            //else
+            //{
+            //    vTspData = vtspid;
+            //}
+
+            //string vCityData;
+            //if (vcity_id == "" || vcity_id == null)
+            //{
+            //    vCityData = vcity;
+            //}
+            //else
+            //{
+            //    vCityData = vcity_id;
+            //}
+
+            //MongoDatabase md = cn.database();
+
+            //MongoCollection<DataClass.Sequence> collectionSeq = md.GetCollection<DataClass.Sequence>("Sequence");
+            //var patient = collectionSeq.FindAll();
+
+            //long patid;
+            //var initPat = (from p in collectionSeq.AsQueryable<DataClass.Sequence>()
+            //               select p);
+            //if (initPat.ToList().Count() > 0)
+            //{
+            //    patid = Convert.ToInt64(initPat.Max(p => p.PATIENTID)) + 1;
+            //}
+            //else
+            //{
+            //    patid = 1;
+            //}
+
+            //DataClass.Sequence Seq = cn.cnSequence().FindOne();
+            //var querySeq = Query<DataClass.Sequence>.EQ(mb => mb._id, Seq._id);
+            //var UpdSeq = new DataClass.Sequence
+            //{
+            //    _id = Seq._id,
+            //    AllergyID = Seq.AllergyID,
+            //    AllergyCategoryID = Seq.AllergyCategoryID,
+            //    CityId = Seq.CityId,
+            //    ConsultID = Seq.ConsultID,
+            //    ConsultNo = Seq.ConsultNo,
+            //    ConsultType = Seq.ConsultType,
+            //    Country_id = Seq.Country_id,
+            //    NATION_ID = Seq.NATION_ID,
+            //    DeptID = Seq.DeptID,
+            //    Diagnosis_ID = Seq.Diagnosis_ID,
+            //    DiseaseID = Seq.DiseaseID,
+            //    Doctor_initial_id = Seq.Doctor_initial_id,
+            //    Doctor_Special_ID = Seq.Doctor_Special_ID,
+            //    ExamID = Seq.ExamID,
+            //    Generic_id = Seq.Generic_id,
+            //    VaccinationID = Seq.VaccinationID,
+            //    MedicationID = Seq.MedicationID,
+            //    Medicine_ID = Seq.Medicine_ID,
+            //    Brand_Id = Seq.Brand_Id,
+            //    Chemical_id = Seq.Chemical_id,
+            //    Type_id = Seq.Type_id,
+            //    P_Allergy_ID = Seq.P_Allergy_ID,
+            //    DocID = Seq.DocID,
+            //    ReactionID = Seq.ReactionID,
+            //    SeverityID = Seq.SeverityID,
+            //    TownshipID = Seq.TownshipID,
+            //    StateDivisionID = Seq.StateDivisionID,
+            //    VillageId = Seq.VillageId,
+            //    category_id = Seq.category_id,
+            //    Doctor_ID = Seq.Doctor_ID,
+            //    PREG_NO = Seq.PREG_NO,
+            //    PATIENTID = patid,
+            //    REGNO = Seq.REGNO,
+            //    ADMISSION_ID = Seq.ADMISSION_ID,
+            //    LAB_CLASS_ID = Seq.LAB_CLASS_ID,
+            //    LAB_TEST_CODE = Seq.LAB_TEST_CODE,
+            //    RESULT_CODE = Seq.RESULT_CODE,
+            //    LAB_ID = Seq.LAB_ID,
+            //    Userid = Seq.Userid,
+            //    InfectionID = Seq.InfectionID,
+            //    E_LAB_ID = Seq.E_LAB_ID,
+            //    CitizenType = Seq.CitizenType
+            //};
+            //var replacement = Update<DataClass.Sequence>.Replace(UpdSeq);
+            //cn.cnSequence().Update(querySeq, replacement);
+
+
+            //MongoCollection<DataClass.Patient> collection = md.GetCollection<DataClass.Patient>("patient");
+            //var rPatient = new DataClass.Patient()
+            //{
+            //    ADMISSION_ID = Convert.ToInt64(FormSetting.IsNull(vadmissionid, "0")),
+            //    PATIENTID = patid,
+            //    REGNO = vu_preg_no,
+            //    UCode = "",
+            //    PREG_NO = FormSetting.IsNull(vpreg_no, ""),
+            //    U_PREG_NO = FormSetting.IsNull(vu_preg_no, ""),
+            //    PATIENT_NAME = FormSetting.IsNull(vPname, ""),
+            //    SEX = FormSetting.IsNull(vsex, ""),
+
+            //    AGE = FormSetting.IsNull(Convert.ToString(vage), ""),
+            //    AGE_MONTH = FormSetting.IsNull(Convert.ToString(vagemonth), ""),
+            //    AGE_DAY = FormSetting.IsNull(Convert.ToString(vageday), ""),
+            //    FATHER_NAME = FormSetting.IsNull(vfather, ""),
+            //    REG_DATE = Convert.ToDateTime(FormSetting.IsNull(vreg_date, DateTime.Today.ToString("dd-MMM-yyyy"))).ToString("dd-MMM-yyyy"),
+            //    BODY_WEIGHT = FormSetting.IsNullDecimal(vbodyweight, 0),
+            //    BLOOD_GROUP = FormSetting.IsNull(vblood, ""),
+            //    DATE_OF_BIRTH = Convert.ToDateTime(FormSetting.IsNull(vdob, DateTime.Today.ToString("dd-MMM-yyyy"))),
+            //    SPOUSE_NAME = FormSetting.IsNull(vspouse_name, ""),
+
+            //    CITY_ID = FormSetting.IsNull(Convert.ToString(vCityData), ""),
+            //    REG_TIME = Convert.ToDateTime(FormSetting.IsNull(vreg_time, DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss tt"))).ToString("dd-MMM-yyyy hh:mm:ss tt"),
+            //    DOCTOR_ID = FormSetting.IsNull(vdoctorid, ""),
+            //    TSP_ID = "", //TSP_ID = FormSetting.IsNull(vTspData, ""),
+            //    PASSPORT_NO = FormSetting.IsNull(vpassport, ""),
+            //    NATION_ID = FormSetting.IsNull(vnation, ""),
+            //    EMAIL = FormSetting.IsNull(vemail, ""),
+            //    VLG_ID = FormSetting.IsNull(vVillageData, ""),
+            //    HEIGHT = FormSetting.IsNullDecimal(vheight, 0),
+            //    PHONE = FormSetting.IsNull(vphone, ""),
+            //    ADDRESS = FormSetting.IsNull(vaddress, ""),
+            //    R_ADDRESS = FormSetting.IsNull(vr_address, ""),
+
+            //    NRC_StateDivisionID = 0,
+            //    NRC_TownshipID = 0,
+            //    NRC_CitizenType = 0,
+            //    NRC_RegNo = "",
+            //    NRC = FormSetting.IsNull(vnrc, ""),
+
+            //    MARRIED = FormSetting.IsNull(vmarried, ""),
+            //    //ALLERGY = FormSetting.IsNull(txtAllergies.Text, "")
+
+            //};
+            //cn.cnPatient().Insert(rPatient);
+        }
+
+        private void Search()
+        {
+            if (txtSearchPatient.Text.Length > 0)
+            {
+                string queryPatient = "SELECT * FROM patient";
+                string queryCategory = "SELECT * FROM category";
+                string queryAllergy = "SELECT * FROM Allegies";
+                string queryAllergy_Category = "SELECT * FROM Allergy_Category";
+                string queryDoctor = "SELECT * FROM doctor";
+                string queryDoctorInitial = "SELECT * FROM Doctor_Initial";
+                string queryDoctorSpecial = "SELECT * FROM Doctor_Special";
+                string queryMedicine = "SELECT * FROM Medicine";
+
+                string queryReaction = "SELECT * FROM Reaction";
+                string querySeverity = "SELECT * FROM Severity";
+                string queryConsultHis = "SELECT * FROM Consult_His";
+                string queryMedication = "SELECT * FROM Medication";
+
+                string queryPatientDoc = "SELECT * FROM Patient_Documents";
+                string queryPDProgressNote = "SELECT * FROM Patient_Documents";
+                string queryPDTreatmentChart = "SELECT * FROM Patient_Documents";
+                string queryPDAdmissionNote = "SELECT * FROM Patient_Documents";
+                string queryPDEmergencyServiceRecord = "SELECT * FROM Patient_Documents";
+                string queryPDSummary = "SELECT * FROM Patient_Documents";
+                string queryPDPreOperationCheckList = "SELECT * FROM Patient_Documents";
+                string queryPDAnaestheticRecordSheet = "SELECT * FROM Patient_Documents";
+                string queryPDOperationNote = "SELECT * FROM Patient_Documents";
+                string queryPDDiabetesControlChart = "SELECT * FROM Patient_Documents";
+                string queryRiskFactorsDiseases = "SELECT * FROM Risk_Factors_Diseases";
+                string queryDisease = "SELECT * FROM Disease";
+
+
+                Fill_Tree();
+
+
+
+                string connectionString = UtilitySql.Sql_CnnStr;
+
+                DataTable patients = new DataTable();
+                DataTable Medication = new DataTable();
+                DataTable doctors = new DataTable();
+                DataTable doctorspecial = new DataTable();
+                DataTable doctorinitial = new DataTable();
+                DataTable cHis = new DataTable();
+                DataTable riskdiseases = new DataTable();
+                DataTable patientInfections = new DataTable();
+                DataTable patientAllergies = new DataTable();
+
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+
+                    using (SqlCommand cmd = new SqlCommand("", conn))
+                    {
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+
+                            cmd.CommandText = "SELECT * FROM patient WHERE PATIENTID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patients);
+
+
+                            cmd.CommandText = "SELECT * FROM medication WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(Medication);
+
+
+                            cmd.CommandText = "SELECT * FROM doctor";
+                            cmd.Parameters.Clear();
+                            adapter.Fill(doctors);
+
+
+                            cmd.CommandText = "SELECT * FROM doctor_special";
+                            adapter.Fill(doctorspecial);
+
+
+                            cmd.CommandText = "SELECT * FROM doctor_initial";
+                            adapter.Fill(doctorinitial);
+
+
+                            cmd.CommandText = "SELECT * FROM consult_his WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(cHis);
+
+
+                            cmd.CommandText = "SELECT * FROM risk_factors_diseases WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(riskdiseases);
+                        }
+                    }
+                }
+
+                string strDisease = "";
+
+                // Use this ONLY if the .Document line above tells you it doesn't exist
+                richTextHOPI.Clear(); // Clears old text
+
+                foreach (DataRow rdisease in riskdiseases.Rows)
+                {
+                    if (rdisease != null)
+                    {
+                        string strDiseases = rdisease["Name"].ToString();
+
+                        if (strDisease.Contains("(Specify)") == false)
+                        {
+                            richTextHOPI.AppendText(strDisease + Environment.NewLine);
+                        }
+                        else
+                        {
+                            richTextHOPI.AppendText(rdisease["Name"].ToString() + Environment.NewLine);
+                        }
+                    }
+                }
+
+                if (patients.Rows.Count > 0)
+                {
+
+                    DataRow ptns = patients.Rows[0];
+
+                    count += 1;
+
+
+                    lblSearchPatient.Text = ptns["PATIENT_NAME"].ToString();
+                    lblPatientRegNo.Text = txtSearchPatient.Text;
+                    lblUCode.Text = "(" + lblUCode.Text + ")";
+
+                    string gender = ptns["SEX"].ToString();
+                    lblGender.Text = gender;
+
+
+                    if (gender == "M")
+                    {
+                        picPatientImg.Image = Image.FromFile(@"Images\Common\Patient_Male.png");
+                    }
+                    else
+                    {
+                        picPatientImg.Image = Image.FromFile(@"Images\Common\Patient_Female.png");
+                    }
+
+
+                    lblAge.Text = ptns["AGE"].ToString();
+                    lblAddress.Text = ptns["ADDRESS"].ToString();
+
+
+                    DataRow ptns2 = patients.Rows[0];
+                    count += 1;
+
+
+                    string docInitial = ptns2["Doctor_initial_name"]?.ToString() ?? "";
+                    string docName = ptns2["Doctor_Name"]?.ToString() ?? "";
+                    string docSpecial = ptns2["Doctor_Special_Name"]?.ToString() ?? "";
+
+
+                    string fullDoctorName = $"{docInitial} {docName}".Trim();
+
+                    // 3. Update the UI Labels
+                    if (!string.IsNullOrWhiteSpace(docName))
+                    {
+                        lblDoctorName.Text = fullDoctorName;
+
+                    }
+                    else
+                    {
+                        lblDoctorName.Text = "";
+
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(docSpecial))
+                    {
+                        lblSpecialist.Text = docSpecial;
+
+                    }
+                    else
+                    {
+                        lblSpecialist.Text = "";
+
+                    }
+                }
+
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+
+
+                    using (SqlCommand cmd = new SqlCommand("", conn))
+                    {
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+
+                            cmd.CommandText = "SELECT * FROM patient WHERE PATIENTID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patients);
+
+
+                            cmd.CommandText = @"
+                                                SELECT pi.*, i.Name AS InfectionName 
+                                                FROM Patient_Infection pi
+                                                INNER JOIN Infection i ON pi.InfectionID = i.InfectionID 
+                                                WHERE pi.PatientID = @PatientID";
+
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patientInfections);
+                        }
+                    }
+
+                    List<string> infectionList = new List<string>();
+
+                    foreach (DataRow rPi in patientInfections.Rows)
+                    {
+                        if (rPi != null)
+                        {
+                            string infectionName = rPi["InfectionName"]?.ToString() ?? "";
+
+                            if (!string.IsNullOrWhiteSpace(infectionName))
+                            {
+                                infectionList.Add(infectionName);
+                            }
+                        }
+                    }
+
+
+                    string strInfection = string.Join(", ", infectionList);
+
+
+                    if (!string.IsNullOrWhiteSpace(strInfection))
+                    {
+                        lblInfection.Text = "Infections: (" + strInfection + ")";
+                    }
+                    else
+                    {
+                        lblInfection.Text = "Infections: ()";
+                    }
+
+
+
+
+
+                }
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("", conn))
+                    {
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            cmd.CommandText = "SELECT * FROM Patient_Allergy WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patientAllergies);
+                        }
+                    }
+                }
+
+
+                if (patientAllergies.Rows.Count > 0)
+                {
+                    // In WPF, assigning the DefaultView of a DataTable to the ItemsSource 
+                    // automatically populates and updates the DataGrid columns!
+                    dgvAllergies.DataSource = patientAllergies.DefaultView;
+                }
+                else
+                {
+                    // Clear the grid if the patient has no registered allergies
+                    dgvAllergies.DataSource = null;
+                }
+
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("", conn))
+                    {
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        {
+                            cmd.CommandText = "SELECT * FROM Medication WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(Medication);
+                        }
+                    }
+                }
+
+
+                if (Medication.Rows.Count > 0)
+                {
+
+                    dgvMedication.DataSource = Medication.DefaultView;
+                }
+                else
+                {
+
+                    dgvMedication.DataSource = null;
+                }
+
+
+            }
+
+            else
+            {
+                MessageBox.Show("Text Box Is Empty");
+            }
+        }
+
+        private void Fill_Tree()
+        {
+
+        }
+
+        private void VisitGridSearch()
+        {
+            string connectionString = UtilitySql.Sql_CnnStr;
+            DataTable patients = new DataTable();
+            DataTable Medication = new DataTable();
+            DataTable riskdiseases = new DataTable();
+            DataTable patientInfections = new DataTable();
+            DataTable patientAllergies = new DataTable();
+            DataTable consultHistory = new DataTable();
+            DataTable endoscopyHistory = new DataTable();
+            DataTable eyeCareHistory = new DataTable();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                using (SqlCommand cmd = new SqlCommand("", conn))
+                {
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+
+                        cmd.CommandText = @"
+                        SELECT p.*, d.Doctor_Name, di.Doctor_initial_name, ds.Doctor_Special_Name
+                        FROM patient p
+                        LEFT JOIN doctor d ON p.DOCTOR_ID = d.Doctor_ID
+                        LEFT JOIN doctor_initial di ON d.Doctor_initial_id = di.Doctor_initial_id
+                        LEFT JOIN doctor_special ds ON d.Doctor_Special_ID = ds.Doctor_Special_ID
+                        WHERE p.REGNO = @SearchText OR p.U_PREG_NO = @SearchText OR p.UCode = @SearchText";
+
+                        cmd.Parameters.Clear();
+                        cmd.Parameters.AddWithValue("@SearchText", txtSearchPatient.Text);
+                        adapter.Fill(patients);
+
+                        if (patients.Rows.Count > 0)
+                        {
+                            long.TryParse(patients.Rows[0]["PATIENTID"].ToString(), out long searchPatientID);
+
+
+                            cmd.CommandText = "SELECT * FROM medication WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(Medication);
+
+
+                            cmd.CommandText = @"
+                            SELECT rd.*, d.Name AS DiseaseName 
+                            FROM risk_factors_diseases rd
+                            INNER JOIN disease_master d ON rd.DiseaseID = d.DiseaseID 
+                            WHERE rd.PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(riskdiseases);
+
+
+                            cmd.CommandText = @"
+                            SELECT pi.*, i.Name AS InfectionName 
+                            FROM Patient_Infection pi
+                            INNER JOIN Infection i ON pi.InfectionID = i.InfectionID 
+                            WHERE pi.PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patientInfections);
+
+
+                            cmd.CommandText = "SELECT * FROM Patient_Allergy WHERE PatientID = @PatientID";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(patientAllergies);
+
+
+                            cmd.CommandText = @"
+                            SELECT * FROM consult_his 
+                            WHERE PatientID = @PatientID 
+                              AND ConsultType IN (1, 2, 3, 4, 5)";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(consultHistory);
+                        }
+                    }
+
+                }
+
+
+
+                using (SqlCommand cmd = new SqlCommand("", conn))
+                {
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        if (patients.Rows.Count > 0)
+                        {
+
+                            cmd.CommandText = @"
+                                        SELECT * FROM consult_his 
+                                        WHERE PatientID = @PatientID 
+                                          AND ConsultType IN (1, 2, 3, 4, 5)";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(consultHistory);
+
+
+                            cmd.CommandText = @"
+                                        SELECT * FROM consult_his 
+                                        WHERE PatientID = @PatientID 
+                                          AND ConsultType = 6";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", txtSearchPatient.Text);
+                            adapter.Fill(endoscopyHistory);
+                        }
+                    }
+                }
+
+
+                dgvVisitConsult.DataSource = consultHistory.DefaultView;
+
+
+                if (endoscopyHistory.Rows.Count > 0)
+                {
+                    dgvVisitConsult.DataSource = endoscopyHistory.DefaultView;
+                }
+                else
+                {
+                    dgvVisitConsult.DataSource = null;
+                }
+                using (SqlCommand cmd = new SqlCommand("", conn))
+                {
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        if (patients.Rows.Count > 0)
+                        {
+                            long.TryParse(patients.Rows[0]["PATIENTID"].ToString(), out long searchPatientID);
+
+
+                            cmd.CommandText = "SELECT * FROM consult_his WHERE PatientID = @PatientID AND ConsultType IN (1, 2, 3, 4, 5)";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", searchPatientID);
+                            adapter.Fill(consultHistory);
+
+
+                            cmd.CommandText = "SELECT * FROM consult_his WHERE PatientID = @PatientID AND ConsultType = 6";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", searchPatientID);
+                            adapter.Fill(endoscopyHistory);
+
+
+                            cmd.CommandText = "SELECT * FROM consult_his WHERE PatientID = @PatientID AND ConsultType = 7";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@PatientID", searchPatientID);
+                            adapter.Fill(eyeCareHistory);
+
+                            dgvVisitConsult.DataSource = consultHistory.DefaultView;
+
+
+
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+
+
+
+
+        //private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        //{
+        //    string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+        //    int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+        //    this.txtConsultID.Text = strConsultID;
+
+        //    foreach (Form children in this.MdiChildren)
+        //    {
+        //        children.Close();
+        //    }
+        //    Form ChildForm = new Consultation();
+        //    ChildForm.MdiParent = this;
+        //    ChildForm.Dock = DockStyle.Fill;
+        //    ChildForm.Show();
+        //    ChildForm.WindowState = FormWindowState.Maximized;
+        //}
+
+
+
+        public void Bind_Data()
+        {
+            this.richTextDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
+            this.richTextHOPI.DataBindings.Add("Text", bsEntryTmp, "HOPI", true);
+            this.richTextNote.DataBindings.Add("Text", bsEntryTmp, "Note", true);
+            this.richTextTreatment.DataBindings.Add("Text", bsEntryTmp, "Treatment", true);
+            this.lblDDate.DataBindings.Add("Text", bsEntryTmp, "WardName", true);
+            this.lblDoctorName.DataBindings.Add("Text", bsEntryTmp, "DoctorID", true);
+            //this.lblSpecialist.DataBindings.Add("Text",bsEntryTmp, true);
+
+            this.lblVitalDate.DataBindings.Add("Text", bsEntryTmp, "VitalsDate", true);
+            this.lblPulseData.DataBindings.Add("Text", bsEntryTmp, "PulseMin", true);
+            this.lblTempData.DataBindings.Add("Text", bsEntryTmp, "Temperature", true);
+            this.lblRespData.DataBindings.Add("Text", bsEntryTmp, "Respiratory_rate", true);
+            this.lblHeightData.DataBindings.Add("Text", bsEntryTmp, "Height", true);
+            this.lblWeightData.DataBindings.Add("Value", bsEntryTmp, "Weight", true);
+            this.lblBloodData1.DataBindings.Add("Text", bsEntryTmp, "Diastolic_blood_pressure", true);
+            this.lblBloodData2.DataBindings.Add("Text", bsEntryTmp, "Systolic_blood_pressure", true);
+            this.lblBloodCondition.DataBindings.Add("Text", bsEntryTmp, "Condition", true);
+            this.lblRBSData.DataBindings.Add("Text", bsEntryTmp, "RBS", true);
+            this.lblGCSData.DataBindings.Add("Text", bsEntryTmp, "GCS", true);
+        }
+
+        //private void btnConsult_Click(object sender, EventArgs e)
+        //{
+        //    if ((txtSearchPatient.Text == "") || (txtSearchPatient.Text == "0"))
+        //    {
+        //        MessageBox.Show("Pls fill the patient number first!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+        //        txtSearchPatient.Focus();
+        //        return;
+        //    }
+        //    UtilitySystem.Sys_SelectedText = txtSearchPatient.Text;
+
+        //    UtilitySystem.Sys_SelectedPatientID = Convert.ToInt64(String.IsNullOrEmpty(txtSearchPatient.Text) ? "0" : txtSearchPatient.Text);
+        //    UtilitySystem.Sys_SelectedRegNo = String.IsNullOrEmpty(lblPatientRegNo.Text) ? "0" : lblPatientRegNo.Text; UtilitySystem.Sys_SelectedUPregNo = String.IsNullOrEmpty(txtUPregNo.Text) ? "0" : txtUPregNo.Text;
+        //    UtilitySystem.Sys_SelectedAdmissionID = Convert.ToInt64(String.IsNullOrEmpty(txtAdmissionID.Text) ? "0" : txtAdmissionID.Text);
+        //    UtilitySystem.Sys_SelectedUCode = lblUCode.Text;
+        //    UtilitySystem.Sys_SelectedConsultID = 0;
+
+        //    if (UtilitySystem.Sys_SelectedConsultID == 0)
+        //    {
+        //        if (UtilitySystem.Sys_ChkEntry == false) { return; }
+        //    }
+
+        //    Consultation window = new Consultation();
+        //    window.ShowDialog();
+
+        //    btnSearch_Click(null, null);
+
+        //    UtilitySystem.Sys_SelectedConsultID = 0;
+        //    UtilitySystem.Sys_SelectedValue = 0;
+        //    UtilitySystem.Sys_SelectedText = "";
+        //    UtilitySystem.Sys_Short = "";
+        //}
+
+        private void btnConsult_Click(object sender, EventArgs e)
+        {
+            Consultation window = new Consultation();
+            window.ShowDialog();
+        }
+
+        private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            string strProcedureID = this.dgvVisitConsult[8, e.RowIndex].Value.ToString();
+            int iProcedureID = strProcedureID != "" ? Convert.ToInt32(strProcedureID) : 0;
+            
+
+
+        }
     }
 }
+
+     
+    

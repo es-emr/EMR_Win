@@ -106,7 +106,7 @@ namespace EMR_Win.UI
             this.rtxtConsent.DataBindings.Add("Text", bsEntryTmp, "Consent", true);
             this.rtxtProcedure.DataBindings.Add("Text", bsEntryTmp, "Procedures", true);
 
-            this.rtxtFinding.DataBindings.Add("Text", bsEntryTmp, "Finidings", true);
+            this.rtxtFinding.DataBindings.Add("Text", bsEntryTmp, "Findings", true);
 
             this.rtxtDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
             this.txtBiopsiesSite.DataBindings.Add("Text", bsEntryTmp, "Biopsy_Desp", true);
