@@ -214,6 +214,8 @@ namespace EMR_Win.UI
                 dgvVisitConsult.Invalidate();
                 dgvVisitConsult.Refresh();
 
+                Search_Summary();
+
                 Fill_Tree();
             }
             else
@@ -223,6 +225,126 @@ namespace EMR_Win.UI
 
         }
 
+        private void Search_Summary()
+        {
+            DateTime dtTmp;
+
+            this.txtERegNo.Text = this.txtSearchPatient.Text;
+
+            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
+            if (this.txtPatientID.Text != "")
+            {
+                this.txtEName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
+
+                string strGender = UtilitySql.fExecSql("Select SEX From Patient Where PatientID=" + this.txtPatientID.Text);
+                if (strGender == "1")
+                {
+                    this.rdoEMale.Checked = true;
+                }
+
+                this.txtEAgeY.Text = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + this.txtPatientID.Text);
+                this.txtEAgeM.Text = UtilitySql.fExecSql("Select Age_Month From Patient Where PatientID=" + this.txtPatientID.Text);
+
+                string strDOB = UtilitySql.fExecSql("Select Date_Of_Birth From Patient Where PatientID=" + this.txtPatientID.Text);
+                if (strDOB != "")
+                {
+                    //this.txtEDOB.Text = Convert.ToDateTime(strDOB).ToString("dd/MM/yyyy");
+                    this.txtEDOB.Text = strDOB;
+                }
+
+                //if (strDOB != "")
+                //{
+                //    strDOB = Convert.ToDateTime(strDOB).ToString("dd/MM/yyyy");
+                //    dtTmp = Convert.ToDateTime(strDOB);
+
+                //    CultureInfo customCulture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+
+                //    customCulture.Calendar.TwoDigitYearMax = 2026;
+
+                //    if (DateTime.TryParseExact(strDOB.ToString(), "dd/MM/yy", customCulture, DateTimeStyles.None, out dtTmp))
+                //    {
+                //        this.dtpEDOB.Value = dtTmp;
+                //    }
+                //    else
+                //    {
+                //        dtTmp = Convert.ToDateTime("1-Jan-" + DateTime.Today.Year.ToString());
+                //        this.dtpEDOB.Value = dtTmp;
+                //        if (this.dtpEDOB.Value.Day != 1)
+                //        {
+                //            this.dtpEDOB.Value = this.dtpEDOB.Value.AddDays(-(DateTime.Today.Day-1));
+                //        }
+                //        if (this.dtpEDOB.Value.Month != 1)
+                //        {
+                //            this.dtpEDOB.Value = this.dtpEDOB.Value.AddMonths(-this.dtpEDOB.Value.Month).AddMonths(1);
+                //        }
+
+                //        dtTmp = Convert.ToDateTime(strDOB);
+                //        int iYear = dtTmp.Year;
+                //        int iDiffYear = DateTime.Today.Year - 2000;
+                //        string strYear = iYear.ToString();
+                //        int iMonth = dtTmp.Month;
+                //        string strMonth = dtTmp.Month.ToString();
+                //        strMonth = strMonth.Length > 2 ? strMonth : "0" + strMonth;
+                //        int iDay = dtTmp.Day;
+                //        string strDay = dtTmp.Day.ToString();
+
+                //        //this.dtpEDOB.Value = this.dtpEDOB.Value.AddDays(iDay).AddDays(-1);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddMonths(iMonth).AddMonths(-1);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(-iDiffYear);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(-100);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(iYear);
+
+                //    }
+                //}
+
+                string strRegDate = UtilitySql.fExecSql("Select REG_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
+                if (strRegDate != "")
+                {
+                    dtTmp = Convert.ToDateTime(strRegDate);
+                    this.dtpERegDate.Value = dtTmp;
+                }
+
+                this.cboEDoctor.SelectedValue = UtilitySql.fExecSql("Select Doctor_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+                this.cboEProcedure.SelectedValue = UtilitySql.fExecSql("Select Procedure_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+
+                string strDisDate = UtilitySql.fExecSql("Select DIS_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
+                if (strDisDate != "")
+                {
+                    dtTmp = Convert.ToDateTime(strDisDate);
+                    this.dtpEDisDate.Value = dtTmp;
+                }
+
+                string strExpDate = UtilitySql.fExecSql("Select EXP_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
+                if (strExpDate != "")
+                {
+                    dtTmp = Convert.ToDateTime(strExpDate);
+                    this.dtpEExpDate.Value = dtTmp;
+                }
+
+                this.txtEName.Enabled = true;
+                this.gBoxEGender.Enabled = true;
+                this.rdoEMale.Enabled = true;
+                this.rdoEFemale.Enabled = true;
+                this.txtEAgeY.Enabled = true;
+                this.txtEAgeM.Enabled = true;
+                //this.dtpEDOB.Enabled = true;
+                this.txtEDOB.Enabled = true;
+            }
+            else
+            {
+                this.txtEName.Enabled = false;
+                this.gBoxEGender.Enabled = false;
+                this.rdoEMale.Enabled = false;
+                this.rdoEFemale.Enabled = false;
+                this.txtEAgeY.Enabled = false;
+                this.txtEAgeM.Enabled = false;
+                //this.dtpEDOB.Enabled = false;
+                this.txtEDOB.Enabled = false;
+
+                MessageBox.Show("Not Found Patient Record!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+        }
         private void dgvVisitConsult_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvVisitConsult.SelectedRows == null) return;
