@@ -457,7 +457,7 @@ namespace EMR_Win.UI
             //Code
             if (e.ColumnIndex == 7)
             {
-                if (dgvCurMedication[7, vRowIndex].Value.ToString() == "")
+                if (dgvCurMedication[7, vRowIndex].Value.ToString() != "")
                 {
                     int vMedicineID = Convert.ToInt32(dgvCurMedication[7, vRowIndex].Value.ToString());
                     Get_Medicine_Info(vRowIndex, vMedicineID);
@@ -468,11 +468,11 @@ namespace EMR_Win.UI
         private void Default_Medication_Fill(int vRowIndex)
         {
             //PatientID
-            if (dgvCurMedication[1, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[1, vRowIndex].Value == null)
                 dgvCurMedication[1, vRowIndex].Value = Convert.ToInt32(txtPatientID.Text);
 
             //MedicationID
-            if (dgvCurMedication[3, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[3, vRowIndex].Value == null)
             {
                 //New MedicationID
                 int vNewID = 0;
@@ -483,11 +483,11 @@ namespace EMR_Win.UI
             }
 
             //UserID
-            if (dgvCurMedication[4, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[4, vRowIndex].Value == null)
                 dgvCurMedication[4, vRowIndex].Value = UtilitySystem.Sys_UserID;
 
             //Updated
-            if (dgvCurMedication[5, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[5, vRowIndex].Value == null)
                 dgvCurMedication[5, vRowIndex].Value = 1;
         }
 
@@ -502,35 +502,35 @@ namespace EMR_Win.UI
             string vType = UtilitySql.fExecSql("Select Type From Medicine Where Medicine_ID=" + vMedicineID);
 
             //Code
-            if (dgvCurMedication[6, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[6, vRowIndex].Value == null)
                 dgvCurMedication[6, vRowIndex].Value = vCode;
 
             //Medicine
-            if (dgvCurMedication[7, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[7, vRowIndex].Value == null)
                 dgvCurMedication[7, vRowIndex].Value = vMedicineID;
 
             //Dose
-            if (dgvCurMedication[8, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[8, vRowIndex].Value == null)
                 dgvCurMedication[8, vRowIndex].Value = vDose;
 
             //Frequency
-            if (dgvCurMedication[9, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[9, vRowIndex].Value == null)
                 dgvCurMedication[9, vRowIndex].Value = vFrequency;
 
             //Frequency Unit
-            if (dgvCurMedication[10, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[10, vRowIndex].Value == null)
                 dgvCurMedication[10, vRowIndex].Value = vFUnit;
 
             //NumOfDay
-            if (dgvCurMedication[11, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[11, vRowIndex].Value == null)
                 dgvCurMedication[11, vRowIndex].Value = vDay;
 
             //Specification
-            if (dgvCurMedication[12, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[12, vRowIndex].Value == null)
                 dgvCurMedication[12, vRowIndex].Value = vSpecification;
 
             //Medicine_Type_ID
-            if (dgvCurMedication[13, vRowIndex].Value.ToString() == "")
+            if (dgvCurMedication[13, vRowIndex].Value == null)
                 dgvCurMedication[13, vRowIndex].Value = vType;
         }
 
@@ -588,6 +588,12 @@ namespace EMR_Win.UI
         {
             Form frmPoupup = new Risk_Factor_Disease();
             frmPoupup.ShowDialog();
+        }
+
+        private void btnAddAllergy_Click(object sender, EventArgs e)
+        {
+            //Form frmPoupup = new Registration_Allergy();
+            //frmPoupup.ShowDialog();
         }
     }
 }

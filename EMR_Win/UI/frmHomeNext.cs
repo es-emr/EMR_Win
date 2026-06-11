@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
 
 namespace EMR_Win.UI
 {
@@ -76,7 +77,7 @@ namespace EMR_Win.UI
 
                 UtilitySql.ExecSql("Insert Into Patient_Tmp (PatientID, RegNo, Patient_Name, Reg_Date, Reg_Time, " +
                                 " Sex, Age, Age_Month, Date_Of_Birth, Doctor_ID, Procedure_ID, Dis_Date, Exp_Date, User_ID, Deleted) " +
-                                " Values (" + vPatientID + ", '" + strRegNo + "', '" + dtpNRegDate.Value.ToString("dd-MMM-yyyy") + "', '" + dtpNRegDate.Value.ToString("dd-MMM-yyyy") + "', " + 
+                                " Values (" + vPatientID + ", '" + strRegNo + "', '" + Convert.ToDateTime(this.txtNDOB.Text).ToString("dd-MMM-yyyy") + "', '" + dtpNRegDate.Value.ToString("dd-MMM-yyyy") + "', " + 
                                 " " + strGender + ", " + strAge + ", " + strAgeM + ", '" + dtpNDOB.Value.ToString("dd-MMM-yyyy") + "', " + strDoctor + ", " + strProcedure + ", " + 
                                 " '" + dtpNDisDate.Value.ToString("dd-MMM-yyyy") + "', '" + dtpNExpDate.Value.ToString("dd-MMM-yyyy") + "', " + UtilitySystem.Sys_UserID + ", 0)");
 
@@ -128,7 +129,7 @@ namespace EMR_Win.UI
                 }
 
                 UtilitySql.ExecSql("Update Patient Set Patient_Name=N'" + strName + "', Reg_Date='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', Reg_Time='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', " +
-                                " Sex = " + strGender + ", Age= " + strAge + ", Age_Month=" + strAgeM + ", Date_Of_Birth='" + this.dtpEDOB.Value.ToString("dd-MMM-yyyy") + "', " +
+                                " Sex = " + strGender + ", Age= " + strAge + ", Age_Month=" + strAgeM + ", Date_Of_Birth='" + Convert.ToDateTime(this.txtEDOB.Text).ToString("dd-MMM-yyyy") + "', " +
                                 " Doctor_ID=" + strDoctor + ", Procedure_ID=" + strProcedure + ", Dis_Date='" + this.dtpEDisDate.Value.ToString("dd-MMM-yyyy") + "', Exp_Date='" + this.dtpEExpDate.Value.ToString("dd-MMM-yyyy") + "' " +
                                 " Where PatientID=" + vPatientID);
 
@@ -139,101 +140,203 @@ namespace EMR_Win.UI
             }
 
             UtilitySystem.Sys_PatientID = Convert.ToInt32(vPatientID);
+            UtilitySystem.Sys_SelectedRegNo = strRegNo;
             UtilitySystem.ChkSkip = false;
             this.Close();
         }
 
         private void frmHomeNext_Load(object sender, EventArgs e)
         {
+            UtilitySystem.ChkSkip = true;
             UtilitySql.FillCombo(this.cboNDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name");
-            UtilitySql.FillCombo(this.cboNProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From Procedure Where IsNull(Active,0)<>0 Order By Procedure_Name");
+            UtilitySql.FillCombo(this.cboNProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name");
             UtilitySql.FillCombo(this.cboEDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name");
-            UtilitySql.FillCombo(this.cboEProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From Procedure Where IsNull(Active,0)<>0 Order By Procedure_Name");
+            UtilitySql.FillCombo(this.cboEProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name");
+
+            dtpNDisDate.CustomFormat = "dd/MM/yyyy";
+            dtpNDOB.CustomFormat = "dd/MM/yyyy";
+            dtpNExpDate.CustomFormat = "dd/MM/yyyy";
+            dtpNRegDate.CustomFormat = "dd/MM/yyyy";
+            dtpNTranDate.CustomFormat = "dd/MM/yyyy";
+
+            dtpEDisDate.CustomFormat = "dd/MM/yyyy";
+            dtpEDOB.CustomFormat = "dd/MM/yyyy";
+            dtpEExpDate.CustomFormat = "dd/MM/yyyy";
+            dtpERegDate.CustomFormat = "dd/MM/yyyy";
+            dtpETranDate.CustomFormat = "dd/MM/yyyy";
         }
 
-        private void txtERegNo_TextChanged(object sender, EventArgs e)
+        private void btnPatientSearch_Click(object sender, EventArgs e)
         {
             Search_RegNo();
         }
 
         private void Search_RegNo()
         {
+            DateTime dtTmp;
+
             this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
             if (this.txtPatientID.Text != "")
             {
-                this.txtEName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID='" + this.txtPatientID.Text);
-                string strGender = UtilitySql.fExecSql("Select SEX From Patient Where PatientID='" + this.txtPatientID.Text);
+                this.txtEName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
+                
+                string strGender = UtilitySql.fExecSql("Select SEX From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strGender == "1")
                 {
                     this.rdoEMale.Checked = true;
                 }
-                this.txtEAgeY.Text = UtilitySql.fExecSql("Select Age From Patient Where PatientID='" + this.txtPatientID.Text);
-                this.txtEAgeM.Text = UtilitySql.fExecSql("Select Age_Month From Patient Where PatientID='" + this.txtPatientID.Text);
-                string strDOB = UtilitySql.fExecSql("Select Date_Of_Birth From Patient Where PatientID='" + this.txtPatientID.Text);
+                
+                this.txtEAgeY.Text = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + this.txtPatientID.Text);
+                this.txtEAgeM.Text = UtilitySql.fExecSql("Select Age_Month From Patient Where PatientID=" + this.txtPatientID.Text);
+                
+                string strDOB = UtilitySql.fExecSql("Select Date_Of_Birth From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strDOB != "")
                 {
-                    this.dtpEDOB.Value = Convert.ToDateTime(strDOB);
+                    //this.txtEDOB.Text = Convert.ToDateTime(strDOB).ToString("dd/MM/yyyy");
+                    this.txtEDOB.Text = strDOB;
                 }
-                string strRegDate = UtilitySql.fExecSql("Select REG_DATE From Patient Where PatientID='" + this.txtPatientID.Text);
+
+                //if (strDOB != "")
+                //{
+                //    strDOB = Convert.ToDateTime(strDOB).ToString("dd/MM/yyyy");
+                //    dtTmp = Convert.ToDateTime(strDOB);
+
+                //    CultureInfo customCulture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+
+                //    customCulture.Calendar.TwoDigitYearMax = 2026;
+
+                //    if (DateTime.TryParseExact(strDOB.ToString(), "dd/MM/yy", customCulture, DateTimeStyles.None, out dtTmp))
+                //    {
+                //        this.dtpEDOB.Value = dtTmp;
+                //    }
+                //    else
+                //    {
+                //        dtTmp = Convert.ToDateTime("1-Jan-" + DateTime.Today.Year.ToString());
+                //        this.dtpEDOB.Value = dtTmp;
+                //        if (this.dtpEDOB.Value.Day != 1)
+                //        {
+                //            this.dtpEDOB.Value = this.dtpEDOB.Value.AddDays(-(DateTime.Today.Day-1));
+                //        }
+                //        if (this.dtpEDOB.Value.Month != 1)
+                //        {
+                //            this.dtpEDOB.Value = this.dtpEDOB.Value.AddMonths(-this.dtpEDOB.Value.Month).AddMonths(1);
+                //        }
+
+                //        dtTmp = Convert.ToDateTime(strDOB);
+                //        int iYear = dtTmp.Year;
+                //        int iDiffYear = DateTime.Today.Year - 2000;
+                //        string strYear = iYear.ToString();
+                //        int iMonth = dtTmp.Month;
+                //        string strMonth = dtTmp.Month.ToString();
+                //        strMonth = strMonth.Length > 2 ? strMonth : "0" + strMonth;
+                //        int iDay = dtTmp.Day;
+                //        string strDay = dtTmp.Day.ToString();
+
+                //        //this.dtpEDOB.Value = this.dtpEDOB.Value.AddDays(iDay).AddDays(-1);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddMonths(iMonth).AddMonths(-1);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(-iDiffYear);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(-100);
+                //        this.dtpEDOB.Value = this.dtpEDOB.Value.AddYears(iYear);
+
+                //    }
+                //}
+
+                string strRegDate = UtilitySql.fExecSql("Select REG_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strRegDate != "")
                 {
-                    this.dtpERegDate.Value = Convert.ToDateTime(strRegDate);
+                    dtTmp = Convert.ToDateTime(strRegDate);
+                    this.dtpERegDate.Value = dtTmp;
                 }
 
-                this.cboEDoctor.SelectedValue = UtilitySql.fExecSql("Select Doctor_ID From Patient Where PatientID='" + this.txtPatientID.Text);
-                this.cboEProcedure.SelectedValue = UtilitySql.fExecSql("Select Procedure_ID From Patient Where PatientID='" + this.txtPatientID.Text);
+                this.cboEDoctor.SelectedValue = UtilitySql.fExecSql("Select Doctor_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+                this.cboEProcedure.SelectedValue = UtilitySql.fExecSql("Select Procedure_ID From Patient Where PatientID=" + this.txtPatientID.Text);
 
-                string strDisDate = UtilitySql.fExecSql("Select DIS_DATE From Patient Where PatientID='" + this.txtPatientID.Text);
+                string strDisDate = UtilitySql.fExecSql("Select DIS_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strDisDate != "")
                 {
-                    this.dtpEDisDate.Value = Convert.ToDateTime(strDisDate);
+                    dtTmp = Convert.ToDateTime(strDisDate);
+                    this.dtpEDisDate.Value = dtTmp;
                 }
-                string strExpDate = UtilitySql.fExecSql("Select EXP_DATE From Patient Where PatientID='" + this.txtPatientID.Text);
+
+                string strExpDate = UtilitySql.fExecSql("Select EXP_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strExpDate != "")
                 {
-                    this.dtpEExpDate.Value = Convert.ToDateTime(strExpDate);
+                    dtTmp = Convert.ToDateTime(strExpDate);
+                    this.dtpEExpDate.Value = dtTmp;
                 }
+
+                this.txtEName.Enabled = true;
+                this.gBoxEGender.Enabled = true;
+                this.rdoEMale.Enabled = true;
+                this.rdoEFemale.Enabled = true;
+                this.txtEAgeY.Enabled = true;
+                this.txtEAgeM.Enabled = true;
+                //this.dtpEDOB.Enabled = true;
+                this.txtEDOB.Enabled = true;
             }
             else
             {
+                this.txtEName.Enabled = false;
+                this.gBoxEGender.Enabled = false;
+                this.rdoEMale.Enabled = false;
+                this.rdoEFemale.Enabled = false;
+                this.txtEAgeY.Enabled = false;
+                this.txtEAgeM.Enabled = false;
+                //this.dtpEDOB.Enabled = false;
+                this.txtEDOB.Enabled = false;
+
                 MessageBox.Show("Not Found Patient Record!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
         }
 
-        private void txtNAgeY_TextChanged(object sender, EventArgs e)
+        private void txtNAgeY_Validated(object sender, EventArgs e)
         {
             string vYear = this.txtNAgeY.Text;
             string vMonth = this.txtNAgeM.Text;
-            string vDate = Calculate_DOB(vYear, vMonth);
-            this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            string vDate = Calculate_DOB_ByText(vYear, vMonth);
+            //this.dtpNDOB.Value = Convert.ToDateTime(vDate);
+            this.txtNDOB.Text = vDate;
         }
 
-        private void txtNAgeM_TextChanged(object sender, EventArgs e)
+        private void txtNAgeM_Validated(object sender, EventArgs e)
         {
             string vYear = this.txtNAgeY.Text;
             string vMonth = this.txtNAgeM.Text;
-            string vDate = Calculate_DOB(vYear, vMonth);
-            this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            string vDate = Calculate_DOB_ByText(vYear, vMonth);
+            //this.dtpNDOB.Value = Convert.ToDateTime(vDate);
+            this.txtNDOB.Text = vDate;
         }
 
-        private void txtEAgeY_TextChanged(object sender, EventArgs e)
+        private void txtEAgeY_Validated(object sender, EventArgs e)
         {
             string vYear = this.txtEAgeY.Text;
             string vMonth = this.txtEAgeM.Text;
-            string vDate = Calculate_DOB(vYear, vMonth);
-            this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            string vDate = Calculate_DOB_ByText(vYear, vMonth);
+            //this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            this.txtEDOB.Text = vDate;
         }
 
-        private void txtEAgeM_TextChanged(object sender, EventArgs e)
+        private void txtEAgeM_Validated(object sender, EventArgs e)
         {
             string vYear = this.txtEAgeY.Text;
             string vMonth = this.txtEAgeM.Text;
-            string vDate = Calculate_DOB(vYear, vMonth);
-            this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            string vDate = Calculate_DOB_ByText(vYear, vMonth);
+            //this.dtpEDOB.Value = Convert.ToDateTime(vDate);
+            this.txtEDOB.Text = vDate;
         }
 
-        private string Calculate_DOB(string vYear, string vMonth)
+        private string Calculate_DOB_ByText(string vYear, string vMonth)
+        {
+            vYear = vYear == "" ? "0" : vYear;
+            vMonth = vMonth == "" ? "0" : vMonth;
+
+            string vDate = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Date(" + vYear + ", " + vMonth + ")");
+            //vDate = Convert.ToDateTime(vDate).ToString("yyyy-MM-dd");
+            return vDate;
+        }
+
+        private string Calculate_DOB_ByDate(string vYear, string vMonth)
         {
             vYear = vYear == "" ? "0" : vYear;
             vMonth = vMonth == "" ? "0" : vMonth;
@@ -245,25 +348,55 @@ namespace EMR_Win.UI
 
         private void dtpNDOB_ValueChanged(object sender, EventArgs e)
         {
+            //Object[] param = { "0", "0" };
+            //param = Calculate_YearMonth_ByDate(this.dtpNDOB.Value);
+            //string vYear = param[0].ToString();
+            //string vMonth = param[1].ToString();
+            //this.txtNAgeY.Text = vYear;
+            //this.txtNAgeM.Text = vMonth;
+        }
+
+        private void dtpEDOB_ValueChanged(object sender, EventArgs e)
+        {
+            //Object[] param = { "0", "0" };
+            //param = Calculate_YearMonth_ByDate(this.dtpEDOB.Value);
+            //string vYear = param[0].ToString();
+            //string vMonth = param[1].ToString();
+            //this.txtEAgeY.Text = vYear;
+            //this.txtEAgeM.Text = vMonth;
+        }
+
+        private void txtNDOB_Validated(object sender, EventArgs e)
+        {
             Object[] param = { "0", "0" };
-            param = Calculate_YearMonth(this.dtpNDOB.Value);
+            param = Calculate_YearMonth_ByText(this.txtNDOB.Text);
             string vYear = param[0].ToString();
             string vMonth = param[1].ToString();
             this.txtNAgeY.Text = vYear;
             this.txtNAgeM.Text = vMonth;
         }
 
-        private void dtpEDOB_ValueChanged(object sender, EventArgs e)
+        private void txtEDOB_Validated(object sender, EventArgs e)
         {
             Object[] param = { "0", "0" };
-            param = Calculate_YearMonth(this.dtpEDOB.Value);
+            param = Calculate_YearMonth_ByText(this.txtEDOB.Text);
             string vYear = param[0].ToString();
             string vMonth = param[1].ToString();
             this.txtEAgeY.Text = vYear;
             this.txtEAgeM.Text = vMonth;
         }
 
-        private Object[] Calculate_YearMonth(DateTime vDate)
+        private Object[] Calculate_YearMonth_ByText(String vDate)
+        {
+            Object[] param = { "0", "0" };
+            string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + vDate + "',getdate())");
+            string vMonth = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Month('" + vDate + "',getdate())");
+            param[0] = vYear;
+            param[1] = vMonth;
+            return param;
+        }
+
+        private Object[] Calculate_YearMonth_ByDate(DateTime vDate)
         {
             Object[] param = { "0", "0" };
             string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + vDate + "',getdate())");

@@ -31,33 +31,9 @@ namespace EMR_Win.UI
         {
             this.tabCtrlNext = new System.Windows.Forms.TabControl();
             this.tabN = new System.Windows.Forms.TabPage();
-            this.tabE = new System.Windows.Forms.TabPage();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnNext = new System.Windows.Forms.Button();
-            this.label11 = new System.Windows.Forms.Label();
-            this.cboEProcedure = new System.Windows.Forms.ComboBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.cboEDoctor = new System.Windows.Forms.ComboBox();
-            this.txtEAgeM = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.dtpEDOB = new System.Windows.Forms.DateTimePicker();
-            this.label14 = new System.Windows.Forms.Label();
-            this.txtEAgeY = new System.Windows.Forms.TextBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.dtpEExpDate = new System.Windows.Forms.DateTimePicker();
-            this.label16 = new System.Windows.Forms.Label();
-            this.dtpEDisDate = new System.Windows.Forms.DateTimePicker();
-            this.label17 = new System.Windows.Forms.Label();
-            this.dtpETranDate = new System.Windows.Forms.DateTimePicker();
-            this.label18 = new System.Windows.Forms.Label();
-            this.dtpERegDate = new System.Windows.Forms.DateTimePicker();
-            this.gBoxEGender = new System.Windows.Forms.GroupBox();
-            this.rdoEFemale = new System.Windows.Forms.RadioButton();
-            this.rdoEMale = new System.Windows.Forms.RadioButton();
-            this.label19 = new System.Windows.Forms.Label();
-            this.txtEName = new System.Windows.Forms.TextBox();
-            this.label20 = new System.Windows.Forms.Label();
-            this.txtERegNo = new System.Windows.Forms.TextBox();
+            this.txtNDOB = new System.Windows.Forms.TextBox();
+            this.label21 = new System.Windows.Forms.Label();
+            this.cboNType = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
             this.cboNProcedure = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
@@ -82,18 +58,45 @@ namespace EMR_Win.UI
             this.txtNName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtNRegNo = new System.Windows.Forms.TextBox();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
-            this.label21 = new System.Windows.Forms.Label();
-            this.cboNType = new System.Windows.Forms.ComboBox();
+            this.tabE = new System.Windows.Forms.TabPage();
+            this.btnPatientSearch = new System.Windows.Forms.Button();
+            this.txtEDOB = new System.Windows.Forms.TextBox();
             this.label22 = new System.Windows.Forms.Label();
             this.cboEType = new System.Windows.Forms.ComboBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.cboEProcedure = new System.Windows.Forms.ComboBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.cboEDoctor = new System.Windows.Forms.ComboBox();
+            this.txtEAgeM = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.dtpEDOB = new System.Windows.Forms.DateTimePicker();
+            this.label14 = new System.Windows.Forms.Label();
+            this.txtEAgeY = new System.Windows.Forms.TextBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.dtpEExpDate = new System.Windows.Forms.DateTimePicker();
+            this.label16 = new System.Windows.Forms.Label();
+            this.dtpEDisDate = new System.Windows.Forms.DateTimePicker();
+            this.label17 = new System.Windows.Forms.Label();
+            this.dtpETranDate = new System.Windows.Forms.DateTimePicker();
+            this.label18 = new System.Windows.Forms.Label();
+            this.dtpERegDate = new System.Windows.Forms.DateTimePicker();
+            this.gBoxEGender = new System.Windows.Forms.GroupBox();
+            this.rdoEFemale = new System.Windows.Forms.RadioButton();
+            this.rdoEMale = new System.Windows.Forms.RadioButton();
+            this.label19 = new System.Windows.Forms.Label();
+            this.txtEName = new System.Windows.Forms.TextBox();
+            this.label20 = new System.Windows.Forms.Label();
+            this.txtERegNo = new System.Windows.Forms.TextBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.tabCtrlNext.SuspendLayout();
             this.tabN.SuspendLayout();
-            this.tabE.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.gBoxEGender.SuspendLayout();
             this.gBoxNGender.SuspendLayout();
+            this.tabE.SuspendLayout();
+            this.gBoxEGender.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabCtrlNext
@@ -110,6 +113,7 @@ namespace EMR_Win.UI
             // 
             // tabN
             // 
+            this.tabN.Controls.Add(this.txtNDOB);
             this.tabN.Controls.Add(this.label21);
             this.tabN.Controls.Add(this.cboNType);
             this.tabN.Controls.Add(this.label10);
@@ -143,8 +147,263 @@ namespace EMR_Win.UI
             this.tabN.Text = "New Patient";
             this.tabN.UseVisualStyleBackColor = true;
             // 
+            // txtNDOB
+            // 
+            this.txtNDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNDOB.Location = new System.Drawing.Point(155, 348);
+            this.txtNDOB.Name = "txtNDOB";
+            this.txtNDOB.Size = new System.Drawing.Size(256, 37);
+            this.txtNDOB.TabIndex = 90;
+            this.txtNDOB.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtNDOB.Validated += new System.EventHandler(this.txtNDOB_Validated);
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Location = new System.Drawing.Point(68, 236);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(47, 30);
+            this.label21.TabIndex = 89;
+            this.label21.Text = "Type";
+            // 
+            // cboNType
+            // 
+            this.cboNType.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboNType.FormattingEnabled = true;
+            this.cboNType.Location = new System.Drawing.Point(155, 233);
+            this.cboNType.Name = "cboNType";
+            this.cboNType.Size = new System.Drawing.Size(256, 38);
+            this.cboNType.TabIndex = 88;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(467, 233);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(86, 30);
+            this.label10.TabIndex = 87;
+            this.label10.Text = "Procedure";
+            // 
+            // cboNProcedure
+            // 
+            this.cboNProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboNProcedure.FormattingEnabled = true;
+            this.cboNProcedure.Location = new System.Drawing.Point(568, 230);
+            this.cboNProcedure.Name = "cboNProcedure";
+            this.cboNProcedure.Size = new System.Drawing.Size(256, 38);
+            this.cboNProcedure.TabIndex = 86;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(466, 171);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(61, 30);
+            this.label9.TabIndex = 85;
+            this.label9.Text = "Doctor";
+            // 
+            // cboNDoctor
+            // 
+            this.cboNDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboNDoctor.FormattingEnabled = true;
+            this.cboNDoctor.Location = new System.Drawing.Point(567, 168);
+            this.cboNDoctor.Name = "cboNDoctor";
+            this.cboNDoctor.Size = new System.Drawing.Size(256, 38);
+            this.cboNDoctor.TabIndex = 84;
+            // 
+            // txtNAgeM
+            // 
+            this.txtNAgeM.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNAgeM.Location = new System.Drawing.Point(293, 287);
+            this.txtNAgeM.Name = "txtNAgeM";
+            this.txtNAgeM.Size = new System.Drawing.Size(118, 37);
+            this.txtNAgeM.TabIndex = 83;
+            this.txtNAgeM.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtNAgeM.Validated += new System.EventHandler(this.txtNAgeM_Validated);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(68, 355);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(86, 30);
+            this.label8.TabIndex = 82;
+            this.label8.Text = "Birth Date";
+            // 
+            // dtpNDOB
+            // 
+            this.dtpNDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNDOB.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNDOB.Location = new System.Drawing.Point(16, 351);
+            this.dtpNDOB.Name = "dtpNDOB";
+            this.dtpNDOB.Size = new System.Drawing.Size(46, 37);
+            this.dtpNDOB.TabIndex = 81;
+            this.dtpNDOB.Visible = false;
+            this.dtpNDOB.ValueChanged += new System.EventHandler(this.dtpNDOB_ValueChanged);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(68, 289);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(39, 30);
+            this.label7.TabIndex = 80;
+            this.label7.Text = "Age";
+            // 
+            // txtNAgeY
+            // 
+            this.txtNAgeY.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNAgeY.Location = new System.Drawing.Point(154, 289);
+            this.txtNAgeY.Name = "txtNAgeY";
+            this.txtNAgeY.Size = new System.Drawing.Size(119, 37);
+            this.txtNAgeY.TabIndex = 79;
+            this.txtNAgeY.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtNAgeY.Validated += new System.EventHandler(this.txtNAgeY_Validated);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(466, 358);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(81, 30);
+            this.label6.TabIndex = 78;
+            this.label6.Text = "Exp: Date";
+            // 
+            // dtpNExpDate
+            // 
+            this.dtpNExpDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNExpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNExpDate.Location = new System.Drawing.Point(567, 353);
+            this.dtpNExpDate.Name = "dtpNExpDate";
+            this.dtpNExpDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNExpDate.TabIndex = 77;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(466, 297);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(76, 30);
+            this.label5.TabIndex = 76;
+            this.label5.Text = "Dis: Date";
+            // 
+            // dtpNDisDate
+            // 
+            this.dtpNDisDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNDisDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNDisDate.Location = new System.Drawing.Point(567, 292);
+            this.dtpNDisDate.Name = "dtpNDisDate";
+            this.dtpNDisDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNDisDate.TabIndex = 75;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(466, 109);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(88, 30);
+            this.label4.TabIndex = 74;
+            this.label4.Text = "Tran: Date";
+            // 
+            // dtpNTranDate
+            // 
+            this.dtpNTranDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNTranDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNTranDate.Location = new System.Drawing.Point(567, 104);
+            this.dtpNTranDate.Name = "dtpNTranDate";
+            this.dtpNTranDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNTranDate.TabIndex = 73;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(466, 43);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(82, 30);
+            this.label3.TabIndex = 72;
+            this.label3.Text = "Reg: Date";
+            // 
+            // dtpNRegDate
+            // 
+            this.dtpNRegDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNRegDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNRegDate.Location = new System.Drawing.Point(567, 38);
+            this.dtpNRegDate.Name = "dtpNRegDate";
+            this.dtpNRegDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNRegDate.TabIndex = 71;
+            // 
+            // gBoxNGender
+            // 
+            this.gBoxNGender.Controls.Add(this.rdoNFemale);
+            this.gBoxNGender.Controls.Add(this.rdoNMale);
+            this.gBoxNGender.Location = new System.Drawing.Point(73, 147);
+            this.gBoxNGender.Name = "gBoxNGender";
+            this.gBoxNGender.Size = new System.Drawing.Size(338, 59);
+            this.gBoxNGender.TabIndex = 70;
+            this.gBoxNGender.TabStop = false;
+            this.gBoxNGender.Text = "Gender";
+            // 
+            // rdoNFemale
+            // 
+            this.rdoNFemale.AutoSize = true;
+            this.rdoNFemale.Checked = true;
+            this.rdoNFemale.Location = new System.Drawing.Point(175, 21);
+            this.rdoNFemale.Name = "rdoNFemale";
+            this.rdoNFemale.Size = new System.Drawing.Size(85, 34);
+            this.rdoNFemale.TabIndex = 1;
+            this.rdoNFemale.TabStop = true;
+            this.rdoNFemale.Text = "Female";
+            this.rdoNFemale.UseVisualStyleBackColor = true;
+            // 
+            // rdoNMale
+            // 
+            this.rdoNMale.AutoSize = true;
+            this.rdoNMale.Location = new System.Drawing.Point(81, 21);
+            this.rdoNMale.Name = "rdoNMale";
+            this.rdoNMale.Size = new System.Drawing.Size(67, 34);
+            this.rdoNMale.TabIndex = 0;
+            this.rdoNMale.Text = "Male";
+            this.rdoNMale.UseVisualStyleBackColor = true;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(68, 104);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(55, 30);
+            this.label2.TabIndex = 69;
+            this.label2.Text = "Name";
+            // 
+            // txtNName
+            // 
+            this.txtNName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNName.Location = new System.Drawing.Point(154, 101);
+            this.txtNName.Name = "txtNName";
+            this.txtNName.Size = new System.Drawing.Size(257, 37);
+            this.txtNName.TabIndex = 68;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(68, 38);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(73, 30);
+            this.label1.TabIndex = 67;
+            this.label1.Text = "Reg: No.";
+            // 
+            // txtNRegNo
+            // 
+            this.txtNRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNRegNo.Location = new System.Drawing.Point(154, 35);
+            this.txtNRegNo.Name = "txtNRegNo";
+            this.txtNRegNo.Size = new System.Drawing.Size(257, 37);
+            this.txtNRegNo.TabIndex = 66;
+            this.txtNRegNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // tabE
             // 
+            this.tabE.Controls.Add(this.btnPatientSearch);
+            this.tabE.Controls.Add(this.txtEDOB);
             this.tabE.Controls.Add(this.label22);
             this.tabE.Controls.Add(this.cboEType);
             this.tabE.Controls.Add(this.label11);
@@ -178,26 +437,49 @@ namespace EMR_Win.UI
             this.tabE.Text = "Existing Patient";
             this.tabE.UseVisualStyleBackColor = true;
             // 
-            // panel1
+            // btnPatientSearch
             // 
-            this.panel1.Controls.Add(this.btnCancel);
-            this.panel1.Controls.Add(this.btnNext);
-            this.panel1.Controls.Add(this.txtPatientID);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 468);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(900, 52);
-            this.panel1.TabIndex = 1;
+            this.btnPatientSearch.BackgroundImage = global::EMR_Win.Properties.Resources.SearchBlue;
+            this.btnPatientSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnPatientSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPatientSearch.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPatientSearch.Location = new System.Drawing.Point(376, 37);
+            this.btnPatientSearch.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.btnPatientSearch.Name = "btnPatientSearch";
+            this.btnPatientSearch.Size = new System.Drawing.Size(34, 35);
+            this.btnPatientSearch.TabIndex = 91;
+            this.btnPatientSearch.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnPatientSearch.UseVisualStyleBackColor = true;
+            this.btnPatientSearch.Click += new System.EventHandler(this.btnPatientSearch_Click);
             // 
-            // btnNext
+            // txtEDOB
             // 
-            this.btnNext.Location = new System.Drawing.Point(720, 3);
-            this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(107, 42);
-            this.btnNext.TabIndex = 0;
-            this.btnNext.Text = "&Next";
-            this.btnNext.UseVisualStyleBackColor = true;
-            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
+            this.txtEDOB.Enabled = false;
+            this.txtEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEDOB.Location = new System.Drawing.Point(154, 348);
+            this.txtEDOB.Name = "txtEDOB";
+            this.txtEDOB.Size = new System.Drawing.Size(256, 37);
+            this.txtEDOB.TabIndex = 90;
+            this.txtEDOB.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtEDOB.Validated += new System.EventHandler(this.txtEDOB_Validated);
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Location = new System.Drawing.Point(68, 233);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(47, 30);
+            this.label22.TabIndex = 89;
+            this.label22.Text = "Type";
+            // 
+            // cboEType
+            // 
+            this.cboEType.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboEType.FormattingEnabled = true;
+            this.cboEType.Location = new System.Drawing.Point(154, 230);
+            this.cboEType.Name = "cboEType";
+            this.cboEType.Size = new System.Drawing.Size(256, 38);
+            this.cboEType.TabIndex = 88;
             // 
             // label11
             // 
@@ -210,6 +492,7 @@ namespace EMR_Win.UI
             // 
             // cboEProcedure
             // 
+            this.cboEProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEProcedure.FormattingEnabled = true;
             this.cboEProcedure.Location = new System.Drawing.Point(568, 230);
             this.cboEProcedure.Name = "cboEProcedure";
@@ -227,6 +510,7 @@ namespace EMR_Win.UI
             // 
             // cboEDoctor
             // 
+            this.cboEDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEDoctor.FormattingEnabled = true;
             this.cboEDoctor.Location = new System.Drawing.Point(567, 168);
             this.cboEDoctor.Name = "cboEDoctor";
@@ -236,11 +520,13 @@ namespace EMR_Win.UI
             // txtEAgeM
             // 
             this.txtEAgeM.Enabled = false;
+            this.txtEAgeM.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEAgeM.Location = new System.Drawing.Point(293, 287);
             this.txtEAgeM.Name = "txtEAgeM";
             this.txtEAgeM.Size = new System.Drawing.Size(118, 37);
             this.txtEAgeM.TabIndex = 83;
-            this.txtEAgeM.TextChanged += new System.EventHandler(this.txtEAgeM_TextChanged);
+            this.txtEAgeM.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtEAgeM.Validated += new System.EventHandler(this.txtEAgeM_Validated);
             // 
             // label13
             // 
@@ -254,10 +540,13 @@ namespace EMR_Win.UI
             // dtpEDOB
             // 
             this.dtpEDOB.Enabled = false;
-            this.dtpEDOB.Location = new System.Drawing.Point(154, 350);
+            this.dtpEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpEDOB.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpEDOB.Location = new System.Drawing.Point(16, 350);
             this.dtpEDOB.Name = "dtpEDOB";
-            this.dtpEDOB.Size = new System.Drawing.Size(257, 37);
+            this.dtpEDOB.Size = new System.Drawing.Size(46, 37);
             this.dtpEDOB.TabIndex = 81;
+            this.dtpEDOB.Visible = false;
             this.dtpEDOB.ValueChanged += new System.EventHandler(this.dtpEDOB_ValueChanged);
             // 
             // label14
@@ -272,11 +561,13 @@ namespace EMR_Win.UI
             // txtEAgeY
             // 
             this.txtEAgeY.Enabled = false;
+            this.txtEAgeY.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEAgeY.Location = new System.Drawing.Point(154, 289);
             this.txtEAgeY.Name = "txtEAgeY";
             this.txtEAgeY.Size = new System.Drawing.Size(119, 37);
             this.txtEAgeY.TabIndex = 79;
-            this.txtEAgeY.TextChanged += new System.EventHandler(this.txtEAgeY_TextChanged);
+            this.txtEAgeY.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtEAgeY.Validated += new System.EventHandler(this.txtEAgeY_Validated);
             // 
             // label15
             // 
@@ -289,6 +580,8 @@ namespace EMR_Win.UI
             // 
             // dtpEExpDate
             // 
+            this.dtpEExpDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpEExpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpEExpDate.Location = new System.Drawing.Point(567, 353);
             this.dtpEExpDate.Name = "dtpEExpDate";
             this.dtpEExpDate.Size = new System.Drawing.Size(257, 37);
@@ -305,6 +598,8 @@ namespace EMR_Win.UI
             // 
             // dtpEDisDate
             // 
+            this.dtpEDisDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpEDisDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpEDisDate.Location = new System.Drawing.Point(567, 292);
             this.dtpEDisDate.Name = "dtpEDisDate";
             this.dtpEDisDate.Size = new System.Drawing.Size(257, 37);
@@ -321,6 +616,8 @@ namespace EMR_Win.UI
             // 
             // dtpETranDate
             // 
+            this.dtpETranDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpETranDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpETranDate.Location = new System.Drawing.Point(567, 104);
             this.dtpETranDate.Name = "dtpETranDate";
             this.dtpETranDate.Size = new System.Drawing.Size(257, 37);
@@ -337,6 +634,8 @@ namespace EMR_Win.UI
             // 
             // dtpERegDate
             // 
+            this.dtpERegDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpERegDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpERegDate.Location = new System.Drawing.Point(567, 38);
             this.dtpERegDate.Name = "dtpERegDate";
             this.dtpERegDate.Size = new System.Drawing.Size(257, 37);
@@ -357,6 +656,7 @@ namespace EMR_Win.UI
             // rdoEFemale
             // 
             this.rdoEFemale.AutoSize = true;
+            this.rdoEFemale.Checked = true;
             this.rdoEFemale.Location = new System.Drawing.Point(175, 25);
             this.rdoEFemale.Name = "rdoEFemale";
             this.rdoEFemale.Size = new System.Drawing.Size(85, 34);
@@ -372,7 +672,6 @@ namespace EMR_Win.UI
             this.rdoEMale.Name = "rdoEMale";
             this.rdoEMale.Size = new System.Drawing.Size(67, 34);
             this.rdoEMale.TabIndex = 0;
-            this.rdoEMale.TabStop = true;
             this.rdoEMale.Text = "Male";
             this.rdoEMale.UseVisualStyleBackColor = true;
             // 
@@ -388,6 +687,7 @@ namespace EMR_Win.UI
             // txtEName
             // 
             this.txtEName.Enabled = false;
+            this.txtEName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEName.Location = new System.Drawing.Point(154, 101);
             this.txtEName.Name = "txtEName";
             this.txtEName.Size = new System.Drawing.Size(257, 37);
@@ -404,219 +704,27 @@ namespace EMR_Win.UI
             // 
             // txtERegNo
             // 
+            this.txtERegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtERegNo.Location = new System.Drawing.Point(154, 35);
             this.txtERegNo.Name = "txtERegNo";
-            this.txtERegNo.Size = new System.Drawing.Size(257, 37);
+            this.txtERegNo.Size = new System.Drawing.Size(211, 37);
             this.txtERegNo.TabIndex = 66;
-            this.txtERegNo.TextChanged += new System.EventHandler(this.txtERegNo_TextChanged);
+            this.txtERegNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
-            // label10
+            // panel1
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(467, 233);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(86, 30);
-            this.label10.TabIndex = 87;
-            this.label10.Text = "Procedure";
-            // 
-            // cboNProcedure
-            // 
-            this.cboNProcedure.FormattingEnabled = true;
-            this.cboNProcedure.Location = new System.Drawing.Point(568, 230);
-            this.cboNProcedure.Name = "cboNProcedure";
-            this.cboNProcedure.Size = new System.Drawing.Size(256, 38);
-            this.cboNProcedure.TabIndex = 86;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(466, 171);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(61, 30);
-            this.label9.TabIndex = 85;
-            this.label9.Text = "Doctor";
-            // 
-            // cboNDoctor
-            // 
-            this.cboNDoctor.FormattingEnabled = true;
-            this.cboNDoctor.Location = new System.Drawing.Point(567, 168);
-            this.cboNDoctor.Name = "cboNDoctor";
-            this.cboNDoctor.Size = new System.Drawing.Size(256, 38);
-            this.cboNDoctor.TabIndex = 84;
-            // 
-            // txtNAgeM
-            // 
-            this.txtNAgeM.Location = new System.Drawing.Point(293, 287);
-            this.txtNAgeM.Name = "txtNAgeM";
-            this.txtNAgeM.Size = new System.Drawing.Size(118, 37);
-            this.txtNAgeM.TabIndex = 83;
-            this.txtNAgeM.TextChanged += new System.EventHandler(this.txtNAgeM_TextChanged);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(68, 355);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(86, 30);
-            this.label8.TabIndex = 82;
-            this.label8.Text = "Birth Date";
-            // 
-            // dtpNDOB
-            // 
-            this.dtpNDOB.Location = new System.Drawing.Point(154, 350);
-            this.dtpNDOB.Name = "dtpNDOB";
-            this.dtpNDOB.Size = new System.Drawing.Size(257, 37);
-            this.dtpNDOB.TabIndex = 81;
-            this.dtpNDOB.ValueChanged += new System.EventHandler(this.dtpNDOB_ValueChanged);
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(68, 289);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(39, 30);
-            this.label7.TabIndex = 80;
-            this.label7.Text = "Age";
-            // 
-            // txtNAgeY
-            // 
-            this.txtNAgeY.Location = new System.Drawing.Point(154, 289);
-            this.txtNAgeY.Name = "txtNAgeY";
-            this.txtNAgeY.Size = new System.Drawing.Size(119, 37);
-            this.txtNAgeY.TabIndex = 79;
-            this.txtNAgeY.TextChanged += new System.EventHandler(this.txtNAgeY_TextChanged);
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(466, 358);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(81, 30);
-            this.label6.TabIndex = 78;
-            this.label6.Text = "Exp: Date";
-            // 
-            // dtpNExpDate
-            // 
-            this.dtpNExpDate.Location = new System.Drawing.Point(567, 353);
-            this.dtpNExpDate.Name = "dtpNExpDate";
-            this.dtpNExpDate.Size = new System.Drawing.Size(257, 37);
-            this.dtpNExpDate.TabIndex = 77;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(466, 297);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(76, 30);
-            this.label5.TabIndex = 76;
-            this.label5.Text = "Dis: Date";
-            // 
-            // dtpNDisDate
-            // 
-            this.dtpNDisDate.Location = new System.Drawing.Point(567, 292);
-            this.dtpNDisDate.Name = "dtpNDisDate";
-            this.dtpNDisDate.Size = new System.Drawing.Size(257, 37);
-            this.dtpNDisDate.TabIndex = 75;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(466, 109);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(88, 30);
-            this.label4.TabIndex = 74;
-            this.label4.Text = "Tran: Date";
-            // 
-            // dtpNTranDate
-            // 
-            this.dtpNTranDate.Location = new System.Drawing.Point(567, 104);
-            this.dtpNTranDate.Name = "dtpNTranDate";
-            this.dtpNTranDate.Size = new System.Drawing.Size(257, 37);
-            this.dtpNTranDate.TabIndex = 73;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(466, 43);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(82, 30);
-            this.label3.TabIndex = 72;
-            this.label3.Text = "Reg: Date";
-            // 
-            // dtpNRegDate
-            // 
-            this.dtpNRegDate.Location = new System.Drawing.Point(567, 38);
-            this.dtpNRegDate.Name = "dtpNRegDate";
-            this.dtpNRegDate.Size = new System.Drawing.Size(257, 37);
-            this.dtpNRegDate.TabIndex = 71;
-            // 
-            // gBoxNGender
-            // 
-            this.gBoxNGender.Controls.Add(this.rdoNFemale);
-            this.gBoxNGender.Controls.Add(this.rdoNMale);
-            this.gBoxNGender.Location = new System.Drawing.Point(73, 147);
-            this.gBoxNGender.Name = "gBoxNGender";
-            this.gBoxNGender.Size = new System.Drawing.Size(338, 59);
-            this.gBoxNGender.TabIndex = 70;
-            this.gBoxNGender.TabStop = false;
-            this.gBoxNGender.Text = "Gender";
-            // 
-            // rdoNFemale
-            // 
-            this.rdoNFemale.AutoSize = true;
-            this.rdoNFemale.Location = new System.Drawing.Point(175, 21);
-            this.rdoNFemale.Name = "rdoNFemale";
-            this.rdoNFemale.Size = new System.Drawing.Size(85, 34);
-            this.rdoNFemale.TabIndex = 1;
-            this.rdoNFemale.TabStop = true;
-            this.rdoNFemale.Text = "Female";
-            this.rdoNFemale.UseVisualStyleBackColor = true;
-            // 
-            // rdoNMale
-            // 
-            this.rdoNMale.AutoSize = true;
-            this.rdoNMale.Location = new System.Drawing.Point(81, 21);
-            this.rdoNMale.Name = "rdoNMale";
-            this.rdoNMale.Size = new System.Drawing.Size(67, 34);
-            this.rdoNMale.TabIndex = 0;
-            this.rdoNMale.TabStop = true;
-            this.rdoNMale.Text = "Male";
-            this.rdoNMale.UseVisualStyleBackColor = true;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(68, 104);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(55, 30);
-            this.label2.TabIndex = 69;
-            this.label2.Text = "Name";
-            // 
-            // txtNName
-            // 
-            this.txtNName.Location = new System.Drawing.Point(154, 101);
-            this.txtNName.Name = "txtNName";
-            this.txtNName.Size = new System.Drawing.Size(257, 37);
-            this.txtNName.TabIndex = 68;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(68, 38);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 30);
-            this.label1.TabIndex = 67;
-            this.label1.Text = "Reg: No.";
-            // 
-            // txtNRegNo
-            // 
-            this.txtNRegNo.Location = new System.Drawing.Point(154, 35);
-            this.txtNRegNo.Name = "txtNRegNo";
-            this.txtNRegNo.Size = new System.Drawing.Size(257, 37);
-            this.txtNRegNo.TabIndex = 66;
+            this.panel1.Controls.Add(this.btnCancel);
+            this.panel1.Controls.Add(this.btnNext);
+            this.panel1.Controls.Add(this.txtPatientID);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel1.Location = new System.Drawing.Point(0, 468);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(900, 52);
+            this.panel1.TabIndex = 1;
             // 
             // btnCancel
             // 
+            this.btnCancel.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.Location = new System.Drawing.Point(571, 3);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(107, 42);
@@ -625,46 +733,23 @@ namespace EMR_Win.UI
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
+            // btnNext
+            // 
+            this.btnNext.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNext.Location = new System.Drawing.Point(720, 3);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(107, 42);
+            this.btnNext.TabIndex = 0;
+            this.btnNext.Text = "&Next";
+            this.btnNext.UseVisualStyleBackColor = true;
+            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
+            // 
             // txtPatientID
             // 
             this.txtPatientID.Location = new System.Drawing.Point(635, 6);
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(22, 37);
             this.txtPatientID.TabIndex = 88;
-            // 
-            // label21
-            // 
-            this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(68, 236);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(47, 30);
-            this.label21.TabIndex = 89;
-            this.label21.Text = "Type";
-            // 
-            // cboNType
-            // 
-            this.cboNType.FormattingEnabled = true;
-            this.cboNType.Location = new System.Drawing.Point(155, 233);
-            this.cboNType.Name = "cboNType";
-            this.cboNType.Size = new System.Drawing.Size(256, 38);
-            this.cboNType.TabIndex = 88;
-            // 
-            // label22
-            // 
-            this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(68, 233);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(47, 30);
-            this.label22.TabIndex = 89;
-            this.label22.Text = "Type";
-            // 
-            // cboEType
-            // 
-            this.cboEType.FormattingEnabled = true;
-            this.cboEType.Location = new System.Drawing.Point(154, 230);
-            this.cboEType.Name = "cboEType";
-            this.cboEType.Size = new System.Drawing.Size(256, 38);
-            this.cboEType.TabIndex = 88;
             // 
             // frmHomeNext
             // 
@@ -681,14 +766,14 @@ namespace EMR_Win.UI
             this.tabCtrlNext.ResumeLayout(false);
             this.tabN.ResumeLayout(false);
             this.tabN.PerformLayout();
-            this.tabE.ResumeLayout(false);
-            this.tabE.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.gBoxEGender.ResumeLayout(false);
-            this.gBoxEGender.PerformLayout();
             this.gBoxNGender.ResumeLayout(false);
             this.gBoxNGender.PerformLayout();
+            this.tabE.ResumeLayout(false);
+            this.tabE.PerformLayout();
+            this.gBoxEGender.ResumeLayout(false);
+            this.gBoxEGender.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -754,5 +839,8 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ComboBox cboNType;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.ComboBox cboEType;
+        private System.Windows.Forms.TextBox txtNDOB;
+        private System.Windows.Forms.TextBox txtEDOB;
+        private System.Windows.Forms.Button btnPatientSearch;
     }
 }

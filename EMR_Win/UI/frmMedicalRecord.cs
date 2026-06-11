@@ -31,9 +31,10 @@ namespace EMR_Win.UI
         BindingSource bsAllergies;
         DataTable dtAllergies;
 
-        DataTable dtEntryTmp;
-        BindingSource bsEntryTmp;
+        DataTable dtTreeParent;
+        DataTable dtTreeChild;
 
+        private static int noteID;
         public frmMedicalRecord()
         {
             InitializeComponent();
@@ -64,9 +65,6 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             Default_Load();
-
-
-
         }
 
         private void Default_Load()
@@ -75,16 +73,21 @@ namespace EMR_Win.UI
             dtFrom = DateTime.Today;
             dtTo = DateTime.Today.AddDays(1);
             Int64 iPatientID = 0;
+            this.txtPatientID.Text = iPatientID.ToString();
 
             this.dgvVisitConsult.AutoGenerateColumns = false;
             this.dgvMedication.AutoGenerateColumns = false;
             this.dgvAllergies.AutoGenerateColumns = false;
             this.dgvLabResult.AutoGenerateColumns = false;
 
+            UtilitySql.FillDgvCombo(this.dgVisitCboPatient, "PatientID", "Patient_Name", "Select * From Patient Where isnull(Deleted,0)=0 Order By Patient_Name");
+            UtilitySql.FillDgvCombo(this.dgVisitCboDoctor, "Person_ID", "Person_Name", "Select * From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillDgvCombo(this.dgVisitCboPatientType, "PatientType", "Name", "Select * From Patient_Type Order By Name");
+
             bsVisit = new BindingSource();
             dtVisit = new DataTable();
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
+            dtVisit = UtilitySql.GetDataTable("Select * From Consult_His Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
             bsVisit.DataSource = dtVisit;
             dgvVisitConsult.DataSource = bsVisit;
 
@@ -98,7 +101,7 @@ namespace EMR_Win.UI
             bsAllergies = new BindingSource();
             dtAllergies = new DataTable();
 
-            dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where Patient_ID=" + iPatientID, fillOptions.normal);
+            dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where PatientID=" + iPatientID, fillOptions.normal);
             bsAllergies.DataSource = dtAllergies;
             dgvAllergies.DataSource = bsAllergies;
 
@@ -108,8 +111,95 @@ namespace EMR_Win.UI
             dtLabResult = UtilitySql.GetDataTable("Select * From Lab_Test_Result Where Patient_ID=" + iPatientID + " Order By Sr", fillOptions.normal);
             bsLabResult.DataSource = dtVisit;
             dgvLabResult.DataSource = bsVisit;
+
+            if (this.txtSearchPatient.Text != "")
+            {
+                btnPatientSearch_Click(null, null);
+            }
+            else
+            {
+                Fill_Tree();
+            }
         }
 
+        private void Fill_Tree()
+        {
+            this.trvDoc.Nodes.Clear();
+            string vKey, vText;
+
+            vKey = "root";
+            vText = "Patient Documents";
+
+            TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+
+            dtTreeParent = new DataTable();
+            dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
+
+            dtTreeChild = new DataTable();
+
+            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+
+            foreach (DataRow parent in dtTreeParent.Rows)
+            {
+                nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+
+                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
+                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                }
+            }
+
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
+
+            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+
+            trvDoc.ExpandAll();
+        }
+
+        private static bool FindNode(TreeNode n)
+        {
+            if (n.Nodes.Count == 0)
+                return n.Name == noteID.ToString();
+            else
+            {
+                while (n.Nodes.Count > 0)
+                {
+                    foreach (TreeNode tn in n.Nodes)
+                    {
+                        if (tn.Name == noteID.ToString())
+                            return true;
+                        else
+                            n = tn;
+                    }
+                }
+                return false;
+            }
+        }
+
+        protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
+        {
+            root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
+
+            foreach (TreeNode childNode in root.Nodes)
+            {
+                Color nextColor = childNode.ForeColor = childNode.Index % 2 == 0 ? firstColor : secondColor;
+
+                if (childNode.Nodes.Count > 0)
+                {
+                    // alternate colors for the next node
+                    if (nextColor == firstColor)
+                        ColorNodes(childNode, secondColor, firstColor);
+                    else
+                        ColorNodes(childNode, firstColor, secondColor);
+                }
+            }
+        }
 
         private void btnReport_Click(object sender, EventArgs e)
         {
@@ -118,20 +208,19 @@ namespace EMR_Win.UI
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
         {
-            txtSearchPatient.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
-            txtSearchPatient.Text = txtSearchPatient.Text != "" ? txtSearchPatient.Text : "0";
-            UtilitySystem.Sys_PatientID = Convert.ToInt32(txtSearchPatient.Text);
-
             if (this.txtSearchPatient.Text != "0")
             {
-                int iPatientID = Convert.ToInt32(txtSearchPatient.Text);
-                Search_Patient(iPatientID);
+                txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
+                txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
+                UtilitySystem.Sys_PatientID = Convert.ToInt32(txtPatientID.Text);
+                UtilitySystem.Sys_SelectedRegNo = txtSearchPatient.Text;
+                Search_Patient(UtilitySystem.Sys_PatientID);
             }
         }
 
         private void Search_Patient(int iPatientID)
         {
-            if (txtSearchPatient.Text.Length > 0)
+            if (iPatientID > 0)
             {
                 this.lblPatientName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
                 UtilitySystem.Sys_PatientName = this.lblPatientName.Text;
@@ -158,8 +247,7 @@ namespace EMR_Win.UI
 
 
 
-
-                dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                dtVisit = UtilitySql.GetDataTable("Select * From Consult_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
                 bsVisit.DataSource = dtVisit;
                 dgvVisitConsult.DataSource = bsVisit;
                 dgvVisitConsult.Invalidate();
@@ -1318,25 +1406,44 @@ namespace EMR_Win.UI
         //    UtilitySystem.Sys_Short = "";
         //}
 
-        private void btnConsult_Click(object sender, EventArgs e)
-        {
-            Consultation window = new Consultation();
-            window.ShowDialog();
         }
 
-        private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvVisitConsult_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
-            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
-            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
 
-            string strProcedureID = this.dgvVisitConsult[8, e.RowIndex].Value.ToString();
-            int iProcedureID = strProcedureID != "" ? Convert.ToInt32(strProcedureID) : 0;
-            
+        }
 
+        private void btnPatientRegister_Click(object sender, EventArgs e)
+        {
+            Form frmReg = new EMR_Win.UI.Registration();
+            frmReg.ShowDialog();
+        }
 
+        private void btnConsult_Click(object sender, EventArgs e)
+        {
+            Form frmCon = new EMR_Win.UI.Consultation();
+            frmCon.ShowDialog();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnAddScan_Click(object sender, EventArgs e)
+        {
+            if (this.txtPatientID.Text == "")
+            {
+                MessageBox.Show("Pls, Select the patient first!");
+                return;
+            }
+            else
+            {
+                UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
+                UtilitySystem.Sys_SelectedRegNo = this.txtSearchPatient.Text;
+                Form frmPopup = new EMR_Win.UI.frmImage();
+                frmPopup.ShowDialog();
+            }
         }
     }
 }
-
-     
-    

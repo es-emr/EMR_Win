@@ -76,6 +76,7 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             Default_Load();
+            Set_Entry_Form();
         }
 
         public void Customize_Theme()
@@ -197,6 +198,7 @@ namespace EMR_Win.UI
             this.lbName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
             UtilitySystem.Sys_PatientName = this.lbName.Text;
             string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
+            strSex = strSex != "" ? strSex : "0";
             string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
             string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
             string strGA = strGender + " / " + strAge + " Yrs";
@@ -268,6 +270,9 @@ namespace EMR_Win.UI
         }
 
         private void Set_Entry_Form() {
+
+            this.txtDocTypeID.Text = this.txtDocTypeID.Text != "" ? this.txtDocTypeID.Text : "100";
+
             if (this.txtDocTypeID.Text == "100")
             {
                 foreach (Form children in this.MdiChildren)

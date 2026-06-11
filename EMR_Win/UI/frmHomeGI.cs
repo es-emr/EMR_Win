@@ -59,7 +59,7 @@ namespace EMR_Win.UI
             this.dtpStartDate.Value = DateTime.Today;
             this.dtpEndDate.Value = DateTime.Today;
 
-            this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
+            this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
 
             this.cboFilAge.DataSource = UtilitySql.GetDataTable("Select AgeRangeID, Desp From Age_Range Order By AgeRangeID", 0);
             this.cboFilAge.ValueMember = "AgeRangeID";
@@ -225,14 +225,15 @@ namespace EMR_Win.UI
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-            UtilitySystem.ChkSkip = false;
+            UtilitySystem.ChkSkip = true;
             Form frmNext = new EMR_Win.UI.frmHomeNext();
             frmNext.ShowDialog();
 
             if (!UtilitySystem.ChkSkip)
             {
                 Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
-                frmMain.ShowDialog();
+                frmMain.Show();
+                this.Close();
             }
         }
 

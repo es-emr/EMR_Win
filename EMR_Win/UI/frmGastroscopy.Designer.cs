@@ -293,7 +293,7 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 166);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1233, 769);
+            this.panelBody.Size = new System.Drawing.Size(1233, 709);
             this.panelBody.TabIndex = 1;
             // 
             // rtxtFollowup
@@ -982,7 +982,7 @@ namespace EMR_Win.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1233, 935);
+            this.ClientSize = new System.Drawing.Size(1233, 875);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.gradientPanel1);
             this.Name = "frmGastroscopy";
