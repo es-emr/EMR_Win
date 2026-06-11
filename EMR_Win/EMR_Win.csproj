@@ -256,11 +256,11 @@
     <Compile Include="UI\Medication_Browser.Designer.cs">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Registeration_Allergies.cs">
+    <Compile Include="UI\Registration_Allergies.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Registeration_Allergies.Designer.cs">
-      <DependentUpon>Registeration_Allergies.cs</DependentUpon>
+    <Compile Include="UI\Registration_Allergies.Designer.cs">
+      <DependentUpon>Registration_Allergies.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Registration.cs">
       <SubType>Form</SubType>
@@ -383,8 +383,8 @@
     <EmbeddedResource Include="UI\Medication_Browser.resx">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Registeration_Allergies.resx">
-      <DependentUpon>Registeration_Allergies.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Registration_Allergies.resx">
+      <DependentUpon>Registration_Allergies.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Registration.resx">
       <DependentUpon>Registration.cs</DependentUpon>

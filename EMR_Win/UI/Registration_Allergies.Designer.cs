@@ -1,7 +1,7 @@
 ﻿
 namespace EMR_Win.UI
 {
-    partial class Registeration_Allergies
+    partial class Registration_Allergies
     {
         /// <summary>
         /// Required designer variable.
@@ -35,19 +35,19 @@ namespace EMR_Win.UI
             this.panelRight = new EMR_Win.Controls.GradientPanel();
             this.tabAllergies = new System.Windows.Forms.TabControl();
             this.tabDrug = new System.Windows.Forms.TabPage();
-            this.tabFood = new System.Windows.Forms.TabPage();
-            this.tabOther = new System.Windows.Forms.TabPage();
-            this.panelBottem = new EMR_Win.Controls.GradientPanel();
             this.checkedListBoxDrug = new System.Windows.Forms.CheckedListBox();
+            this.tabFood = new System.Windows.Forms.TabPage();
             this.checkedListBoxFood = new System.Windows.Forms.CheckedListBox();
+            this.tabOther = new System.Windows.Forms.TabPage();
             this.checkedListBoxOther = new System.Windows.Forms.CheckedListBox();
-            this.lblSeverity = new System.Windows.Forms.Label();
-            this.chkMild = new System.Windows.Forms.CheckBox();
-            this.chkModerate = new System.Windows.Forms.CheckBox();
-            this.chkSevere = new System.Windows.Forms.CheckBox();
-            this.lblRemark = new System.Windows.Forms.Label();
-            this.txtRemark = new System.Windows.Forms.TextBox();
+            this.panelBottem = new EMR_Win.Controls.GradientPanel();
             this.btnSave = new System.Windows.Forms.Button();
+            this.txtRemark = new System.Windows.Forms.TextBox();
+            this.chkSevere = new System.Windows.Forms.CheckBox();
+            this.chkModerate = new System.Windows.Forms.CheckBox();
+            this.chkMild = new System.Windows.Forms.CheckBox();
+            this.lblRemark = new System.Windows.Forms.Label();
+            this.lblSeverity = new System.Windows.Forms.Label();
             this.PanelLeft.SuspendLayout();
             this.panelRight.SuspendLayout();
             this.tabAllergies.SuspendLayout();
@@ -72,13 +72,13 @@ namespace EMR_Win.UI
             // 
             // checkedListBoxReaction
             // 
-            this.checkedListBoxReaction.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkedListBoxReaction.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkedListBoxReaction.FormattingEnabled = true;
-            this.checkedListBoxReaction.Location = new System.Drawing.Point(11, 105);
+            this.checkedListBoxReaction.Location = new System.Drawing.Point(21, 86);
             this.checkedListBoxReaction.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.checkedListBoxReaction.Name = "checkedListBoxReaction";
             this.checkedListBoxReaction.ScrollAlwaysVisible = true;
-            this.checkedListBoxReaction.Size = new System.Drawing.Size(316, 529);
+            this.checkedListBoxReaction.Size = new System.Drawing.Size(316, 516);
             this.checkedListBoxReaction.TabIndex = 1;
             // 
             // lblReactions
@@ -109,6 +109,7 @@ namespace EMR_Win.UI
             this.tabAllergies.Controls.Add(this.tabDrug);
             this.tabAllergies.Controls.Add(this.tabFood);
             this.tabAllergies.Controls.Add(this.tabOther);
+            this.tabAllergies.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabAllergies.Location = new System.Drawing.Point(3, 13);
             this.tabAllergies.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tabAllergies.Name = "tabAllergies";
@@ -121,36 +122,61 @@ namespace EMR_Win.UI
             this.tabDrug.AutoScroll = true;
             this.tabDrug.Controls.Add(this.checkedListBoxDrug);
             this.tabDrug.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabDrug.Location = new System.Drawing.Point(4, 31);
+            this.tabDrug.Location = new System.Drawing.Point(4, 39);
             this.tabDrug.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tabDrug.Name = "tabDrug";
             this.tabDrug.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.tabDrug.Size = new System.Drawing.Size(677, 591);
+            this.tabDrug.Size = new System.Drawing.Size(677, 583);
             this.tabDrug.TabIndex = 0;
             this.tabDrug.Text = "DRUG";
             this.tabDrug.UseVisualStyleBackColor = true;
             // 
+            // checkedListBoxDrug
+            // 
+            this.checkedListBoxDrug.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkedListBoxDrug.FormattingEnabled = true;
+            this.checkedListBoxDrug.Location = new System.Drawing.Point(37, 34);
+            this.checkedListBoxDrug.Name = "checkedListBoxDrug";
+            this.checkedListBoxDrug.Size = new System.Drawing.Size(589, 516);
+            this.checkedListBoxDrug.TabIndex = 0;
+            // 
             // tabFood
             // 
             this.tabFood.Controls.Add(this.checkedListBoxFood);
-            this.tabFood.Location = new System.Drawing.Point(4, 31);
+            this.tabFood.Location = new System.Drawing.Point(4, 39);
             this.tabFood.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tabFood.Name = "tabFood";
             this.tabFood.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.tabFood.Size = new System.Drawing.Size(677, 591);
+            this.tabFood.Size = new System.Drawing.Size(677, 583);
             this.tabFood.TabIndex = 1;
             this.tabFood.Text = "FOOD";
             this.tabFood.UseVisualStyleBackColor = true;
             // 
+            // checkedListBoxFood
+            // 
+            this.checkedListBoxFood.FormattingEnabled = true;
+            this.checkedListBoxFood.Location = new System.Drawing.Point(37, 34);
+            this.checkedListBoxFood.Name = "checkedListBoxFood";
+            this.checkedListBoxFood.Size = new System.Drawing.Size(589, 516);
+            this.checkedListBoxFood.TabIndex = 0;
+            // 
             // tabOther
             // 
             this.tabOther.Controls.Add(this.checkedListBoxOther);
-            this.tabOther.Location = new System.Drawing.Point(4, 31);
+            this.tabOther.Location = new System.Drawing.Point(4, 39);
             this.tabOther.Name = "tabOther";
-            this.tabOther.Size = new System.Drawing.Size(677, 591);
+            this.tabOther.Size = new System.Drawing.Size(677, 583);
             this.tabOther.TabIndex = 2;
             this.tabOther.Text = "OTHER";
             this.tabOther.UseVisualStyleBackColor = true;
+            // 
+            // checkedListBoxOther
+            // 
+            this.checkedListBoxOther.FormattingEnabled = true;
+            this.checkedListBoxOther.Location = new System.Drawing.Point(37, 34);
+            this.checkedListBoxOther.Name = "checkedListBoxOther";
+            this.checkedListBoxOther.Size = new System.Drawing.Size(589, 516);
+            this.checkedListBoxOther.TabIndex = 0;
             // 
             // panelBottem
             // 
@@ -170,108 +196,85 @@ namespace EMR_Win.UI
             this.panelBottem.Size = new System.Drawing.Size(1036, 224);
             this.panelBottem.TabIndex = 2;
             // 
-            // checkedListBoxDrug
+            // btnSave
             // 
-            this.checkedListBoxDrug.FormattingEnabled = true;
-            this.checkedListBoxDrug.Location = new System.Drawing.Point(37, 34);
-            this.checkedListBoxDrug.Name = "checkedListBoxDrug";
-            this.checkedListBoxDrug.Size = new System.Drawing.Size(589, 536);
-            this.checkedListBoxDrug.TabIndex = 0;
+            this.btnSave.BackColor = System.Drawing.Color.DeepSkyBlue;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSave.Location = new System.Drawing.Point(904, 47);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(75, 40);
+            this.btnSave.TabIndex = 3;
+            this.btnSave.Text = "Save";
+            this.btnSave.UseVisualStyleBackColor = false;
             // 
-            // checkedListBoxFood
+            // txtRemark
             // 
-            this.checkedListBoxFood.FormattingEnabled = true;
-            this.checkedListBoxFood.Location = new System.Drawing.Point(37, 34);
-            this.checkedListBoxFood.Name = "checkedListBoxFood";
-            this.checkedListBoxFood.Size = new System.Drawing.Size(589, 529);
-            this.checkedListBoxFood.TabIndex = 0;
-            // 
-            // checkedListBoxOther
-            // 
-            this.checkedListBoxOther.FormattingEnabled = true;
-            this.checkedListBoxOther.Location = new System.Drawing.Point(37, 34);
-            this.checkedListBoxOther.Name = "checkedListBoxOther";
-            this.checkedListBoxOther.Size = new System.Drawing.Size(589, 529);
-            this.checkedListBoxOther.TabIndex = 0;
-            // 
-            // lblSeverity
-            // 
-            this.lblSeverity.AutoSize = true;
-            this.lblSeverity.BackColor = System.Drawing.Color.Transparent;
-            this.lblSeverity.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.lblSeverity.Location = new System.Drawing.Point(16, 16);
-            this.lblSeverity.Name = "lblSeverity";
-            this.lblSeverity.Size = new System.Drawing.Size(62, 26);
-            this.lblSeverity.TabIndex = 0;
-            this.lblSeverity.Text = "Severity";
-            // 
-            // chkMild
-            // 
-            this.chkMild.AutoSize = true;
-            this.chkMild.BackColor = System.Drawing.Color.Transparent;
-            this.chkMild.Font = new System.Drawing.Font("Pyidaungsu", 8F);
-            this.chkMild.Location = new System.Drawing.Point(34, 55);
-            this.chkMild.Name = "chkMild";
-            this.chkMild.Size = new System.Drawing.Size(57, 28);
-            this.chkMild.TabIndex = 1;
-            this.chkMild.Text = "Mild";
-            this.chkMild.UseVisualStyleBackColor = false;
-            // 
-            // chkModerate
-            // 
-            this.chkModerate.AutoSize = true;
-            this.chkModerate.BackColor = System.Drawing.Color.Transparent;
-            this.chkModerate.Font = new System.Drawing.Font("Pyidaungsu", 8F);
-            this.chkModerate.Location = new System.Drawing.Point(149, 55);
-            this.chkModerate.Name = "chkModerate";
-            this.chkModerate.Size = new System.Drawing.Size(89, 28);
-            this.chkModerate.TabIndex = 1;
-            this.chkModerate.Text = "Moderate";
-            this.chkModerate.UseVisualStyleBackColor = false;
+            this.txtRemark.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRemark.Location = new System.Drawing.Point(413, 47);
+            this.txtRemark.Name = "txtRemark";
+            this.txtRemark.Size = new System.Drawing.Size(358, 37);
+            this.txtRemark.TabIndex = 2;
             // 
             // chkSevere
             // 
             this.chkSevere.AutoSize = true;
             this.chkSevere.BackColor = System.Drawing.Color.Transparent;
-            this.chkSevere.Font = new System.Drawing.Font("Pyidaungsu", 8F);
+            this.chkSevere.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkSevere.Location = new System.Drawing.Point(287, 55);
             this.chkSevere.Name = "chkSevere";
-            this.chkSevere.Size = new System.Drawing.Size(72, 28);
+            this.chkSevere.Size = new System.Drawing.Size(82, 34);
             this.chkSevere.TabIndex = 1;
             this.chkSevere.Text = "Severe";
             this.chkSevere.UseVisualStyleBackColor = false;
+            // 
+            // chkModerate
+            // 
+            this.chkModerate.AutoSize = true;
+            this.chkModerate.BackColor = System.Drawing.Color.Transparent;
+            this.chkModerate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkModerate.Location = new System.Drawing.Point(149, 55);
+            this.chkModerate.Name = "chkModerate";
+            this.chkModerate.Size = new System.Drawing.Size(102, 34);
+            this.chkModerate.TabIndex = 1;
+            this.chkModerate.Text = "Moderate";
+            this.chkModerate.UseVisualStyleBackColor = false;
+            // 
+            // chkMild
+            // 
+            this.chkMild.AutoSize = true;
+            this.chkMild.BackColor = System.Drawing.Color.Transparent;
+            this.chkMild.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkMild.Location = new System.Drawing.Point(34, 55);
+            this.chkMild.Name = "chkMild";
+            this.chkMild.Size = new System.Drawing.Size(64, 34);
+            this.chkMild.TabIndex = 1;
+            this.chkMild.Text = "Mild";
+            this.chkMild.UseVisualStyleBackColor = false;
             // 
             // lblRemark
             // 
             this.lblRemark.AutoSize = true;
             this.lblRemark.BackColor = System.Drawing.Color.Transparent;
-            this.lblRemark.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.lblRemark.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRemark.Location = new System.Drawing.Point(408, 16);
             this.lblRemark.Name = "lblRemark";
-            this.lblRemark.Size = new System.Drawing.Size(60, 26);
+            this.lblRemark.Size = new System.Drawing.Size(68, 30);
             this.lblRemark.TabIndex = 0;
             this.lblRemark.Text = "Remark";
             // 
-            // txtRemark
+            // lblSeverity
             // 
-            this.txtRemark.Location = new System.Drawing.Point(413, 47);
-            this.txtRemark.Name = "txtRemark";
-            this.txtRemark.Size = new System.Drawing.Size(358, 30);
-            this.txtRemark.TabIndex = 2;
+            this.lblSeverity.AutoSize = true;
+            this.lblSeverity.BackColor = System.Drawing.Color.Transparent;
+            this.lblSeverity.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSeverity.Location = new System.Drawing.Point(16, 16);
+            this.lblSeverity.Name = "lblSeverity";
+            this.lblSeverity.Size = new System.Drawing.Size(70, 30);
+            this.lblSeverity.TabIndex = 0;
+            this.lblSeverity.Text = "Severity";
             // 
-            // btnSave
-            // 
-            this.btnSave.BackColor = System.Drawing.Color.DeepSkyBlue;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.btnSave.Location = new System.Drawing.Point(789, 47);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 30);
-            this.btnSave.TabIndex = 3;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            // 
-            // Registeration_Allergies
+            // Registration_Allergies
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -281,8 +284,9 @@ namespace EMR_Win.UI
             this.Controls.Add(this.PanelLeft);
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.Name = "Registeration_Allergies";
+            this.Name = "Registration_Allergies";
             this.Text = "Registeration_Allergies";
+            this.Load += new System.EventHandler(this.Registration_Allergies_Load);
             this.PanelLeft.ResumeLayout(false);
             this.PanelLeft.PerformLayout();
             this.panelRight.ResumeLayout(false);

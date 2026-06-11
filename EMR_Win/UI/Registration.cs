@@ -592,8 +592,20 @@ namespace EMR_Win.UI
 
         private void btnAddAllergy_Click(object sender, EventArgs e)
         {
-            //Form frmPoupup = new Registration_Allergy();
-            //frmPoupup.ShowDialog();
+            Form frmPoupup = new Registration_Allergies();
+            frmPoupup.ShowDialog();
+        }
+
+        private void dgvCurMedication_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            Form frmPoupup = new Medication_Browser();
+            frmPoupup.ShowDialog();
+        }
+
+        private void dgvAllergies_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            Form frmPoupup = new Registration_Allergies();
+            frmPoupup.ShowDialog();
         }
     }
 }
