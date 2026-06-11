@@ -48,6 +48,7 @@ namespace EMR_Win.UI
             this.chkMild = new System.Windows.Forms.CheckBox();
             this.lblRemark = new System.Windows.Forms.Label();
             this.lblSeverity = new System.Windows.Forms.Label();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.PanelLeft.SuspendLayout();
             this.panelRight.SuspendLayout();
             this.tabAllergies.SuspendLayout();
@@ -190,6 +191,7 @@ namespace EMR_Win.UI
             this.panelBottem.Controls.Add(this.chkMild);
             this.panelBottem.Controls.Add(this.lblRemark);
             this.panelBottem.Controls.Add(this.lblSeverity);
+            this.panelBottem.Controls.Add(this.txtPatientID);
             this.panelBottem.Location = new System.Drawing.Point(10, 656);
             this.panelBottem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.panelBottem.Name = "panelBottem";
@@ -274,6 +276,14 @@ namespace EMR_Win.UI
             this.lblSeverity.TabIndex = 0;
             this.lblSeverity.Text = "Severity";
             // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPatientID.Location = new System.Drawing.Point(927, 49);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(16, 37);
+            this.txtPatientID.TabIndex = 4;
+            // 
             // Registration_Allergies
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
@@ -285,7 +295,7 @@ namespace EMR_Win.UI
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Registration_Allergies";
-            this.Text = "Registeration_Allergies";
+            this.Text = "Allergies";
             this.Load += new System.EventHandler(this.Registration_Allergies_Load);
             this.PanelLeft.ResumeLayout(false);
             this.PanelLeft.PerformLayout();
@@ -321,5 +331,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtRemark;
         private System.Windows.Forms.Label lblRemark;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.TextBox txtPatientID;
     }
 }
