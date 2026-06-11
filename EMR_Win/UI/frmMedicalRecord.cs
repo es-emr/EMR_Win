@@ -122,7 +122,7 @@ namespace EMR_Win.UI
                 UtilitySystem.Sys_PatientID = Convert.ToInt32(txtPatientID.Text);
                 UtilitySystem.Sys_SelectedRegNo = txtSearchPatient.Text;
 
-                int iPatientID = Convert.ToInt32(txtSearchPatient.Text);
+                int iPatientID = Convert.ToInt32(txtPatientID.Text);
                 Search_Patient(iPatientID);
             }
         }
