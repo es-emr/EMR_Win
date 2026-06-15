@@ -431,7 +431,8 @@ namespace EMR_Win
                 Sys_LastUserID = 0;
             }
 
-            Sys_ImagePath = UtilitySql.fExecSql("Select ScanFolderPath From System_Setting");
+            //Sys_ImagePath = UtilitySql.fExecSql("Select ScanFolderPath From System_Setting");
+            Sys_ImagePath = Application.StartupPath + @"\Images";
             Sys_Language = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Language,0) from System_Setting"));
             //Sys_Setting1 = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Setting1,0) from System_Setting"));
             //Sys_Setting2 = Convert.ToInt32(UtilitySql.fExecSql("select isnull(Setting2,0) from System_Setting"));

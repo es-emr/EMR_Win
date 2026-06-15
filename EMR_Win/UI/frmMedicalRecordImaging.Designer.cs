@@ -30,7 +30,8 @@ namespace EMR_Win.UI
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.gPanelLeft = new EMR_Win.Controls.GradientPanel();
@@ -43,25 +44,12 @@ namespace EMR_Win.UI
             this.dgVisitTxtCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgVisitTxtCTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgVisitTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitCboDoctor = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.dgVisitCboPatientType = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgVisitTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtPatientTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblDoc = new System.Windows.Forms.Label();
             this.btnTrashBin = new System.Windows.Forms.Button();
-            this.gPanelRightImg = new EMR_Win.Controls.GradientPanel();
-            this.lblPhotoTitle = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.btnSaveToFile = new System.Windows.Forms.Button();
-            this.btnPrint = new System.Windows.Forms.Button();
-            this.btnAddScan = new System.Windows.Forms.Button();
-            this.imageSliderPhoto = new EMR_Win.ImageSlider();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtBrowse = new System.Windows.Forms.TextBox();
-            this.btnBrowse = new System.Windows.Forms.Button();
-            this.gBoxByType = new System.Windows.Forms.GroupBox();
-            this.rdoChoose = new System.Windows.Forms.RadioButton();
-            this.rdoScan = new System.Windows.Forms.RadioButton();
-            this.lblBrowse = new System.Windows.Forms.Label();
             this.gPanelRightSummary = new EMR_Win.Controls.GradientPanel();
+            this.txtEDOB = new System.Windows.Forms.TextBox();
             this.btnPrintSummary = new System.Windows.Forms.Button();
             this.btnSaveSummary = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
@@ -91,6 +79,20 @@ namespace EMR_Win.UI
             this.txtEName = new System.Windows.Forms.TextBox();
             this.label20 = new System.Windows.Forms.Label();
             this.txtERegNo = new System.Windows.Forms.TextBox();
+            this.gPanelRightImg = new EMR_Win.Controls.GradientPanel();
+            this.lblPhotoTitle = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.btnSaveToFile = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnAddScan = new System.Windows.Forms.Button();
+            this.imageSliderPhoto = new EMR_Win.ImageSlider();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtBrowse = new System.Windows.Forms.TextBox();
+            this.btnBrowse = new System.Windows.Forms.Button();
+            this.gBoxByType = new System.Windows.Forms.GroupBox();
+            this.rdoChoose = new System.Windows.Forms.RadioButton();
+            this.rdoScan = new System.Windows.Forms.RadioButton();
+            this.lblBrowse = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.picPatientImg = new System.Windows.Forms.PictureBox();
             this.lblDoctorName = new System.Windows.Forms.Label();
@@ -130,7 +132,9 @@ namespace EMR_Win.UI
             this.btnPatientSearch = new System.Windows.Forms.Button();
             this.txtSearchPatient = new System.Windows.Forms.TextBox();
             this.btnESlogo = new System.Windows.Forms.Button();
-            this.txtEDOB = new System.Windows.Forms.TextBox();
+            this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -138,13 +142,14 @@ namespace EMR_Win.UI
             this.splitContainer1.SuspendLayout();
             this.gPanelLeft.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).BeginInit();
-            this.gPanelRightImg.SuspendLayout();
-            this.gBoxByType.SuspendLayout();
             this.gPanelRightSummary.SuspendLayout();
             this.gBoxEGender.SuspendLayout();
+            this.gPanelRightImg.SuspendLayout();
+            this.gBoxByType.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).BeginInit();
             this.panelTop.SuspendLayout();
+            this.ctxMenuOptions.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelBody
@@ -239,9 +244,9 @@ namespace EMR_Win.UI
             // dgvVisitConsult
             // 
             this.dgvVisitConsult.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvVisitConsult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVisitConsult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgVisitTxtConsultID,
@@ -249,8 +254,8 @@ namespace EMR_Win.UI
             this.dgVisitTxtCDate,
             this.dgVisitTxtCTime,
             this.dgVisitTxtConsultNo,
-            this.dgVisitCboDoctor,
-            this.dgVisitCboPatientType});
+            this.dgVisitTxtDoctorName,
+            this.dgVisitTxtPatientTypeName});
             this.dgvVisitConsult.Location = new System.Drawing.Point(38, 45);
             this.dgvVisitConsult.Name = "dgvVisitConsult";
             this.dgvVisitConsult.RowHeadersWidth = 51;
@@ -303,25 +308,23 @@ namespace EMR_Win.UI
             this.dgVisitTxtConsultNo.Visible = false;
             this.dgVisitTxtConsultNo.Width = 125;
             // 
-            // dgVisitCboDoctor
+            // dgVisitTxtDoctorName
             // 
-            this.dgVisitCboDoctor.DataPropertyName = "DoctorID";
-            this.dgVisitCboDoctor.HeaderText = "Doctor";
-            this.dgVisitCboDoctor.MinimumWidth = 6;
-            this.dgVisitCboDoctor.Name = "dgVisitCboDoctor";
-            this.dgVisitCboDoctor.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgVisitCboDoctor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgVisitCboDoctor.Width = 150;
+            this.dgVisitTxtDoctorName.DataPropertyName = "Doctor_Name";
+            this.dgVisitTxtDoctorName.HeaderText = "Doctor";
+            this.dgVisitTxtDoctorName.MinimumWidth = 6;
+            this.dgVisitTxtDoctorName.Name = "dgVisitTxtDoctorName";
+            this.dgVisitTxtDoctorName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgVisitTxtDoctorName.Width = 150;
             // 
-            // dgVisitCboPatientType
+            // dgVisitTxtPatientTypeName
             // 
-            this.dgVisitCboPatientType.DataPropertyName = "PatientType";
-            this.dgVisitCboPatientType.HeaderText = "Patient Type";
-            this.dgVisitCboPatientType.MinimumWidth = 6;
-            this.dgVisitCboPatientType.Name = "dgVisitCboPatientType";
-            this.dgVisitCboPatientType.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgVisitCboPatientType.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgVisitCboPatientType.Width = 125;
+            this.dgVisitTxtPatientTypeName.DataPropertyName = "PatientTypeName";
+            this.dgVisitTxtPatientTypeName.HeaderText = "Patient Type";
+            this.dgVisitTxtPatientTypeName.MinimumWidth = 6;
+            this.dgVisitTxtPatientTypeName.Name = "dgVisitTxtPatientTypeName";
+            this.dgVisitTxtPatientTypeName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgVisitTxtPatientTypeName.Width = 125;
             // 
             // lblDoc
             // 
@@ -348,174 +351,6 @@ namespace EMR_Win.UI
             this.btnTrashBin.TabIndex = 49;
             this.btnTrashBin.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnTrashBin.UseVisualStyleBackColor = true;
-            // 
-            // gPanelRightImg
-            // 
-            this.gPanelRightImg.Angle = 90F;
-            this.gPanelRightImg.BackColor = System.Drawing.Color.Transparent;
-            this.gPanelRightImg.Color1 = System.Drawing.Color.Transparent;
-            this.gPanelRightImg.Color2 = System.Drawing.Color.Transparent;
-            this.gPanelRightImg.Controls.Add(this.lblPhotoTitle);
-            this.gPanelRightImg.Controls.Add(this.label5);
-            this.gPanelRightImg.Controls.Add(this.btnSaveToFile);
-            this.gPanelRightImg.Controls.Add(this.btnPrint);
-            this.gPanelRightImg.Controls.Add(this.btnAddScan);
-            this.gPanelRightImg.Controls.Add(this.imageSliderPhoto);
-            this.gPanelRightImg.Controls.Add(this.label3);
-            this.gPanelRightImg.Controls.Add(this.txtBrowse);
-            this.gPanelRightImg.Controls.Add(this.btnBrowse);
-            this.gPanelRightImg.Controls.Add(this.gBoxByType);
-            this.gPanelRightImg.Controls.Add(this.lblBrowse);
-            this.gPanelRightImg.Location = new System.Drawing.Point(0, 0);
-            this.gPanelRightImg.Name = "gPanelRightImg";
-            this.gPanelRightImg.Size = new System.Drawing.Size(1027, 601);
-            this.gPanelRightImg.TabIndex = 0;
-            // 
-            // lblPhotoTitle
-            // 
-            this.lblPhotoTitle.AutoSize = true;
-            this.lblPhotoTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblPhotoTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblPhotoTitle.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhotoTitle.Location = new System.Drawing.Point(209, 49);
-            this.lblPhotoTitle.Name = "lblPhotoTitle";
-            this.lblPhotoTitle.Size = new System.Drawing.Size(141, 30);
-            this.lblPhotoTitle.TabIndex = 116;
-            this.lblPhotoTitle.Text = "Photo Description";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.BackColor = System.Drawing.Color.Transparent;
-            this.label5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold);
-            this.label5.Location = new System.Drawing.Point(405, 3);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(164, 38);
-            this.label5.TabIndex = 115;
-            this.label5.Text = "Document Scan";
-            // 
-            // btnSaveToFile
-            // 
-            this.btnSaveToFile.BackgroundImage = global::EMR_Win.Properties.Resources.SaveGray;
-            this.btnSaveToFile.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnSaveToFile.Location = new System.Drawing.Point(595, 342);
-            this.btnSaveToFile.Name = "btnSaveToFile";
-            this.btnSaveToFile.Size = new System.Drawing.Size(57, 48);
-            this.btnSaveToFile.TabIndex = 62;
-            this.btnSaveToFile.UseVisualStyleBackColor = true;
-            // 
-            // btnPrint
-            // 
-            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
-            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnPrint.Location = new System.Drawing.Point(595, 271);
-            this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(57, 48);
-            this.btnPrint.TabIndex = 61;
-            this.btnPrint.UseVisualStyleBackColor = true;
-            // 
-            // btnAddScan
-            // 
-            this.btnAddScan.BackgroundImage = global::EMR_Win.Properties.Resources.Scanner;
-            this.btnAddScan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnAddScan.Location = new System.Drawing.Point(595, 202);
-            this.btnAddScan.Name = "btnAddScan";
-            this.btnAddScan.Size = new System.Drawing.Size(57, 48);
-            this.btnAddScan.TabIndex = 60;
-            this.btnAddScan.UseVisualStyleBackColor = true;
-            // 
-            // imageSliderPhoto
-            // 
-            this.imageSliderPhoto.Animation = true;
-            this.imageSliderPhoto.CaptionAnimationSpeed = 1;
-            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Black;
-            this.imageSliderPhoto.CaptionHeight = 50;
-            this.imageSliderPhoto.CaptionOpacity = 100;
-            this.imageSliderPhoto.CaptionTextLeft = 20;
-            this.imageSliderPhoto.Location = new System.Drawing.Point(214, 202);
-            this.imageSliderPhoto.Name = "imageSliderPhoto";
-            this.imageSliderPhoto.Size = new System.Drawing.Size(347, 396);
-            this.imageSliderPhoto.TabIndex = 59;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(100, 99);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(98, 26);
-            this.label3.TabIndex = 58;
-            this.label3.Text = "Image Source";
-            // 
-            // txtBrowse
-            // 
-            this.txtBrowse.Location = new System.Drawing.Point(214, 151);
-            this.txtBrowse.Name = "txtBrowse";
-            this.txtBrowse.Size = new System.Drawing.Size(347, 30);
-            this.txtBrowse.TabIndex = 2;
-            this.txtBrowse.Visible = false;
-            // 
-            // btnBrowse
-            // 
-            this.btnBrowse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnBrowse.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBrowse.Location = new System.Drawing.Point(595, 148);
-            this.btnBrowse.Name = "btnBrowse";
-            this.btnBrowse.Size = new System.Drawing.Size(57, 33);
-            this.btnBrowse.TabIndex = 1;
-            this.btnBrowse.Text = ". . .";
-            this.btnBrowse.UseVisualStyleBackColor = true;
-            this.btnBrowse.Visible = false;
-            // 
-            // gBoxByType
-            // 
-            this.gBoxByType.Controls.Add(this.rdoChoose);
-            this.gBoxByType.Controls.Add(this.rdoScan);
-            this.gBoxByType.Location = new System.Drawing.Point(214, 78);
-            this.gBoxByType.Name = "gBoxByType";
-            this.gBoxByType.Size = new System.Drawing.Size(347, 57);
-            this.gBoxByType.TabIndex = 0;
-            this.gBoxByType.TabStop = false;
-            // 
-            // rdoChoose
-            // 
-            this.rdoChoose.AutoSize = true;
-            this.rdoChoose.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoChoose.Location = new System.Drawing.Point(164, 23);
-            this.rdoChoose.Name = "rdoChoose";
-            this.rdoChoose.Size = new System.Drawing.Size(122, 30);
-            this.rdoChoose.TabIndex = 1;
-            this.rdoChoose.Text = "Choose Image";
-            this.rdoChoose.UseVisualStyleBackColor = true;
-            // 
-            // rdoScan
-            // 
-            this.rdoScan.AutoSize = true;
-            this.rdoScan.Checked = true;
-            this.rdoScan.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoScan.Location = new System.Drawing.Point(80, 23);
-            this.rdoScan.Name = "rdoScan";
-            this.rdoScan.Size = new System.Drawing.Size(64, 30);
-            this.rdoScan.TabIndex = 0;
-            this.rdoScan.TabStop = true;
-            this.rdoScan.Text = "Scan";
-            this.rdoScan.UseVisualStyleBackColor = true;
-            // 
-            // lblBrowse
-            // 
-            this.lblBrowse.AutoSize = true;
-            this.lblBrowse.BackColor = System.Drawing.Color.Transparent;
-            this.lblBrowse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblBrowse.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBrowse.Location = new System.Drawing.Point(100, 151);
-            this.lblBrowse.Name = "lblBrowse";
-            this.lblBrowse.Size = new System.Drawing.Size(108, 26);
-            this.lblBrowse.TabIndex = 57;
-            this.lblBrowse.Text = "Selected Image";
-            this.lblBrowse.Visible = false;
             // 
             // gPanelRightSummary
             // 
@@ -555,6 +390,15 @@ namespace EMR_Win.UI
             this.gPanelRightSummary.Name = "gPanelRightSummary";
             this.gPanelRightSummary.Size = new System.Drawing.Size(1027, 601);
             this.gPanelRightSummary.TabIndex = 1;
+            // 
+            // txtEDOB
+            // 
+            this.txtEDOB.Enabled = false;
+            this.txtEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEDOB.Location = new System.Drawing.Point(160, 402);
+            this.txtEDOB.Name = "txtEDOB";
+            this.txtEDOB.Size = new System.Drawing.Size(257, 37);
+            this.txtEDOB.TabIndex = 117;
             // 
             // btnPrintSummary
             // 
@@ -824,6 +668,174 @@ namespace EMR_Win.UI
             this.txtERegNo.Name = "txtERegNo";
             this.txtERegNo.Size = new System.Drawing.Size(257, 37);
             this.txtERegNo.TabIndex = 90;
+            // 
+            // gPanelRightImg
+            // 
+            this.gPanelRightImg.Angle = 90F;
+            this.gPanelRightImg.BackColor = System.Drawing.Color.Transparent;
+            this.gPanelRightImg.Color1 = System.Drawing.Color.Transparent;
+            this.gPanelRightImg.Color2 = System.Drawing.Color.Transparent;
+            this.gPanelRightImg.Controls.Add(this.lblPhotoTitle);
+            this.gPanelRightImg.Controls.Add(this.label5);
+            this.gPanelRightImg.Controls.Add(this.btnSaveToFile);
+            this.gPanelRightImg.Controls.Add(this.btnPrint);
+            this.gPanelRightImg.Controls.Add(this.btnAddScan);
+            this.gPanelRightImg.Controls.Add(this.imageSliderPhoto);
+            this.gPanelRightImg.Controls.Add(this.label3);
+            this.gPanelRightImg.Controls.Add(this.txtBrowse);
+            this.gPanelRightImg.Controls.Add(this.btnBrowse);
+            this.gPanelRightImg.Controls.Add(this.gBoxByType);
+            this.gPanelRightImg.Controls.Add(this.lblBrowse);
+            this.gPanelRightImg.Location = new System.Drawing.Point(0, 0);
+            this.gPanelRightImg.Name = "gPanelRightImg";
+            this.gPanelRightImg.Size = new System.Drawing.Size(1027, 601);
+            this.gPanelRightImg.TabIndex = 0;
+            // 
+            // lblPhotoTitle
+            // 
+            this.lblPhotoTitle.AutoSize = true;
+            this.lblPhotoTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblPhotoTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblPhotoTitle.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPhotoTitle.Location = new System.Drawing.Point(209, 49);
+            this.lblPhotoTitle.Name = "lblPhotoTitle";
+            this.lblPhotoTitle.Size = new System.Drawing.Size(141, 30);
+            this.lblPhotoTitle.TabIndex = 116;
+            this.lblPhotoTitle.Text = "Photo Description";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold);
+            this.label5.Location = new System.Drawing.Point(405, 3);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(164, 38);
+            this.label5.TabIndex = 115;
+            this.label5.Text = "Document Scan";
+            // 
+            // btnSaveToFile
+            // 
+            this.btnSaveToFile.BackgroundImage = global::EMR_Win.Properties.Resources.SaveGray;
+            this.btnSaveToFile.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSaveToFile.Location = new System.Drawing.Point(595, 342);
+            this.btnSaveToFile.Name = "btnSaveToFile";
+            this.btnSaveToFile.Size = new System.Drawing.Size(57, 48);
+            this.btnSaveToFile.TabIndex = 62;
+            this.btnSaveToFile.UseVisualStyleBackColor = true;
+            // 
+            // btnPrint
+            // 
+            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
+            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnPrint.Location = new System.Drawing.Point(595, 271);
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Size = new System.Drawing.Size(57, 48);
+            this.btnPrint.TabIndex = 61;
+            this.btnPrint.UseVisualStyleBackColor = true;
+            // 
+            // btnAddScan
+            // 
+            this.btnAddScan.BackgroundImage = global::EMR_Win.Properties.Resources.Scanner;
+            this.btnAddScan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnAddScan.Location = new System.Drawing.Point(595, 202);
+            this.btnAddScan.Name = "btnAddScan";
+            this.btnAddScan.Size = new System.Drawing.Size(57, 48);
+            this.btnAddScan.TabIndex = 60;
+            this.btnAddScan.UseVisualStyleBackColor = true;
+            // 
+            // imageSliderPhoto
+            // 
+            this.imageSliderPhoto.Animation = true;
+            this.imageSliderPhoto.CaptionAnimationSpeed = 1;
+            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Black;
+            this.imageSliderPhoto.CaptionHeight = 50;
+            this.imageSliderPhoto.CaptionOpacity = 100;
+            this.imageSliderPhoto.CaptionTextLeft = 20;
+            this.imageSliderPhoto.Location = new System.Drawing.Point(214, 202);
+            this.imageSliderPhoto.Name = "imageSliderPhoto";
+            this.imageSliderPhoto.Size = new System.Drawing.Size(347, 396);
+            this.imageSliderPhoto.TabIndex = 59;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(100, 99);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(98, 26);
+            this.label3.TabIndex = 58;
+            this.label3.Text = "Image Source";
+            // 
+            // txtBrowse
+            // 
+            this.txtBrowse.Location = new System.Drawing.Point(214, 151);
+            this.txtBrowse.Name = "txtBrowse";
+            this.txtBrowse.Size = new System.Drawing.Size(347, 30);
+            this.txtBrowse.TabIndex = 2;
+            this.txtBrowse.Visible = false;
+            // 
+            // btnBrowse
+            // 
+            this.btnBrowse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnBrowse.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBrowse.Location = new System.Drawing.Point(595, 148);
+            this.btnBrowse.Name = "btnBrowse";
+            this.btnBrowse.Size = new System.Drawing.Size(57, 33);
+            this.btnBrowse.TabIndex = 1;
+            this.btnBrowse.Text = ". . .";
+            this.btnBrowse.UseVisualStyleBackColor = true;
+            this.btnBrowse.Visible = false;
+            // 
+            // gBoxByType
+            // 
+            this.gBoxByType.Controls.Add(this.rdoChoose);
+            this.gBoxByType.Controls.Add(this.rdoScan);
+            this.gBoxByType.Location = new System.Drawing.Point(214, 78);
+            this.gBoxByType.Name = "gBoxByType";
+            this.gBoxByType.Size = new System.Drawing.Size(347, 57);
+            this.gBoxByType.TabIndex = 0;
+            this.gBoxByType.TabStop = false;
+            // 
+            // rdoChoose
+            // 
+            this.rdoChoose.AutoSize = true;
+            this.rdoChoose.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoChoose.Location = new System.Drawing.Point(164, 23);
+            this.rdoChoose.Name = "rdoChoose";
+            this.rdoChoose.Size = new System.Drawing.Size(122, 30);
+            this.rdoChoose.TabIndex = 1;
+            this.rdoChoose.Text = "Choose Image";
+            this.rdoChoose.UseVisualStyleBackColor = true;
+            // 
+            // rdoScan
+            // 
+            this.rdoScan.AutoSize = true;
+            this.rdoScan.Checked = true;
+            this.rdoScan.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoScan.Location = new System.Drawing.Point(80, 23);
+            this.rdoScan.Name = "rdoScan";
+            this.rdoScan.Size = new System.Drawing.Size(64, 30);
+            this.rdoScan.TabIndex = 0;
+            this.rdoScan.TabStop = true;
+            this.rdoScan.Text = "Scan";
+            this.rdoScan.UseVisualStyleBackColor = true;
+            // 
+            // lblBrowse
+            // 
+            this.lblBrowse.AutoSize = true;
+            this.lblBrowse.BackColor = System.Drawing.Color.Transparent;
+            this.lblBrowse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblBrowse.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBrowse.Location = new System.Drawing.Point(100, 151);
+            this.lblBrowse.Name = "lblBrowse";
+            this.lblBrowse.Size = new System.Drawing.Size(108, 26);
+            this.lblBrowse.TabIndex = 57;
+            this.lblBrowse.Text = "Selected Image";
+            this.lblBrowse.Visible = false;
             // 
             // panel1
             // 
@@ -1305,14 +1317,27 @@ namespace EMR_Win.UI
             this.btnESlogo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnESlogo.UseVisualStyleBackColor = false;
             // 
-            // txtEDOB
+            // ctxMenuOptions
             // 
-            this.txtEDOB.Enabled = false;
-            this.txtEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEDOB.Location = new System.Drawing.Point(160, 402);
-            this.txtEDOB.Name = "txtEDOB";
-            this.txtEDOB.Size = new System.Drawing.Size(257, 37);
-            this.txtEDOB.TabIndex = 117;
+            this.ctxMenuOptions.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.ctxMenuOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripLogout,
+            this.toolStripExit});
+            this.ctxMenuOptions.Name = "ctxMenuOptions";
+            this.ctxMenuOptions.Size = new System.Drawing.Size(211, 80);
+            this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
+            // 
+            // toolStripLogout
+            // 
+            this.toolStripLogout.Name = "toolStripLogout";
+            this.toolStripLogout.Size = new System.Drawing.Size(125, 24);
+            this.toolStripLogout.Text = "Logout";
+            // 
+            // toolStripExit
+            // 
+            this.toolStripExit.Name = "toolStripExit";
+            this.toolStripExit.Size = new System.Drawing.Size(125, 24);
+            this.toolStripExit.Text = "Exit";
             // 
             // frmMedicalRecordImaging
             // 
@@ -1338,19 +1363,20 @@ namespace EMR_Win.UI
             this.splitContainer1.ResumeLayout(false);
             this.gPanelLeft.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).EndInit();
-            this.gPanelRightImg.ResumeLayout(false);
-            this.gPanelRightImg.PerformLayout();
-            this.gBoxByType.ResumeLayout(false);
-            this.gBoxByType.PerformLayout();
             this.gPanelRightSummary.ResumeLayout(false);
             this.gPanelRightSummary.PerformLayout();
             this.gBoxEGender.ResumeLayout(false);
             this.gBoxEGender.PerformLayout();
+            this.gPanelRightImg.ResumeLayout(false);
+            this.gPanelRightImg.PerformLayout();
+            this.gBoxByType.ResumeLayout(false);
+            this.gBoxByType.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
+            this.ctxMenuOptions.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1449,13 +1475,16 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtEName;
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.TextBox txtERegNo;
+        private System.Windows.Forms.TextBox txtEDOB;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultType;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCTime;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultNo;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgVisitCboDoctor;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgVisitCboPatientType;
-        private System.Windows.Forms.TextBox txtEDOB;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtDoctorName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtPatientTypeName;
+        private System.Windows.Forms.ContextMenuStrip ctxMenuOptions;
+        private System.Windows.Forms.ToolStripMenuItem toolStripLogout;
+        private System.Windows.Forms.ToolStripMenuItem toolStripExit;
     }
 }

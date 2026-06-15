@@ -34,6 +34,11 @@ namespace EMR_Win.UI
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
 
+        DataTable dtTreeParent;
+        DataTable dtTreeChild;
+
+        private static int noteID;
+
         public frmMedicalRecord()
         {
             InitializeComponent();
@@ -73,6 +78,9 @@ namespace EMR_Win.UI
             dtTo = DateTime.Today.AddDays(1);
             Int64 iPatientID = 0;
 
+            this.txtPatientID.Text = "0";
+            this.txtConsultID.Text = "0";
+
             this.dgvVisitConsult.AutoGenerateColumns = false;
             this.dgvMedication.AutoGenerateColumns = false;
             this.dgvAllergies.AutoGenerateColumns = false;
@@ -105,8 +113,95 @@ namespace EMR_Win.UI
             dtLabResult = UtilitySql.GetDataTable("Select * From Lab_Test_Result Where Patient_ID=" + iPatientID + " Order By Sr", fillOptions.normal);
             bsLabResult.DataSource = dtVisit;
             dgvLabResult.DataSource = bsVisit;
+
+            if (this.txtSearchPatient.Text != "")
+            {
+                btnPatientSearch_Click(null, null);
+            }
+            else
+            {
+                Fill_Tree();
+            }
         }
 
+        private void Fill_Tree()
+        {
+            this.trvDoc.Nodes.Clear();
+            string vKey, vText;
+
+            vKey = "root";
+            vText = "Patient Documents";
+
+            TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+
+            dtTreeParent = new DataTable();
+            dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
+
+            dtTreeChild = new DataTable();
+
+            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+
+            foreach (DataRow parent in dtTreeParent.Rows)
+            {
+                nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+
+                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
+                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                }
+            }
+
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
+
+            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+
+            trvDoc.ExpandAll();
+        }
+
+        private static bool FindNode(TreeNode n)
+        {
+            if (n.Nodes.Count == 0)
+                return n.Name == noteID.ToString();
+            else
+            {
+                while (n.Nodes.Count > 0)
+                {
+                    foreach (TreeNode tn in n.Nodes)
+                    {
+                        if (tn.Name == noteID.ToString())
+                            return true;
+                        else
+                            n = tn;
+                    }
+                }
+                return false;
+            }
+        }
+
+        protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
+        {
+            root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
+
+            foreach (TreeNode childNode in root.Nodes)
+            {
+                Color nextColor = childNode.ForeColor = childNode.Index % 2 == 0 ? firstColor : secondColor;
+
+                if (childNode.Nodes.Count > 0)
+                {
+                    // alternate colors for the next node
+                    if (nextColor == firstColor)
+                        ColorNodes(childNode, secondColor, firstColor);
+                    else
+                        ColorNodes(childNode, firstColor, secondColor);
+                }
+            }
+        }
 
         private void btnReport_Click(object sender, EventArgs e)
         {
@@ -134,7 +229,20 @@ namespace EMR_Win.UI
                 this.lblPatientName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
                 UtilitySystem.Sys_PatientName = this.lblPatientName.Text;
                 string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
+                
+                string vImgPath="";
+                if (strSex == "1")
+                {
+                    vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+                }
+                else
+                {
+                    vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+                }
+                this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
                 string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
+
                 string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
                 string strUPregNo = UtilitySql.fExecSql("Select U_PREG_NO From Patient Where PatientID=" + iPatientID);
                 string strUAdmissionID = UtilitySql.fExecSql("Select ADMISSION_ID From Patient Where PatientID= " + iPatientID);
@@ -180,6 +288,8 @@ namespace EMR_Win.UI
                 dgvLabResult.DataSource = bsLabResult;
                 dgvLabResult.Invalidate();
                 dgvLabResult.Refresh();
+
+                Fill_Tree();
             }
             else
             {
@@ -1071,11 +1181,6 @@ namespace EMR_Win.UI
             }
         }
 
-        private void Fill_Tree()
-        {
-
-        }
-
         private void VisitGridSearch()
         {
             string connectionString = UtilitySql.Sql_CnnStr;
@@ -1318,6 +1423,37 @@ namespace EMR_Win.UI
 
         private void btnConsult_Click(object sender, EventArgs e)
         {
+            if (this.txtPatientID.Text == "")
+            {
+                MessageBox.Show("You've to select patient first!", UtilitySystem.Msg_Title);
+                return;
+            }
+
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            if (this.txtConsultID.Text == "0")
+            {
+                int vNewID = 0;
+
+                Object[] param = { "ConsultID", vNewID };
+                UtilitySql.ReturnProcedure("GetLastID", param);
+                UtilitySystem.Sys_ConsultID = Int32.Parse(param[1].ToString());
+                this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
+                vNewID = Int32.Parse(param[1].ToString());
+
+                UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
+                                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            }
+            else
+            {
+                UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+            }
+
+            UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
+            UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
             Consultation window = new Consultation();
             window.ShowDialog();
         }
@@ -1340,11 +1476,6 @@ namespace EMR_Win.UI
             frmRegister.ShowDialog();
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void dgvVisitConsult_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
 
@@ -1354,6 +1485,35 @@ namespace EMR_Win.UI
         {
             Form frmPopup = new frmImage();
             frmPopup.ShowDialog();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnExit, new Point(0, btnExit.Height));
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Logout":
+                    Form frmLogin = new frmLogin();
+                    frmLogin.Show();
+                    this.Close();
+                    break;
+
+                case "Exit":
+                    Application.Exit();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
         }
     }
 }

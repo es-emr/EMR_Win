@@ -12,6 +12,16 @@ namespace EMR_Win.UI
 {
     public partial class Consultation : Form
     {
+        DataTable dtConsultTmp;
+        BindingSource bsConsultTmp;
+
+        DataTable dtMedicationTmp;
+        BindingSource bsMedicationTmp;
+
+        DataTable dtTreeParent;
+        DataTable dtTreeChild;
+
+        private static int noteID;
 
         public void Customize_Theme()
         {
@@ -40,119 +50,341 @@ namespace EMR_Win.UI
             InitializeComponent();
         }
 
-        private void tabRelative_Click(object sender, EventArgs e)
+        private void Consultation_Load(object sender, EventArgs e)
+        {
+            Default_Load();
+            Bind_Data();
+            Search_Patient_Info();
+            Search_Visit_Info();
+        }
+
+        private void Default_Load()
+        {
+            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+
+            UtilitySql.FillCombo(this.cmbDoctor, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillCombo(this.cmbConsType, "ConsultType", "Name", "Select ConsultType,Name From Consult_Type Order By Name");
+            UtilitySql.FillCombo(this.cboPatientType, "PatientType", "Name", "Select PatientType,Name From Patient_Type Order By Name");
+
+            dtConsultTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsConsultTmp = new BindingSource();
+            bsConsultTmp.DataSource = dtConsultTmp;
+
+            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsMedicationTmp = new BindingSource();
+            bsMedicationTmp.DataSource = dtMedicationTmp;
+            dgvMedication.DataSource = bsMedicationTmp;
+
+            Fill_Tree();
+        }
+
+        private void Fill_Tree()
+        {
+            this.trvDoc.Nodes.Clear();
+            string vKey, vText;
+
+            vKey = "root";
+            vText = "Patient Documents";
+
+            TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+
+            dtTreeParent = new DataTable();
+            dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
+
+            dtTreeChild = new DataTable();
+
+            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+
+            foreach (DataRow parent in dtTreeParent.Rows)
+            {
+                nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+
+                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
+                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                }
+            }
+
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
+
+            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+
+            trvDoc.ExpandAll();
+        }
+
+        private static bool FindNode(TreeNode n)
+        {
+            if (n.Nodes.Count == 0)
+                return n.Name == noteID.ToString();
+            else
+            {
+                while (n.Nodes.Count > 0)
+                {
+                    foreach (TreeNode tn in n.Nodes)
+                    {
+                        if (tn.Name == noteID.ToString())
+                            return true;
+                        else
+                            n = tn;
+                    }
+                }
+                return false;
+            }
+        }
+
+        protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
+        {
+            root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
+
+            foreach (TreeNode childNode in root.Nodes)
+            {
+                Color nextColor = childNode.ForeColor = childNode.Index % 2 == 0 ? firstColor : secondColor;
+
+                if (childNode.Nodes.Count > 0)
+                {
+                    // alternate colors for the next node
+                    if (nextColor == firstColor)
+                        ColorNodes(childNode, secondColor, firstColor);
+                    else
+                        ColorNodes(childNode, firstColor, secondColor);
+                }
+            }
+        }
+
+        private void Reload_Data()
+        {
+            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsMedicationTmp.DataSource = dtMedicationTmp;
+            dgvMedication.DataSource = bsMedicationTmp;
+            Fill_Tree();
+        }
+
+        private void Bind_Data()
+        {
+            this.txtConsultID.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
+            this.txtConsultNo.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
+
+            this.cmbConsType.DataBindings.Add("SelectedValue", bsConsultTmp, "ConsultType", true);
+            this.cboPatientType.DataBindings.Add("SelectedValue", bsConsultTmp, "PatientType", true);
+
+            // Vitals
+            this.dtNDate.DataBindings.Add("Value", bsConsultTmp, "VitalsDate", true);
+            this.dtNTime.DataBindings.Add("Value", bsConsultTmp, "VitalsTime", true);
+            this.txtPulse.DataBindings.Add("Text", bsConsultTmp, "PulseMin", true);
+            this.txtTemperature.DataBindings.Add("Text", bsConsultTmp, "Temperature", true);
+            this.txtRespiratoryRate.DataBindings.Add("Text", bsConsultTmp, "Respiratory_Rate", true);
+            this.txtBloodOxy.DataBindings.Add("Text", bsConsultTmp, "Blood_Oxygen_Substration", true);
+            this.txtRBS.DataBindings.Add("Text", bsConsultTmp, "RBS", true);
+            this.txtHeight.DataBindings.Add("Text", bsConsultTmp, "Height", true);
+            this.txtWeight.DataBindings.Add("Text", bsConsultTmp, "Weight", true);
+            this.txtBMI.DataBindings.Add("Text", bsConsultTmp, "BMI", true);
+            this.txtCondition.DataBindings.Add("Text", bsConsultTmp, "Condition", true);
+            this.txtSystolic.DataBindings.Add("Text", bsConsultTmp, "Systolic_blood_pressure", true);
+            this.txtDiastolic.DataBindings.Add("Text", bsConsultTmp, "Diastolic_blood_pressure", true);
+            this.txtGCS.DataBindings.Add("Text", bsConsultTmp, "GCS", true);
+
+            //Consult
+            this.dtpConsultDate.DataBindings.Add("Value", bsConsultTmp, "CDate", true);
+            this.dtpConsultTime.DataBindings.Add("Value", bsConsultTmp, "CTime", true);
+            this.richTextBoxComplaint.DataBindings.Add("Text", bsConsultTmp, "Complaint", true);
+            this.richTextBoxHOPI.DataBindings.Add("Text", bsConsultTmp, "HOPI", true);
+            this.richTextBoxPhyExam.DataBindings.Add("Text", bsConsultTmp, "Physical_Exam", true);
+            this.richTextBoxDiagnosis.DataBindings.Add("Text", bsConsultTmp, "Diagnosis", true);
+            this.richTextBoxFollowUp.DataBindings.Add("Text", bsConsultTmp, "Note", true);
+
+            //Investigation
+            this.richTextBoxInvestigation.DataBindings.Add("Text", bsConsultTmp, "Investigation", true);
+
+            //Medication
+            this.dtVisitDate.DataBindings.Add("Value", bsConsultTmp, "TreatmentDate", true);
+            this.dtAppointmentDate.DataBindings.Add("Value", bsConsultTmp, "AppointmentDate", true);
+            this.richTextBoxTreatment.DataBindings.Add("Text", bsConsultTmp, "Treatment", true);
+            this.richTextBoxSpecial.DataBindings.Add("Text", bsConsultTmp, "Instruction", true);
+            this.richTextBoxRefer.DataBindings.Add("Text", bsConsultTmp, "ReferTo", true);
+        }
+
+        private void Search_Patient_Info()
+        {
+            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+            this.lblName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
+            this.lblRegNo.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + this.txtPatientID.Text);
+            this.lblAge.Text = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + this.txtPatientID.Text);
+            this.lblUniqueCode.Text = UtilitySql.fExecSql("Select UCode From Patient Where PatientID=" + this.txtPatientID.Text);
+        }
+
+        private void Search_Visit_Info()
+        {
+            this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
+            this.txtConsultNo.Text = UtilitySql.fExecSql("Select ConsultNo From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+            // Vitals
+            string strVDate = UtilitySql.fExecSql("Select VitalsDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strVTime = UtilitySql.fExecSql("Select VitalsTime From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            strVDate = strVDate != "" ? strVDate : DateTime.Today.ToString("dd/MM/yyyy");
+            strVTime = strVTime != "" ? strVTime : DateTime.Now.ToString("dd/MM/yyyy hh:mm");
+            this.dtNDate.Value = Convert.ToDateTime(strVDate);
+            this.dtNTime.Value = Convert.ToDateTime(strVTime);
+            this.txtPulse.Text = UtilitySql.fExecSql("Select PulseMin From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtTemperature.Text = UtilitySql.fExecSql("Select Temperature From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtRespiratoryRate.Text = UtilitySql.fExecSql("Select Respiratory_Rate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtBloodOxy.Text = UtilitySql.fExecSql("Select Blood_Oxygen_Substration From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtRBS.Text = UtilitySql.fExecSql("Select RBS From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtHeight.Text = UtilitySql.fExecSql("Select Height From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtWeight.Text = UtilitySql.fExecSql("Select Weight From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtBMI.Text = UtilitySql.fExecSql("Select BMI From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtCondition.Text = UtilitySql.fExecSql("Select Condition From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtSystolic.Text = UtilitySql.fExecSql("Select Systolic_blood_pressure From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtDiastolic.Text = UtilitySql.fExecSql("Select Diastolic_blood_pressure From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtGCS.Text = UtilitySql.fExecSql("Select GCS From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+            //Consult
+            string strCDate = UtilitySql.fExecSql("Select CDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strCTime = UtilitySql.fExecSql("Select CTime From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            strCDate = strCDate != "" ? strCDate : DateTime.Today.ToString("dd/MM/yyyy");
+            strCTime = strCTime != "" ? strCTime : DateTime.Now.ToString("dd/MM/yyyy hh:mm");
+            this.dtpConsultDate.Value = Convert.ToDateTime(strCDate);
+            this.dtpConsultTime.Value = Convert.ToDateTime(strCTime);
+            this.richTextBoxComplaint.Text = UtilitySql.fExecSql("Select Complaint From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxPhyExam.Text = UtilitySql.fExecSql("Select Physical_Exam From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxFollowUp.Text = UtilitySql.fExecSql("Select Note From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+            //Investigation
+            this.richTextBoxInvestigation.Text = UtilitySql.fExecSql("Select Investigation From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+            //Medication
+            string strTDate = UtilitySql.fExecSql("Select TreatmentDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strADate = UtilitySql.fExecSql("Select AppointmentDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            strTDate = strTDate != "" ? strTDate : DateTime.Today.ToString("dd/MM/yyyy");
+            strADate = strADate != "" ? strADate : DateTime.Today.ToString("dd/MM/yyyy");
+            this.dtVisitDate.Value = Convert.ToDateTime(strTDate);
+            this.dtAppointmentDate.Value = Convert.ToDateTime(strADate);
+            this.richTextBoxTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxSpecial.Text = UtilitySql.fExecSql("Select Instruction From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxRefer.Text = UtilitySql.fExecSql("Select ReferTo From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+            
+        }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            if ((bsConsultTmp.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    btnSave_Click(null, null);
+                }
+            }
+
+            int vNewID = 0;
+
+            Object[] param = { "ConsultID", vNewID };
+            UtilitySql.ReturnProcedure("GetLastID", param);
+            UtilitySystem.Sys_ConsultID = Int32.Parse(param[1].ToString());
+            vNewID = Int32.Parse(param[1].ToString());
+
+            UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, CDate, CTime, PatientID, UserID, Updated) " +
+                            " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+
+            Reload_Data();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnSave, new Point(0, btnSave.Height));
+        }
+
+        private void Save_Entry()
+        {
+            try
+            {
+                bsConsultTmp.EndEdit();
+                UtilitySql.SaveData("SELECT * FROM Consult_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtConsultTmp);
+
+                bsMedicationTmp.EndEdit();
+                UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
+
+                UtilitySql.AppendProcedure("Consult_Confirm", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+
+                this.Invalidate();
+
+                MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure to delete this visit/consult?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql("Delete From Consult Where ConsultID=" + this.txtConsultID.Text);
+                UtilitySql.ExecSql("Delete From Medication Where ConsultID=" + this.txtConsultID.Text);
+
+                int vNewID = 0;
+
+                Object[] param = { "ConsultID", vNewID };
+                UtilitySql.ReturnProcedure("GetLastID", param);
+                UtilitySystem.Sys_ConsultID = Int32.Parse(param[1].ToString());
+                vNewID = Int32.Parse(param[1].ToString());
+
+                UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, CDate, CTime, PatientID, UserID, Updated) " +
+                                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+
+                Reload_Data();
+            }
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void txtCancer_TextChanged(object sender, EventArgs e)
+        private void btnHistory_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void lblDiabetes_Click(object sender, EventArgs e)
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
 
-        }
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Save":
+                    Save_Entry();
+                    break;
 
-        private void txtDiabetes_TextChanged(object sender, EventArgs e)
-        {
+                case "Save && Close":
+                    Save_Entry();
+                    this.Close();
+                    break;
 
-        }
+                case "Close":
+                    this.Close();
+                    break;
 
-        private void lblCancer_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblHProblem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtHProblems_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblEpilepsy_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtEpilepsy_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblSucide_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtSucide_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tabTub_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtTuberculosis_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblHighBloodP_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtHighBloodPre_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblStroke_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtStroke_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblMentalIll_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtMentalIll_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOtherRelative_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtOtherRelative_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblCoffee_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblDocument_Click(object sender, EventArgs e)
-        {
-
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
         }
     }
 }

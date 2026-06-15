@@ -29,24 +29,23 @@ namespace EMR_Win.UI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label lblHProblem;
             System.Windows.Forms.Label lblStroke;
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblConsultation = new System.Windows.Forms.Label();
             this.lblUniqueCode = new System.Windows.Forms.Label();
             this.lblName = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblRegNo = new System.Windows.Forms.Label();
             this.lblAge = new System.Windows.Forms.Label();
             this.lblDoctor = new System.Windows.Forms.Label();
             this.lblConsType = new System.Windows.Forms.Label();
@@ -57,14 +56,14 @@ namespace EMR_Win.UI
             this.label1 = new System.Windows.Forms.Label();
             this.txtConsultNo = new System.Windows.Forms.TextBox();
             this.btnNew = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnHistory = new System.Windows.Forms.Button();
             this.lblNew = new System.Windows.Forms.Label();
             this.lblDelete = new System.Windows.Forms.Label();
             this.lblPrint = new System.Windows.Forms.Label();
             this.lblHistory = new System.Windows.Forms.Label();
-            this.button4 = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
             this.btnSaveClose = new System.Windows.Forms.Label();
             this.gradientPanel1 = new EMR_Win.Controls.GradientPanel();
             this.tabConsultation = new System.Windows.Forms.TabControl();
@@ -213,7 +212,7 @@ namespace EMR_Win.UI
             this.txtSystolic = new System.Windows.Forms.TextBox();
             this.txtRBS = new System.Windows.Forms.TextBox();
             this.txtBloodOxy = new System.Windows.Forms.TextBox();
-            this.txtRespriatoryRate = new System.Windows.Forms.TextBox();
+            this.txtRespiratoryRate = new System.Windows.Forms.TextBox();
             this.txtCondition = new System.Windows.Forms.TextBox();
             this.txtBMI = new System.Windows.Forms.TextBox();
             this.txtWeight = new System.Windows.Forms.TextBox();
@@ -222,6 +221,7 @@ namespace EMR_Win.UI
             this.txtPulse = new System.Windows.Forms.TextBox();
             this.lblCondition = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
             this.lblRBS = new System.Windows.Forms.Label();
             this.lblBloodOxy = new System.Windows.Forms.Label();
             this.lblResRate = new System.Windows.Forms.Label();
@@ -331,7 +331,15 @@ namespace EMR_Win.UI
             this.trvDocument = new System.Windows.Forms.TreeView();
             this.lblDocument = new System.Windows.Forms.Label();
             this.gradientHeader = new EMR_Win.Controls.GradientPanel();
-            this.label11 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cboPatientType = new System.Windows.Forms.ComboBox();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripSave = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSaveClose = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripClose = new System.Windows.Forms.ToolStripMenuItem();
             lblHProblem = new System.Windows.Forms.Label();
             lblStroke = new System.Windows.Forms.Label();
             this.gradientPanel1.SuspendLayout();
@@ -359,6 +367,7 @@ namespace EMR_Win.UI
             ((System.ComponentModel.ISupportInitialize)(this.dgvMedication)).BeginInit();
             this.tabDocuments.SuspendLayout();
             this.gradientHeader.SuspendLayout();
+            this.ctxMenuOptions.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblHProblem
@@ -370,7 +379,6 @@ namespace EMR_Win.UI
             lblHProblem.Size = new System.Drawing.Size(116, 24);
             lblHProblem.TabIndex = 1;
             lblHProblem.Text = "Heart Problems  :";
-            lblHProblem.Click += new System.EventHandler(this.lblHProblem_Click);
             // 
             // lblStroke
             // 
@@ -381,7 +389,6 @@ namespace EMR_Win.UI
             lblStroke.Size = new System.Drawing.Size(60, 24);
             lblStroke.TabIndex = 1;
             lblStroke.Text = "Stroke  :";
-            lblStroke.Click += new System.EventHandler(this.lblStroke_Click);
             // 
             // lblConsultation
             // 
@@ -399,7 +406,7 @@ namespace EMR_Win.UI
             this.lblUniqueCode.AutoSize = true;
             this.lblUniqueCode.BackColor = System.Drawing.Color.Transparent;
             this.lblUniqueCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUniqueCode.Location = new System.Drawing.Point(28, 62);
+            this.lblUniqueCode.Location = new System.Drawing.Point(1166, 57);
             this.lblUniqueCode.Name = "lblUniqueCode";
             this.lblUniqueCode.Size = new System.Drawing.Size(93, 26);
             this.lblUniqueCode.TabIndex = 2;
@@ -416,16 +423,16 @@ namespace EMR_Win.UI
             this.lblName.TabIndex = 2;
             this.lblName.Text = "Name";
             // 
-            // label2
+            // lblRegNo
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(180, 62);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(117, 26);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Patient / RegNo.";
+            this.lblRegNo.AutoSize = true;
+            this.lblRegNo.BackColor = System.Drawing.Color.Transparent;
+            this.lblRegNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRegNo.Location = new System.Drawing.Point(180, 62);
+            this.lblRegNo.Name = "lblRegNo";
+            this.lblRegNo.Size = new System.Drawing.Size(117, 26);
+            this.lblRegNo.TabIndex = 2;
+            this.lblRegNo.Text = "Patient / RegNo.";
             // 
             // lblAge
             // 
@@ -503,7 +510,7 @@ namespace EMR_Win.UI
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(720, 62);
+            this.label1.Location = new System.Drawing.Point(10, 61);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(94, 26);
             this.label1.TabIndex = 2;
@@ -511,9 +518,9 @@ namespace EMR_Win.UI
             // 
             // txtConsultNo
             // 
-            this.txtConsultNo.Location = new System.Drawing.Point(821, 57);
+            this.txtConsultNo.Location = new System.Drawing.Point(111, 56);
             this.txtConsultNo.Name = "txtConsultNo";
-            this.txtConsultNo.Size = new System.Drawing.Size(127, 30);
+            this.txtConsultNo.Size = new System.Drawing.Size(52, 30);
             this.txtConsultNo.TabIndex = 5;
             // 
             // btnNew
@@ -527,42 +534,46 @@ namespace EMR_Win.UI
             this.btnNew.Size = new System.Drawing.Size(54, 31);
             this.btnNew.TabIndex = 6;
             this.btnNew.UseVisualStyleBackColor = true;
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
             // 
-            // button1
+            // btnDelete
             // 
-            this.button1.BackgroundImage = global::EMR_Win.Properties.Resources.CrossRed;
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(1057, 15);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(54, 31);
-            this.button1.TabIndex = 6;
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.CrossRed;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Location = new System.Drawing.Point(1057, 15);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(54, 31);
+            this.btnDelete.TabIndex = 6;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
-            // button2
+            // btnPrint
             // 
-            this.button2.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
-            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Location = new System.Drawing.Point(1171, 12);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(54, 31);
-            this.button2.TabIndex = 6;
-            this.button2.UseVisualStyleBackColor = true;
+            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
+            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnPrint.FlatAppearance.BorderSize = 0;
+            this.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrint.Location = new System.Drawing.Point(1171, 12);
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Size = new System.Drawing.Size(54, 31);
+            this.btnPrint.TabIndex = 6;
+            this.btnPrint.UseVisualStyleBackColor = true;
+            this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
-            // button3
+            // btnHistory
             // 
-            this.button3.BackgroundImage = global::EMR_Win.Properties.Resources.History;
-            this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Location = new System.Drawing.Point(1275, 13);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(54, 31);
-            this.button3.TabIndex = 6;
-            this.button3.UseVisualStyleBackColor = true;
+            this.btnHistory.BackgroundImage = global::EMR_Win.Properties.Resources.History;
+            this.btnHistory.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnHistory.FlatAppearance.BorderSize = 0;
+            this.btnHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHistory.Location = new System.Drawing.Point(1275, 13);
+            this.btnHistory.Name = "btnHistory";
+            this.btnHistory.Size = new System.Drawing.Size(54, 31);
+            this.btnHistory.TabIndex = 6;
+            this.btnHistory.UseVisualStyleBackColor = true;
+            this.btnHistory.Click += new System.EventHandler(this.btnHistory_Click);
             // 
             // lblNew
             // 
@@ -604,17 +615,18 @@ namespace EMR_Win.UI
             this.lblHistory.TabIndex = 7;
             this.lblHistory.Text = "History";
             // 
-            // button4
+            // btnSave
             // 
-            this.button4.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
-            this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Location = new System.Drawing.Point(1386, 15);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(54, 31);
-            this.button4.TabIndex = 6;
-            this.button4.UseVisualStyleBackColor = true;
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Location = new System.Drawing.Point(1386, 15);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(54, 31);
+            this.btnSave.TabIndex = 6;
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnSaveClose
             // 
@@ -650,7 +662,7 @@ namespace EMR_Win.UI
             this.tabConsultation.Location = new System.Drawing.Point(3, 3);
             this.tabConsultation.Name = "tabConsultation";
             this.tabConsultation.SelectedIndex = 0;
-            this.tabConsultation.Size = new System.Drawing.Size(1539, 717);
+            this.tabConsultation.Size = new System.Drawing.Size(1539, 690);
             this.tabConsultation.TabIndex = 9;
             // 
             // tabObservation
@@ -661,7 +673,7 @@ namespace EMR_Win.UI
             this.tabObservation.Location = new System.Drawing.Point(4, 39);
             this.tabObservation.Name = "tabObservation";
             this.tabObservation.Padding = new System.Windows.Forms.Padding(3);
-            this.tabObservation.Size = new System.Drawing.Size(1531, 674);
+            this.tabObservation.Size = new System.Drawing.Size(1531, 647);
             this.tabObservation.TabIndex = 0;
             this.tabObservation.Text = "Observation & Consultation";
             this.tabObservation.UseVisualStyleBackColor = true;
@@ -693,7 +705,7 @@ namespace EMR_Win.UI
             this.gradientPanel3.Controls.Add(this.lblChiefComplaint);
             this.gradientPanel3.Location = new System.Drawing.Point(814, 0);
             this.gradientPanel3.Name = "gradientPanel3";
-            this.gradientPanel3.Size = new System.Drawing.Size(707, 678);
+            this.gradientPanel3.Size = new System.Drawing.Size(707, 648);
             this.gradientPanel3.TabIndex = 1;
             // 
             // richTextBoxHOPI
@@ -719,7 +731,7 @@ namespace EMR_Win.UI
             this.richTextBoxFollowUp.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.richTextBoxFollowUp.Location = new System.Drawing.Point(19, 503);
             this.richTextBoxFollowUp.Name = "richTextBoxFollowUp";
-            this.richTextBoxFollowUp.Size = new System.Drawing.Size(660, 158);
+            this.richTextBoxFollowUp.Size = new System.Drawing.Size(660, 137);
             this.richTextBoxFollowUp.TabIndex = 6;
             this.richTextBoxFollowUp.Text = "";
             // 
@@ -930,7 +942,7 @@ namespace EMR_Win.UI
             this.gradientPanel2.Controls.Add(this.txtSystolic);
             this.gradientPanel2.Controls.Add(this.txtRBS);
             this.gradientPanel2.Controls.Add(this.txtBloodOxy);
-            this.gradientPanel2.Controls.Add(this.txtRespriatoryRate);
+            this.gradientPanel2.Controls.Add(this.txtRespiratoryRate);
             this.gradientPanel2.Controls.Add(this.txtCondition);
             this.gradientPanel2.Controls.Add(this.txtBMI);
             this.gradientPanel2.Controls.Add(this.txtWeight);
@@ -990,7 +1002,7 @@ namespace EMR_Win.UI
             this.tabRegistrationHis.Location = new System.Drawing.Point(14, 343);
             this.tabRegistrationHis.Name = "tabRegistrationHis";
             this.tabRegistrationHis.SelectedIndex = 0;
-            this.tabRegistrationHis.Size = new System.Drawing.Size(790, 328);
+            this.tabRegistrationHis.Size = new System.Drawing.Size(790, 309);
             this.tabRegistrationHis.TabIndex = 4;
             // 
             // tabAllergies
@@ -1002,7 +1014,7 @@ namespace EMR_Win.UI
             this.tabAllergies.Location = new System.Drawing.Point(4, 42);
             this.tabAllergies.Name = "tabAllergies";
             this.tabAllergies.Padding = new System.Windows.Forms.Padding(3);
-            this.tabAllergies.Size = new System.Drawing.Size(782, 282);
+            this.tabAllergies.Size = new System.Drawing.Size(782, 263);
             this.tabAllergies.TabIndex = 0;
             this.tabAllergies.Text = "Allergies";
             this.tabAllergies.UseVisualStyleBackColor = true;
@@ -1033,17 +1045,9 @@ namespace EMR_Win.UI
             // 
             // dataGridAllergies
             // 
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dataGridAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Pyidaungsu", 8F);
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridAllergies.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dataGridAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridAllergies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridAllergies.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtAdmissionID,
@@ -1055,14 +1059,14 @@ namespace EMR_Win.UI
             this.dgvTxtRemark,
             this.dgvTxtEntryDate,
             this.dgvTxtEntryUser});
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridAllergies.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridAllergies.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridAllergies.Location = new System.Drawing.Point(30, 60);
             this.dataGridAllergies.Name = "dataGridAllergies";
             this.dataGridAllergies.RowHeadersWidth = 51;
@@ -1159,7 +1163,7 @@ namespace EMR_Win.UI
             this.tabInfection.Location = new System.Drawing.Point(4, 42);
             this.tabInfection.Name = "tabInfection";
             this.tabInfection.Padding = new System.Windows.Forms.Padding(3);
-            this.tabInfection.Size = new System.Drawing.Size(782, 282);
+            this.tabInfection.Size = new System.Drawing.Size(782, 263);
             this.tabInfection.TabIndex = 1;
             this.tabInfection.Text = "Infection";
             this.tabInfection.UseVisualStyleBackColor = true;
@@ -1216,7 +1220,7 @@ namespace EMR_Win.UI
             this.tabVacci.Controls.Add(this.label12);
             this.tabVacci.Location = new System.Drawing.Point(4, 42);
             this.tabVacci.Name = "tabVacci";
-            this.tabVacci.Size = new System.Drawing.Size(782, 282);
+            this.tabVacci.Size = new System.Drawing.Size(782, 263);
             this.tabVacci.TabIndex = 2;
             this.tabVacci.Text = "Vaccination";
             this.tabVacci.UseVisualStyleBackColor = true;
@@ -1247,17 +1251,17 @@ namespace EMR_Win.UI
             // 
             // dgvVaccination
             // 
-            dataGridViewCellStyle16.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Pyidaungsu", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvVaccination.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVaccination.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvVaccineTxtPatientID,
@@ -1389,7 +1393,7 @@ namespace EMR_Win.UI
             this.tabDoc.Controls.Add(this.btnScanDoc);
             this.tabDoc.Location = new System.Drawing.Point(4, 42);
             this.tabDoc.Name = "tabDoc";
-            this.tabDoc.Size = new System.Drawing.Size(782, 282);
+            this.tabDoc.Size = new System.Drawing.Size(782, 263);
             this.tabDoc.TabIndex = 3;
             this.tabDoc.Text = "Documents";
             this.tabDoc.UseVisualStyleBackColor = true;
@@ -1457,24 +1461,16 @@ namespace EMR_Win.UI
             this.tabCurMed.Controls.Add(this.btnAddCurMed);
             this.tabCurMed.Location = new System.Drawing.Point(4, 42);
             this.tabCurMed.Name = "tabCurMed";
-            this.tabCurMed.Size = new System.Drawing.Size(782, 282);
+            this.tabCurMed.Size = new System.Drawing.Size(782, 263);
             this.tabCurMed.TabIndex = 4;
             this.tabCurMed.Text = "Current Medication";
             this.tabCurMed.UseVisualStyleBackColor = true;
             // 
             // dgvCurMedication
             // 
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle18;
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle19.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCurMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvCurMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCurMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvMedHisTxtAdmissionID,
@@ -1487,14 +1483,14 @@ namespace EMR_Win.UI
             this.dgvMedHisTxtFrequencyUnit,
             this.dgvMedHisTxtNumOfDay,
             this.dgvMedHisCboType});
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCurMedication.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCurMedication.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvCurMedication.Location = new System.Drawing.Point(20, 71);
             this.dgvCurMedication.Name = "dgvCurMedication";
             this.dgvCurMedication.RowHeadersWidth = 51;
@@ -1620,7 +1616,7 @@ namespace EMR_Win.UI
             this.tabPreHis.Controls.Add(this.lblEditPrevHis);
             this.tabPreHis.Location = new System.Drawing.Point(4, 42);
             this.tabPreHis.Name = "tabPreHis";
-            this.tabPreHis.Size = new System.Drawing.Size(782, 282);
+            this.tabPreHis.Size = new System.Drawing.Size(782, 263);
             this.tabPreHis.TabIndex = 5;
             this.tabPreHis.Text = "Previous History";
             this.tabPreHis.UseVisualStyleBackColor = true;
@@ -1629,7 +1625,7 @@ namespace EMR_Win.UI
             // 
             this.trvPrevHis.Location = new System.Drawing.Point(35, 60);
             this.trvPrevHis.Name = "trvPrevHis";
-            this.trvPrevHis.Size = new System.Drawing.Size(739, 219);
+            this.trvPrevHis.Size = new System.Drawing.Size(739, 195);
             this.trvPrevHis.TabIndex = 1;
             // 
             // lblPrevHis
@@ -1693,11 +1689,10 @@ namespace EMR_Win.UI
             this.tabRelative.Controls.Add(this.lblEditRelative);
             this.tabRelative.Location = new System.Drawing.Point(4, 42);
             this.tabRelative.Name = "tabRelative";
-            this.tabRelative.Size = new System.Drawing.Size(782, 282);
+            this.tabRelative.Size = new System.Drawing.Size(782, 263);
             this.tabRelative.TabIndex = 6;
             this.tabRelative.Text = "Relatives";
             this.tabRelative.UseVisualStyleBackColor = true;
-            this.tabRelative.Click += new System.EventHandler(this.tabRelative_Click);
             // 
             // lblOtherRelative
             // 
@@ -1708,7 +1703,6 @@ namespace EMR_Win.UI
             this.lblOtherRelative.Size = new System.Drawing.Size(63, 24);
             this.lblOtherRelative.TabIndex = 1;
             this.lblOtherRelative.Text = "Other    :";
-            this.lblOtherRelative.Click += new System.EventHandler(this.lblOtherRelative_Click);
             // 
             // lblSucide
             // 
@@ -1719,7 +1713,6 @@ namespace EMR_Win.UI
             this.lblSucide.Size = new System.Drawing.Size(68, 24);
             this.lblSucide.TabIndex = 1;
             this.lblSucide.Text = "Sucide    :";
-            this.lblSucide.Click += new System.EventHandler(this.lblSucide_Click);
             // 
             // lblMentalIll
             // 
@@ -1730,7 +1723,6 @@ namespace EMR_Win.UI
             this.lblMentalIll.Size = new System.Drawing.Size(105, 24);
             this.lblMentalIll.TabIndex = 1;
             this.lblMentalIll.Text = "Mental Illness  :";
-            this.lblMentalIll.Click += new System.EventHandler(this.lblMentalIll_Click);
             // 
             // btnEditRelative
             // 
@@ -1753,7 +1745,6 @@ namespace EMR_Win.UI
             this.lblEpilepsy.Size = new System.Drawing.Size(71, 24);
             this.lblEpilepsy.TabIndex = 1;
             this.lblEpilepsy.Text = "Epilepsy  :";
-            this.lblEpilepsy.Click += new System.EventHandler(this.lblEpilepsy_Click);
             // 
             // lblHighBloodP
             // 
@@ -1764,7 +1755,6 @@ namespace EMR_Win.UI
             this.lblHighBloodP.Size = new System.Drawing.Size(144, 24);
             this.lblHighBloodP.TabIndex = 1;
             this.lblHighBloodP.Text = "High Blood Pressure  :";
-            this.lblHighBloodP.Click += new System.EventHandler(this.lblHighBloodP_Click);
             // 
             // lblDiabetes
             // 
@@ -1775,7 +1765,6 @@ namespace EMR_Win.UI
             this.lblDiabetes.Size = new System.Drawing.Size(73, 24);
             this.lblDiabetes.TabIndex = 1;
             this.lblDiabetes.Text = "Diabetes  :";
-            this.lblDiabetes.Click += new System.EventHandler(this.lblDiabetes_Click);
             // 
             // tabTub
             // 
@@ -1786,7 +1775,6 @@ namespace EMR_Win.UI
             this.tabTub.Size = new System.Drawing.Size(106, 24);
             this.tabTub.TabIndex = 1;
             this.tabTub.Text = "Tuberculosis    :";
-            this.tabTub.Click += new System.EventHandler(this.tabTub_Click);
             // 
             // lblCancer
             // 
@@ -1797,7 +1785,6 @@ namespace EMR_Win.UI
             this.lblCancer.Size = new System.Drawing.Size(70, 24);
             this.lblCancer.TabIndex = 1;
             this.lblCancer.Text = "Cancer    :";
-            this.lblCancer.Click += new System.EventHandler(this.lblCancer_Click);
             // 
             // txtOtherRelative
             // 
@@ -1807,7 +1794,6 @@ namespace EMR_Win.UI
             this.txtOtherRelative.Size = new System.Drawing.Size(165, 30);
             this.txtOtherRelative.TabIndex = 2;
             this.txtOtherRelative.Text = "xxx";
-            this.txtOtherRelative.TextChanged += new System.EventHandler(this.txtOtherRelative_TextChanged);
             // 
             // txtMentalIll
             // 
@@ -1817,7 +1803,6 @@ namespace EMR_Win.UI
             this.txtMentalIll.Size = new System.Drawing.Size(165, 30);
             this.txtMentalIll.TabIndex = 2;
             this.txtMentalIll.Text = "xxx";
-            this.txtMentalIll.TextChanged += new System.EventHandler(this.txtMentalIll_TextChanged);
             // 
             // txtSucide
             // 
@@ -1827,7 +1812,6 @@ namespace EMR_Win.UI
             this.txtSucide.Size = new System.Drawing.Size(165, 30);
             this.txtSucide.TabIndex = 2;
             this.txtSucide.Text = "xxx";
-            this.txtSucide.TextChanged += new System.EventHandler(this.txtSucide_TextChanged);
             // 
             // txtStroke
             // 
@@ -1837,7 +1821,6 @@ namespace EMR_Win.UI
             this.txtStroke.Size = new System.Drawing.Size(165, 30);
             this.txtStroke.TabIndex = 2;
             this.txtStroke.Text = "xxx";
-            this.txtStroke.TextChanged += new System.EventHandler(this.txtStroke_TextChanged);
             // 
             // txtEpilepsy
             // 
@@ -1847,7 +1830,6 @@ namespace EMR_Win.UI
             this.txtEpilepsy.Size = new System.Drawing.Size(165, 30);
             this.txtEpilepsy.TabIndex = 2;
             this.txtEpilepsy.Text = "xxx";
-            this.txtEpilepsy.TextChanged += new System.EventHandler(this.txtEpilepsy_TextChanged);
             // 
             // txtHighBloodPre
             // 
@@ -1857,7 +1839,6 @@ namespace EMR_Win.UI
             this.txtHighBloodPre.Size = new System.Drawing.Size(165, 30);
             this.txtHighBloodPre.TabIndex = 2;
             this.txtHighBloodPre.Text = "xxx";
-            this.txtHighBloodPre.TextChanged += new System.EventHandler(this.txtHighBloodPre_TextChanged);
             // 
             // txtHProblems
             // 
@@ -1867,7 +1848,6 @@ namespace EMR_Win.UI
             this.txtHProblems.Size = new System.Drawing.Size(165, 30);
             this.txtHProblems.TabIndex = 2;
             this.txtHProblems.Text = "xxx";
-            this.txtHProblems.TextChanged += new System.EventHandler(this.txtHProblems_TextChanged);
             // 
             // txtTuberculosis
             // 
@@ -1877,7 +1857,6 @@ namespace EMR_Win.UI
             this.txtTuberculosis.Size = new System.Drawing.Size(165, 30);
             this.txtTuberculosis.TabIndex = 2;
             this.txtTuberculosis.Text = "xxx";
-            this.txtTuberculosis.TextChanged += new System.EventHandler(this.txtTuberculosis_TextChanged);
             // 
             // txtDiabetes
             // 
@@ -1887,7 +1866,6 @@ namespace EMR_Win.UI
             this.txtDiabetes.Size = new System.Drawing.Size(165, 30);
             this.txtDiabetes.TabIndex = 2;
             this.txtDiabetes.Text = "xxx";
-            this.txtDiabetes.TextChanged += new System.EventHandler(this.txtDiabetes_TextChanged);
             // 
             // txtCancer
             // 
@@ -1897,7 +1875,6 @@ namespace EMR_Win.UI
             this.txtCancer.Size = new System.Drawing.Size(165, 30);
             this.txtCancer.TabIndex = 2;
             this.txtCancer.Text = "xxx";
-            this.txtCancer.TextChanged += new System.EventHandler(this.txtCancer_TextChanged);
             // 
             // lblEditRelative
             // 
@@ -1914,7 +1891,7 @@ namespace EMR_Win.UI
             this.tabLifestyle.Controls.Add(this.gradientPanel4);
             this.tabLifestyle.Location = new System.Drawing.Point(4, 42);
             this.tabLifestyle.Name = "tabLifestyle";
-            this.tabLifestyle.Size = new System.Drawing.Size(782, 282);
+            this.tabLifestyle.Size = new System.Drawing.Size(782, 263);
             this.tabLifestyle.TabIndex = 7;
             this.tabLifestyle.Text = "Lifestyle";
             this.tabLifestyle.UseVisualStyleBackColor = true;
@@ -2005,7 +1982,6 @@ namespace EMR_Win.UI
             this.lblCoffee.Size = new System.Drawing.Size(59, 24);
             this.lblCoffee.TabIndex = 1;
             this.lblCoffee.Text = "Coffee  :";
-            this.lblCoffee.Click += new System.EventHandler(this.lblCoffee_Click);
             // 
             // lblSleepPatterns
             // 
@@ -2274,13 +2250,13 @@ namespace EMR_Win.UI
             this.txtBloodOxy.Size = new System.Drawing.Size(133, 32);
             this.txtBloodOxy.TabIndex = 2;
             // 
-            // txtRespriatoryRate
+            // txtRespiratoryRate
             // 
-            this.txtRespriatoryRate.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRespriatoryRate.Location = new System.Drawing.Point(252, 120);
-            this.txtRespriatoryRate.Name = "txtRespriatoryRate";
-            this.txtRespriatoryRate.Size = new System.Drawing.Size(133, 32);
-            this.txtRespriatoryRate.TabIndex = 2;
+            this.txtRespiratoryRate.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRespiratoryRate.Location = new System.Drawing.Point(252, 120);
+            this.txtRespiratoryRate.Name = "txtRespiratoryRate";
+            this.txtRespiratoryRate.Size = new System.Drawing.Size(133, 32);
+            this.txtRespiratoryRate.TabIndex = 2;
             // 
             // txtCondition
             // 
@@ -2350,13 +2326,23 @@ namespace EMR_Win.UI
             this.label15.TabIndex = 1;
             this.label15.Text = "Temperature                               :";
             // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(424, 110);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(201, 26);
+            this.label11.TabIndex = 1;
+            this.label11.Text = "Weight (kg)                            :";
+            // 
             // lblRBS
             // 
             this.lblRBS.AutoSize = true;
             this.lblRBS.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRBS.Location = new System.Drawing.Point(29, 199);
             this.lblRBS.Name = "lblRBS";
-            this.lblRBS.Size = new System.Drawing.Size(219, 26);
+            this.lblRBS.Size = new System.Drawing.Size(218, 26);
             this.lblRBS.TabIndex = 1;
             this.lblRBS.Text = "Random Blood Suger (RBS)       :";
             this.lblRBS.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -2399,7 +2385,7 @@ namespace EMR_Win.UI
             this.lblPulse.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPulse.Location = new System.Drawing.Point(29, 52);
             this.lblPulse.Name = "lblPulse";
-            this.lblPulse.Size = new System.Drawing.Size(218, 26);
+            this.lblPulse.Size = new System.Drawing.Size(217, 26);
             this.lblPulse.TabIndex = 1;
             this.lblPulse.Text = "Pulse (/min)                               :";
             // 
@@ -2409,7 +2395,7 @@ namespace EMR_Win.UI
             this.lblHeight.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeight.Location = new System.Drawing.Point(424, 74);
             this.lblHeight.Name = "lblHeight";
-            this.lblHeight.Size = new System.Drawing.Size(200, 26);
+            this.lblHeight.Size = new System.Drawing.Size(199, 26);
             this.lblHeight.TabIndex = 1;
             this.lblHeight.Text = "Height (cm)                           :";
             // 
@@ -2543,24 +2529,24 @@ namespace EMR_Win.UI
             this.tabLabResult.Location = new System.Drawing.Point(4, 39);
             this.tabLabResult.Name = "tabLabResult";
             this.tabLabResult.Padding = new System.Windows.Forms.Padding(3);
-            this.tabLabResult.Size = new System.Drawing.Size(1531, 674);
+            this.tabLabResult.Size = new System.Drawing.Size(1531, 647);
             this.tabLabResult.TabIndex = 1;
             this.tabLabResult.Text = "Lab Result";
             this.tabLabResult.UseVisualStyleBackColor = true;
             // 
             // dgvLabTestResult
             // 
-            dataGridViewCellStyle21.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvLabTestResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle21;
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle22.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle22.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            dataGridViewCellStyle22.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvLabTestResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvLabTestResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvLabTestResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvLabTestResult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLabTestResult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvLTRTxtLabID,
@@ -2579,7 +2565,7 @@ namespace EMR_Win.UI
             this.dgvLabTestResult.Name = "dgvLabTestResult";
             this.dgvLabTestResult.RowHeadersWidth = 51;
             this.dgvLabTestResult.RowTemplate.Height = 24;
-            this.dgvLabTestResult.Size = new System.Drawing.Size(1177, 257);
+            this.dgvLabTestResult.Size = new System.Drawing.Size(1177, 226);
             this.dgvLabTestResult.TabIndex = 8;
             // 
             // dgvLTRTxtLabID
@@ -3100,7 +3086,7 @@ namespace EMR_Win.UI
             this.tabInvestigation.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabInvestigation.Location = new System.Drawing.Point(4, 39);
             this.tabInvestigation.Name = "tabInvestigation";
-            this.tabInvestigation.Size = new System.Drawing.Size(1531, 674);
+            this.tabInvestigation.Size = new System.Drawing.Size(1531, 647);
             this.tabInvestigation.TabIndex = 2;
             this.tabInvestigation.Text = "Investigation:";
             this.tabInvestigation.UseVisualStyleBackColor = true;
@@ -3110,7 +3096,7 @@ namespace EMR_Win.UI
             this.richTextBoxInvestigation.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.richTextBoxInvestigation.Location = new System.Drawing.Point(57, 69);
             this.richTextBoxInvestigation.Name = "richTextBoxInvestigation";
-            this.richTextBoxInvestigation.Size = new System.Drawing.Size(1435, 569);
+            this.richTextBoxInvestigation.Size = new System.Drawing.Size(1435, 556);
             this.richTextBoxInvestigation.TabIndex = 1;
             this.richTextBoxInvestigation.Text = "";
             // 
@@ -3146,7 +3132,7 @@ namespace EMR_Win.UI
             this.tabMedication.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabMedication.Location = new System.Drawing.Point(4, 39);
             this.tabMedication.Name = "tabMedication";
-            this.tabMedication.Size = new System.Drawing.Size(1531, 674);
+            this.tabMedication.Size = new System.Drawing.Size(1531, 647);
             this.tabMedication.TabIndex = 3;
             this.tabMedication.Text = "Medication";
             this.tabMedication.UseVisualStyleBackColor = true;
@@ -3155,7 +3141,7 @@ namespace EMR_Win.UI
             // 
             this.lblRemove.AutoSize = true;
             this.lblRemove.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.lblRemove.Location = new System.Drawing.Point(1386, 230);
+            this.lblRemove.Location = new System.Drawing.Point(1386, 217);
             this.lblRemove.Name = "lblRemove";
             this.lblRemove.Size = new System.Drawing.Size(62, 26);
             this.lblRemove.TabIndex = 7;
@@ -3165,7 +3151,7 @@ namespace EMR_Win.UI
             // 
             this.lblAddMedication.AutoSize = true;
             this.lblAddMedication.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.lblAddMedication.Location = new System.Drawing.Point(1167, 230);
+            this.lblAddMedication.Location = new System.Drawing.Point(1167, 217);
             this.lblAddMedication.Name = "lblAddMedication";
             this.lblAddMedication.Size = new System.Drawing.Size(36, 26);
             this.lblAddMedication.TabIndex = 7;
@@ -3177,7 +3163,7 @@ namespace EMR_Win.UI
             this.btnRemoveMedication.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnRemoveMedication.FlatAppearance.BorderSize = 0;
             this.btnRemoveMedication.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRemoveMedication.Location = new System.Drawing.Point(1324, 226);
+            this.btnRemoveMedication.Location = new System.Drawing.Point(1324, 213);
             this.btnRemoveMedication.Name = "btnRemoveMedication";
             this.btnRemoveMedication.Size = new System.Drawing.Size(42, 36);
             this.btnRemoveMedication.TabIndex = 6;
@@ -3189,7 +3175,7 @@ namespace EMR_Win.UI
             this.btnAddMedication.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnAddMedication.FlatAppearance.BorderSize = 0;
             this.btnAddMedication.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddMedication.Location = new System.Drawing.Point(1113, 225);
+            this.btnAddMedication.Location = new System.Drawing.Point(1113, 212);
             this.btnAddMedication.Name = "btnAddMedication";
             this.btnAddMedication.Size = new System.Drawing.Size(42, 36);
             this.btnAddMedication.TabIndex = 6;
@@ -3197,33 +3183,33 @@ namespace EMR_Win.UI
             // 
             // richTextBoxRefer
             // 
-            this.richTextBoxRefer.Location = new System.Drawing.Point(764, 505);
+            this.richTextBoxRefer.Location = new System.Drawing.Point(764, 492);
             this.richTextBoxRefer.Name = "richTextBoxRefer";
-            this.richTextBoxRefer.Size = new System.Drawing.Size(707, 154);
+            this.richTextBoxRefer.Size = new System.Drawing.Size(707, 127);
             this.richTextBoxRefer.TabIndex = 5;
             this.richTextBoxRefer.Text = "";
             // 
             // richTextBoxSpecial
             // 
-            this.richTextBoxSpecial.Location = new System.Drawing.Point(72, 505);
+            this.richTextBoxSpecial.Location = new System.Drawing.Point(72, 492);
             this.richTextBoxSpecial.Name = "richTextBoxSpecial";
-            this.richTextBoxSpecial.Size = new System.Drawing.Size(681, 154);
+            this.richTextBoxSpecial.Size = new System.Drawing.Size(681, 127);
             this.richTextBoxSpecial.TabIndex = 5;
             this.richTextBoxSpecial.Text = "";
             // 
             // dgvMedication
             // 
-            dataGridViewCellStyle23.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle23.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle23;
-            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle24.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle24.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            dataGridViewCellStyle24.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dgvMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvMedTxtAdmissionID,
@@ -3238,7 +3224,7 @@ namespace EMR_Win.UI
             this.dgvMedTxtNumOfDay,
             this.dgvMedCboType,
             this.dgvMedTxtSpecification});
-            this.dgvMedication.Location = new System.Drawing.Point(89, 272);
+            this.dgvMedication.Location = new System.Drawing.Point(89, 259);
             this.dgvMedication.Name = "dgvMedication";
             this.dgvMedication.RowHeadersWidth = 51;
             this.dgvMedication.RowTemplate.Height = 24;
@@ -3337,7 +3323,7 @@ namespace EMR_Win.UI
             this.richTextBoxTreatment.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.richTextBoxTreatment.Location = new System.Drawing.Point(89, 75);
             this.richTextBoxTreatment.Name = "richTextBoxTreatment";
-            this.richTextBoxTreatment.Size = new System.Drawing.Size(1382, 133);
+            this.richTextBoxTreatment.Size = new System.Drawing.Size(1382, 118);
             this.richTextBoxTreatment.TabIndex = 3;
             this.richTextBoxTreatment.Text = "";
             // 
@@ -3365,7 +3351,7 @@ namespace EMR_Win.UI
             this.lblAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAppointmentDate.Location = new System.Drawing.Point(1127, 28);
             this.lblAppointmentDate.Name = "lblAppointmentDate";
-            this.lblAppointmentDate.Size = new System.Drawing.Size(131, 26);
+            this.lblAppointmentDate.Size = new System.Drawing.Size(133, 26);
             this.lblAppointmentDate.TabIndex = 1;
             this.lblAppointmentDate.Text = "-Appointment Date";
             // 
@@ -3375,7 +3361,7 @@ namespace EMR_Win.UI
             this.lblVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVisitDate.Location = new System.Drawing.Point(192, 28);
             this.lblVisitDate.Name = "lblVisitDate";
-            this.lblVisitDate.Size = new System.Drawing.Size(63, 26);
+            this.lblVisitDate.Size = new System.Drawing.Size(65, 26);
             this.lblVisitDate.TabIndex = 1;
             this.lblVisitDate.Text = "-visit on";
             // 
@@ -3384,7 +3370,7 @@ namespace EMR_Win.UI
             this.lblReferTo.AutoSize = true;
             this.lblReferTo.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.lblReferTo.ForeColor = System.Drawing.Color.Green;
-            this.lblReferTo.Location = new System.Drawing.Point(790, 453);
+            this.lblReferTo.Location = new System.Drawing.Point(790, 440);
             this.lblReferTo.Name = "lblReferTo";
             this.lblReferTo.Size = new System.Drawing.Size(92, 35);
             this.lblReferTo.TabIndex = 0;
@@ -3395,7 +3381,7 @@ namespace EMR_Win.UI
             this.lblSpecial.AutoSize = true;
             this.lblSpecial.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.lblSpecial.ForeColor = System.Drawing.Color.Green;
-            this.lblSpecial.Location = new System.Drawing.Point(47, 453);
+            this.lblSpecial.Location = new System.Drawing.Point(47, 440);
             this.lblSpecial.Name = "lblSpecial";
             this.lblSpecial.Size = new System.Drawing.Size(186, 35);
             this.lblSpecial.TabIndex = 0;
@@ -3406,7 +3392,7 @@ namespace EMR_Win.UI
             this.lblMedication.AutoSize = true;
             this.lblMedication.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.lblMedication.ForeColor = System.Drawing.Color.Green;
-            this.lblMedication.Location = new System.Drawing.Point(51, 221);
+            this.lblMedication.Location = new System.Drawing.Point(51, 208);
             this.lblMedication.Name = "lblMedication";
             this.lblMedication.Size = new System.Drawing.Size(114, 35);
             this.lblMedication.TabIndex = 0;
@@ -3433,7 +3419,7 @@ namespace EMR_Win.UI
             this.tabDocuments.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabDocuments.Location = new System.Drawing.Point(4, 39);
             this.tabDocuments.Name = "tabDocuments";
-            this.tabDocuments.Size = new System.Drawing.Size(1531, 674);
+            this.tabDocuments.Size = new System.Drawing.Size(1531, 647);
             this.tabDocuments.TabIndex = 4;
             this.tabDocuments.Text = "Documents";
             this.tabDocuments.UseVisualStyleBackColor = true;
@@ -3476,9 +3462,10 @@ namespace EMR_Win.UI
             // 
             // trvDocument
             // 
+            this.trvDocument.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.trvDocument.Location = new System.Drawing.Point(203, 64);
             this.trvDocument.Name = "trvDocument";
-            this.trvDocument.Size = new System.Drawing.Size(1089, 600);
+            this.trvDocument.Size = new System.Drawing.Size(1089, 574);
             this.trvDocument.TabIndex = 1;
             // 
             // lblDocument
@@ -3491,13 +3478,17 @@ namespace EMR_Win.UI
             this.lblDocument.Size = new System.Drawing.Size(111, 35);
             this.lblDocument.TabIndex = 0;
             this.lblDocument.Text = "Documents";
-            this.lblDocument.Click += new System.EventHandler(this.lblDocument_Click);
             // 
             // gradientHeader
             // 
             this.gradientHeader.Angle = 90F;
             this.gradientHeader.Color1 = System.Drawing.Color.White;
             this.gradientHeader.Color2 = System.Drawing.Color.White;
+            this.gradientHeader.Controls.Add(this.label2);
+            this.gradientHeader.Controls.Add(this.cboPatientType);
+            this.gradientHeader.Controls.Add(this.chkUpdated);
+            this.gradientHeader.Controls.Add(this.txtConsultID);
+            this.gradientHeader.Controls.Add(this.txtPatientID);
             this.gradientHeader.Controls.Add(this.lblConsultation);
             this.gradientHeader.Controls.Add(this.btnSaveClose);
             this.gradientHeader.Controls.Add(this.lblUniqueCode);
@@ -3506,16 +3497,16 @@ namespace EMR_Win.UI
             this.gradientHeader.Controls.Add(this.lblPrint);
             this.gradientHeader.Controls.Add(this.lblSpec);
             this.gradientHeader.Controls.Add(this.lblDelete);
-            this.gradientHeader.Controls.Add(this.label2);
+            this.gradientHeader.Controls.Add(this.lblRegNo);
             this.gradientHeader.Controls.Add(this.lblNew);
             this.gradientHeader.Controls.Add(this.lblAge);
-            this.gradientHeader.Controls.Add(this.button4);
+            this.gradientHeader.Controls.Add(this.btnSave);
             this.gradientHeader.Controls.Add(this.lblDoctor);
-            this.gradientHeader.Controls.Add(this.button3);
+            this.gradientHeader.Controls.Add(this.btnHistory);
             this.gradientHeader.Controls.Add(this.label1);
-            this.gradientHeader.Controls.Add(this.button2);
+            this.gradientHeader.Controls.Add(this.btnPrint);
             this.gradientHeader.Controls.Add(this.lblConsType);
-            this.gradientHeader.Controls.Add(this.button1);
+            this.gradientHeader.Controls.Add(this.btnDelete);
             this.gradientHeader.Controls.Add(this.cmbDoctor);
             this.gradientHeader.Controls.Add(this.btnNew);
             this.gradientHeader.Controls.Add(this.cmbConsType);
@@ -3526,28 +3517,91 @@ namespace EMR_Win.UI
             this.gradientHeader.Size = new System.Drawing.Size(1542, 99);
             this.gradientHeader.TabIndex = 9;
             // 
-            // label11
+            // label2
             // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Pyidaungsu", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(424, 110);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(202, 26);
-            this.label11.TabIndex = 1;
-            this.label11.Text = "Weight (kg)                            :";
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(658, 61);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(92, 26);
+            this.label2.TabIndex = 11;
+            this.label2.Text = "Patient Type";
+            // 
+            // cboPatientType
+            // 
+            this.cboPatientType.FormattingEnabled = true;
+            this.cboPatientType.Location = new System.Drawing.Point(756, 56);
+            this.cboPatientType.Name = "cboPatientType";
+            this.cboPatientType.Size = new System.Drawing.Size(160, 30);
+            this.cboPatientType.TabIndex = 12;
+            // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(1057, 54);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(84, 28);
+            this.chkUpdated.TabIndex = 10;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            // 
+            // txtConsultID
+            // 
+            this.txtConsultID.Location = new System.Drawing.Point(1019, 52);
+            this.txtConsultID.Name = "txtConsultID";
+            this.txtConsultID.Size = new System.Drawing.Size(14, 30);
+            this.txtConsultID.TabIndex = 9;
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Location = new System.Drawing.Point(999, 52);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(14, 30);
+            this.txtPatientID.TabIndex = 8;
+            // 
+            // ctxMenuOptions
+            // 
+            this.ctxMenuOptions.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.ctxMenuOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripSave,
+            this.toolStripSaveClose,
+            this.toolStripClose});
+            this.ctxMenuOptions.Name = "ctxMenuOptions";
+            this.ctxMenuOptions.Size = new System.Drawing.Size(166, 76);
+            this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
+            // 
+            // toolStripSave
+            // 
+            this.toolStripSave.Name = "toolStripSave";
+            this.toolStripSave.Size = new System.Drawing.Size(165, 24);
+            this.toolStripSave.Text = "Save";
+            // 
+            // toolStripSaveClose
+            // 
+            this.toolStripSaveClose.Name = "toolStripSaveClose";
+            this.toolStripSaveClose.Size = new System.Drawing.Size(165, 24);
+            this.toolStripSaveClose.Text = "Save && Close";
+            // 
+            // toolStripClose
+            // 
+            this.toolStripClose.Name = "toolStripClose";
+            this.toolStripClose.Size = new System.Drawing.Size(165, 24);
+            this.toolStripClose.Text = "Close";
             // 
             // Consultation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1564, 800);
+            this.ClientSize = new System.Drawing.Size(1690, 797);
             this.Controls.Add(this.gradientHeader);
             this.Controls.Add(this.gradientPanel1);
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Consultation";
             this.Text = "Consultation";
+            this.Load += new System.EventHandler(this.Consultation_Load);
             this.gradientPanel1.ResumeLayout(false);
             this.tabConsultation.ResumeLayout(false);
             this.tabObservation.ResumeLayout(false);
@@ -3588,6 +3642,7 @@ namespace EMR_Win.UI
             this.tabDocuments.PerformLayout();
             this.gradientHeader.ResumeLayout(false);
             this.gradientHeader.PerformLayout();
+            this.ctxMenuOptions.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3596,7 +3651,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblConsultation;
         private System.Windows.Forms.Label lblUniqueCode;
         private System.Windows.Forms.Label lblName;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblRegNo;
         private System.Windows.Forms.Label lblAge;
         private System.Windows.Forms.Label lblDoctor;
         private System.Windows.Forms.Label lblConsType;
@@ -3607,14 +3662,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtConsultNo;
         private System.Windows.Forms.Button btnNew;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnPrint;
+        private System.Windows.Forms.Button btnHistory;
         private System.Windows.Forms.Label lblNew;
         private System.Windows.Forms.Label lblDelete;
         private System.Windows.Forms.Label lblPrint;
         private System.Windows.Forms.Label lblHistory;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Label btnSaveClose;
         private Controls.GradientPanel gradientPanel1;
         private System.Windows.Forms.TabControl tabConsultation;
@@ -3633,7 +3688,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblTobacco;
         private System.Windows.Forms.TextBox txtRBS;
         private System.Windows.Forms.TextBox txtBloodOxy;
-        private System.Windows.Forms.TextBox txtRespriatoryRate;
+        private System.Windows.Forms.TextBox txtRespiratoryRate;
         private System.Windows.Forms.TextBox txtTemperature;
         private System.Windows.Forms.TextBox txtPulse;
         private System.Windows.Forms.Label lblCondition;
@@ -3882,5 +3937,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblDocument;
         private Controls.GradientPanel gradientHeader;
         private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.TextBox txtConsultID;
+        private System.Windows.Forms.TextBox txtPatientID;
+        private System.Windows.Forms.CheckBox chkUpdated;
+        private System.Windows.Forms.ContextMenuStrip ctxMenuOptions;
+        private System.Windows.Forms.ToolStripMenuItem toolStripSave;
+        private System.Windows.Forms.ToolStripMenuItem toolStripSaveClose;
+        private System.Windows.Forms.ToolStripMenuItem toolStripClose;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cboPatientType;
     }
 }

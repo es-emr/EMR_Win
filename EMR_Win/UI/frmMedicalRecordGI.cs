@@ -199,6 +199,18 @@ namespace EMR_Win.UI
             UtilitySystem.Sys_PatientName = this.lbName.Text;
             string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
             strSex = strSex != "" ? strSex : "0";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
             string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
             string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
             string strGA = strGender + " / " + strAge + " Yrs";

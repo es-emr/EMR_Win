@@ -72,13 +72,10 @@ namespace EMR_Win.UI
 
             this.dgvVisitConsult.AutoGenerateColumns = false;
 
-            UtilitySql.FillDgvCombo(this.dgVisitCboDoctor, "Person_ID", "Person_Name", "Select * From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
-            UtilitySql.FillDgvCombo(this.dgVisitCboPatientType, "PatientType", "Name", "Select * From Patient_Type Order By Name");
-
             bsVisit = new BindingSource();
             dtVisit = new DataTable();
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Consult_His Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
             bsVisit.DataSource = dtVisit;
             dgvVisitConsult.DataSource = bsVisit;
 
@@ -199,6 +196,18 @@ namespace EMR_Win.UI
                 this.lblPatientName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
                 UtilitySystem.Sys_PatientName = this.lblPatientName.Text;
                 string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
+
+                string vImgPath = "";
+                if (strSex == "1")
+                {
+                    vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+                }
+                else
+                {
+                    vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+                }
+                this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
                 string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
                 string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
                 string strGA = strGender + " / " + strAge + " Yrs";
@@ -577,11 +586,6 @@ namespace EMR_Win.UI
             }
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void btnHome_Click(object sender, EventArgs e)
         {
             Form frmHome = new EMR_Win.UI.frmHomeImaging();
@@ -647,6 +651,35 @@ namespace EMR_Win.UI
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnExit, new Point(0, btnExit.Height));
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Logout":
+                    Form frmLogin = new frmLogin();
+                    frmLogin.Show();
+                    this.Close();
+                    break;
+
+                case "Exit":
+                    Application.Exit();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
             }
         }
     }
