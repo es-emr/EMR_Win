@@ -607,5 +607,15 @@ namespace EMR_Win.UI
             Form frmPoupup = new Registration_Allergies();
             frmPoupup.ShowDialog();
         }
+
+        private void lblPreHis3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void trvDocument_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+
+        }
     }
 }
