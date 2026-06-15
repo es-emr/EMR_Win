@@ -39,5 +39,120 @@ namespace EMR_Win.UI
             Customize_Theme();
             InitializeComponent();
         }
+
+        private void tabRelative_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCancer_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDiabetes_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtDiabetes_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCancer_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblHProblem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtHProblems_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEpilepsy_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtEpilepsy_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblSucide_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtSucide_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabTub_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTuberculosis_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblHighBloodP_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtHighBloodPre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblStroke_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtStroke_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblMentalIll_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtMentalIll_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblOtherRelative_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtOtherRelative_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCoffee_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDocument_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
