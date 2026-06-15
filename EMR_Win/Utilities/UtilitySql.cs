@@ -120,13 +120,17 @@ namespace EMR_Win
         {
             try
             {
-                SqlCommand cmd = new SqlCommand(vStr, SqlConn_Lock);
-                cmd.ExecuteNonQuery();
-                SqlConn_Lock.Close();
+
+                if (SqlConn_Lock != null)
+                {
+                    SqlCommand cmd = new SqlCommand(vStr, SqlConn_Lock);
+                    cmd.ExecuteNonQuery();
+                    SqlConn_Lock.Close();
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                //MessageBox.Show(ex.Message);
                 if (SqlConn_Lock.State == ConnectionState.Open) { SqlConn_Lock.Close(); }
             }
         }

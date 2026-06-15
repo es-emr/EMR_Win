@@ -1092,6 +1092,7 @@ namespace EMR_Win.UI
             this.toolStripExit});
             this.ctxMenuOptions.Name = "ctxMenuOptions";
             this.ctxMenuOptions.Size = new System.Drawing.Size(211, 80);
+            this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
             // 
             // toolStripLogout
             // 

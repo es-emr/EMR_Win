@@ -321,5 +321,19 @@ namespace EMR_Win.UI
                     break;
             }
         }
+
+        private void chkAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkAll.Checked)
+            {
+                this.dtpStartDate.Value = Convert.ToDateTime("01-Jan-2000");
+                this.dtpEndDate.Value = Convert.ToDateTime("31-Dec-" + DateTime.Today.Year.ToString());
+            }
+            else
+            {
+                this.dtpStartDate.Value = DateTime.Today;
+                this.dtpEndDate.Value = DateTime.Today;
+            }
+        }
     }
 }

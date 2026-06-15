@@ -236,6 +236,12 @@
     <Compile Include="UI\frmMedicalRecord.Designer.cs">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmPhoto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPhoto.Designer.cs">
+      <DependentUpon>frmPhoto.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmReport.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -376,6 +382,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecord.resx">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmPhoto.resx">
+      <DependentUpon>frmPhoto.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmReport.resx">
       <DependentUpon>frmReport.cs</DependentUpon>

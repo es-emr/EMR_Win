@@ -214,21 +214,26 @@ namespace EMR_Win
             {
                 try
                 {
-                    string vStr = UtilitySql.fExecSql_CheckTimeOut("Select count(*) From User_Status Where UserID = " + this.cboUser.SelectedValue);
+                    string vStr = UtilitySql.fExecSql_CheckTimeOut("Select count(*) From User_Status With (NoLock) Where UserID = " + this.cboUser.SelectedValue);
 
-                    if (vStr == "-9")
+                    if (vStr == "1")
                     {
                         vStr = UtilitySql.fExecSql("Select Remark From User_Status With (NoLock) Where UserID = " + this.cboUser.SelectedValue);
 
                         if (vStr != "" && vStr != UtilitySystem.CurrentComputerName)
                         {
                             MessageBox.Show("This User Is Already Logged In Using Computer Name - " + vStr + "!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            return false;
+                        }
+                        else if (vStr == "" || vStr == UtilitySystem.CurrentComputerName)
+                        {
+                            UtilitySql.ExecSql_UnLock("Update User_Status Set Status = 0, Remark = null Where UserID = " + this.cboUser.SelectedValue + " Commit Tran");                            
                         }
                         else
                         {
                             MessageBox.Show("This User Is Already Logged In! Pls Contact your Administrator!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            return false;
                         }
-                        return false;
                     }
 
                     UtilitySql.ExecSql_Lock("Begin Tran Update User_Status Set Status = 1, Remark = '" + UtilitySystem.CurrentComputerName + "' Where UserID = " + this.cboUser.SelectedValue);

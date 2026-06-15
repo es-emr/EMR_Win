@@ -139,6 +139,8 @@ namespace EMR_Win.UI
             this.lstPhoto.Size = new System.Drawing.Size(1233, 110);
             this.lstPhoto.TabIndex = 1;
             this.lstPhoto.UseCompatibleStateImageBehavior = false;
+            this.lstPhoto.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.lstPhoto_ItemSelectionChanged);
+            this.lstPhoto.MouseClick += new System.Windows.Forms.MouseEventHandler(this.lstPhoto_MouseClick);
             // 
             // panelTop
             // 

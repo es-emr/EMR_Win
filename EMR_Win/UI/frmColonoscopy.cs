@@ -443,5 +443,27 @@ namespace EMR_Win.UI
             this.txtAssistant.Focus();
             this.cboAssistant.Visible = false;
         }
+
+        private void lstPhoto_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            //int iDocID = this.txtDocID.Text != "" ? Convert.ToInt32(this.txtDocID.Text) : 0;
+            //int iDocTypeID = 101;
+            //int iPhotoIndex = e.ItemIndex;
+
+            //Form frmPopup = new frmPhoto(iDocID, iDocTypeID, iPhotoIndex);
+            //frmPopup.ShowDialog();
+        }
+
+        private void lstPhoto_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (lstPhoto.SelectedIndices.Count > 0)
+            {
+                int iPhotoIndex = lstPhoto.SelectedIndices[0];
+                int iDocID = this.txtDocID.Text != "" ? Convert.ToInt32(this.txtDocID.Text) : 0;
+                int iDocTypeID = 101;
+                Form frmPopup = new frmPhoto(iDocID, iDocTypeID, iPhotoIndex);
+                frmPopup.ShowDialog();
+            }
+        }
     }
 }

@@ -164,11 +164,6 @@ namespace EMR_Win.UI
             }
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void lbPatient_DoubleClick(object sender, EventArgs e)
         {
             this.txtPatient.Text = "";
@@ -441,6 +436,35 @@ namespace EMR_Win.UI
 
             Form frm = new Registration();
             frm.ShowDialog();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnExit, new Point(0, btnExit.Height));
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Logout":
+                    Form frmLogin = new frmLogin();
+                    frmLogin.Show();
+                    this.Close();
+                    break;
+
+                case "Exit":
+                    Application.Exit();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
         }
     }
 }

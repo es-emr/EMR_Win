@@ -28,7 +28,8 @@ namespace EMR_Win
 
         public ImageSlider()
         {
-            this.Animation = true;
+            //this.Animation = true;
+            this.Animation = false;
             this.CaptionAnimationSpeed = 1; // 50;
             this.CaptionTextLeft = 20;
             this.CaptionHeight = 50;
@@ -36,12 +37,14 @@ namespace EMR_Win
             this.CaptionOpacity = 100;
 
             leftButton = new xButton();
-            leftButton.Visible = false;
+            //leftButton.Visible = false;
+            leftButton.Visible = true;
             leftButton.Text = "<";
             leftButton.Click += new EventHandler(leftButton_Click);
 
             rightButton = new xButton();
-            rightButton.Visible = false;
+            //rightButton.Visible = false;
+            rightButton.Visible = true;
             rightButton.Text = ">";
             rightButton.Click += new EventHandler(rightButton_Click);
 
@@ -56,10 +59,11 @@ namespace EMR_Win
         void ImageSlider_Resize(object sender, EventArgs e)
         {
             leftButton.Location = new Point(0, (this.Height / 2) - (leftButton.Height / 2));
-            rightButton.Location = new Point(this.Width - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
+            //rightButton.Location = new Point(this.Width - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
+            rightButton.Location = new Point((this.Width + 200) - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
         }
 
-        void leftButton_Click(object sender, EventArgs e)
+        public void leftButton_Click(object sender, EventArgs e)
         {
 
             if (_pageIndex > 0)
@@ -88,7 +92,7 @@ namespace EMR_Win
             }
         }
 
-        void rightButton_Click(object sender, EventArgs e)
+        public void rightButton_Click(object sender, EventArgs e)
         {
 
             if (_pageIndex < _imageList.Count - 1)
