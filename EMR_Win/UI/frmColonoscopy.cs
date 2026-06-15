@@ -443,5 +443,15 @@ namespace EMR_Win.UI
             this.txtAssistant.Focus();
             this.cboAssistant.Visible = false;
         }
+
+        private void chkAntrum_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chkFentanyl_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

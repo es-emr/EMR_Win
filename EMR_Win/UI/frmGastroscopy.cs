@@ -563,5 +563,15 @@ namespace EMR_Win.UI
                 }
             }
         }
+
+        private void chkPropofol_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chkFentanyl_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
