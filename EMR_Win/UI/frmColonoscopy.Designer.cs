@@ -687,7 +687,7 @@ namespace EMR_Win.UI
             this.chkFentanyl.TabIndex = 42;
             this.chkFentanyl.Text = "IV Fentanyl";
             this.chkFentanyl.UseVisualStyleBackColor = false;
-            this.chkFentanyl.CheckedChanged += new System.EventHandler(this.chkFentanyl_CheckedChanged);
+            
             // 
             // chkMidazolam
             // 
@@ -755,7 +755,7 @@ namespace EMR_Win.UI
             this.chkAntrum.TabIndex = 36;
             this.chkAntrum.Text = "Antrum";
             this.chkAntrum.UseVisualStyleBackColor = false;
-            this.chkAntrum.CheckedChanged += new System.EventHandler(this.chkAntrum_CheckedChanged);
+            //this.chkAntrum.CheckedChanged += new System.EventHandler(this.chkAntrum_CheckedChanged);
             // 
             // groupBox2
             // 
