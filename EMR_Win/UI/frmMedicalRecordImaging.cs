@@ -622,6 +622,13 @@ namespace EMR_Win.UI
 
                     gPanelRightImg.Visible = false;
                 }
+                else if (trvDoc.SelectedNode.Text == "Medical Discharge Record")
+                {
+                    //gPanelRightMDR.Visible = true;
+                    //btnSaveSummary.Focus();
+
+                    //gPanelRightImg.Visible = false;
+                }
                 else if (trvDoc.SelectedNode.Text != "" && trvDoc.SelectedNode.Text != "Patient Documents")
                 {
                     gPanelRightImg.Visible = true;

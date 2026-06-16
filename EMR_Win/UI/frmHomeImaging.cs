@@ -226,7 +226,7 @@ namespace EMR_Win.UI
 
             if (!UtilitySystem.ChkSkip)
             {
-                Form frmMain = new EMR_Win.UI.frmMedicalRecordImaging();
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument();
                 frmMain.Show();
                 this.Close();
             }
