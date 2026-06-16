@@ -452,6 +452,7 @@
     <Content Include="Images\Button\Collapse.png" />
     <Content Include="Images\Button\CrossRed.png" />
     <Content Include="Images\Button\DeleteCrossRedRoundCorner.png" />
+    <Content Include="Images\Button\down-arrow-2.png" />
     <Content Include="Images\Button\Expand.png" />
     <Content Include="Images\Button\FolderClosed.png" />
     <Content Include="Images\Button\FolderOpened.png" />
@@ -502,6 +503,7 @@
     <Content Include="Images\Button\TrashBinRed.png" />
     <Content Include="Images\Button\TrashBinRoundGreen.png" />
     <Content Include="Images\Button\TrashBinRoundRed.png" />
+    <Content Include="Images\Button\up-arrow-2.png" />
     <Content Include="Images\Button\Update_DB.png" />
     <Content Include="Images\Button\Windows.png" />
     <Content Include="Images\Button\Windows2.png" />
@@ -633,6 +635,8 @@
     <Content Include="Images\Setting\Unit.png" />
     <Content Include="Images\Setting\User.png" />
     <Content Include="Images\Setting\Village.png" />
+    <None Include="Resources\up-arrow-2.png" />
+    <None Include="Resources\down-arrow-2.png" />
     <None Include="Resources\EMR.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

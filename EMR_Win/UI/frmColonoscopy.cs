@@ -465,5 +465,24 @@ namespace EMR_Win.UI
                 frmPopup.ShowDialog();
             }
         }
+
+        private void btnUpDown_Click(object sender, EventArgs e)
+        {
+            string vImgPath = "";
+            if (this.btnUpDown.Tag.ToString() == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
+                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
+                this.btnUpDown.Tag = "2";
+                this.splitContainerBody.SplitterDistance = 0;
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\up-arrow-2.png";
+                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
+                this.btnUpDown.Tag = "1";
+                this.splitContainerBody.SplitterDistance = 145;
+            }
+        }
     }
 }

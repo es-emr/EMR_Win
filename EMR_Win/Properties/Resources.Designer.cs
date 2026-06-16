@@ -383,6 +383,16 @@ namespace EMR_Win.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap down_arrow_2 {
+            get {
+                object obj = ResourceManager.GetObject("down_arrow_2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Education {
             get {
                 object obj = ResourceManager.GetObject("Education", resourceCulture);
@@ -1616,6 +1626,16 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap Unit {
             get {
                 object obj = ResourceManager.GetObject("Unit", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap up_arrow_2 {
+            get {
+                object obj = ResourceManager.GetObject("up_arrow_2", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
