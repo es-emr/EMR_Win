@@ -140,12 +140,6 @@
     <Compile Include="UI\frmColonoscopy.Designer.cs">
       <DependentUpon>frmColonoscopy.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.Designer.cs">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\frmDBE.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -254,6 +248,12 @@
     <Compile Include="UI\frmMedicalRecord.Designer.cs">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmPatientSummaryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPatientSummaryForm.Designer.cs">
+      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmPhoto.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -356,9 +356,6 @@
     <EmbeddedResource Include="UI\frmColonoscopy.resx">
       <DependentUpon>frmColonoscopy.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmDBE.resx">
       <DependentUpon>frmDBE.cs</DependentUpon>
     </EmbeddedResource>
@@ -409,6 +406,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecord.resx">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
+      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmPhoto.resx">
       <DependentUpon>frmPhoto.cs</DependentUpon>
@@ -662,8 +662,6 @@
     <Content Include="Images\Setting\Unit.png" />
     <Content Include="Images\Setting\User.png" />
     <Content Include="Images\Setting\Village.png" />
-    <None Include="Resources\up-arrow-2.png" />
-    <None Include="Resources\down-arrow-2.png" />
     <None Include="Resources\EMR.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
