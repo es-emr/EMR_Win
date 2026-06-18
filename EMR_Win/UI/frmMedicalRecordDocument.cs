@@ -26,6 +26,27 @@ namespace EMR_Win.UI
             Default_Load();
         }
 
+        public frmMedicalRecordDocument(int iPatientID, int iConsultID, int iDocID, int iDocTypeID)
+        {
+            InitializeComponent();
+            Default_Load();
+            this.txtSearchPatient.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + iPatientID);
+            if (this.txtSearchPatient.Text != "")
+            {
+                btnPatientSearch_Click(null, null);
+                this.lbName.Visible = true;
+                this.lbGenderAge.Visible = true;
+
+                this.txtDocID.Text = iDocID.ToString();
+                this.txtDocTypeID.Text = iDocTypeID.ToString();
+                this.txtConsultID.Text = iConsultID.ToString();
+
+                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+
+                Set_Entry_Form();
+            }
+        }
+
         private void frmMedicalRecordDocument_Load(object sender, EventArgs e)
         {
             Customize_Theme();
@@ -70,7 +91,7 @@ namespace EMR_Win.UI
             bsVisit = new BindingSource();
             dtVisit = new DataTable();
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
             bsVisit.DataSource = dtVisit;
             dgvVisitConsult.DataSource = bsVisit;
 
@@ -94,7 +115,7 @@ namespace EMR_Win.UI
 
             TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
 
-            ColorNodes(nodeParent, Color.MediumVioletRed, Color.DodgerBlue);
+            //ColorNodes(nodeParent, Color.MediumVioletRed, Color.DodgerBlue);
 
             dtTreeParent = new DataTable();
             dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By Category_ID", fillOptions.normal);
@@ -103,12 +124,14 @@ namespace EMR_Win.UI
 
             //TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
 
+            string strConsultID = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
             foreach (DataRow parent in dtTreeParent.Rows)
             {
                 nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
 
-                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
-                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                dtTreeChild = UtilitySql.GetDataTable("Select DocID, convert(char(11),DocDate,13) + ' (' + isnull(DocNo,DocID) + ')' As Desp " +
+                                                    " From [Patient_Documents] Where ConsultID=" + strConsultID + " And DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
@@ -116,10 +139,10 @@ namespace EMR_Win.UI
                 }
             }
 
-            //foreach (TreeNode rootNode in trvDoc.Nodes)
-            //{
-            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
-            //}
+            foreach (TreeNode rootNode in trvDoc.Nodes)
+            {
+                ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            }
 
             trvDoc.ExpandAll();
         }
@@ -217,8 +240,8 @@ namespace EMR_Win.UI
         {
             if (iPatientID > 0)
             {
-                //this.lblPatientName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
-                //UtilitySystem.Sys_PatientName = this.lblPatientName.Text;
+                this.lbName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
+                UtilitySystem.Sys_PatientName = this.lbName.Text;
                 string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
 
                 string vImgPath = "";
@@ -235,19 +258,43 @@ namespace EMR_Win.UI
                 string strGender = UtilitySql.fExecSql("Select GenderName From Gender Where GenderID=" + strSex);
                 string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
                 string strGA = strGender + " / " + strAge + " Yrs";
+                this.lbGenderAge.Text = strGA;
+
                 //this.lblGender.Text = strGA;
                 //this.lblAge.Text = strAge;
                 //this.lblPatientRegNo.Text = UtilitySql.fExecSql("Select REGNO From Patient Where PatientID=" + iPatientID);
                 //this.lblUCode.Text = UtilitySql.fExecSql("Select UCode From Patient Where PatientID=" + iPatientID);
                 //this.lblAddress.Text = UtilitySql.fExecSql("Select Address From Patient Where PatientID=" + iPatientID);
 
-                dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                this.dgvVisitConsult.AutoGenerateColumns = false;
+
+                UtilitySql.ExecSql("Delete From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
+                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
+                                    " Select ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
+                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, " + UtilitySystem.Sys_UserID + 
+                                    " From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0");
+
+                UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
+                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
+                                    " Select ConsultID, PatientType, 'OPD', 1, 'OPD', ConsultNo, 0, " +
+                                    " CDate, CTime, null, null, null, DoctorID, null, PatientID, null, " + UtilitySystem.Sys_UserID +
+                                    " From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ConsultID=" + UtilitySystem.Sys_ConsultID);
+
+                UtilitySql.ExecSql("Update Visit_His_Tmp Set Doctor_Name=p.Person_Name From Visit_His_Tmp t Join Person p On t.DoctorID=p.Person_ID Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+                UtilitySql.ExecSql("Update Visit_His_Tmp Set Patient_Name=p.Patient_Name From Visit_His_Tmp t Join Patient p On t.PatientID=p.PatientID Where UserID=" + UtilitySystem.Sys_UserID + " And t.PatientID=" + UtilitySystem.Sys_PatientID);
+
+                dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
                 bsVisit.DataSource = dtVisit;
                 dgvVisitConsult.DataSource = bsVisit;
                 dgvVisitConsult.Invalidate();
                 dgvVisitConsult.Refresh();
 
                 //Search_Summary();
+
+                UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
                 Fill_Tree();
             }
@@ -260,7 +307,7 @@ namespace EMR_Win.UI
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            Form Main = new EMR_Win.UI.frmHomeGI();
+            Form Main = new EMR_Win.UI.frmHomeImaging();
             Main.Show();
             this.Close();
         }
@@ -336,6 +383,12 @@ namespace EMR_Win.UI
 
             try
             {
+                if ((this.txtSearchPatient.Text == "") || (this.txtPatientID.Text == ""))
+                {
+                    MessageBox.Show("You've to select patient first!", UtilitySystem.Msg_Title);
+                    return;
+                }
+
                 this.txtDocTypeID.Text = "0";
                 this.txtDocID.Text = "0";
 
@@ -347,12 +400,36 @@ namespace EMR_Win.UI
                 {
                     this.txtDocTypeID.Text = "106";
                 }
+                else
+                {
+                    this.txtDocTypeID.Text = "106";
+                    string eKey = e.Node.Name;
+                    if (eKey.StartsWith("c-"))
+                    {
+                        this.txtDocID.Text = eKey.Substring(2);
+                        UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    }
+                }
                 Set_Entry_Form();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
+        }
+
+        private void dgvVisitConsult_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+
+        }
+
+        private void dgvVisitConsult_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+            this.txtConsultID.Text = iConsultID.ToString();
+
+            Fill_Tree();
         }
     }
 }

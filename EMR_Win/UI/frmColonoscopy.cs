@@ -141,6 +141,15 @@ namespace EMR_Win.UI
             {
                 LoadImagesFromDatabase();
             }
+
+            if (dtEntryTmp.Rows.Count == 0)
+            {
+                panelBody.Enabled = false;
+            }
+            else
+            {
+                panelBody.Enabled = true;
+            }
         }
 
         private void LoadImagesFromDatabase()
@@ -289,11 +298,11 @@ namespace EMR_Win.UI
 
         private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes)
         {
-            UtilitySql.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_Photo_Colonoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             string connectionString = UtilitySql.Sql_CnnStr;
             // The query returns the new ID of the inserted row
-            string query = "INSERT INTO PD_Photo_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
+            string query = "INSERT INTO PD_Photo_Colonoscopy_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
                         " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
                         " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
                         " @PhotoSr, @Description, @Photo, @MultiSelected, @MainSelected, @UserID, @Updated)";
@@ -318,7 +327,10 @@ namespace EMR_Win.UI
 
                     connection.Open();
                     // Execute and return the newly generated primary key ID
-                    return (int)command.ExecuteScalar();
+                    //return (int)command.ExecuteScalar();
+
+                    command.ExecuteScalar();
+                    return 1;
                 }
             }
         }
@@ -344,8 +356,8 @@ namespace EMR_Win.UI
 
             UtilitySql.ExecSql("Delete From PD_Colonoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_Colonoscopy_Tmp (DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + vNewID + ", 'C-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            UtilitySql.ExecSql("Insert Into PD_Colonoscopy_Tmp (DeptID, BranchID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'C-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
         }

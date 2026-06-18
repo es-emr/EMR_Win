@@ -30,9 +30,16 @@ namespace EMR_Win.UI
             int NewTranID = 0;
             string strRegNo = "", strName = "", strGender = "2", strAge = "null", strAgeM = "null", strDoctor = "null", strProcedure = "null", strType = "null";
 
+            if ((this.txtNRegNo.Text == "") && (this.txtPatientID.Text==""))
+            {
+                MessageBox.Show("You've to create or select patient first!", UtilitySystem.Msg_Title);
+                return;
+            }
+
             Object[] paramTran = { "ConsultID", NewTranID };
             UtilitySql.ReturnProcedure("GetLastID", paramTran);
             NewTranID = Int32.Parse(paramTran[1].ToString());
+            UtilitySystem.Sys_ConsultID = NewTranID;
 
             if (this.tabCtrlNext.SelectedTab.Name == "tabN")
             {
@@ -83,10 +90,10 @@ namespace EMR_Win.UI
 
                 UtilitySql.AppendProcedure("Patient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
 
-                UtilitySql.ExecSql("Insert Into Consult_His (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
-                                " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser) " +
+                UtilitySql.ExecSql("Insert Into Consult_Tmp (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
+                                " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser, UserID, Updated) " +
                                 " Values(" + vPatientID + ", " + NewTranID + ", " + NewTranID + ", '" + this.dtpETranDate.Value.ToString("dd-MMM-yyyy") + "', '" + this.dtpETranDate.Value.ToString("dd-MMM-yyyy") + "', 1, " + strType + ", 1, " +
-                                " " + strDoctor + ", " + strProcedure + ", 0, 0, getdate(), " + UtilitySystem.Sys_UserID + ") ");
+                                " " + strDoctor + ", " + strProcedure + ", 0, 0, getdate(), " + UtilitySystem.Sys_UserID + ", " + UtilitySystem.Sys_UserID + ", 0) ");
             }
             else
             {
@@ -133,10 +140,10 @@ namespace EMR_Win.UI
                                 " Doctor_ID=" + strDoctor + ", Procedure_ID=" + strProcedure + ", Dis_Date='" + this.dtpEDisDate.Value.ToString("dd-MMM-yyyy") + "', Exp_Date='" + this.dtpEExpDate.Value.ToString("dd-MMM-yyyy") + "' " +
                                 " Where PatientID=" + vPatientID);
 
-                UtilitySql.ExecSql("Insert Into Consult_His (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
-                                " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser) " +
+                UtilitySql.ExecSql("Insert Into Consult_Tmp (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
+                                " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser, UserID, Updated) " +
                                 " Values(" + vPatientID + ", " + NewTranID + ", " + NewTranID + ", '" + this.dtpETranDate.Value.ToString("dd-MMM-yyyy") + "', '" + this.dtpETranDate.Value.ToString("dd-MMM-yyyy") + "', 1, " + strType + ", 1, " +
-                                " " + strDoctor + ", " + strProcedure + ", 0, 0, getdate(), " + UtilitySystem.Sys_UserID + ") ");
+                                " " + strDoctor + ", " + strProcedure + ", 0, 0, getdate(), " + UtilitySystem.Sys_UserID + ", " + UtilitySystem.Sys_UserID + ", 0) ");
             }
 
             UtilitySystem.Sys_PatientID = Convert.ToInt32(vPatientID);
@@ -404,6 +411,11 @@ namespace EMR_Win.UI
             param[0] = vYear;
             param[1] = vMonth;
             return param;
+        }
+
+        private void txtNRegNo_Validated(object sender, EventArgs e)
+        {
+            btnPatientSearch_Click(null, null);
         }
     }
 }
