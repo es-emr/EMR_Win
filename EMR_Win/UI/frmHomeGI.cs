@@ -162,7 +162,7 @@ namespace EMR_Win.UI
             
             if (rdoByDocumentDate.Checked)
             {
-                UtilitySql.AppendProcedure("Document_Search_New", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("Document_Search_New", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
                 dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
                 bsDocument.DataSource = dtDocument;
