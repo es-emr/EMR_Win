@@ -30,9 +30,9 @@ namespace EMR_Win.Reports
 
             //string l_string = System.IO.Directory.GetCurrentDirectory();
             //l_string = Environment.CurrentDirectory; 
-            
+            string logoUrl = Application.StartupPath + @"\Images\Logos\SSC-Banner.png";
 
-            switch(rptName)
+            switch (rptName)
             {
                 case "PD_Gastroscopy_Print":
                     bsTmp = new BindingSource();
@@ -57,6 +57,159 @@ namespace EMR_Win.Reports
                     rptEndo.Subreports[1].SetDataSource(dtDetTmp);
 
                     RptViewer.ReportSource = rptEndo;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_Colonoscopy_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Colonoscopy_Main rptColono = new EMR_Win.Reports.CR_Rpt_Colonoscopy_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Colonoscopy Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsTmp.DataSource = dtTmp;
+
+                    //Set_Logo();
+
+                    rptColono.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_Colonoscopy Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptColono.Subreports[0].SetDataSource(dtTmp);
+                    rptColono.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptColono;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_ERCP_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_ERCP_Main rptERCP = new EMR_Win.Reports.CR_Rpt_ERCP_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_ERCP Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsTmp.DataSource = dtTmp;
+
+                    //Set_Logo();
+
+                    rptERCP.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_ERCP Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptERCP.Subreports[0].SetDataSource(dtTmp);
+                    rptERCP.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptERCP;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_DBE_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_DBE_Main rptDBE = new EMR_Win.Reports.CR_Rpt_DBE_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_DBE Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsTmp.DataSource = dtTmp;
+
+                    //Set_Logo();
+
+                    rptDBE.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_DBE Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptDBE.Subreports[0].SetDataSource(dtTmp);
+                    rptDBE.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptDBE;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_EUS_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_EUS_Main rptEUS = new EMR_Win.Reports.CR_Rpt_EUS_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_EUS Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsTmp.DataSource = dtTmp;
+
+                    //Set_Logo();
+
+                    rptEUS.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_EUS Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptEUS.Subreports[0].SetDataSource(dtTmp);
+                    rptEUS.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptEUS;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "Patient_Info_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Patient_Info rptPat = new EMR_Win.Reports.CR_Rpt_Patient_Info();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Registration Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptPat.SetDataSource(dtTmp);
+
+                    rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptPat.SetParameterValue("Logo_Url", logoUrl);
+
+                    RptViewer.ReportSource = rptPat;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_MedicalDischargeRecord_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_MedicalDischargeRecord_Main rptMDR = new EMR_Win.Reports.CR_Rpt_MedicalDischargeRecord_Main();
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_MedicalDischargeRecord Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsTmp.DataSource = dtTmp;
+
+                    //Set_Logo();
+
+                    rptMDR.SetDataSource(dtTmp);
+
+
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Main_Photo_MedicalDischargeRecord Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    rptMDR.Subreports[0].SetDataSource(dtTmp);
+                    rptMDR.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptMDR;
                     RptViewer.Refresh();
 
                     break;
