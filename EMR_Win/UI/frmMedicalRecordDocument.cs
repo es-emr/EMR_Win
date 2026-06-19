@@ -431,5 +431,11 @@ namespace EMR_Win.UI
 
             Fill_Tree();
         }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            Form frmMain = new EMR_Win.UI.frmReport();
+            frmMain.ShowDialog();
+        }
     }
 }

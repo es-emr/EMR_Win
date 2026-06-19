@@ -1,5 +1,5 @@
 ﻿
-namespace EMR_Win
+namespace EMR_Win.UI
 {
     partial class frmReport
     {
@@ -46,8 +46,6 @@ namespace EMR_Win
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel2 = new System.Windows.Forms.Panel();
             this.dgvReport = new System.Windows.Forms.DataGridView();
-            this.ReportID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ReportName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
             this.materialLabel5 = new System.Windows.Forms.Label();
             this.txtID = new System.Windows.Forms.TextBox();
@@ -78,6 +76,9 @@ namespace EMR_Win
             this.cboTechnician = new System.Windows.Forms.ComboBox();
             this.txtDiagnosis = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.ReportID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReportName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -340,27 +341,6 @@ namespace EMR_Win
             this.dgvReport.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvReport_CellClick);
             this.dgvReport.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvReport_CellDoubleClick);
             this.dgvReport.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvReport_DataError);
-            // 
-            // ReportID
-            // 
-            this.ReportID.DataPropertyName = "ReportID";
-            this.ReportID.HeaderText = "ReportID";
-            this.ReportID.MinimumWidth = 6;
-            this.ReportID.Name = "ReportID";
-            this.ReportID.ReadOnly = true;
-            this.ReportID.Visible = false;
-            this.ReportID.Width = 125;
-            // 
-            // ReportName
-            // 
-            this.ReportName.DataPropertyName = "ReportName";
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ReportName.DefaultCellStyle = dataGridViewCellStyle1;
-            this.ReportName.HeaderText = "Name";
-            this.ReportName.MinimumWidth = 6;
-            this.ReportName.Name = "ReportName";
-            this.ReportName.ReadOnly = true;
-            this.ReportName.Width = 350;
             // 
             // panel1
             // 
@@ -749,11 +729,43 @@ namespace EMR_Win
             this.label11.Text = "Diagnosis";
             this.label11.Visible = false;
             // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.Location = new System.Drawing.Point(23, 21);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(141, 41);
+            this.label12.TabIndex = 49;
+            this.label12.Text = "Main Report";
+            // 
+            // ReportID
+            // 
+            this.ReportID.DataPropertyName = "Rpt_ID";
+            this.ReportID.HeaderText = "ReportID";
+            this.ReportID.MinimumWidth = 6;
+            this.ReportID.Name = "ReportID";
+            this.ReportID.ReadOnly = true;
+            this.ReportID.Visible = false;
+            this.ReportID.Width = 125;
+            // 
+            // ReportName
+            // 
+            this.ReportName.DataPropertyName = "Rpt_Name";
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ReportName.DefaultCellStyle = dataGridViewCellStyle1;
+            this.ReportName.HeaderText = "Name";
+            this.ReportName.MinimumWidth = 6;
+            this.ReportName.Name = "ReportName";
+            this.ReportName.ReadOnly = true;
+            this.ReportName.Width = 350;
+            // 
             // frmReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1267, 789);
+            this.Controls.Add(this.label12);
             this.Controls.Add(this.txtDiagnosis);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.label10);
@@ -798,8 +810,6 @@ namespace EMR_Win
         private System.Windows.Forms.Label materialLabel1;
         private System.Windows.Forms.Label materialLabel4;
         private System.Windows.Forms.ComboBox cboBranch;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ReportID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ReportName;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtID;
         private System.Windows.Forms.Label materialLabel5;
@@ -830,5 +840,8 @@ namespace EMR_Win
         private System.Windows.Forms.ComboBox cboTechnician;
         private System.Windows.Forms.TextBox txtDiagnosis;
         private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReportID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReportName;
     }
 }

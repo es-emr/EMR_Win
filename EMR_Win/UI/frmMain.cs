@@ -545,7 +545,7 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmReport(this);
+            Form ChildForm = new EMR_Win.UI.frmReport(this);
             ChildForm.MdiParent = this;
             ChildForm.Dock = DockStyle.Fill;
             ChildForm.Show();

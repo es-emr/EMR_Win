@@ -174,7 +174,8 @@ namespace EMR_Win.UI
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-
+            Form frmMain = new EMR_Win.UI.frmReport();
+            frmMain.ShowDialog();
         }
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
@@ -688,6 +689,11 @@ namespace EMR_Win.UI
                     MessageBox.Show("Unknown option clicked.");
                     break;
             }
+        }
+
+        private void btnSetting_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

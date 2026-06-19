@@ -1171,6 +1171,7 @@ namespace EMR_Win.UI
             this.btnReport.Size = new System.Drawing.Size(51, 49);
             this.btnReport.TabIndex = 51;
             this.btnReport.UseVisualStyleBackColor = false;
+            this.btnReport.Click += new System.EventHandler(this.btnReport_Click);
             // 
             // lbHome
             // 
@@ -1248,6 +1249,7 @@ namespace EMR_Win.UI
             this.btnSetting.Size = new System.Drawing.Size(51, 49);
             this.btnSetting.TabIndex = 45;
             this.btnSetting.UseVisualStyleBackColor = false;
+            this.btnSetting.Click += new System.EventHandler(this.btnSetting_Click);
             // 
             // lbRegister
             // 
@@ -1324,7 +1326,7 @@ namespace EMR_Win.UI
             this.toolStripLogout,
             this.toolStripExit});
             this.ctxMenuOptions.Name = "ctxMenuOptions";
-            this.ctxMenuOptions.Size = new System.Drawing.Size(211, 80);
+            this.ctxMenuOptions.Size = new System.Drawing.Size(126, 52);
             this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
             // 
             // toolStripLogout

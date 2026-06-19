@@ -17,7 +17,7 @@ using System.IO;
 using Microsoft.Office.Interop.Excel;
 //using System.Windows.Media;
 
-namespace EMR_Win
+namespace EMR_Win.UI
 {
     public partial class frmReport : Form
     {
@@ -308,7 +308,8 @@ namespace EMR_Win
                     break;
 
                 case "13":
-                    UtilitySql.AppendProcedure("Insert_Xls_MedicalDischargeRecord", strFrom, strTo,strConsultNo,strDocNo,strUserID,UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Insert_Xls_MedicalDischargeRecord", strFrom, strTo,strConsultNo,strDocNo,UtilitySystem.Sys_UserID);
+                    Xls_Excel_MedicalDischargeRecord();
                     break;
 
 
@@ -463,7 +464,7 @@ namespace EMR_Win
 
 
 
-        private void Xls_Excel_MedicalDischargeRecord(string vWhere)
+        private void Xls_Excel_MedicalDischargeRecord()
         {
             try
             {
@@ -475,17 +476,7 @@ namespace EMR_Win
 
                 string worksheetName = "Medical Discharge Record";
 
-                System.Data.DataTable dtReport = UtilitySql.GetDataTable("Select DeptID,BranchID,DocID,DocTypeID,DocNo,PatientID,RoomNo,MachineNo ,WardID,WardName,Consultant" +
-                                                                          ",DocDate,DocTime,RN,PatientName,Age,Address,PhNum,SpecGeneralMedicalText,SpecGeneralSurgicalText,SpecObstetricText" +
-                                                                          ",SpecPaediatricText,SpecOthersText,Consultant,DOA,DOD,TypeDC,TypeDR,TypeTransferredText,DCRecoveredText " +
-                                                                          ",DCImprovedText,DCNotImprovedText,DCDiedText,PrincipleDiagnosis,InvestOtherText,InvestSSCText,ImageOtherText,ImageSSCText,TypeOfOperationText" +
-                                                                          ",DateOfOperation,BiopsyResults,ObstericsAndGynecology,NeonateAndPaediatric,FirstDrug,SecondDrug,ThirdDrug" +
-                                                                          ",FourthDrug,FifthDrug,SixthDrug,SeventhDrug,FirstInjection,SecondInjection,ThirdInjection,FourthInjection,FifthInjection" +
-                                                                          ",SixthInjection,FirstBloodTransfusion,SecondBloodTransfusion,ThirdBloodTransfusion,CaseSummary,DischargeMONameText,Sama" +
-                                                                          ",ExpiredDate,ExpiredTime,CauseOfDeath,CertifiedDoctorNameText,CertifiedDoctorSama From Xls_MedicalDischargeRecord " + vWhere, fillOptions.normal);
-
-                
-
+                System.Data.DataTable dtReport = UtilitySql.GetDataTable("Select * From Xls_MedicalDischargeRecord Where UserID=" + UtilitySystem.Sys_UserID + " Order By DocDate, RegNo, PatientName", fillOptions.normal);
                 excel = new Microsoft.Office.Interop.Excel.Application();
 
                 excel.Visible = false;
@@ -494,7 +485,7 @@ namespace EMR_Win
                 excelSheet = (Worksheet)excelworkBook.ActiveSheet;
                 excelSheet.Name = worksheetName;
 
-                excelSheet.Range["A1"].Value = "Rpt Title";
+                excelSheet.Range["A1"].Value = "Medical Discharge Record";
                 var fontrange = excelSheet.Range["A1"];
                 fontrange.Cells.Font.Name = "Pyidaungsu";
                 fontrange.Cells.Font.Bold = true;
@@ -502,522 +493,184 @@ namespace EMR_Win
 
                 excelSheet.Range["A1:D1"].Merge();
 
-                int RowSr = 1, sr = 0;
+                excelSheet.Range["A2"].Value = "Sr";
+                excelSheet.Range["B2"].Value = "Name";
+                excelSheet.Range["C2"].Value = "R/N";
+                excelSheet.Range["D2"].Value = "Age";
+                excelSheet.Range["E2"].Value = "Address";
+                excelSheet.Range["F2"].Value = "Phone Number";
+                excelSheet.Range["G2"].Value = "Room Number";
+                excelSheet.Range["H2"].Value = "Speciality General Medical";
+                excelSheet.Range["I2"].Value = "Speciality General Surgical";
+                excelSheet.Range["J2"].Value = "Obstetric";
+                excelSheet.Range["K2"].Value = "Paediatric";
+                excelSheet.Range["L2"].Value = "Others";
+                excelSheet.Range["M2"].Value = "Consultants";
+                excelSheet.Range["N2"].Value = "DOA";
+                excelSheet.Range["O2"].Value = "DOD/C";
+                excelSheet.Range["P2"].Value = "D/C";
+                excelSheet.Range["Q2"].Value = "D/R";
+                excelSheet.Range["R2"].Value = "Transferred";
+                excelSheet.Range["S2"].Value = "Recovered";
+                excelSheet.Range["T2"].Value = "Improved";
+                excelSheet.Range["U2"].Value = "Not Improved";
+                excelSheet.Range["V2"].Value = "Died";
+                excelSheet.Range["W2"].Value = "Principle Diagnosis";
+                excelSheet.Range["X2"].Value = "Investigation Other";
+                excelSheet.Range["Y2"].Value = "Investigation SSC";
+                excelSheet.Range["Z2"].Value = "Imaging Other";
+                excelSheet.Range["AA2"].Value = "Imaging SSC";
+                excelSheet.Range["AB2"].Value = "Type of Operation";
+                excelSheet.Range["AC2"].Value = "Date of Operation";
+                excelSheet.Range["AD2"].Value = "Biopsy Result";
+                excelSheet.Range["AE2"].Value = "Obstetrics and Gynecology";
+                excelSheet.Range["AF2"].Value = "Neonate and Paediatric";
+                excelSheet.Range["AG2"].Value = "Drugs 1";
+                excelSheet.Range["AH2"].Value = "Drugs 2";
+                excelSheet.Range["AI2"].Value = "Drugs 3";
+                excelSheet.Range["AJ2"].Value = "Drugs 4";
+                excelSheet.Range["AK2"].Value = "Drugs 5";
+                excelSheet.Range["AL2"].Value = "Drugs 6";
+                excelSheet.Range["AM2"].Value = "Drugs 7";
+                excelSheet.Range["AN2"].Value = "Injection/Infusion 1";
+                excelSheet.Range["AO2"].Value = "Injection/Infusion 2";
+                excelSheet.Range["AP2"].Value = "Injection/Infusion 3";
+                excelSheet.Range["AQ2"].Value = "Injection/Infusion 4";
+                excelSheet.Range["AR2"].Value = "Injection/Infusion 5";
+                excelSheet.Range["AS2"].Value = "Injection/Infusion 6";
+                excelSheet.Range["AT2"].Value = "Blood transfusion 1";
+                excelSheet.Range["AU2"].Value = "Blood transfusion 2";
+                excelSheet.Range["AV2"].Value = "Blood transfusion 3";
+                excelSheet.Range["AW2"].Value = "Case Summary";
+                excelSheet.Range["AX2"].Value = "Discharge MO Name";
+                excelSheet.Range["AY2"].Value = "Discharge Sama";
+                excelSheet.Range["AZ2"].Value = "Expire Date";
+                excelSheet.Range["BA2"].Value = "Expire Time";
+                excelSheet.Range["BB2"].Value = "Cause of Death";
+                excelSheet.Range["BC2"].Value = "Certified Doctor Name";
+                excelSheet.Range["BD2"].Value = "Certified Doctor Sama";
 
-                foreach (DataRow drReport in dtReport.Rows)
+                fontrange = excelSheet.Range["A2:BD2"];
+                fontrange.Style.Font.Name = "Pyidaungsu";
+                fontrange.Style.Font.Bold = true;
+                //fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
+
+                int RowSr = 2, sr = 0;
+
+                foreach (DataRow row in dtReport.Rows)
                 {
-                    sr = 0;
-
-                    RowSr++; RowSr++;
-
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["A" + RowSr + ":D" + RowSr].Merge();
-                    fontrange = excelSheet.Range["A" + RowSr];
-                    fontrange.Cells.Font.Name = "Pyidaungsu";
-                    fontrange.Cells.Font.Bold = true;
-
+                    sr++;
                     RowSr++;
 
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["A" + RowSr + ":D" + RowSr].Merge();
-
-                    fontrange = excelSheet.Range["A" + RowSr];
-                    fontrange.Cells.Font.Name = "Pyidaungsu";
-                    fontrange.Cells.Font.Bold = true;
-
-                    RowSr++;
-
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["B" + RowSr].Value = "";
-                    excelSheet.Range["B" + RowSr].NumberFormat = "dd/MM/yyyy";
-                    excelSheet.Range["B" + RowSr + ":C" + RowSr].Merge();
-
-                   
-
-                    System.Data.DataTable table = UtilitySql.GetDataTable(" Select * From Xls_MedicalDischargeRecord Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Patient_Name", fillOptions.normal);
-
-                    foreach (DataRow row in table.Rows)
-                    {
-                       
-
-                        sr++;
-                        RowSr++;
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Patient_Name"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["RN"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Age"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Address"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["RoomNo"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["PhNum"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SpecGeneralMedicalText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SpecGeneralSurgicalText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SpecObstetricText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SpecPaediatricText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SpecOthersText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Consultant"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DOA"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DOD"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["TypeDCText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["TypeDRText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["TypeTransferredText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DCRecoveredText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DCImprovedText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DCNotImprovedText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DCDiedText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["PrincipleDiagnosis"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["InvestOtherText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["InvestSSCText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ImageOtherText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ImageSSCText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Wingdings"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["TypeOfOperationText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DateOfOperation"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["BiopsyResults"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ObstericsAndGynecology"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["NeonateAndPaediatric"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FirstDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SecondDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ThirdDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FourthDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FifthDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SixthDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SeventhDrug"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FirstInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SecondInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ThirdInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FourthInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FifthInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SixthInjection"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["FirstBloodTransfusion"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["SecondBloodTransfusion"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ThirdBloodTransfusion"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["CaseSummary"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["DischargeMONameText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Sama"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ExpiredDate"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["ExpiredTime"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["CauseOfDeath"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["CertifiedDoctorNameText"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["CertifiedDoctorSama"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Signature"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu"; //Wingdings
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-
-
-
-
-
-
-
-
-
-
-                    }
+                    fontrange = excelSheet.Range["A" + RowSr + ":BD" + RowSr];
+                    fontrange.Style.Font.Name = "Pyidaungsu";
+
+                    excelSheet.Range["A" + RowSr].Value = sr;
+                    excelSheet.Range["B" + RowSr].Value = row["PatientName"].ToString();
+                    excelSheet.Range["C" + RowSr].Value = row["RN"].ToString();
+                    excelSheet.Range["D" + RowSr].Value = row["Age"].ToString();
+                    excelSheet.Range["E" + RowSr].Value = row["Address"].ToString();
+                    excelSheet.Range["F" + RowSr].Value = row["PhNum"].ToString();
+                    excelSheet.Range["G" + RowSr].Value = row["RoomNo"].ToString();
+                    excelSheet.Range["H" + RowSr].Value = row["SpecGeneralMedicalText"].ToString();
+                    excelSheet.Cells[RowSr, "H"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["I" + RowSr].Value = row["SpecGeneralSurgicalText"].ToString();
+                    excelSheet.Cells[RowSr, "I"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["J" + RowSr].Value = row["SpecObstetricText"].ToString();
+                    excelSheet.Cells[RowSr, "J"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["K" + RowSr].Value = row["SpecPaediatricText"].ToString();
+                    excelSheet.Cells[RowSr, "K"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["L" + RowSr].Value = row["SpecOthersText"].ToString();
+                    excelSheet.Cells[RowSr, "L"].Style.Font.Name = "Wingdings"; //Wingdings
+
+                    //fontrange = excelSheet.Range["H" + RowSr + ":L" + RowSr];
+                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
+
+                    excelSheet.Range["M" + RowSr].Value = row["Consultant"].ToString();
+                    excelSheet.Range["N" + RowSr].Value = row["DOA"].ToString();
+                    excelSheet.Range["O" + RowSr].Value = row["DOD"].ToString();
+
+                    excelSheet.Range["P" + RowSr].Value = row["TypeDCText"].ToString();
+                    excelSheet.Cells[RowSr, "P"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["Q" + RowSr].Value = row["TypeDRText"].ToString();
+                    excelSheet.Cells[RowSr, "Q"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["R" + RowSr].Value = row["TypeTransferredText"].ToString();
+                    excelSheet.Cells[RowSr, "R"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["S" + RowSr].Value = row["DCRecoveredText"].ToString();
+                    excelSheet.Cells[RowSr, "S"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["T" + RowSr].Value = row["DCImprovedText"].ToString();
+                    excelSheet.Cells[RowSr, "T"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["U" + RowSr].Value = row["DCNotImprovedText"].ToString();
+                    excelSheet.Cells[RowSr, "U"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["V" + RowSr].Value = row["DCDiedText"].ToString();
+                    excelSheet.Cells[RowSr, "V"].Style.Font.Name = "Wingdings"; //Wingdings
+
+                    //fontrange = excelSheet.Range["P" + RowSr + ":V" + RowSr];
+                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
+
+                    excelSheet.Range["W" + RowSr].Value = row["PrincipleDiagnosis"].ToString();
+                    
+                    excelSheet.Range["X" + RowSr].Value = row["InvestOtherText"].ToString();
+                    excelSheet.Cells[RowSr, "X"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["Y" + RowSr].Value = row["InvestSSCText"].ToString();
+                    excelSheet.Cells[RowSr, "Y"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["Z" + RowSr].Value = row["ImageOtherText"].ToString();
+                    excelSheet.Cells[RowSr, "Z"].Style.Font.Name = "Wingdings"; //Wingdings
+                    excelSheet.Range["AA" + RowSr].Value = row["ImageSSCText"].ToString();
+                    excelSheet.Cells[RowSr, "AA"].Style.Font.Name = "Wingdings"; //Wingdings
+
+                    //fontrange = excelSheet.Range["X" + RowSr + ":AA" + RowSr];
+                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
+
+                    excelSheet.Range["AB" + RowSr].Value = row["TypeOfOperationText"].ToString();
+                    excelSheet.Range["AC" + RowSr].Value = row["DateOfOperation"].ToString();
+                    excelSheet.Range["AD" + RowSr].Value = row["BiopsyResults"].ToString();
+                    excelSheet.Range["AE" + RowSr].Value = row["ObstericsAndGynecology"].ToString();
+                    excelSheet.Range["AF" + RowSr].Value = row["NeonateAndPaediatric"].ToString();
+                    
+                    excelSheet.Range["AG" + RowSr].Value = row["FirstDrug"].ToString();
+                    excelSheet.Range["AH" + RowSr].Value = row["SecondDrug"].ToString();
+                    excelSheet.Range["AI" + RowSr].Value = row["ThirdDrug"].ToString();
+                    excelSheet.Range["AJ" + RowSr].Value = row["FourthDrug"].ToString();
+                    excelSheet.Range["AK" + RowSr].Value = row["FifthDrug"].ToString();
+                    excelSheet.Range["AL" + RowSr].Value = row["SixthDrug"].ToString();
+                    excelSheet.Range["AM" + RowSr].Value = row["SeventhDrug"].ToString();
+
+                    excelSheet.Range["AN" + RowSr].Value = row["FirstInjection"].ToString();
+                    excelSheet.Range["AO" + RowSr].Value = row["SecondInjection"].ToString();
+                    excelSheet.Range["AP" + RowSr].Value = row["ThirdInjection"].ToString();
+                    excelSheet.Range["AQ" + RowSr].Value = row["FourthInjection"].ToString();
+                    excelSheet.Range["AR" + RowSr].Value = row["FifthInjection"].ToString();
+                    excelSheet.Range["AS" + RowSr].Value = row["SixthInjection"].ToString();
+                    excelSheet.Range["AT" + RowSr].Value = row["FirstBloodTransfusion"].ToString();
+                    excelSheet.Range["AU" + RowSr].Value = row["SecondBloodTransfusion"].ToString();
+                    excelSheet.Range["AV" + RowSr].Value = row["ThirdBloodTransfusion"].ToString();
+                    excelSheet.Range["AW" + RowSr].Value = row["CaseSummary"].ToString();
+                    excelSheet.Range["AX" + RowSr].Value = row["DischargeMONameText"].ToString();
+                    excelSheet.Range["AY" + RowSr].Value = row["Sama"].ToString();
+
+                    excelSheet.Range["AZ" + RowSr].Value = row["ExpiredDate"].ToString();
+                    excelSheet.Range["BA" + RowSr].Value = row["ExpiredTime"].ToString();
+                    excelSheet.Range["BB" + RowSr].Value = row["CauseOfDeath"].ToString();
+                    excelSheet.Range["BC" + RowSr].Value = row["CertifiedDoctorNameText"].ToString();
+                    excelSheet.Range["BD" + RowSr].Value = row["CertifiedDoctorSama"].ToString();
+
+                    fontrange = excelSheet.Range["A" + RowSr + ":BD" + RowSr];
+                    fontrange.Style.Font.Name = "Pyidaungsu";
+
+                    fontrange = excelSheet.Range["H" + RowSr + ":L" + RowSr];
+                    fontrange.Style.Font.Name = "Wingdings"; //Wingdings
                 }
 
-                excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\Medical_Record_Discharge.xlsx");
+                excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\Medical_Discharge_Record.xlsx");
                 //wb.SaveAsCsv("DataTable_to_Excel_IronXL.csv");
                 //wb.SaveAsJson("DataTable_to_Excel_IronXL.json");
                 //wb.SaveAsXml("DataTable_to_Excel_IronXL.xml");
 
-                if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\Medical_Record_Discharge.xlsx"))
+                if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\Medical_Discharge_Record.xlsx"))
                 {
-                    //File.Open(Application.StartupPath + @"\Tournament_Round_Strokes.xlsx", FileMode.Open);
-                    System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\Medical_Record_Discharge.xlsx");
+                    //File.Open(Application.StartupPath + @"\Medical_Discharge_Record.xlsx", FileMode.Open);
+                    System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\Medical_Discharge_Record.xlsx");
                 }
             }
             catch (Exception ex)

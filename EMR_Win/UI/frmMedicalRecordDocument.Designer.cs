@@ -62,6 +62,7 @@ namespace EMR_Win.UI
             this.txtDocID = new System.Windows.Forms.TextBox();
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.txtDocTypeID = new System.Windows.Forms.TextBox();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.btnReport = new System.Windows.Forms.Button();
@@ -77,7 +78,6 @@ namespace EMR_Win.UI
             this.btnRegister = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.txtConsultID = new System.Windows.Forms.TextBox();
             this.statusStrip.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
             this.panelLeft.SuspendLayout();
@@ -419,6 +419,14 @@ namespace EMR_Win.UI
             this.txtDocTypeID.Size = new System.Drawing.Size(33, 22);
             this.txtDocTypeID.TabIndex = 39;
             // 
+            // txtConsultID
+            // 
+            this.txtConsultID.Location = new System.Drawing.Point(76, 110);
+            this.txtConsultID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtConsultID.Name = "txtConsultID";
+            this.txtConsultID.Size = new System.Drawing.Size(33, 22);
+            this.txtConsultID.TabIndex = 57;
+            // 
             // panelTop
             // 
             this.panelTop.Angle = 90F;
@@ -471,6 +479,7 @@ namespace EMR_Win.UI
             this.btnReport.Size = new System.Drawing.Size(50, 49);
             this.btnReport.TabIndex = 39;
             this.btnReport.UseVisualStyleBackColor = false;
+            this.btnReport.Click += new System.EventHandler(this.btnReport_Click);
             // 
             // lbHome
             // 
@@ -633,14 +642,6 @@ namespace EMR_Win.UI
             this.pictureBox1.Size = new System.Drawing.Size(71, 59);
             this.pictureBox1.TabIndex = 27;
             this.pictureBox1.TabStop = false;
-            // 
-            // txtConsultID
-            // 
-            this.txtConsultID.Location = new System.Drawing.Point(76, 110);
-            this.txtConsultID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(33, 22);
-            this.txtConsultID.TabIndex = 57;
             // 
             // frmMedicalRecordDocument
             // 
