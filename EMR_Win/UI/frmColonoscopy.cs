@@ -391,8 +391,8 @@ namespace EMR_Win.UI
 
             UtilitySql.AppendProcedure("PD_Colonoscopy_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-            //EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_Colonoscopy_Multi");
-            //rptPrint.ShowDialog();
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_Colonoscopy_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmColonoscopy_FormClosing(object sender, FormClosingEventArgs e)

@@ -378,8 +378,8 @@ namespace EMR_Win.UI
 
             UtilitySql.AppendProcedure("PD_ERCP_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-            //EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_ERCP_Multi");
-            //rptPrint.ShowDialog();
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_ERCP_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmERCP_FormClosing(object sender, FormClosingEventArgs e)

@@ -345,17 +345,17 @@ namespace EMR_Win.UI
 
                 int photoSr = 1;
 
-                UtilitySql.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
                 using (SqlConnection con = new SqlConnection(UtilitySql.Sql_CnnStr))
                 {
                     con.Open();
 
                     SqlCommand cmd = new SqlCommand(@"
-                    INSERT INTO PD_Photo_Tmp
+                    INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp
                     (DocID, DocTypeID, ConsultID, PatientID, PhotoSr, Procedure_ID, Label_ID, Description, Photo, MultiSelected, MainSelected, UserID, Updated)
                     VALUES
-                    (@DocID, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 1, 0, @UserID, 1)", con);
+                    (@DocID, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 0, 1, @UserID, 1)", con);
 
                     cmd.Parameters.AddWithValue("@DocID", docId);
                     cmd.Parameters.AddWithValue("@DocTypeID", docTypeId);
@@ -544,6 +544,9 @@ namespace EMR_Win.UI
             }
 
             UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmMedicalDischargeRecord_FormClosing(object sender, FormClosingEventArgs e)

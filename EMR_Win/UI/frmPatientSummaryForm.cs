@@ -307,16 +307,16 @@ namespace EMR_Win.UI
 
         private void btnPrint_Click(object sender, EventArgs e)
         {
-            if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) as return1 From PD_DBE Where DocID = " + this.txtDocID.Text)) == 0)
+            if (this.txtPatientID.Text == "")
             {
-                MessageBox.Show("You need to fill complete data and save this entry first!", "Need To Confirm", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show("You need to fill patient first!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
-            UtilitySql.AppendProcedure("PD_Patient_Summary_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Patient_Info_Print", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
 
-            //EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_DBE_Multi");
-            //rptPrint.ShowDialog();
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("Patient_Info_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmPatientSummaryForm_FormClosing(object sender, FormClosingEventArgs e)

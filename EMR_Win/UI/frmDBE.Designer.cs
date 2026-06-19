@@ -754,34 +754,37 @@ namespace EMR_Win.UI
             // txtAssistant
             // 
             this.txtAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAssistant.Location = new System.Drawing.Point(446, 79);
+            this.txtAssistant.Location = new System.Drawing.Point(414, 79);
             this.txtAssistant.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtAssistant.Name = "txtAssistant";
-            this.txtAssistant.Size = new System.Drawing.Size(156, 33);
+            this.txtAssistant.Size = new System.Drawing.Size(188, 33);
             this.txtAssistant.TabIndex = 9;
+            this.txtAssistant.DoubleClick += new System.EventHandler(this.txtAssistant_DoubleClick);
             // 
             // cboAssistant
             // 
             this.cboAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboAssistant.FormattingEnabled = true;
-            this.cboAssistant.Location = new System.Drawing.Point(446, 78);
+            this.cboAssistant.Location = new System.Drawing.Point(414, 78);
             this.cboAssistant.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.cboAssistant.Name = "cboAssistant";
-            this.cboAssistant.Size = new System.Drawing.Size(156, 34);
+            this.cboAssistant.Size = new System.Drawing.Size(188, 34);
             this.cboAssistant.TabIndex = 8;
             this.cboAssistant.Visible = false;
+            this.cboAssistant.SelectedValueChanged += new System.EventHandler(this.cboAssistant_SelectedValueChanged);
             // 
             // lbAssistant
             // 
             this.lbAssistant.AutoSize = true;
             this.lbAssistant.BackColor = System.Drawing.Color.Transparent;
             this.lbAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbAssistant.Location = new System.Drawing.Point(363, 79);
+            this.lbAssistant.Location = new System.Drawing.Point(342, 79);
             this.lbAssistant.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbAssistant.Name = "lbAssistant";
             this.lbAssistant.Size = new System.Drawing.Size(68, 26);
             this.lbAssistant.TabIndex = 7;
             this.lbAssistant.Text = "Assistant";
+            this.lbAssistant.DoubleClick += new System.EventHandler(this.lbAssistant_DoubleClick);
             // 
             // lbEndoscopist
             // 
@@ -794,6 +797,7 @@ namespace EMR_Win.UI
             this.lbEndoscopist.Size = new System.Drawing.Size(88, 26);
             this.lbEndoscopist.TabIndex = 6;
             this.lbEndoscopist.Text = "Endoscopist";
+            this.lbEndoscopist.DoubleClick += new System.EventHandler(this.lbEndoscopist_DoubleClick);
             // 
             // txtEndoscopist
             // 
@@ -801,8 +805,9 @@ namespace EMR_Win.UI
             this.txtEndoscopist.Location = new System.Drawing.Point(162, 72);
             this.txtEndoscopist.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtEndoscopist.Name = "txtEndoscopist";
-            this.txtEndoscopist.Size = new System.Drawing.Size(156, 33);
+            this.txtEndoscopist.Size = new System.Drawing.Size(176, 33);
             this.txtEndoscopist.TabIndex = 5;
+            this.txtEndoscopist.DoubleClick += new System.EventHandler(this.txtEndoscopist_DoubleClick);
             // 
             // cboEndoscopist
             // 
@@ -811,16 +816,17 @@ namespace EMR_Win.UI
             this.cboEndoscopist.Location = new System.Drawing.Point(162, 71);
             this.cboEndoscopist.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.cboEndoscopist.Name = "cboEndoscopist";
-            this.cboEndoscopist.Size = new System.Drawing.Size(156, 34);
+            this.cboEndoscopist.Size = new System.Drawing.Size(176, 34);
             this.cboEndoscopist.TabIndex = 4;
             this.cboEndoscopist.Visible = false;
+            this.cboEndoscopist.SelectedValueChanged += new System.EventHandler(this.cboEndoscopist_SelectedValueChanged);
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(369, 25);
+            this.label2.Location = new System.Drawing.Point(348, 25);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(45, 26);
@@ -830,10 +836,10 @@ namespace EMR_Win.UI
             // txtWard
             // 
             this.txtWard.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtWard.Location = new System.Drawing.Point(446, 22);
+            this.txtWard.Location = new System.Drawing.Point(414, 22);
             this.txtWard.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtWard.Name = "txtWard";
-            this.txtWard.Size = new System.Drawing.Size(156, 33);
+            this.txtWard.Size = new System.Drawing.Size(188, 33);
             this.txtWard.TabIndex = 2;
             // 
             // label1
@@ -854,7 +860,7 @@ namespace EMR_Win.UI
             this.txtDocNo.Location = new System.Drawing.Point(162, 22);
             this.txtDocNo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtDocNo.Name = "txtDocNo";
-            this.txtDocNo.Size = new System.Drawing.Size(156, 33);
+            this.txtDocNo.Size = new System.Drawing.Size(176, 33);
             this.txtDocNo.TabIndex = 0;
             // 
             // frmDBE

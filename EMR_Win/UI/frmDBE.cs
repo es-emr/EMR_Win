@@ -373,8 +373,8 @@ namespace EMR_Win.UI
 
             UtilitySql.AppendProcedure("PD_DBE_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-            //EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_DBE_Multi");
-            //rptPrint.ShowDialog();
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_DBE_Print");
+            rptPrint.ShowDialog();
         }
 
         private void frmDBE_FormClosing(object sender, FormClosingEventArgs e)
