@@ -98,6 +98,12 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord.cs">
+      <DependentUpon>CR_Rpt_MedicalDischargeRecord.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\CR_Rpt_Gastroscopy.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -332,6 +338,10 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_MedicalDischargeRecord.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\CR_Rpt_Gastroscopy.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CR_Rpt_Gastroscopy.cs</LastGenOutput>
@@ -593,6 +603,7 @@
     <Content Include="Images\Logos\GI_Logo.png" />
     <Content Include="Images\Logos\OriginalLogo.png" />
     <Content Include="Images\Logos\Pinlon-Logo.png" />
+    <Content Include="Images\Logos\SSC-Banner.png" />
     <Content Include="Images\Logos\SSC_Icon.ico" />
     <Content Include="Images\Logos\SSC_Logo.png" />
     <Content Include="Images\Logos\YAML-banner.jpg" />
