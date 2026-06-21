@@ -562,9 +562,6 @@ namespace EMR_Win.UI
                     sr++;
                     RowSr++;
 
-                    fontrange = excelSheet.Range["A" + RowSr + ":BD" + RowSr];
-                    fontrange.Style.Font.Name = "Pyidaungsu";
-
                     excelSheet.Range["A" + RowSr].Value = sr;
                     excelSheet.Range["B" + RowSr].Value = row["PatientName"].ToString();
                     excelSheet.Range["C" + RowSr].Value = row["RN"].ToString();
@@ -573,54 +570,29 @@ namespace EMR_Win.UI
                     excelSheet.Range["F" + RowSr].Value = row["PhNum"].ToString();
                     excelSheet.Range["G" + RowSr].Value = row["RoomNo"].ToString();
                     excelSheet.Range["H" + RowSr].Value = row["SpecGeneralMedicalText"].ToString();
-                    excelSheet.Cells[RowSr, "H"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["I" + RowSr].Value = row["SpecGeneralSurgicalText"].ToString();
-                    excelSheet.Cells[RowSr, "I"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["J" + RowSr].Value = row["SpecObstetricText"].ToString();
-                    excelSheet.Cells[RowSr, "J"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["K" + RowSr].Value = row["SpecPaediatricText"].ToString();
-                    excelSheet.Cells[RowSr, "K"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["L" + RowSr].Value = row["SpecOthersText"].ToString();
-                    excelSheet.Cells[RowSr, "L"].Style.Font.Name = "Wingdings"; //Wingdings
-
-                    //fontrange = excelSheet.Range["H" + RowSr + ":L" + RowSr];
-                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
 
                     excelSheet.Range["M" + RowSr].Value = row["Consultant"].ToString();
                     excelSheet.Range["N" + RowSr].Value = row["DOA"].ToString();
                     excelSheet.Range["O" + RowSr].Value = row["DOD"].ToString();
 
                     excelSheet.Range["P" + RowSr].Value = row["TypeDCText"].ToString();
-                    excelSheet.Cells[RowSr, "P"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["Q" + RowSr].Value = row["TypeDRText"].ToString();
-                    excelSheet.Cells[RowSr, "Q"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["R" + RowSr].Value = row["TypeTransferredText"].ToString();
-                    excelSheet.Cells[RowSr, "R"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["S" + RowSr].Value = row["DCRecoveredText"].ToString();
-                    excelSheet.Cells[RowSr, "S"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["T" + RowSr].Value = row["DCImprovedText"].ToString();
-                    excelSheet.Cells[RowSr, "T"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["U" + RowSr].Value = row["DCNotImprovedText"].ToString();
-                    excelSheet.Cells[RowSr, "U"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["V" + RowSr].Value = row["DCDiedText"].ToString();
-                    excelSheet.Cells[RowSr, "V"].Style.Font.Name = "Wingdings"; //Wingdings
-
-                    //fontrange = excelSheet.Range["P" + RowSr + ":V" + RowSr];
-                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
 
                     excelSheet.Range["W" + RowSr].Value = row["PrincipleDiagnosis"].ToString();
                     
                     excelSheet.Range["X" + RowSr].Value = row["InvestOtherText"].ToString();
-                    excelSheet.Cells[RowSr, "X"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["Y" + RowSr].Value = row["InvestSSCText"].ToString();
-                    excelSheet.Cells[RowSr, "Y"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["Z" + RowSr].Value = row["ImageOtherText"].ToString();
-                    excelSheet.Cells[RowSr, "Z"].Style.Font.Name = "Wingdings"; //Wingdings
                     excelSheet.Range["AA" + RowSr].Value = row["ImageSSCText"].ToString();
-                    excelSheet.Cells[RowSr, "AA"].Style.Font.Name = "Wingdings"; //Wingdings
-
-                    //fontrange = excelSheet.Range["X" + RowSr + ":AA" + RowSr];
-                    //fontrange.Style.Font.Name = "Wingdings"; //Wingdings
 
                     excelSheet.Range["AB" + RowSr].Value = row["TypeOfOperationText"].ToString();
                     excelSheet.Range["AC" + RowSr].Value = row["DateOfOperation"].ToString();
@@ -655,11 +627,13 @@ namespace EMR_Win.UI
                     excelSheet.Range["BC" + RowSr].Value = row["CertifiedDoctorNameText"].ToString();
                     excelSheet.Range["BD" + RowSr].Value = row["CertifiedDoctorSama"].ToString();
 
-                    fontrange = excelSheet.Range["A" + RowSr + ":BD" + RowSr];
-                    fontrange.Style.Font.Name = "Pyidaungsu";
+                    // Entire row
+                    excelSheet.Range["A" + RowSr + ":BD" + RowSr].Font.Name = "Pyidaungsu";
 
-                    fontrange = excelSheet.Range["H" + RowSr + ":L" + RowSr];
-                    fontrange.Style.Font.Name = "Wingdings"; //Wingdings
+                    // Checkbox columns
+                    excelSheet.Range["H" + RowSr + ":L" + RowSr].Font.Name = "Wingdings";
+                    excelSheet.Range["P" + RowSr + ":V" + RowSr].Font.Name = "Wingdings";
+                    excelSheet.Range["X" + RowSr + ":AA" + RowSr].Font.Name = "Wingdings";
                 }
 
                 excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\Medical_Discharge_Record.xlsx");

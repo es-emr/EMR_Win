@@ -21,17 +21,24 @@ namespace EMR_Win.Controls
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            base.OnPaintBackground(e);
-
-            using (LinearGradientBrush brush =
-                new LinearGradientBrush(
-                    this.ClientRectangle,
-                    Color1,
-                    Color2,
-                    Angle))
+            try
             {
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+                base.OnPaintBackground(e);
+
+                using (LinearGradientBrush brush =
+                    new LinearGradientBrush(
+                        this.ClientRectangle,
+                        Color1,
+                        Color2,
+                        Angle))
+                {
+                    e.Graphics.FillRectangle(brush, this.ClientRectangle);
+                }
             }
+            catch(Exception ex)
+            {
+
+            }            
         }
     }
 }

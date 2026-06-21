@@ -113,9 +113,9 @@ namespace EMR_Win.UI
             vKey = "root";
             vText = "Patient Documents";
 
-            TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+            //TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
 
-            //ColorNodes(nodeParent, Color.MediumVioletRed, Color.DodgerBlue);
+            TreeNode nodeParent;
 
             dtTreeParent = new DataTable();
             dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By Category_ID", fillOptions.normal);
@@ -139,10 +139,10 @@ namespace EMR_Win.UI
                 }
             }
 
-            foreach (TreeNode rootNode in trvDoc.Nodes)
-            {
-                ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
-            }
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
 
             trvDoc.ExpandAll();
         }
@@ -169,6 +169,21 @@ namespace EMR_Win.UI
 
         protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
         {
+            foreach (TreeNode childNode in root.Nodes)
+            {
+                if (childNode.Nodes.Count > 0)
+                {
+                    root.ForeColor = secondColor;
+                }
+                else
+                {
+
+                }
+            }
+        }
+
+        protected void ColorNodes2(TreeNode root, Color firstColor, Color secondColor)
+        {
             root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
 
             foreach (TreeNode childNode in root.Nodes)
@@ -179,9 +194,9 @@ namespace EMR_Win.UI
                 {
                     // alternate colors for the next node
                     if (nextColor == firstColor)
-                        ColorNodes(childNode, secondColor, firstColor);
+                        ColorNodes2(childNode, secondColor, firstColor);
                     else
-                        ColorNodes(childNode, firstColor, secondColor);
+                        ColorNodes2(childNode, firstColor, secondColor);
                 }
             }
         }
