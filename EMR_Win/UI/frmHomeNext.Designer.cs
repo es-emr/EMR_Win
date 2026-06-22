@@ -398,7 +398,6 @@ namespace EMR_Win.UI
             this.txtNRegNo.Name = "txtNRegNo";
             this.txtNRegNo.Size = new System.Drawing.Size(257, 37);
             this.txtNRegNo.TabIndex = 66;
-            this.txtNRegNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtNRegNo.Validated += new System.EventHandler(this.txtNRegNo_Validated);
             // 
             // tabE

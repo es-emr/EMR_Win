@@ -309,6 +309,8 @@ namespace EMR_Win.UI
 
                 if (image == null) return;
 
+              
+
                 string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
 
                 if (File.Exists(tempPath))
@@ -319,7 +321,24 @@ namespace EMR_Win.UI
 
                 byte[] bytes = File.ReadAllBytes(tempPath);
 
+
+
                 string fileName = Guid.NewGuid() + ".jpg";
+
+                using (MemoryStream ms = new MemoryStream(bytes))
+                {
+                    Image uploadedImage = Image.FromStream(ms);
+
+                    // Add image to ImageList using its unique DB ID as the key
+                    lstPhoto.LargeImageList.Images.Add(1.ToString(), uploadedImage);
+
+                    // 6. Create and append the new item to the ListView
+                    ListViewItem newItem = new ListViewItem(fileName);
+                    newItem.ImageKey = 1.ToString();
+                    newItem.Tag = 1; // Stores DB ID for easy access later
+
+                    lstPhoto.Items.Add(newItem);
+                }
 
                 this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
                 int docId = Convert.ToInt32(this.txtDocID.Text);
