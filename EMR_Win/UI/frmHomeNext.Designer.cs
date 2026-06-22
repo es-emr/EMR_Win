@@ -257,7 +257,6 @@ namespace EMR_Win.UI
             this.txtNAgeY.Name = "txtNAgeY";
             this.txtNAgeY.Size = new System.Drawing.Size(119, 37);
             this.txtNAgeY.TabIndex = 79;
-            this.txtNAgeY.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtNAgeY.Validated += new System.EventHandler(this.txtNAgeY_Validated);
             // 
             // label6
@@ -566,7 +565,6 @@ namespace EMR_Win.UI
             this.txtEAgeY.Name = "txtEAgeY";
             this.txtEAgeY.Size = new System.Drawing.Size(119, 37);
             this.txtEAgeY.TabIndex = 79;
-            this.txtEAgeY.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtEAgeY.Validated += new System.EventHandler(this.txtEAgeY_Validated);
             // 
             // label15
@@ -709,7 +707,6 @@ namespace EMR_Win.UI
             this.txtERegNo.Name = "txtERegNo";
             this.txtERegNo.Size = new System.Drawing.Size(211, 37);
             this.txtERegNo.TabIndex = 66;
-            this.txtERegNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // panel1
             // 
