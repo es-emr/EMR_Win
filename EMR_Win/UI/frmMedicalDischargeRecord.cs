@@ -309,8 +309,6 @@ namespace EMR_Win.UI
 
                 if (image == null) return;
 
-              
-
                 string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
 
                 if (File.Exists(tempPath))
@@ -320,8 +318,6 @@ namespace EMR_Win.UI
                 image.SaveFile(tempPath);
 
                 byte[] bytes = File.ReadAllBytes(tempPath);
-
-
 
                 string fileName = Guid.NewGuid() + ".jpg";
 
@@ -354,7 +350,7 @@ namespace EMR_Win.UI
                 }
 
                 int docTypeId = Convert.ToInt32(this.txtDocTypeID.Text);
-                int consultId = 0;
+                int consultId = UtilitySystem.Sys_ConsultID;
                 int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
 
                 //dUtil.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + userId + " And DocID=" + docId);
@@ -489,7 +485,7 @@ namespace EMR_Win.UI
                     command.Parameters.AddWithValue("@DocTypeID", 106);
                     command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
                     command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
-                    command.Parameters.AddWithValue("@ConsultID", 0);
+                    command.Parameters.AddWithValue("@ConsultID", UtilitySystem.Sys_ConsultID);
                     command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
                     command.Parameters.AddWithValue("@PhotoSr", fileSr);
                     command.Parameters.AddWithValue("@Description", fileName);

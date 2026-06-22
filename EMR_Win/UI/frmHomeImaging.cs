@@ -189,6 +189,8 @@ namespace EMR_Win.UI
             string strConsultID = this.dgvDocument[0, e.RowIndex].Value.ToString();
             int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
 
+            UtilitySystem.Sys_ConsultID = iConsultID;
+
             string strDocID = this.dgvDocument[1, e.RowIndex].Value.ToString();
             int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
 
