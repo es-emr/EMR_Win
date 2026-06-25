@@ -472,5 +472,144 @@ namespace EMR_Win.UI
             Form frmMain = new EMR_Win.UI.frmReport();
             frmMain.ShowDialog();
         }
+
+        private void btnSetting_Click(object sender, EventArgs e)
+        {
+            //Form frmSetup = new EMR_Win.UI.Setting.Setting_Medicine();
+            //frmSetup.ShowDialog();
+            settingMenuStrip.Show(btnSetting, new Point(0, btnSetting.Height));
+        }
+
+        private void settingMenuStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            string selectedText = e.ClickedItem.Text;
+
+            switch (selectedText)
+            {
+                case "System":
+                    //Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
+                    //frmSetting1.ShowDialog();
+                    break;
+
+                case "User":
+                    //Form frmSetting2 = new EMR_Win.UI.Setting.Setting_User();
+                    //frmSetting2.ShowDialog();
+                    break;
+
+                case "Branch":
+                    //Form frmSetting3 = new EMR_Win.UI.Setting.Setting_Branch();
+                    //frmSetting3.ShowDialog();
+                    break;
+
+                case "Department":
+                    //Form frmSetting4 = new EMR_Win.UI.Setting.Setting_Department();
+                    //frmSetting4.ShowDialog();
+                    break;
+
+                case "Person":
+                    Form frmSetting5 = new EMR_Win.UI.Setting.Setting_Person();
+                    frmSetting5.ShowDialog();
+                    break;
+
+                case "Medicine":
+                    Form frmSetting6 = new EMR_Win.UI.Setting.Setting_Medicine();
+                    frmSetting6.ShowDialog();
+                    break;
+
+                case "Document Category":
+                    //Form frmSetting7 = new EMR_Win.UI.Setting.Setting_Category();
+                    //frmSetting7.ShowDialog();
+                    break;
+
+                case "Disease":
+                    //Form frmSetting8 = new EMR_Win.UI.Setting.Setting_Disease();
+                    //frmSetting8.ShowDialog();
+                    break;
+
+                case "Allergy":
+                    //Form frmSetting9 = new EMR_Win.UI.Setting.Setting_Allergy();
+                    //frmSetting9.ShowDialog();
+                    break;
+
+                case "Infection":
+                    //Form frmSetting10 = new EMR_Win.UI.Setting.Setting_Infection();
+                    //frmSetting10.ShowDialog();
+                    break;
+
+                case "Lab Test Code":
+                    //Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
+                    //frmSetting11.ShowDialog();
+                    break;
+
+                case "Lab Test Result Code":
+                    //Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
+                    //frmSetting12.ShowDialog();
+                    break;
+
+                case "Procedure":
+                    //Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedure();
+                    //frmSetting13.ShowDialog();
+                    break;
+
+                case "Procedure Label":
+                    //Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedure_Label();
+                    //frmSetting14.ShowDialog();
+                    break;
+
+                case "Oesophagus Type":
+                    //Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
+                    //frmSetting15.ShowDialog();
+                    break;
+
+                case "Duodenum Type":
+                    //Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
+                    //frmSetting16.ShowDialog();
+                    break;
+
+                case "Stomach Type":
+                    //Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
+                    //frmSetting17.ShowDialog();
+                    break;
+
+                case "Therapeutic Procedure":
+                    //Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Therapeutic_Procedure();
+                    //frmSetting18.ShowDialog();
+                    break;
+
+                case "Suggest":
+                    //Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
+                    //frmSetting19.ShowDialog();
+                    break;
+
+                case "Village":
+                    //Form frmSetting20 = new EMR_Win.UI.Setting.Setting_Village();
+                    //frmSetting20.ShowDialog();
+                    break;
+
+                case "Township":
+                    //Form frmSetting21 = new EMR_Win.UI.Setting.Setting_Township();
+                    //frmSetting21.ShowDialog();
+                    break;
+
+                case "City":
+                    //Form frmSetting22 = new EMR_Win.UI.Setting.Setting_City();
+                    //frmSetting22.ShowDialog();
+                    break;
+
+                case "State / Division":
+                    //Form frmSetting23 = new EMR_Win.UI.Setting.Setting_State_Division();
+                    //frmSetting23.ShowDialog();
+                    break;
+
+                case "Nation":
+                    //Form frmSetting24 = new EMR_Win.UI.Setting.Setting_Nation();
+                    //frmSetting24.ShowDialog();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
     }
 }
