@@ -49,6 +49,10 @@ namespace EMR_Win.UI
                     tblName = "PD_Photo_EUS_Tmp";
                     break;
 
+                case 106:
+                    tblName = "PD_Photo_MedicalDischargeRecord_Tmp";
+                    break;
+
                 default:
                     break;
             }

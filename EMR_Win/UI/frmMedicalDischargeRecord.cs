@@ -80,7 +80,7 @@ namespace EMR_Win.UI
             {
                 int iPhotoIndex = lstPhoto.SelectedIndices[0];
                 int iDocID = this.txtDocID.Text != "" ? Convert.ToInt32(this.txtDocID.Text) : 0;
-                int iDocTypeID = 101;
+                int iDocTypeID = 106;
                 Form frmPopup = new frmPhoto(iDocID, iDocTypeID, iPhotoIndex);
                 frmPopup.ShowDialog();
             }
@@ -120,6 +120,7 @@ namespace EMR_Win.UI
         {
             this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
             this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true);
+            this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
             this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
             this.txtDocNo.DataBindings.Add("Text", bsEntryTmp, "DocNo", true);
             this.dtpDocDT.DataBindings.Add("Value", bsEntryTmp, "DocTime", true);
@@ -127,7 +128,7 @@ namespace EMR_Win.UI
 
 
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
-            this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
+           
             this.txtRN.DataBindings.Add("Text", bsEntryTmp, "RN", true);
             this.txtAge.DataBindings.Add("Text", bsEntryTmp, "Age", true);
             this.richTextBoxAddress.DataBindings.Add("Text", bsEntryTmp, "Address", true);
@@ -219,6 +220,8 @@ namespace EMR_Win.UI
                 panelBodyFill.Enabled = true;
             }
         }
+
+        
 
         private void LoadImagesFromDatabase()
         {

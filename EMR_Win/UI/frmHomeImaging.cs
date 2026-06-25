@@ -272,5 +272,10 @@ namespace EMR_Win.UI
                 this.dtpEndDate.Value = DateTime.Today;
             }
         }
+
+        private void btnRegister_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
