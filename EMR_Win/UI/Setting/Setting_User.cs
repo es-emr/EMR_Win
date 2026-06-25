@@ -10,19 +10,19 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.IO;
 
-namespace EMR_Win
+namespace EMR_Win.UI.Setting
 {
-    public partial class frmUserSetup : Form
+    public partial class Setting_User : Form
     {
         BindingSource bsUser;
         DataTable dtUser;
 
-        public frmUserSetup()
+        public Setting_User()
         {
             InitializeComponent();
         }
 
-        private void frmUserSetup_Load(object sender, EventArgs e)
+        private void Setting_User_Load(object sender, EventArgs e)
         {
             dgvUser.AutoGenerateColumns = false;
 
@@ -150,7 +150,7 @@ namespace EMR_Win
             //Set_Enable(false);
         }
 
-        private void frmUserSetup_FormClosing(object sender, FormClosingEventArgs e)
+        private void Setting_User_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (this.chkUpdated.Checked == true)
             {

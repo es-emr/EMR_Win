@@ -30,7 +30,7 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.tslb1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
@@ -237,9 +237,9 @@ namespace EMR_Win.UI
             // dgvVisitConsult
             // 
             this.dgvVisitConsult.AllowUserToAddRows = false;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvVisitConsult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVisitConsult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgVisitTxtConsultID,
@@ -258,6 +258,7 @@ namespace EMR_Win.UI
             this.dgvVisitConsult.TabIndex = 53;
             this.dgvVisitConsult.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVisitConsult_CellClick);
             this.dgvVisitConsult.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvVisitConsult_DataError);
+            this.dgvVisitConsult.UserDeletingRow += new System.Windows.Forms.DataGridViewRowCancelEventHandler(this.dgvVisitConsult_UserDeletingRow);
             // 
             // dgVisitTxtConsultID
             // 
@@ -353,6 +354,7 @@ namespace EMR_Win.UI
             this.btnTrashBin.TabIndex = 55;
             this.btnTrashBin.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnTrashBin.UseVisualStyleBackColor = true;
+            this.btnTrashBin.Click += new System.EventHandler(this.btnTrashBin_Click);
             // 
             // btnPatientSearch
             // 
@@ -707,7 +709,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 632);
+            this.settingMenuStrip.Size = new System.Drawing.Size(228, 604);
             this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
             // 
             // tspMenuSystem

@@ -1,7 +1,7 @@
 ﻿
-namespace EMR_Win
+namespace EMR_Win.UI.Setting
 {
-    partial class frmUserSetup
+    partial class Setting_User
     {
         /// <summary>
         /// Required designer variable.
@@ -301,7 +301,7 @@ namespace EMR_Win
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
-            // frmUserSetup
+            // Setting_User
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -312,12 +312,12 @@ namespace EMR_Win
             this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "frmUserSetup";
+            this.Name = "Setting_User";
             this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
             this.Text = "User Setup";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmUserSetup_FormClosing);
-            this.Load += new System.EventHandler(this.frmUserSetup_Load);
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_User_FormClosing);
+            this.Load += new System.EventHandler(this.Setting_User_Load);
             this.panelFill.ResumeLayout(false);
             this.panelFill.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).EndInit();

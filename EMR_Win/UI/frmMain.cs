@@ -375,7 +375,7 @@ namespace EMR_Win
             {
                 children.Close();
             }
-            Form ChildForm = new frmUserSetup();
+            Form ChildForm = new EMR_Win.UI.Setting.Setting_User();
             ChildForm.MdiParent = this;
             ChildForm.Dock = DockStyle.Fill;
             ChildForm.Show();

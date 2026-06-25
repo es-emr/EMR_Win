@@ -288,7 +288,7 @@ namespace EMR_Win.UI
                 UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
                                     " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
                                     " Select ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
-                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, " + UtilitySystem.Sys_UserID + 
+                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, " + UtilitySystem.Sys_UserID +
                                     " From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0");
 
                 UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
@@ -422,6 +422,10 @@ namespace EMR_Win.UI
                     if (eKey.StartsWith("c-"))
                     {
                         this.txtDocID.Text = eKey.Substring(2);
+                        this.txtConsultID.Text = UtilitySql.fExecSql("Select isnull(ConsultID,0) From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
+                        this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+                        UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+
                         UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
                     }
                 }
@@ -467,8 +471,8 @@ namespace EMR_Win.UI
             switch (selectedText)
             {
                 case "System":
-                    //Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
-                    //frmSetting1.ShowDialog();
+                    Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
+                    frmSetting1.ShowDialog();
                     break;
 
                 case "User":
@@ -589,6 +593,69 @@ namespace EMR_Win.UI
                 default:
                     MessageBox.Show("Unknown option clicked.");
                     break;
+            }
+        }
+
+        private void btnTrashBin_Click(object sender, EventArgs e)
+        {
+            if (trvDoc.SelectedNode.Text == "Patient Summary Form")
+            {
+                this.txtDocTypeID.Text = "105";
+            }
+            else if (trvDoc.SelectedNode.Text == "Medical Discharge Record")
+            {
+                this.txtDocTypeID.Text = "106";
+            }
+            else
+            {
+                this.txtDocTypeID.Text = "106";
+                string eKey = trvDoc.SelectedNode.Name;
+                if (eKey.StartsWith("c-"))
+                {
+                    this.txtDocID.Text = eKey.Substring(2);
+                    this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+                    this.txtConsultID.Text = UtilitySql.fExecSql("Select isnull(ConsultID,0) From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
+                    this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+                    if ((this.txtDocID.Text != "") && (this.txtDocID.Text != "0"))
+                    {
+                        if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                        {
+                            UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
+                            UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
+                            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
+                            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                            this.txtDocID.Text = "0";
+                            Fill_Tree();
+                        }
+                    }
+                }
+            }
+        }
+
+        private void dgvVisitConsult_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
+        {
+            this.txtConsultID.Text = dgvVisitConsult[0, e.Row.Index].Value.ToString();
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            if ((this.txtConsultID.Text != "") && (this.txtConsultID.Text != "0"))
+            {
+                if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                    UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+                    this.txtDocID.Text = "0";
+                    Fill_Tree();
+                }
+                else
+                {
+                    e.Cancel = true;
+                    return;
+                }
             }
         }
     }

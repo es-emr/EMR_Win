@@ -738,8 +738,8 @@ namespace EMR_Win.UI
             switch (selectedText)
             {
                 case "System":
-                    //Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
-                    //frmSetting1.ShowDialog();
+                    Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
+                    frmSetting1.ShowDialog();
                     break;
 
                 case "User":

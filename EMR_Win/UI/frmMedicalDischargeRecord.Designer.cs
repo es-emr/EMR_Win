@@ -48,6 +48,7 @@ namespace EMR_Win.UI
             this.txtDocNo = new System.Windows.Forms.TextBox();
             this.lbFileCount = new System.Windows.Forms.Label();
             this.gradientPanelTop = new EMR_Win.Controls.GradientPanel();
+            this.button1 = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
@@ -56,7 +57,6 @@ namespace EMR_Win.UI
             this.dtpDocDT = new System.Windows.Forms.DateTimePicker();
             this.dtOperationDate = new System.Windows.Forms.DateTimePicker();
             this.cboTypeOperation = new System.Windows.Forms.ComboBox();
-            this.cboConsultants = new System.Windows.Forms.ComboBox();
             this.chkSSC = new System.Windows.Forms.CheckBox();
             this.chkImageOther = new System.Windows.Forms.CheckBox();
             this.chkOthers = new System.Windows.Forms.CheckBox();
@@ -119,6 +119,7 @@ namespace EMR_Win.UI
             this.txtPName = new System.Windows.Forms.TextBox();
             this.txtRoom = new System.Windows.Forms.TextBox();
             this.lblRoom = new System.Windows.Forms.Label();
+            this.cboConsultants = new System.Windows.Forms.ComboBox();
             this.gradientPanel1 = new EMR_Win.Controls.GradientPanel();
             this.txtDischargeSAMA = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -171,7 +172,7 @@ namespace EMR_Win.UI
             this.txtDrugs2 = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtDrugs1 = new System.Windows.Forms.TextBox();
-            this.button1 = new System.Windows.Forms.Button();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).BeginInit();
             this.splitContainerBody.Panel1.SuspendLayout();
             this.splitContainerBody.Panel2.SuspendLayout();
@@ -210,6 +211,7 @@ namespace EMR_Win.UI
             this.splitContainerBody.Panel1.Controls.Add(this.txtPatientID);
             this.splitContainerBody.Panel1.Controls.Add(this.txtDocTypeID);
             this.splitContainerBody.Panel1.Controls.Add(this.chkUpdated);
+            this.splitContainerBody.Panel1.Controls.Add(this.txtConsultID);
             // 
             // splitContainerBody.Panel2
             // 
@@ -406,6 +408,18 @@ namespace EMR_Win.UI
             this.gradientPanelTop.Size = new System.Drawing.Size(1433, 69);
             this.gradientPanelTop.TabIndex = 1;
             // 
+            // button1
+            // 
+            this.button1.BackgroundImage = global::EMR_Win.Properties.Resources.PrintYellow;
+            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button1.Location = new System.Drawing.Point(251, 14);
+            this.button1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(52, 44);
+            this.button1.TabIndex = 36;
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.btnPrint_Click);
+            // 
             // btnSave
             // 
             this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
@@ -463,7 +477,6 @@ namespace EMR_Win.UI
             this.gradientPanel2.Controls.Add(this.dtpDocDT);
             this.gradientPanel2.Controls.Add(this.dtOperationDate);
             this.gradientPanel2.Controls.Add(this.cboTypeOperation);
-            this.gradientPanel2.Controls.Add(this.cboConsultants);
             this.gradientPanel2.Controls.Add(this.chkSSC);
             this.gradientPanel2.Controls.Add(this.chkImageOther);
             this.gradientPanel2.Controls.Add(this.chkOthers);
@@ -526,6 +539,7 @@ namespace EMR_Win.UI
             this.gradientPanel2.Controls.Add(this.txtPName);
             this.gradientPanel2.Controls.Add(this.txtRoom);
             this.gradientPanel2.Controls.Add(this.lblRoom);
+            this.gradientPanel2.Controls.Add(this.cboConsultants);
             this.gradientPanel2.Location = new System.Drawing.Point(0, 0);
             this.gradientPanel2.Name = "gradientPanel2";
             this.gradientPanel2.Size = new System.Drawing.Size(1269, 619);
@@ -558,17 +572,6 @@ namespace EMR_Win.UI
             this.cboTypeOperation.Name = "cboTypeOperation";
             this.cboTypeOperation.Size = new System.Drawing.Size(261, 34);
             this.cboTypeOperation.TabIndex = 7;
-            // 
-            // cboConsultants
-            // 
-            this.cboConsultants.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboConsultants.FormattingEnabled = true;
-            this.cboConsultants.Location = new System.Drawing.Point(231, 195);
-            this.cboConsultants.Name = "cboConsultants";
-            this.cboConsultants.Size = new System.Drawing.Size(415, 34);
-            this.cboConsultants.TabIndex = 6;
-            this.cboConsultants.Visible = false;
-            this.cboConsultants.SelectedValueChanged += new System.EventHandler(this.cboConsultants_SelectedValueChanged);
             // 
             // chkSSC
             // 
@@ -1234,6 +1237,17 @@ namespace EMR_Win.UI
             this.lblRoom.TabIndex = 0;
             this.lblRoom.Text = "Room Number";
             // 
+            // cboConsultants
+            // 
+            this.cboConsultants.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboConsultants.FormattingEnabled = true;
+            this.cboConsultants.Location = new System.Drawing.Point(231, 195);
+            this.cboConsultants.Name = "cboConsultants";
+            this.cboConsultants.Size = new System.Drawing.Size(415, 34);
+            this.cboConsultants.TabIndex = 6;
+            this.cboConsultants.Visible = false;
+            this.cboConsultants.SelectedValueChanged += new System.EventHandler(this.cboConsultants_SelectedValueChanged);
+            // 
             // gradientPanel1
             // 
             this.gradientPanel1.Angle = 90F;
@@ -1791,17 +1805,12 @@ namespace EMR_Win.UI
             this.txtDrugs1.Size = new System.Drawing.Size(251, 33);
             this.txtDrugs1.TabIndex = 30;
             // 
-            // button1
+            // txtConsultID
             // 
-            this.button1.BackgroundImage = global::EMR_Win.Properties.Resources.PrintYellow;
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.button1.Location = new System.Drawing.Point(251, 14);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(52, 44);
-            this.button1.TabIndex = 36;
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.btnPrint_Click);
+            this.txtConsultID.Location = new System.Drawing.Point(619, 82);
+            this.txtConsultID.Name = "txtConsultID";
+            this.txtConsultID.Size = new System.Drawing.Size(34, 30);
+            this.txtConsultID.TabIndex = 86;
             // 
             // frmMedicalDischargeRecord
             // 
@@ -1982,5 +1991,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtDocTypeID;
         private Controls.GradientPanel gradientPanel1;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtConsultID;
     }
 }

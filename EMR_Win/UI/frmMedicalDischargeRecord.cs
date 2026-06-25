@@ -121,11 +121,11 @@ namespace EMR_Win.UI
             this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
             this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true);
             this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
+
+            this.txtConsultID.DataBindings.Add("Text", bsEntryTmp, "ConsultID", true);
             this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
             this.txtDocNo.DataBindings.Add("Text", bsEntryTmp, "DocNo", true);
             this.dtpDocDT.DataBindings.Add("Value", bsEntryTmp, "DocTime", true);
-
-
 
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
            
@@ -142,7 +142,8 @@ namespace EMR_Win.UI
             this.chkPaediatric.DataBindings.Add("checked", bsEntryTmp, "SpecPaediatric", true);
             this.chkOthers.DataBindings.Add("checked", bsEntryTmp, "SpecOthers", true);
 
-            this.cboConsultants.DataBindings.Add("SelectedValue", bsEntryTmp, "ConsultantID", true);
+            //this.cboConsultants.DataBindings.Add("SelectedValue", bsEntryTmp, "ConsultantID", true);
+            this.txtConsultants.DataBindings.Add("Text", bsEntryTmp, "Consultant", true);
             this.txtDOA.DataBindings.Add("Text", bsEntryTmp, "DOA", true);
             this.txtDOD.DataBindings.Add("Text", bsEntryTmp, "DOD", true);
             this.chkDC.DataBindings.Add("checked", bsEntryTmp, "TypeDC", true);
@@ -541,7 +542,7 @@ namespace EMR_Win.UI
                 bsEntryTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM PD_MedicalDischargeRecord_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
 
-                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
@@ -596,7 +597,14 @@ namespace EMR_Win.UI
         {
             if (this.cboConsultants.Text != "")
             {
-                this.txtConsultants.Text = this.cboConsultants.Text;
+                if (this.txtConsultants.Text == "")
+                {
+                    this.txtConsultants.Text = this.cboConsultants.Text;
+                }
+                else
+                {
+                    this.txtConsultants.Text = this.txtConsultants.Text + ", " + this.cboConsultants.Text;
+                }
             }
             this.txtConsultants.Visible = true;
             this.txtConsultants.Focus();
