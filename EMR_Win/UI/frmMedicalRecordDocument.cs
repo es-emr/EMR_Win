@@ -51,6 +51,7 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             this.WindowState = FormWindowState.Maximized;
+            
             Default_Load();
         }
 
@@ -301,8 +302,17 @@ namespace EMR_Win.UI
                 UtilitySql.ExecSql("Update Visit_His_Tmp Set Patient_Name=p.Patient_Name From Visit_His_Tmp t Join Patient p On t.PatientID=p.PatientID Where UserID=" + UtilitySystem.Sys_UserID + " And t.PatientID=" + UtilitySystem.Sys_PatientID);
 
                 dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
-                bsVisit.DataSource = dtVisit;
+                bsVisit.DataSource = dtVisit; 
                 dgvVisitConsult.DataSource = bsVisit;
+
+                foreach (DataGridViewColumn col in dgvVisitConsult.Columns)
+                {
+                    if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
+                    {
+                        col.Visible = false;
+                        break;
+                    }
+                }
                 dgvVisitConsult.Invalidate();
                 dgvVisitConsult.Refresh();
 

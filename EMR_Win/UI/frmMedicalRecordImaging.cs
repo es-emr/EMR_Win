@@ -743,8 +743,8 @@ namespace EMR_Win.UI
                     break;
 
                 case "User":
-                    //Form frmSetting2 = new EMR_Win.UI.Setting.Setting_User();
-                    //frmSetting2.ShowDialog();
+                    Form frmSetting2 = new EMR_Win.UI.Setting.Setting_User();
+                    frmSetting2.ShowDialog();
                     break;
 
                 case "Branch":
