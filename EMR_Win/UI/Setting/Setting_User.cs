@@ -29,9 +29,9 @@ namespace EMR_Win.UI.Setting
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
 
-            UtilitySql.AppendProcedure("Users_All_EditInsert", UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Users_EditInsert", UtilitySystem.Sys_UserID);
 
-            UtilitySql.FillDgvCombo(dgvUserCboUserLevelID, "UserLevelID", "Description", "Select UserLevelID, Description From User_Level Order By UserLevelID");
+            UtilitySql.FillDgvCombo(dgvUserCboUserLevelID, "UserGroupID", "Name", "Select UserGroupID, Name From User_Group Order By UserGroupID");
 
             bsUser = new BindingSource();
 
@@ -99,8 +99,8 @@ namespace EMR_Win.UI.Setting
                 this.txtID.Text = vNewID.ToString();
             }
 
-            dgvUser[6, e.RowIndex].Value = true;
-            dgvUser[7, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+            dgvUser[5, e.RowIndex].Value = true;
+            dgvUser[6, e.RowIndex].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }
@@ -112,7 +112,7 @@ namespace EMR_Win.UI.Setting
             bsUser.EndEdit();
             UtilitySql.SaveData("SELECT * FROM Users_Tmp WHERE EditUserID = " + UtilitySystem.Sys_UserID, dtUser);
 
-            UtilitySql.AppendProcedure("Users_All_Confirm", UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Users_Confirm", UtilitySystem.Sys_UserID);
 
             this.Invalidate();
 

@@ -29,31 +29,31 @@ namespace EMR_Win.UI.Setting
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label1 = new System.Windows.Forms.Label();
             this.panelFill = new System.Windows.Forms.Panel();
             this.dgvUser = new System.Windows.Forms.DataGridView();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
             this.dgvUserTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvUserCboUserLevelID = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dgvUserTxtUserCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvUserTxtUserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvUserTxtUserPwd = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUserTxtUserPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvUserChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvUserTxtEditUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.txtID = new System.Windows.Forms.TextBox();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
             this.panelTop.SuspendLayout();
@@ -66,7 +66,7 @@ namespace EMR_Win.UI.Setting
             this.label1.Location = new System.Drawing.Point(29, 24);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(102, 33);
+            this.label1.Size = new System.Drawing.Size(129, 41);
             this.label1.TabIndex = 0;
             this.label1.Text = "User Setup";
             // 
@@ -88,14 +88,14 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvUser.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvUser.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvUser.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUser.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvUserTxtUserID,
@@ -103,14 +103,23 @@ namespace EMR_Win.UI.Setting
             this.dgvUserTxtUserCode,
             this.dgvUserTxtUserName,
             this.dgvUserTxtUserPwd,
-            this.dgvUserTxtUserPhone,
             this.dgvUserChkUpdated,
             this.dgvUserTxtEditUserID});
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvUser.DefaultCellStyle = dataGridViewCellStyle13;
             this.dgvUser.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvUser.Location = new System.Drawing.Point(6, 10);
             this.dgvUser.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.dgvUser.Name = "dgvUser";
             this.dgvUser.RowHeadersWidth = 25;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvUser.RowsDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvUser.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvUser.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkSlateGray;
             this.dgvUser.RowTemplate.Height = 30;
@@ -123,88 +132,13 @@ namespace EMR_Win.UI.Setting
             this.dgvUser.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvUser_DataError);
             this.dgvUser.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvUser_EditingControlShowing);
             // 
-            // dgvUserTxtUserID
-            // 
-            this.dgvUserTxtUserID.DataPropertyName = "UserID";
-            this.dgvUserTxtUserID.HeaderText = "UserID";
-            this.dgvUserTxtUserID.Name = "dgvUserTxtUserID";
-            this.dgvUserTxtUserID.ReadOnly = true;
-            this.dgvUserTxtUserID.Visible = false;
-            // 
-            // dgvUserCboUserLevelID
-            // 
-            this.dgvUserCboUserLevelID.DataPropertyName = "UserLevelID";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserCboUserLevelID.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvUserCboUserLevelID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.dgvUserCboUserLevelID.HeaderText = "User Level";
-            this.dgvUserCboUserLevelID.Name = "dgvUserCboUserLevelID";
-            this.dgvUserCboUserLevelID.Width = 300;
-            // 
-            // dgvUserTxtUserCode
-            // 
-            this.dgvUserTxtUserCode.DataPropertyName = "UserCode";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserTxtUserCode.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvUserTxtUserCode.HeaderText = "User Code";
-            this.dgvUserTxtUserCode.Name = "dgvUserTxtUserCode";
-            this.dgvUserTxtUserCode.Width = 150;
-            // 
-            // dgvUserTxtUserName
-            // 
-            this.dgvUserTxtUserName.DataPropertyName = "UserName";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserTxtUserName.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dgvUserTxtUserName.HeaderText = "User Name";
-            this.dgvUserTxtUserName.Name = "dgvUserTxtUserName";
-            this.dgvUserTxtUserName.ReadOnly = true;
-            this.dgvUserTxtUserName.Width = 300;
-            // 
-            // dgvUserTxtUserPwd
-            // 
-            this.dgvUserTxtUserPwd.DataPropertyName = "UserPwd";
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle5.Format = "********";
-            dataGridViewCellStyle5.NullValue = null;
-            this.dgvUserTxtUserPwd.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dgvUserTxtUserPwd.HeaderText = "User Password";
-            this.dgvUserTxtUserPwd.Name = "dgvUserTxtUserPwd";
-            this.dgvUserTxtUserPwd.Width = 200;
-            // 
-            // dgvUserTxtUserPhone
-            // 
-            this.dgvUserTxtUserPhone.DataPropertyName = "UserPhone";
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserTxtUserPhone.DefaultCellStyle = dataGridViewCellStyle6;
-            this.dgvUserTxtUserPhone.HeaderText = "Phone No.";
-            this.dgvUserTxtUserPhone.Name = "dgvUserTxtUserPhone";
-            this.dgvUserTxtUserPhone.Width = 300;
-            // 
-            // dgvUserChkUpdated
-            // 
-            this.dgvUserChkUpdated.DataPropertyName = "Updated";
-            this.dgvUserChkUpdated.HeaderText = "Updated";
-            this.dgvUserChkUpdated.Name = "dgvUserChkUpdated";
-            this.dgvUserChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvUserChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgvUserChkUpdated.Visible = false;
-            // 
-            // dgvUserTxtEditUserID
-            // 
-            this.dgvUserTxtEditUserID.DataPropertyName = "EditUserID";
-            this.dgvUserTxtEditUserID.HeaderText = "EditUserID";
-            this.dgvUserTxtEditUserID.Name = "dgvUserTxtEditUserID";
-            this.dgvUserTxtEditUserID.ReadOnly = true;
-            this.dgvUserTxtEditUserID.Visible = false;
-            // 
             // chkUpdated
             // 
             this.chkUpdated.AutoSize = true;
             this.chkUpdated.Location = new System.Drawing.Point(729, 159);
             this.chkUpdated.Margin = new System.Windows.Forms.Padding(0);
             this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(89, 31);
+            this.chkUpdated.Size = new System.Drawing.Size(110, 39);
             this.chkUpdated.TabIndex = 32;
             this.chkUpdated.Text = "Updated";
             this.chkUpdated.UseVisualStyleBackColor = true;
@@ -216,7 +150,7 @@ namespace EMR_Win.UI.Setting
             this.label15.Location = new System.Drawing.Point(857, 162);
             this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(20, 27);
+            this.label15.Size = new System.Drawing.Size(25, 35);
             this.label15.TabIndex = 29;
             this.label15.Text = "#";
             // 
@@ -229,14 +163,14 @@ namespace EMR_Win.UI.Setting
             this.txtID.Location = new System.Drawing.Point(639, 137);
             this.txtID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtID.Name = "txtID";
-            this.txtID.Size = new System.Drawing.Size(41, 28);
+            this.txtID.Size = new System.Drawing.Size(41, 35);
             this.txtID.TabIndex = 28;
             // 
             // panelTop
             // 
             this.panelTop.Controls.Add(this.btnClose);
-            this.panelTop.Controls.Add(this.btnSave);
             this.panelTop.Controls.Add(this.btnDelete);
+            this.panelTop.Controls.Add(this.btnSave);
             this.panelTop.Controls.Add(this.label1);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(3, 0);
@@ -245,65 +179,137 @@ namespace EMR_Win.UI.Setting
             this.panelTop.Size = new System.Drawing.Size(1226, 79);
             this.panelTop.TabIndex = 19;
             // 
-            // btnClose
-            // 
-            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnClose.BackColor = System.Drawing.SystemColors.Control;
-            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.ForeColor = System.Drawing.SystemColors.ControlText;
-            //this.btnClose.Image = global::EMR_Win.Properties.Resources.Close;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(1119, 19);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnClose.Size = new System.Drawing.Size(101, 45);
-            this.btnClose.TabIndex = 33;
-            this.btnClose.Text = "     &Close";
-            this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
             // btnSave
             // 
             this.btnSave.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Image = global::EMR_Win.Properties.Resources.Save;
-            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(1000, 19);
+            this.btnSave.Location = new System.Drawing.Point(885, 20);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
             this.btnSave.Name = "btnSave";
             this.btnSave.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnSave.Size = new System.Drawing.Size(101, 45);
+            this.btnSave.Size = new System.Drawing.Size(55, 45);
             this.btnSave.TabIndex = 31;
-            this.btnSave.Text = "     &Save";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDelete.ForeColor = System.Drawing.Color.Black;
-            //this.btnDelete.Image = global::EMR_Win.Properties.Resources.Delete;
-            this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDelete.Location = new System.Drawing.Point(874, 19);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnDelete.Size = new System.Drawing.Size(101, 45);
-            this.btnDelete.TabIndex = 30;
-            this.btnDelete.Text = "       &Delete";
-            this.btnDelete.UseVisualStyleBackColor = false;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // openFileDialog1
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
+            // btnDelete
+            // 
+            this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDelete.ForeColor = System.Drawing.Color.Black;
+            this.btnDelete.Location = new System.Drawing.Point(978, 20);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnDelete.Size = new System.Drawing.Size(55, 45);
+            this.btnDelete.TabIndex = 32;
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(1071, 20);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(55, 45);
+            this.btnClose.TabIndex = 33;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // dgvUserTxtUserID
+            // 
+            this.dgvUserTxtUserID.DataPropertyName = "UserID";
+            this.dgvUserTxtUserID.HeaderText = "UserID";
+            this.dgvUserTxtUserID.MinimumWidth = 6;
+            this.dgvUserTxtUserID.Name = "dgvUserTxtUserID";
+            this.dgvUserTxtUserID.ReadOnly = true;
+            this.dgvUserTxtUserID.Visible = false;
+            this.dgvUserTxtUserID.Width = 125;
+            // 
+            // dgvUserCboUserLevelID
+            // 
+            this.dgvUserCboUserLevelID.DataPropertyName = "UserGroupID";
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserCboUserLevelID.DefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvUserCboUserLevelID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvUserCboUserLevelID.HeaderText = "User Level";
+            this.dgvUserCboUserLevelID.MinimumWidth = 6;
+            this.dgvUserCboUserLevelID.Name = "dgvUserCboUserLevelID";
+            this.dgvUserCboUserLevelID.Width = 300;
+            // 
+            // dgvUserTxtUserCode
+            // 
+            this.dgvUserTxtUserCode.DataPropertyName = "Usershort";
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserTxtUserCode.DefaultCellStyle = dataGridViewCellStyle10;
+            this.dgvUserTxtUserCode.HeaderText = "User Code";
+            this.dgvUserTxtUserCode.MinimumWidth = 6;
+            this.dgvUserTxtUserCode.Name = "dgvUserTxtUserCode";
+            this.dgvUserTxtUserCode.Width = 150;
+            // 
+            // dgvUserTxtUserName
+            // 
+            this.dgvUserTxtUserName.DataPropertyName = "Username";
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserTxtUserName.DefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvUserTxtUserName.HeaderText = "User Name";
+            this.dgvUserTxtUserName.MinimumWidth = 6;
+            this.dgvUserTxtUserName.Name = "dgvUserTxtUserName";
+            this.dgvUserTxtUserName.ReadOnly = true;
+            this.dgvUserTxtUserName.Width = 300;
+            // 
+            // dgvUserTxtUserPwd
+            // 
+            this.dgvUserTxtUserPwd.DataPropertyName = "Password";
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle12.Format = "********";
+            dataGridViewCellStyle12.NullValue = null;
+            this.dgvUserTxtUserPwd.DefaultCellStyle = dataGridViewCellStyle12;
+            this.dgvUserTxtUserPwd.HeaderText = "User Password";
+            this.dgvUserTxtUserPwd.MinimumWidth = 6;
+            this.dgvUserTxtUserPwd.Name = "dgvUserTxtUserPwd";
+            this.dgvUserTxtUserPwd.Width = 200;
+            // 
+            // dgvUserChkUpdated
+            // 
+            this.dgvUserChkUpdated.DataPropertyName = "Updated";
+            this.dgvUserChkUpdated.HeaderText = "Updated";
+            this.dgvUserChkUpdated.MinimumWidth = 6;
+            this.dgvUserChkUpdated.Name = "dgvUserChkUpdated";
+            this.dgvUserChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvUserChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvUserChkUpdated.Visible = false;
+            this.dgvUserChkUpdated.Width = 125;
+            // 
+            // dgvUserTxtEditUserID
+            // 
+            this.dgvUserTxtEditUserID.DataPropertyName = "EditUserID";
+            this.dgvUserTxtEditUserID.HeaderText = "EditUserID";
+            this.dgvUserTxtEditUserID.MinimumWidth = 6;
+            this.dgvUserTxtEditUserID.Name = "dgvUserTxtEditUserID";
+            this.dgvUserTxtEditUserID.ReadOnly = true;
+            this.dgvUserTxtEditUserID.Visible = false;
+            this.dgvUserTxtEditUserID.Width = 125;
+            // 
             // Setting_User
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1232, 650);
             this.Controls.Add(this.panelFill);
@@ -315,7 +321,6 @@ namespace EMR_Win.UI.Setting
             this.Name = "Setting_User";
             this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
             this.Text = "User Setup";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_User_FormClosing);
             this.Load += new System.EventHandler(this.Setting_User_Load);
             this.panelFill.ResumeLayout(false);
@@ -336,16 +341,15 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridView dgvUser;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtID;
-        private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.CheckBox chkUpdated;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserID;
         private System.Windows.Forms.DataGridViewComboBoxColumn dgvUserCboUserLevelID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserPwd;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserPhone;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvUserChkUpdated;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtEditUserID;
     }
