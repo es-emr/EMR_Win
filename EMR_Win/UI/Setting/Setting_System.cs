@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace EMR_Win.UI.Setting
 {
@@ -57,6 +58,7 @@ namespace EMR_Win.UI.Setting
         {
             Default_Load();
             Bind_Data();
+            Load_Photo();
         }
 
         private void Default_Load()
@@ -74,6 +76,56 @@ namespace EMR_Win.UI.Setting
             this.txtAddress.DataBindings.Add("Text", bsSetup, "Address", true);
             this.txtPhone.DataBindings.Add("Text", bsSetup, "Phone", true);
             this.txtEmail.DataBindings.Add("Text", bsSetup, "Email", true);
+            this.txtScanFolderPath.DataBindings.Add("Text", bsSetup, "ScanFolderPath", true);
+            this.txtLogoPath.DataBindings.Add("Text", bsSetup, "LogoPath", true);
+            this.txtLogoBannerPath.DataBindings.Add("Text", bsSetup, "LogoBannerPath", true);
+        }
+
+        private void Load_Photo()
+        {
+            string vLogoPath="", vBannerPath="";
+
+            this.picLogo.BackgroundImage = null;
+            this.picBanner.BackgroundImage = null;
+
+            vLogoPath = txtLogoPath.Text;
+            vBannerPath = txtLogoBannerPath.Text;
+
+            if (vLogoPath != "")
+            {
+                if (!File.Exists(vLogoPath))
+                {
+                    //MessageBox.Show("This picture is no longer existed in source path!", "Picture", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    
+                    this.picLogo.BackgroundImage = null;
+                }
+                else
+                {
+                    this.picLogo.BackgroundImage = new Bitmap(vLogoPath);
+                }
+            }
+            else
+            {
+                this.picLogo.BackgroundImage = null;
+            }
+
+            if (vBannerPath != "")
+            {
+                if (!File.Exists(vBannerPath))
+                {
+                    //MessageBox.Show("This picture is no longer existed in source path!", "Picture", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                    this.picBanner.BackgroundImage = null;
+                }
+                else
+                {
+                    this.picBanner.BackgroundImage = new Bitmap(vBannerPath);
+                }
+            }
+            else
+            {
+                this.picBanner.BackgroundImage = null;
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -84,6 +136,83 @@ namespace EMR_Win.UI.Setting
             this.Invalidate();
 
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnBrowseLogo_Click(object sender, EventArgs e)
+        {
+            string vFilePath = "", vFileName = "";
+            var tmpPath = new OpenFileDialog();
+            
+            picLogo.BackgroundImage = null;
+
+            tmpPath.Title = "Logo Image";
+            tmpPath.Filter = "bmp, jpeg, png files(*.bmp, *.jpg, *.png)|*.bmp; *.jpg; *.jpeg; *.png;";
+            if (tmpPath.ShowDialog() == DialogResult.OK)
+            {
+                picLogo.BackgroundImage = new Bitmap(tmpPath.FileName);
+
+                try
+                {
+                    if (!File.Exists(tmpPath.FileName))
+                    {
+                        MessageBox.Show("File not found!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                    else
+                    {
+                        vFilePath = Path.GetDirectoryName(tmpPath.FileName);
+                        vFileName = Path.GetFileName(tmpPath.FileName);
+
+                        this.txtLogoPath.Text = tmpPath.FileName;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
+
+        private void btnBrowseBanner_Click(object sender, EventArgs e)
+        {
+            string vFilePath = "", vFileName = "";
+            var tmpPath = new OpenFileDialog();
+
+            picBanner.BackgroundImage = null;
+
+            tmpPath.Title = "Logo Banner Image";
+            tmpPath.Filter = "bmp, jpeg, png files(*.bmp, *.jpg, *.png)|*.bmp; *.jpg; *.jpeg; *.png;";
+            if (tmpPath.ShowDialog() == DialogResult.OK)
+            {
+                picBanner.BackgroundImage = new Bitmap(tmpPath.FileName);
+
+                try
+                {
+                    if (!File.Exists(tmpPath.FileName))
+                    {
+                        MessageBox.Show("File not found!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    }
+                    else
+                    {
+                        vFilePath = Path.GetDirectoryName(tmpPath.FileName);
+                        vFileName = Path.GetFileName(tmpPath.FileName);
+
+                        this.txtLogoBannerPath.Text = tmpPath.FileName;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
+
+        private void btnBrowseScan_Click(object sender, EventArgs e)
+        {
+            folderBrowserDialog1.Description = "Scan Folder Path";
+            if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
+            {
+                this.txtScanFolderPath.Text = folderBrowserDialog1.SelectedPath;
+            }
         }
     }
 }

@@ -394,6 +394,12 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code.Designer.cs">
+      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_User.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -593,6 +599,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code.resx">
+      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_System.resx">
       <DependentUpon>Setting_System.cs</DependentUpon>
