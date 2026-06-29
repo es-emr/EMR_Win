@@ -29,397 +29,548 @@ namespace EMR_Win.UI.Setting
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label1 = new System.Windows.Forms.Label();
-            this.Left_Tree = new System.Windows.Forms.TreeView();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
-            this.checkBox3 = new System.Windows.Forms.CheckBox();
-            this.checkBox4 = new System.Windows.Forms.CheckBox();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
+            this.panelFill = new System.Windows.Forms.Panel();
+            this.dgvSetup = new System.Windows.Forms.DataGridView();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.btnClass = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboLabClassID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtDesp = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtUSD = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtFees = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtSrvFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtMoFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtStaffFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtTechFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtReadFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtReferFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtL2LFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtExternalFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboType1 = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvChkProfile = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkCFS = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvCboType2 = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.panelFill.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.panelTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1044, 76);
-            this.panel1.TabIndex = 0;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.Left_Tree);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel2.Location = new System.Drawing.Point(0, 76);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(305, 655);
-            this.panel2.TabIndex = 1;
-            // 
-            // panel3
-            // 
-            this.panel3.Controls.Add(this.label12);
-            this.panel3.Controls.Add(this.comboBox2);
-            this.panel3.Controls.Add(this.checkBox5);
-            this.panel3.Controls.Add(this.checkBox4);
-            this.panel3.Controls.Add(this.checkBox3);
-            this.panel3.Controls.Add(this.checkBox2);
-            this.panel3.Controls.Add(this.checkBox1);
-            this.panel3.Controls.Add(this.label11);
-            this.panel3.Controls.Add(this.textBox9);
-            this.panel3.Controls.Add(this.label10);
-            this.panel3.Controls.Add(this.label9);
-            this.panel3.Controls.Add(this.textBox8);
-            this.panel3.Controls.Add(this.textBox7);
-            this.panel3.Controls.Add(this.label8);
-            this.panel3.Controls.Add(this.textBox6);
-            this.panel3.Controls.Add(this.label7);
-            this.panel3.Controls.Add(this.comboBox1);
-            this.panel3.Controls.Add(this.label6);
-            this.panel3.Controls.Add(this.textBox5);
-            this.panel3.Controls.Add(this.label5);
-            this.panel3.Controls.Add(this.textBox4);
-            this.panel3.Controls.Add(this.label4);
-            this.panel3.Controls.Add(this.textBox3);
-            this.panel3.Controls.Add(this.label3);
-            this.panel3.Controls.Add(this.textBox2);
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Controls.Add(this.textBox1);
-            this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel3.Location = new System.Drawing.Point(305, 76);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(739, 655);
-            this.panel3.TabIndex = 2;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(46, 21);
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(107, 24);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(135, 35);
+            this.label1.Size = new System.Drawing.Size(230, 41);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Lab Test Code";
+            this.label1.Text = "Lab Test Code Setup";
             // 
-            // Left_Tree
+            // panelFill
             // 
-            this.Left_Tree.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Left_Tree.Location = new System.Drawing.Point(0, 0);
-            this.Left_Tree.Name = "Left_Tree";
-            this.Left_Tree.Size = new System.Drawing.Size(305, 655);
-            this.Left_Tree.TabIndex = 0;
+            this.panelFill.Controls.Add(this.dgvSetup);
+            this.panelFill.Controls.Add(this.chkUpdated);
+            this.panelFill.Controls.Add(this.label15);
+            this.panelFill.Controls.Add(this.txtID);
+            this.panelFill.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelFill.Location = new System.Drawing.Point(3, 79);
+            this.panelFill.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.panelFill.Name = "panelFill";
+            this.panelFill.Padding = new System.Windows.Forms.Padding(6, 10, 6, 10);
+            this.panelFill.Size = new System.Drawing.Size(1697, 567);
+            this.panelFill.TabIndex = 20;
             // 
-            // textBox1
+            // dgvSetup
             // 
-            this.textBox1.Location = new System.Drawing.Point(262, 36);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(107, 33);
-            this.textBox1.TabIndex = 0;
+            this.dgvSetup.BackgroundColor = System.Drawing.SystemColors.Control;
+            this.dgvSetup.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSetup.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvTxtID,
+            this.dgvCboLabClassID,
+            this.dgvTxtCode,
+            this.dgvTxtDesp,
+            this.dgvTxtUSD,
+            this.dgvTxtFees,
+            this.dgvTxtSrvFee,
+            this.dgvTxtMoFee,
+            this.dgvTxtStaffFee,
+            this.dgvTxtTechFee,
+            this.dgvTxtReadFee,
+            this.dgvTxtReferFee,
+            this.dgvTxtL2LFee,
+            this.dgvTxtExternalFee,
+            this.dgvCboType1,
+            this.dgvChkProfile,
+            this.dgvChkCFS,
+            this.dgvCboType2,
+            this.dgvChkActive,
+            this.dgvChkUpdated,
+            this.dgvTxtUserID});
+            this.dgvSetup.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvSetup.Location = new System.Drawing.Point(6, 10);
+            this.dgvSetup.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.dgvSetup.Name = "dgvSetup";
+            this.dgvSetup.RowHeadersWidth = 25;
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvSetup.RowsDefaultCellStyle = dataGridViewCellStyle17;
+            this.dgvSetup.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvSetup.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.dgvSetup.RowTemplate.Height = 30;
+            this.dgvSetup.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.dgvSetup.Size = new System.Drawing.Size(1685, 547);
+            this.dgvSetup.TabIndex = 14;
+            this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
+            this.dgvSetup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellClick);
+            this.dgvSetup.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup_DataError);
+            this.dgvSetup.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvSetup_EditingControlShowing);
             // 
-            // label2
+            // chkUpdated
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(69, 39);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(101, 26);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Lab Test Code";
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(729, 159);
+            this.chkUpdated.Margin = new System.Windows.Forms.Padding(0);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(110, 39);
+            this.chkUpdated.TabIndex = 32;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
             // 
-            // label3
+            // label15
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(69, 97);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(140, 26);
-            this.label3.TabIndex = 3;
-            this.label3.Text = "Lab Test Description";
+            this.label15.AutoSize = true;
+            this.label15.ForeColor = System.Drawing.Color.Gray;
+            this.label15.Location = new System.Drawing.Point(857, 162);
+            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(25, 35);
+            this.label15.TabIndex = 29;
+            this.label15.Text = "#";
             // 
-            // textBox2
+            // txtID
             // 
-            this.textBox2.Location = new System.Drawing.Point(262, 94);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(299, 33);
-            this.textBox2.TabIndex = 2;
+            this.txtID.BackColor = System.Drawing.SystemColors.Control;
+            this.txtID.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtID.Enabled = false;
+            this.txtID.ForeColor = System.Drawing.Color.Gray;
+            this.txtID.Location = new System.Drawing.Point(639, 137);
+            this.txtID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtID.Name = "txtID";
+            this.txtID.Size = new System.Drawing.Size(41, 35);
+            this.txtID.TabIndex = 28;
             // 
-            // label4
+            // panelTop
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(69, 158);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(59, 26);
-            this.label4.TabIndex = 5;
-            this.label4.Text = "Normal";
+            this.panelTop.Controls.Add(this.btnClass);
+            this.panelTop.Controls.Add(this.pictureBox1);
+            this.panelTop.Controls.Add(this.btnClose);
+            this.panelTop.Controls.Add(this.btnDelete);
+            this.panelTop.Controls.Add(this.btnSave);
+            this.panelTop.Controls.Add(this.label1);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(3, 0);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(1697, 79);
+            this.panelTop.TabIndex = 19;
             // 
-            // textBox3
+            // btnClass
             // 
-            this.textBox3.Location = new System.Drawing.Point(262, 155);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(299, 33);
-            this.textBox3.TabIndex = 4;
+            this.btnClass.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClass.BackgroundImage = global::EMR_Win.Properties.Resources.LabTestClass;
+            this.btnClass.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClass.FlatAppearance.BorderSize = 0;
+            this.btnClass.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClass.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClass.ForeColor = System.Drawing.Color.Black;
+            this.btnClass.Location = new System.Drawing.Point(1165, 19);
+            this.btnClass.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClass.Name = "btnClass";
+            this.btnClass.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClass.Size = new System.Drawing.Size(55, 45);
+            this.btnClass.TabIndex = 35;
+            this.btnClass.Tag = "Lab Test Class";
+            this.btnClass.UseVisualStyleBackColor = false;
+            this.btnClass.Click += new System.EventHandler(this.btnClass_Click);
             // 
-            // label5
+            // pictureBox1
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(69, 222);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(101, 26);
-            this.label5.TabIndex = 7;
-            this.label5.Text = "Relation Code";
+            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.LabTestCode;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox1.Location = new System.Drawing.Point(33, 20);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(58, 44);
+            this.pictureBox1.TabIndex = 34;
+            this.pictureBox1.TabStop = false;
             // 
-            // textBox4
+            // btnClose
             // 
-            this.textBox4.Location = new System.Drawing.Point(262, 219);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(299, 33);
-            this.textBox4.TabIndex = 6;
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(1442, 19);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(55, 45);
+            this.btnClose.TabIndex = 33;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // label6
+            // btnDelete
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(69, 294);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(39, 26);
-            this.label6.TabIndex = 9;
-            this.label6.Text = "Fees";
+            this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDelete.ForeColor = System.Drawing.Color.Black;
+            this.btnDelete.Location = new System.Drawing.Point(1349, 19);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnDelete.Size = new System.Drawing.Size(55, 45);
+            this.btnDelete.TabIndex = 32;
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
-            // textBox5
+            // btnSave
             // 
-            this.textBox5.Location = new System.Drawing.Point(262, 291);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(299, 33);
-            this.textBox5.TabIndex = 8;
+            this.btnSave.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSave.ForeColor = System.Drawing.Color.Black;
+            this.btnSave.Location = new System.Drawing.Point(1256, 19);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnSave.Size = new System.Drawing.Size(55, 45);
+            this.btnSave.TabIndex = 31;
+            this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // comboBox1
+            // openFileDialog1
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(262, 363);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(299, 34);
-            this.comboBox1.TabIndex = 10;
+            this.openFileDialog1.FileName = "openFileDialog1";
             // 
-            // label7
+            // dgvTxtID
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(69, 362);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(86, 26);
-            this.label7.TabIndex = 11;
-            this.label7.Text = "Department";
+            this.dgvTxtID.DataPropertyName = "LAB_NAME_ID";
+            this.dgvTxtID.HeaderText = "LAB_NAME_ID";
+            this.dgvTxtID.MinimumWidth = 6;
+            this.dgvTxtID.Name = "dgvTxtID";
+            this.dgvTxtID.ReadOnly = true;
+            this.dgvTxtID.Visible = false;
+            this.dgvTxtID.Width = 125;
             // 
-            // label8
+            // dgvCboLabClassID
             // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(69, 487);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(192, 26);
-            this.label8.TabIndex = 13;
-            this.label8.Text = "Ref Fix Amt / Percent / Value";
+            this.dgvCboLabClassID.DataPropertyName = "LAB_CLASS_ID";
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvCboLabClassID.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvCboLabClassID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboLabClassID.HeaderText = "Lab Class";
+            this.dgvCboLabClassID.MinimumWidth = 6;
+            this.dgvCboLabClassID.Name = "dgvCboLabClassID";
+            this.dgvCboLabClassID.Width = 120;
             // 
-            // textBox6
+            // dgvTxtCode
             // 
-            this.textBox6.Location = new System.Drawing.Point(262, 484);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(76, 33);
-            this.textBox6.TabIndex = 12;
+            this.dgvTxtCode.DataPropertyName = "LAB_TEST_CODE";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtCode.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvTxtCode.HeaderText = "Test Code";
+            this.dgvTxtCode.MinimumWidth = 6;
+            this.dgvTxtCode.Name = "dgvTxtCode";
             // 
-            // textBox7
+            // dgvTxtDesp
             // 
-            this.textBox7.Location = new System.Drawing.Point(375, 484);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(76, 33);
-            this.textBox7.TabIndex = 14;
+            this.dgvTxtDesp.DataPropertyName = "LAB_TEST_DESP";
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtDesp.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvTxtDesp.HeaderText = "Description";
+            this.dgvTxtDesp.MinimumWidth = 6;
+            this.dgvTxtDesp.Name = "dgvTxtDesp";
+            this.dgvTxtDesp.ReadOnly = true;
+            this.dgvTxtDesp.Width = 200;
             // 
-            // textBox8
+            // dgvTxtUSD
             // 
-            this.textBox8.Location = new System.Drawing.Point(485, 484);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new System.Drawing.Size(76, 33);
-            this.textBox8.TabIndex = 15;
+            this.dgvTxtUSD.DataPropertyName = "FEES_FEC";
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle5.NullValue = null;
+            this.dgvTxtUSD.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvTxtUSD.HeaderText = "USD";
+            this.dgvTxtUSD.MinimumWidth = 6;
+            this.dgvTxtUSD.Name = "dgvTxtUSD";
+            this.dgvTxtUSD.Width = 80;
             // 
-            // label9
+            // dgvTxtFees
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(352, 484);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(17, 26);
-            this.label9.TabIndex = 16;
-            this.label9.Text = "/";
+            this.dgvTxtFees.DataPropertyName = "FEES";
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtFees.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvTxtFees.HeaderText = "Fees";
+            this.dgvTxtFees.MinimumWidth = 6;
+            this.dgvTxtFees.Name = "dgvTxtFees";
+            this.dgvTxtFees.Width = 80;
             // 
-            // label10
+            // dgvTxtSrvFee
             // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(467, 484);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(17, 26);
-            this.label10.TabIndex = 17;
-            this.label10.Text = "/";
+            this.dgvTxtSrvFee.DataPropertyName = "SRV_FEES";
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtSrvFee.DefaultCellStyle = dataGridViewCellStyle7;
+            this.dgvTxtSrvFee.HeaderText = "Hosp";
+            this.dgvTxtSrvFee.MinimumWidth = 6;
+            this.dgvTxtSrvFee.Name = "dgvTxtSrvFee";
+            this.dgvTxtSrvFee.Width = 80;
             // 
-            // textBox9
+            // dgvTxtMoFee
             // 
-            this.textBox9.Location = new System.Drawing.Point(454, 39);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(107, 33);
-            this.textBox9.TabIndex = 18;
+            this.dgvTxtMoFee.DataPropertyName = "MO_FEES";
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtMoFee.DefaultCellStyle = dataGridViewCellStyle8;
+            this.dgvTxtMoFee.HeaderText = "Dr./Pt/Mo";
+            this.dgvTxtMoFee.MinimumWidth = 6;
+            this.dgvTxtMoFee.Name = "dgvTxtMoFee";
+            this.dgvTxtMoFee.Width = 80;
             // 
-            // label11
+            // dgvTxtStaffFee
             // 
-            this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(375, 39);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(77, 26);
-            this.label11.TabIndex = 19;
-            this.label11.Text = "Sort Order";
+            this.dgvTxtStaffFee.DataPropertyName = "STAFF_FEES";
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtStaffFee.DefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvTxtStaffFee.HeaderText = "SF/NS";
+            this.dgvTxtStaffFee.MinimumWidth = 6;
+            this.dgvTxtStaffFee.Name = "dgvTxtStaffFee";
+            this.dgvTxtStaffFee.Width = 80;
             // 
-            // checkBox1
+            // dgvTxtTechFee
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(262, 557);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(63, 30);
-            this.checkBox1.TabIndex = 20;
-            this.checkBox1.Text = "Hide";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.dgvTxtTechFee.DataPropertyName = "TECH_FEES";
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtTechFee.DefaultCellStyle = dataGridViewCellStyle10;
+            this.dgvTxtTechFee.HeaderText = "Tech";
+            this.dgvTxtTechFee.MinimumWidth = 6;
+            this.dgvTxtTechFee.Name = "dgvTxtTechFee";
+            this.dgvTxtTechFee.Width = 80;
             // 
-            // checkBox2
+            // dgvTxtReadFee
             // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(348, 557);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(55, 30);
-            this.checkBox2.TabIndex = 21;
-            this.checkBox2.Text = "L2L";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.dgvTxtReadFee.DataPropertyName = "READ_FEES";
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtReadFee.DefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvTxtReadFee.HeaderText = "Read";
+            this.dgvTxtReadFee.MinimumWidth = 6;
+            this.dgvTxtReadFee.Name = "dgvTxtReadFee";
+            this.dgvTxtReadFee.Width = 80;
             // 
-            // checkBox3
+            // dgvTxtReferFee
             // 
-            this.checkBox3.AutoSize = true;
-            this.checkBox3.Location = new System.Drawing.Point(429, 557);
-            this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(109, 30);
-            this.checkBox3.TabIndex = 22;
-            this.checkBox3.Text = "Multi Result";
-            this.checkBox3.UseVisualStyleBackColor = true;
+            this.dgvTxtReferFee.DataPropertyName = "REFER_FEES";
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtReferFee.DefaultCellStyle = dataGridViewCellStyle12;
+            this.dgvTxtReferFee.HeaderText = "Refer";
+            this.dgvTxtReferFee.MinimumWidth = 6;
+            this.dgvTxtReferFee.Name = "dgvTxtReferFee";
+            this.dgvTxtReferFee.Width = 80;
             // 
-            // checkBox4
+            // dgvTxtL2LFee
             // 
-            this.checkBox4.AutoSize = true;
-            this.checkBox4.Location = new System.Drawing.Point(262, 603);
-            this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(75, 30);
-            this.checkBox4.TabIndex = 23;
-            this.checkBox4.Text = "Profile";
-            this.checkBox4.UseVisualStyleBackColor = true;
+            this.dgvTxtL2LFee.DataPropertyName = "L2L";
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtL2LFee.DefaultCellStyle = dataGridViewCellStyle13;
+            this.dgvTxtL2LFee.HeaderText = "Lab To";
+            this.dgvTxtL2LFee.MinimumWidth = 6;
+            this.dgvTxtL2LFee.Name = "dgvTxtL2LFee";
+            this.dgvTxtL2LFee.Width = 80;
             // 
-            // checkBox5
+            // dgvTxtExternalFee
             // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Location = new System.Drawing.Point(348, 603);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(97, 30);
-            this.checkBox5.TabIndex = 24;
-            this.checkBox5.Text = "Pro Name";
-            this.checkBox5.UseVisualStyleBackColor = true;
+            this.dgvTxtExternalFee.DataPropertyName = "FEES1";
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtExternalFee.DefaultCellStyle = dataGridViewCellStyle14;
+            this.dgvTxtExternalFee.HeaderText = "External Lab";
+            this.dgvTxtExternalFee.MinimumWidth = 6;
+            this.dgvTxtExternalFee.Name = "dgvTxtExternalFee";
+            this.dgvTxtExternalFee.Width = 80;
             // 
-            // label12
+            // dgvCboType1
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(69, 421);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(63, 26);
-            this.label12.TabIndex = 26;
-            this.label12.Text = "Account";
+            this.dgvCboType1.DataPropertyName = "PERCENT";
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvCboType1.DefaultCellStyle = dataGridViewCellStyle15;
+            this.dgvCboType1.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboType1.HeaderText = "%/Amt";
+            this.dgvCboType1.MinimumWidth = 6;
+            this.dgvCboType1.Name = "dgvCboType1";
+            this.dgvCboType1.Width = 50;
             // 
-            // comboBox2
+            // dgvChkProfile
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(262, 422);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(299, 34);
-            this.comboBox2.TabIndex = 25;
+            this.dgvChkProfile.DataPropertyName = "PROFILE";
+            this.dgvChkProfile.HeaderText = "Profile";
+            this.dgvChkProfile.MinimumWidth = 6;
+            this.dgvChkProfile.Name = "dgvChkProfile";
+            this.dgvChkProfile.Width = 50;
+            // 
+            // dgvChkCFS
+            // 
+            this.dgvChkCFS.DataPropertyName = "CFS";
+            this.dgvChkCFS.HeaderText = "CFS";
+            this.dgvChkCFS.MinimumWidth = 6;
+            this.dgvChkCFS.Name = "dgvChkCFS";
+            this.dgvChkCFS.Width = 50;
+            // 
+            // dgvCboType2
+            // 
+            this.dgvCboType2.DataPropertyName = "TYPE";
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvCboType2.DefaultCellStyle = dataGridViewCellStyle16;
+            this.dgvCboType2.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboType2.HeaderText = "Tube";
+            this.dgvCboType2.MinimumWidth = 6;
+            this.dgvCboType2.Name = "dgvCboType2";
+            this.dgvCboType2.Width = 50;
+            // 
+            // dgvChkActive
+            // 
+            this.dgvChkActive.DataPropertyName = "IS_ACTIVE";
+            this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.MinimumWidth = 6;
+            this.dgvChkActive.Name = "dgvChkActive";
+            this.dgvChkActive.Width = 50;
+            // 
+            // dgvChkUpdated
+            // 
+            this.dgvChkUpdated.DataPropertyName = "UPDATED";
+            this.dgvChkUpdated.HeaderText = "Updated";
+            this.dgvChkUpdated.MinimumWidth = 6;
+            this.dgvChkUpdated.Name = "dgvChkUpdated";
+            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvChkUpdated.Visible = false;
+            this.dgvChkUpdated.Width = 125;
+            // 
+            // dgvTxtUserID
+            // 
+            this.dgvTxtUserID.DataPropertyName = "USER_ID";
+            this.dgvTxtUserID.HeaderText = "EditUserID";
+            this.dgvTxtUserID.MinimumWidth = 6;
+            this.dgvTxtUserID.Name = "dgvTxtUserID";
+            this.dgvTxtUserID.ReadOnly = true;
+            this.dgvTxtUserID.Visible = false;
+            this.dgvTxtUserID.Width = 125;
             // 
             // Setting_Lab_Test_Code
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1044, 731);
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+            this.ClientSize = new System.Drawing.Size(1703, 650);
+            this.Controls.Add(this.panelFill);
+            this.Controls.Add(this.panelTop);
+            this.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "Setting_Lab_Test_Code";
-            this.Text = "Setting_Lab_Test_Code";
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
+            this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
+            this.Text = "Lab Test Code Setup";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Lab_Test_Code_FormClosing);
+            this.Load += new System.EventHandler(this.Setting_Lab_Test_Code_Load);
+            this.panelFill.ResumeLayout(false);
+            this.panelFill.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.panelTop.ResumeLayout(false);
+            this.panelTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.TreeView Left_Tree;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.CheckBox checkBox5;
-        private System.Windows.Forms.CheckBox checkBox4;
-        private System.Windows.Forms.CheckBox checkBox3;
-        private System.Windows.Forms.CheckBox checkBox2;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.TextBox textBox9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox textBox8;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.Panel panelFill;
+        private System.Windows.Forms.Panel panelTop;
+        private System.Windows.Forms.DataGridView dgvSetup;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.TextBox txtID;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.CheckBox chkUpdated;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnClass;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboLabClassID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtDesp;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUSD;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtFees;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtSrvFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtMoFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtStaffFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtTechFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReadFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReferFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtL2LFee;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtExternalFee;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType1;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkProfile;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkCFS;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType2;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkUpdated;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
     }
 }

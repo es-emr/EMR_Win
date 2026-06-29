@@ -183,5 +183,11 @@ namespace EMR_Win.UI.Setting
         {
             this.Close();
         }
+
+        private void btnFill_Click(object sender, EventArgs e)
+        {
+            UtilitySql.AppendProcedure("Users_Fill", UtilitySystem.Sys_UserID);
+            Reload_Data();
+        }
     }
 }
