@@ -30,7 +30,7 @@ namespace EMR_Win.UI.Setting
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Setting_Person));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelTop = new EMR_Win.Controls.GradientPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnSave = new System.Windows.Forms.Button();
@@ -49,13 +49,14 @@ namespace EMR_Win.UI.Setting
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtUserID = new System.Windows.Forms.TextBox();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
-            this.checkBox7 = new System.Windows.Forms.CheckBox();
-            this.checkBox6 = new System.Windows.Forms.CheckBox();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.checkBox4 = new System.Windows.Forms.CheckBox();
-            this.checkBox3 = new System.Windows.Forms.CheckBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.checkBox7 = new System.Windows.Forms.CheckBox();
+            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.checkBox6 = new System.Windows.Forms.CheckBox();
+            this.checkBox3 = new System.Windows.Forms.CheckBox();
+            this.checkBox4 = new System.Windows.Forms.CheckBox();
+            this.checkBox5 = new System.Windows.Forms.CheckBox();
             this.label4 = new System.Windows.Forms.Label();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
@@ -80,7 +81,7 @@ namespace EMR_Win.UI.Setting
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.txtCode = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnClose = new System.Windows.Forms.Button();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -94,6 +95,7 @@ namespace EMR_Win.UI.Setting
             this.gPanelTop.Angle = 90F;
             this.gPanelTop.Color1 = System.Drawing.Color.White;
             this.gPanelTop.Color2 = System.Drawing.Color.White;
+            this.gPanelTop.Controls.Add(this.btnClose);
             this.gPanelTop.Controls.Add(this.pictureBox1);
             this.gPanelTop.Controls.Add(this.btnSave);
             this.gPanelTop.Controls.Add(this.btnDelete);
@@ -124,7 +126,7 @@ namespace EMR_Win.UI.Setting
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Location = new System.Drawing.Point(1017, 20);
+            this.btnSave.Location = new System.Drawing.Point(944, 24);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(42, 33);
             this.btnSave.TabIndex = 29;
@@ -136,7 +138,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDelete.FlatAppearance.BorderSize = 0;
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Location = new System.Drawing.Point(941, 20);
+            this.btnDelete.Location = new System.Drawing.Point(868, 24);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(42, 33);
             this.btnDelete.TabIndex = 28;
@@ -148,7 +150,7 @@ namespace EMR_Win.UI.Setting
             this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnAdd.FlatAppearance.BorderSize = 0;
             this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAdd.Location = new System.Drawing.Point(866, 19);
+            this.btnAdd.Location = new System.Drawing.Point(793, 23);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(42, 33);
             this.btnAdd.TabIndex = 27;
@@ -159,9 +161,9 @@ namespace EMR_Win.UI.Setting
             // 
             this.chkActive.AutoSize = true;
             this.chkActive.BackColor = System.Drawing.Color.Transparent;
-            this.chkActive.Location = new System.Drawing.Point(718, 28);
+            this.chkActive.Location = new System.Drawing.Point(702, 28);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(60, 25);
+            this.chkActive.Size = new System.Drawing.Size(72, 30);
             this.chkActive.TabIndex = 26;
             this.chkActive.Text = "Active";
             this.chkActive.UseVisualStyleBackColor = false;
@@ -173,7 +175,7 @@ namespace EMR_Win.UI.Setting
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(115, 21);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(70, 33);
+            this.label1.Size = new System.Drawing.Size(88, 41);
             this.label1.TabIndex = 0;
             this.label1.Text = "Person";
             // 
@@ -198,8 +200,8 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.AllowUserToAddRows = false;
             this.dgvLeft.AllowUserToDeleteRows = false;
             this.dgvLeft.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.dgvLeft.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.dgvLeft.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvLeft.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLeft.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtID,
@@ -211,6 +213,7 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.Location = new System.Drawing.Point(0, 0);
             this.dgvLeft.Name = "dgvLeft";
             this.dgvLeft.ReadOnly = true;
+            this.dgvLeft.RowHeadersWidth = 51;
             this.dgvLeft.Size = new System.Drawing.Size(430, 674);
             this.dgvLeft.TabIndex = 0;
             this.dgvLeft.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLeft_CellContentClick);
@@ -219,14 +222,17 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvTxtID.DataPropertyName = "Medicine_ID";
             this.dgvTxtID.HeaderText = "ID";
+            this.dgvTxtID.MinimumWidth = 6;
             this.dgvTxtID.Name = "dgvTxtID";
             this.dgvTxtID.ReadOnly = true;
             this.dgvTxtID.Visible = false;
+            this.dgvTxtID.Width = 125;
             // 
             // dgvTxtCode
             // 
             this.dgvTxtCode.DataPropertyName = "Code";
             this.dgvTxtCode.HeaderText = "Code";
+            this.dgvTxtCode.MinimumWidth = 6;
             this.dgvTxtCode.Name = "dgvTxtCode";
             this.dgvTxtCode.ReadOnly = true;
             this.dgvTxtCode.Width = 70;
@@ -235,6 +241,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvTxtName.DataPropertyName = "Medicine_Name";
             this.dgvTxtName.HeaderText = "Name";
+            this.dgvTxtName.MinimumWidth = 6;
             this.dgvTxtName.Name = "dgvTxtName";
             this.dgvTxtName.ReadOnly = true;
             this.dgvTxtName.Width = 150;
@@ -243,13 +250,16 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvCboType.DataPropertyName = "Type";
             this.dgvCboType.HeaderText = "Type";
+            this.dgvCboType.MinimumWidth = 6;
             this.dgvCboType.Name = "dgvCboType";
             this.dgvCboType.ReadOnly = true;
+            this.dgvCboType.Width = 125;
             // 
             // dgvChkActive
             // 
             this.dgvChkActive.DataPropertyName = "Active";
             this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.MinimumWidth = 6;
             this.dgvChkActive.Name = "dgvChkActive";
             this.dgvChkActive.ReadOnly = true;
             this.dgvChkActive.Width = 50;
@@ -258,7 +268,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.txtID.Location = new System.Drawing.Point(233, 116);
             this.txtID.Name = "txtID";
-            this.txtID.Size = new System.Drawing.Size(37, 28);
+            this.txtID.Size = new System.Drawing.Size(37, 33);
             this.txtID.TabIndex = 26;
             // 
             // chkUpdated
@@ -267,7 +277,7 @@ namespace EMR_Win.UI.Setting
             this.chkUpdated.BackColor = System.Drawing.Color.Transparent;
             this.chkUpdated.Location = new System.Drawing.Point(212, 239);
             this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(74, 25);
+            this.chkUpdated.Size = new System.Drawing.Size(88, 30);
             this.chkUpdated.TabIndex = 30;
             this.chkUpdated.Text = "Updated";
             this.chkUpdated.UseVisualStyleBackColor = false;
@@ -276,7 +286,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.txtUserID.Location = new System.Drawing.Point(212, 237);
             this.txtUserID.Name = "txtUserID";
-            this.txtUserID.Size = new System.Drawing.Size(37, 28);
+            this.txtUserID.Size = new System.Drawing.Size(37, 33);
             this.txtUserID.TabIndex = 30;
             // 
             // gPanelFill
@@ -317,76 +327,90 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.TabIndex = 2;
             this.gPanelFill.Paint += new System.Windows.Forms.PaintEventHandler(this.gPanelFill_Paint);
             // 
-            // checkBox7
+            // panel1
             // 
-            this.checkBox7.AutoSize = true;
-            this.checkBox7.Location = new System.Drawing.Point(43, 195);
-            this.checkBox7.Name = "checkBox7";
-            this.checkBox7.Size = new System.Drawing.Size(66, 25);
-            this.checkBox7.TabIndex = 6;
-            this.checkBox7.Text = "Is_User";
-            this.checkBox7.UseVisualStyleBackColor = true;
-            // 
-            // checkBox6
-            // 
-            this.checkBox6.AutoSize = true;
-            this.checkBox6.Location = new System.Drawing.Point(43, 164);
-            this.checkBox6.Name = "checkBox6";
-            this.checkBox6.Size = new System.Drawing.Size(98, 25);
-            this.checkBox6.TabIndex = 5;
-            this.checkBox6.Text = "Is_Technician";
-            this.checkBox6.UseVisualStyleBackColor = true;
-            this.checkBox6.CheckedChanged += new System.EventHandler(this.checkBox6_CheckedChanged);
-            // 
-            // checkBox5
-            // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Location = new System.Drawing.Point(43, 133);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(86, 25);
-            this.checkBox5.TabIndex = 4;
-            this.checkBox5.Text = "Is_MOfficer";
-            this.checkBox5.UseVisualStyleBackColor = true;
-            // 
-            // checkBox4
-            // 
-            this.checkBox4.AutoSize = true;
-            this.checkBox4.Location = new System.Drawing.Point(43, 102);
-            this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(89, 25);
-            this.checkBox4.TabIndex = 3;
-            this.checkBox4.Text = "Is_Assistant";
-            this.checkBox4.UseVisualStyleBackColor = true;
-            // 
-            // checkBox3
-            // 
-            this.checkBox3.AutoSize = true;
-            this.checkBox3.Location = new System.Drawing.Point(43, 71);
-            this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(101, 25);
-            this.checkBox3.TabIndex = 2;
-            this.checkBox3.Text = "Is_Anesthetist";
-            this.checkBox3.UseVisualStyleBackColor = true;
-            // 
-            // checkBox2
-            // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(43, 40);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(106, 25);
-            this.checkBox2.TabIndex = 1;
-            this.checkBox2.Text = "Is_Endoscopist";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.panel1.Controls.Add(this.checkBox1);
+            this.panel1.Controls.Add(this.checkBox7);
+            this.panel1.Controls.Add(this.checkBox2);
+            this.panel1.Controls.Add(this.checkBox6);
+            this.panel1.Controls.Add(this.checkBox3);
+            this.panel1.Controls.Add(this.checkBox4);
+            this.panel1.Controls.Add(this.checkBox5);
+            this.panel1.Location = new System.Drawing.Point(456, 231);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(170, 229);
+            this.panel1.TabIndex = 47;
             // 
             // checkBox1
             // 
             this.checkBox1.AutoSize = true;
             this.checkBox1.Location = new System.Drawing.Point(43, 9);
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(77, 25);
+            this.checkBox1.Size = new System.Drawing.Size(94, 30);
             this.checkBox1.TabIndex = 0;
             this.checkBox1.Text = "Is_Doctor";
             this.checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // checkBox7
+            // 
+            this.checkBox7.AutoSize = true;
+            this.checkBox7.Location = new System.Drawing.Point(43, 195);
+            this.checkBox7.Name = "checkBox7";
+            this.checkBox7.Size = new System.Drawing.Size(80, 30);
+            this.checkBox7.TabIndex = 6;
+            this.checkBox7.Text = "Is_User";
+            this.checkBox7.UseVisualStyleBackColor = true;
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.AutoSize = true;
+            this.checkBox2.Location = new System.Drawing.Point(43, 40);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(128, 30);
+            this.checkBox2.TabIndex = 1;
+            this.checkBox2.Text = "Is_Endoscopist";
+            this.checkBox2.UseVisualStyleBackColor = true;
+            // 
+            // checkBox6
+            // 
+            this.checkBox6.AutoSize = true;
+            this.checkBox6.Location = new System.Drawing.Point(43, 164);
+            this.checkBox6.Name = "checkBox6";
+            this.checkBox6.Size = new System.Drawing.Size(121, 30);
+            this.checkBox6.TabIndex = 5;
+            this.checkBox6.Text = "Is_Technician";
+            this.checkBox6.UseVisualStyleBackColor = true;
+            this.checkBox6.CheckedChanged += new System.EventHandler(this.checkBox6_CheckedChanged);
+            // 
+            // checkBox3
+            // 
+            this.checkBox3.AutoSize = true;
+            this.checkBox3.Location = new System.Drawing.Point(43, 71);
+            this.checkBox3.Name = "checkBox3";
+            this.checkBox3.Size = new System.Drawing.Size(121, 30);
+            this.checkBox3.TabIndex = 2;
+            this.checkBox3.Text = "Is_Anesthetist";
+            this.checkBox3.UseVisualStyleBackColor = true;
+            // 
+            // checkBox4
+            // 
+            this.checkBox4.AutoSize = true;
+            this.checkBox4.Location = new System.Drawing.Point(43, 102);
+            this.checkBox4.Name = "checkBox4";
+            this.checkBox4.Size = new System.Drawing.Size(108, 30);
+            this.checkBox4.TabIndex = 3;
+            this.checkBox4.Text = "Is_Assistant";
+            this.checkBox4.UseVisualStyleBackColor = true;
+            // 
+            // checkBox5
+            // 
+            this.checkBox5.AutoSize = true;
+            this.checkBox5.Location = new System.Drawing.Point(43, 133);
+            this.checkBox5.Name = "checkBox5";
+            this.checkBox5.Size = new System.Drawing.Size(104, 30);
+            this.checkBox5.TabIndex = 4;
+            this.checkBox5.Text = "Is_MOfficer";
+            this.checkBox5.UseVisualStyleBackColor = true;
             // 
             // label4
             // 
@@ -394,7 +418,7 @@ namespace EMR_Win.UI.Setting
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.Location = new System.Drawing.Point(80, 359);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(38, 21);
+            this.label4.Size = new System.Drawing.Size(48, 26);
             this.label4.TabIndex = 46;
             this.label4.Text = "Sama";
             this.label4.Click += new System.EventHandler(this.label4_Click_1);
@@ -404,7 +428,7 @@ namespace EMR_Win.UI.Setting
             this.comboBox2.FormattingEnabled = true;
             this.comboBox2.Location = new System.Drawing.Point(139, 305);
             this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(209, 29);
+            this.comboBox2.Size = new System.Drawing.Size(209, 34);
             this.comboBox2.TabIndex = 45;
             // 
             // comboBox1
@@ -412,7 +436,7 @@ namespace EMR_Win.UI.Setting
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(455, 132);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(172, 29);
+            this.comboBox1.Size = new System.Drawing.Size(172, 34);
             this.comboBox1.TabIndex = 44;
             this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
@@ -422,7 +446,7 @@ namespace EMR_Win.UI.Setting
             this.label20.BackColor = System.Drawing.Color.Transparent;
             this.label20.Location = new System.Drawing.Point(69, 256);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(51, 21);
+            this.label20.Size = new System.Drawing.Size(60, 26);
             this.label20.TabIndex = 43;
             this.label20.Text = "Address";
             this.label20.Click += new System.EventHandler(this.label20_Click);
@@ -443,7 +467,7 @@ namespace EMR_Win.UI.Setting
             this.label19.BackColor = System.Drawing.Color.Transparent;
             this.label19.Location = new System.Drawing.Point(384, 191);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(44, 21);
+            this.label19.Size = new System.Drawing.Size(52, 26);
             this.label19.TabIndex = 41;
             this.label19.Text = "Phone";
             // 
@@ -451,7 +475,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.textBox6.Location = new System.Drawing.Point(453, 184);
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(172, 28);
+            this.textBox6.Size = new System.Drawing.Size(172, 33);
             this.textBox6.TabIndex = 40;
             // 
             // label18
@@ -460,7 +484,7 @@ namespace EMR_Win.UI.Setting
             this.label18.BackColor = System.Drawing.Color.Transparent;
             this.label18.Location = new System.Drawing.Point(82, 198);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(38, 21);
+            this.label18.Size = new System.Drawing.Size(48, 26);
             this.label18.TabIndex = 39;
             this.label18.Text = "Email";
             this.label18.Click += new System.EventHandler(this.label18_Click);
@@ -469,7 +493,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.textBox5.Location = new System.Drawing.Point(139, 191);
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(209, 28);
+            this.textBox5.Size = new System.Drawing.Size(209, 33);
             this.textBox5.TabIndex = 38;
             this.textBox5.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
             // 
@@ -479,7 +503,7 @@ namespace EMR_Win.UI.Setting
             this.label17.BackColor = System.Drawing.Color.Transparent;
             this.label17.Location = new System.Drawing.Point(384, 140);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(47, 21);
+            this.label17.Size = new System.Drawing.Size(58, 26);
             this.label17.TabIndex = 37;
             this.label17.Text = "Dept ID";
             // 
@@ -489,7 +513,7 @@ namespace EMR_Win.UI.Setting
             this.label16.BackColor = System.Drawing.Color.Transparent;
             this.label16.Location = new System.Drawing.Point(58, 145);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(60, 21);
+            this.label16.Size = new System.Drawing.Size(73, 26);
             this.label16.TabIndex = 35;
             this.label16.Text = "Gender ID";
             this.label16.Click += new System.EventHandler(this.label16_Click);
@@ -500,7 +524,7 @@ namespace EMR_Win.UI.Setting
             this.label15.BackColor = System.Drawing.Color.Transparent;
             this.label15.Location = new System.Drawing.Point(379, 88);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(49, 21);
+            this.label15.Size = new System.Drawing.Size(62, 26);
             this.label15.TabIndex = 33;
             this.label15.Text = "Intial ID";
             this.label15.Click += new System.EventHandler(this.label15_Click);
@@ -509,7 +533,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.textBox2.Location = new System.Drawing.Point(455, 85);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(170, 28);
+            this.textBox2.Size = new System.Drawing.Size(170, 33);
             this.textBox2.TabIndex = 32;
             // 
             // label14
@@ -518,7 +542,7 @@ namespace EMR_Win.UI.Setting
             this.label14.BackColor = System.Drawing.Color.Transparent;
             this.label14.Location = new System.Drawing.Point(58, 92);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(62, 21);
+            this.label14.Size = new System.Drawing.Size(79, 26);
             this.label14.TabIndex = 31;
             this.label14.Text = " Special ID";
             this.label14.Click += new System.EventHandler(this.label14_Click);
@@ -527,7 +551,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.textBox1.Location = new System.Drawing.Point(139, 85);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(209, 28);
+            this.textBox1.Size = new System.Drawing.Size(209, 33);
             this.textBox1.TabIndex = 30;
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
@@ -536,7 +560,7 @@ namespace EMR_Win.UI.Setting
             this.cboChemical.FormattingEnabled = true;
             this.cboChemical.Location = new System.Drawing.Point(139, 137);
             this.cboChemical.Name = "cboChemical";
-            this.cboChemical.Size = new System.Drawing.Size(209, 29);
+            this.cboChemical.Size = new System.Drawing.Size(209, 34);
             this.cboChemical.TabIndex = 26;
             this.cboChemical.SelectedIndexChanged += new System.EventHandler(this.cboChemical_SelectedIndexChanged);
             // 
@@ -545,7 +569,7 @@ namespace EMR_Win.UI.Setting
             this.cboType.FormattingEnabled = true;
             this.cboType.Location = new System.Drawing.Point(139, 407);
             this.cboType.Name = "cboType";
-            this.cboType.Size = new System.Drawing.Size(209, 29);
+            this.cboType.Size = new System.Drawing.Size(209, 34);
             this.cboType.TabIndex = 25;
             // 
             // label12
@@ -554,7 +578,7 @@ namespace EMR_Win.UI.Setting
             this.label12.BackColor = System.Drawing.Color.Transparent;
             this.label12.Location = new System.Drawing.Point(43, 313);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(77, 21);
+            this.label12.Size = new System.Drawing.Size(95, 26);
             this.label12.TabIndex = 24;
             this.label12.Text = "Daily PCount";
             this.label12.Click += new System.EventHandler(this.label12_Click);
@@ -565,7 +589,7 @@ namespace EMR_Win.UI.Setting
             this.label13.BackColor = System.Drawing.Color.Transparent;
             this.label13.Location = new System.Drawing.Point(83, 407);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(35, 21);
+            this.label13.Size = new System.Drawing.Size(42, 26);
             this.label13.TabIndex = 22;
             this.label13.Text = "Type";
             this.label13.Click += new System.EventHandler(this.label13_Click);
@@ -574,7 +598,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.textBox3.Location = new System.Drawing.Point(139, 359);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(209, 28);
+            this.textBox3.Size = new System.Drawing.Size(209, 33);
             this.textBox3.TabIndex = 2;
             this.textBox3.TextChanged += new System.EventHandler(this.txtName_TextChanged);
             // 
@@ -584,7 +608,7 @@ namespace EMR_Win.UI.Setting
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Location = new System.Drawing.Point(41, 47);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(79, 21);
+            this.label3.Size = new System.Drawing.Size(96, 26);
             this.label3.TabIndex = 3;
             this.label3.Text = "Person Name";
             this.label3.Click += new System.EventHandler(this.label3_Click);
@@ -593,7 +617,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.txtName.Location = new System.Drawing.Point(139, 40);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(209, 28);
+            this.txtName.Size = new System.Drawing.Size(209, 33);
             this.txtName.TabIndex = 2;
             this.txtName.TextChanged += new System.EventHandler(this.txtName_TextChanged);
             // 
@@ -603,7 +627,7 @@ namespace EMR_Win.UI.Setting
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Location = new System.Drawing.Point(391, 43);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(37, 21);
+            this.label2.Size = new System.Drawing.Size(44, 26);
             this.label2.TabIndex = 1;
             this.label2.Text = "Code";
             // 
@@ -611,26 +635,30 @@ namespace EMR_Win.UI.Setting
             // 
             this.txtCode.Location = new System.Drawing.Point(455, 40);
             this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(172, 28);
+            this.txtCode.Size = new System.Drawing.Size(172, 33);
             this.txtCode.TabIndex = 0;
             // 
-            // panel1
+            // btnClose
             // 
-            this.panel1.Controls.Add(this.checkBox1);
-            this.panel1.Controls.Add(this.checkBox7);
-            this.panel1.Controls.Add(this.checkBox2);
-            this.panel1.Controls.Add(this.checkBox6);
-            this.panel1.Controls.Add(this.checkBox3);
-            this.panel1.Controls.Add(this.checkBox4);
-            this.panel1.Controls.Add(this.checkBox5);
-            this.panel1.Location = new System.Drawing.Point(456, 231);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(170, 229);
-            this.panel1.TabIndex = 47;
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(1013, 20);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(42, 37);
+            this.btnClose.TabIndex = 34;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // Setting_Person
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1101, 749);
             this.Controls.Add(this.gPanelFill);
@@ -707,5 +735,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.CheckBox checkBox7;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Button btnClose;
     }
 }

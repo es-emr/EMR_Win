@@ -394,10 +394,34 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures_Label.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures_Label.designer.cs">
+      <DependentUpon>Setting_Procedures_Label.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures.designer.cs">
+      <DependentUpon>Setting_Procedures.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Result_Code.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Result_Code.designer.cs">
+      <DependentUpon>Setting_Lab_Test_Result_Code.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code_BK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code_BK.Designer.cs">
+      <DependentUpon>Setting_Lab_Test_Code_BK.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Lab_Test_Code.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Setting\Setting_Lab_Test_Code.Designer.cs">
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code.designer.cs">
       <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_User.cs">
@@ -600,11 +624,23 @@
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code.resx">
-      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Setting\Setting_Procedures_Label.resx">
+      <DependentUpon>Setting_Procedures_Label.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Procedures.resx">
+      <DependentUpon>Setting_Procedures.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Result_Code.resx">
+      <DependentUpon>Setting_Lab_Test_Result_Code.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code_BK.resx">
+      <DependentUpon>Setting_Lab_Test_Code_BK.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_System.resx">
       <DependentUpon>Setting_System.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code.resx">
+      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_User.resx">
       <DependentUpon>Setting_User.cs</DependentUpon>

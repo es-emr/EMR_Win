@@ -37,6 +37,19 @@ namespace EMR_Win.UI.Setting
             this.btnSave = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.panelBody = new System.Windows.Forms.Panel();
+            this.btnBrowseBanner = new System.Windows.Forms.Button();
+            this.btnBrowseLogo = new System.Windows.Forms.Button();
+            this.btnBrowseScan = new System.Windows.Forms.Button();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.picBanner = new System.Windows.Forms.PictureBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.txtLogoBannerPath = new System.Windows.Forms.TextBox();
+            this.picLogo = new System.Windows.Forms.PictureBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.txtLogoPath = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.txtScanFolderPath = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -51,27 +64,19 @@ namespace EMR_Win.UI.Setting
             this.txtOrgName = new System.Windows.Forms.TextBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txtScanFolderPath = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.txtLogoPath = new System.Windows.Forms.TextBox();
-            this.picLogo = new System.Windows.Forms.PictureBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.txtLogoBannerPath = new System.Windows.Forms.TextBox();
-            this.picBanner = new System.Windows.Forms.PictureBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.btnBrowseScan = new System.Windows.Forms.Button();
-            this.btnBrowseLogo = new System.Windows.Forms.Button();
-            this.btnBrowseBanner = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panelTop.SuspendLayout();
             this.panelBody.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picBanner)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panelTop
             // 
+            this.panelTop.Controls.Add(this.pictureBox1);
+            this.panelTop.Controls.Add(this.btnClose);
             this.panelTop.Controls.Add(this.btnUpdateLastID);
             this.panelTop.Controls.Add(this.btnClearSetting);
             this.panelTop.Controls.Add(this.btnClearEntry);
@@ -88,7 +93,7 @@ namespace EMR_Win.UI.Setting
             // btnUpdateLastID
             // 
             this.btnUpdateLastID.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUpdateLastID.Location = new System.Drawing.Point(826, 22);
+            this.btnUpdateLastID.Location = new System.Drawing.Point(749, 20);
             this.btnUpdateLastID.Name = "btnUpdateLastID";
             this.btnUpdateLastID.Size = new System.Drawing.Size(118, 44);
             this.btnUpdateLastID.TabIndex = 40;
@@ -99,7 +104,7 @@ namespace EMR_Win.UI.Setting
             // btnClearSetting
             // 
             this.btnClearSetting.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClearSetting.Location = new System.Drawing.Point(712, 23);
+            this.btnClearSetting.Location = new System.Drawing.Point(635, 21);
             this.btnClearSetting.Name = "btnClearSetting";
             this.btnClearSetting.Size = new System.Drawing.Size(108, 44);
             this.btnClearSetting.TabIndex = 39;
@@ -110,7 +115,7 @@ namespace EMR_Win.UI.Setting
             // btnClearEntry
             // 
             this.btnClearEntry.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClearEntry.Location = new System.Drawing.Point(616, 22);
+            this.btnClearEntry.Location = new System.Drawing.Point(539, 20);
             this.btnClearEntry.Name = "btnClearEntry";
             this.btnClearEntry.Size = new System.Drawing.Size(90, 44);
             this.btnClearEntry.TabIndex = 38;
@@ -121,7 +126,7 @@ namespace EMR_Win.UI.Setting
             // btnClearDB
             // 
             this.btnClearDB.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClearDB.Location = new System.Drawing.Point(521, 23);
+            this.btnClearDB.Location = new System.Drawing.Point(444, 21);
             this.btnClearDB.Name = "btnClearDB";
             this.btnClearDB.Size = new System.Drawing.Size(90, 44);
             this.btnClearDB.TabIndex = 37;
@@ -133,7 +138,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSave.Location = new System.Drawing.Point(970, 22);
+            this.btnSave.Location = new System.Drawing.Point(893, 20);
             this.btnSave.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(52, 44);
@@ -145,7 +150,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(33, 22);
+            this.lblTitle.Location = new System.Drawing.Point(140, 23);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(77, 35);
             this.lblTitle.TabIndex = 0;
@@ -184,6 +189,130 @@ namespace EMR_Win.UI.Setting
             this.panelBody.Name = "panelBody";
             this.panelBody.Size = new System.Drawing.Size(1153, 655);
             this.panelBody.TabIndex = 1;
+            // 
+            // btnBrowseBanner
+            // 
+            this.btnBrowseBanner.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBrowseBanner.Location = new System.Drawing.Point(728, 513);
+            this.btnBrowseBanner.Name = "btnBrowseBanner";
+            this.btnBrowseBanner.Size = new System.Drawing.Size(40, 33);
+            this.btnBrowseBanner.TabIndex = 24;
+            this.btnBrowseBanner.Text = "...";
+            this.btnBrowseBanner.UseVisualStyleBackColor = true;
+            this.btnBrowseBanner.Click += new System.EventHandler(this.btnBrowseBanner_Click);
+            // 
+            // btnBrowseLogo
+            // 
+            this.btnBrowseLogo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBrowseLogo.Location = new System.Drawing.Point(728, 433);
+            this.btnBrowseLogo.Name = "btnBrowseLogo";
+            this.btnBrowseLogo.Size = new System.Drawing.Size(40, 33);
+            this.btnBrowseLogo.TabIndex = 23;
+            this.btnBrowseLogo.Text = "...";
+            this.btnBrowseLogo.UseVisualStyleBackColor = true;
+            this.btnBrowseLogo.Click += new System.EventHandler(this.btnBrowseLogo_Click);
+            // 
+            // btnBrowseScan
+            // 
+            this.btnBrowseScan.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBrowseScan.Location = new System.Drawing.Point(728, 361);
+            this.btnBrowseScan.Name = "btnBrowseScan";
+            this.btnBrowseScan.Size = new System.Drawing.Size(40, 33);
+            this.btnBrowseScan.TabIndex = 22;
+            this.btnBrowseScan.Text = "...";
+            this.btnBrowseScan.UseVisualStyleBackColor = true;
+            this.btnBrowseScan.Click += new System.EventHandler(this.btnBrowseScan_Click);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.label11.Location = new System.Drawing.Point(883, 520);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(92, 26);
+            this.label11.TabIndex = 21;
+            this.label11.Text = "Logo Banner";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.Color.ForestGreen;
+            this.label10.Location = new System.Drawing.Point(906, 233);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(43, 26);
+            this.label10.TabIndex = 20;
+            this.label10.Text = "Logo";
+            // 
+            // picBanner
+            // 
+            this.picBanner.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picBanner.Location = new System.Drawing.Point(826, 340);
+            this.picBanner.Name = "picBanner";
+            this.picBanner.Size = new System.Drawing.Size(196, 165);
+            this.picBanner.TabIndex = 19;
+            this.picBanner.TabStop = false;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(49, 520);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(126, 26);
+            this.label9.TabIndex = 18;
+            this.label9.Text = "Logo Banner Path";
+            // 
+            // txtLogoBannerPath
+            // 
+            this.txtLogoBannerPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLogoBannerPath.Location = new System.Drawing.Point(263, 513);
+            this.txtLogoBannerPath.Name = "txtLogoBannerPath";
+            this.txtLogoBannerPath.Size = new System.Drawing.Size(459, 33);
+            this.txtLogoBannerPath.TabIndex = 17;
+            // 
+            // picLogo
+            // 
+            this.picLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picLogo.Location = new System.Drawing.Point(826, 56);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(196, 165);
+            this.picLogo.TabIndex = 16;
+            this.picLogo.TabStop = false;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(49, 436);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(77, 26);
+            this.label8.TabIndex = 15;
+            this.label8.Text = "Logo Path";
+            // 
+            // txtLogoPath
+            // 
+            this.txtLogoPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLogoPath.Location = new System.Drawing.Point(263, 429);
+            this.txtLogoPath.Name = "txtLogoPath";
+            this.txtLogoPath.Size = new System.Drawing.Size(459, 33);
+            this.txtLogoPath.TabIndex = 14;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(49, 368);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(120, 26);
+            this.label7.TabIndex = 13;
+            this.label7.Text = "Scan Folder Path";
+            // 
+            // txtScanFolderPath
+            // 
+            this.txtScanFolderPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtScanFolderPath.Location = new System.Drawing.Point(263, 361);
+            this.txtScanFolderPath.Name = "txtScanFolderPath";
+            this.txtScanFolderPath.Size = new System.Drawing.Size(459, 33);
+            this.txtScanFolderPath.TabIndex = 12;
             // 
             // label6
             // 
@@ -291,129 +420,31 @@ namespace EMR_Win.UI.Setting
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
-            // label7
+            // btnClose
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(49, 368);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(120, 26);
-            this.label7.TabIndex = 13;
-            this.label7.Text = "Scan Folder Path";
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(970, 22);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(52, 43);
+            this.btnClose.TabIndex = 41;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // txtScanFolderPath
+            // pictureBox1
             // 
-            this.txtScanFolderPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtScanFolderPath.Location = new System.Drawing.Point(263, 361);
-            this.txtScanFolderPath.Name = "txtScanFolderPath";
-            this.txtScanFolderPath.Size = new System.Drawing.Size(459, 33);
-            this.txtScanFolderPath.TabIndex = 12;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(49, 436);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(77, 26);
-            this.label8.TabIndex = 15;
-            this.label8.Text = "Logo Path";
-            // 
-            // txtLogoPath
-            // 
-            this.txtLogoPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLogoPath.Location = new System.Drawing.Point(263, 429);
-            this.txtLogoPath.Name = "txtLogoPath";
-            this.txtLogoPath.Size = new System.Drawing.Size(459, 33);
-            this.txtLogoPath.TabIndex = 14;
-            // 
-            // picLogo
-            // 
-            this.picLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.picLogo.Location = new System.Drawing.Point(826, 56);
-            this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(196, 165);
-            this.picLogo.TabIndex = 16;
-            this.picLogo.TabStop = false;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(49, 520);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(126, 26);
-            this.label9.TabIndex = 18;
-            this.label9.Text = "Logo Banner Path";
-            // 
-            // txtLogoBannerPath
-            // 
-            this.txtLogoBannerPath.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLogoBannerPath.Location = new System.Drawing.Point(263, 513);
-            this.txtLogoBannerPath.Name = "txtLogoBannerPath";
-            this.txtLogoBannerPath.Size = new System.Drawing.Size(459, 33);
-            this.txtLogoBannerPath.TabIndex = 17;
-            // 
-            // picBanner
-            // 
-            this.picBanner.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.picBanner.Location = new System.Drawing.Point(826, 340);
-            this.picBanner.Name = "picBanner";
-            this.picBanner.Size = new System.Drawing.Size(196, 165);
-            this.picBanner.TabIndex = 19;
-            this.picBanner.TabStop = false;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.ForestGreen;
-            this.label10.Location = new System.Drawing.Point(906, 233);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(43, 26);
-            this.label10.TabIndex = 20;
-            this.label10.Text = "Logo";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.label11.Location = new System.Drawing.Point(883, 520);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(92, 26);
-            this.label11.TabIndex = 21;
-            this.label11.Text = "Logo Banner";
-            // 
-            // btnBrowseScan
-            // 
-            this.btnBrowseScan.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBrowseScan.Location = new System.Drawing.Point(728, 361);
-            this.btnBrowseScan.Name = "btnBrowseScan";
-            this.btnBrowseScan.Size = new System.Drawing.Size(40, 33);
-            this.btnBrowseScan.TabIndex = 22;
-            this.btnBrowseScan.Text = "...";
-            this.btnBrowseScan.UseVisualStyleBackColor = true;
-            this.btnBrowseScan.Click += new System.EventHandler(this.btnBrowseScan_Click);
-            // 
-            // btnBrowseLogo
-            // 
-            this.btnBrowseLogo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBrowseLogo.Location = new System.Drawing.Point(728, 433);
-            this.btnBrowseLogo.Name = "btnBrowseLogo";
-            this.btnBrowseLogo.Size = new System.Drawing.Size(40, 33);
-            this.btnBrowseLogo.TabIndex = 23;
-            this.btnBrowseLogo.Text = "...";
-            this.btnBrowseLogo.UseVisualStyleBackColor = true;
-            this.btnBrowseLogo.Click += new System.EventHandler(this.btnBrowseLogo_Click);
-            // 
-            // btnBrowseBanner
-            // 
-            this.btnBrowseBanner.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBrowseBanner.Location = new System.Drawing.Point(728, 513);
-            this.btnBrowseBanner.Name = "btnBrowseBanner";
-            this.btnBrowseBanner.Size = new System.Drawing.Size(40, 33);
-            this.btnBrowseBanner.TabIndex = 24;
-            this.btnBrowseBanner.Text = "...";
-            this.btnBrowseBanner.UseVisualStyleBackColor = true;
-            this.btnBrowseBanner.Click += new System.EventHandler(this.btnBrowseBanner_Click);
+            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.Setting2;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox1.Location = new System.Drawing.Point(54, 12);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(61, 50);
+            this.pictureBox1.TabIndex = 42;
+            this.pictureBox1.TabStop = false;
             // 
             // Setting_System
             // 
@@ -431,8 +462,9 @@ namespace EMR_Win.UI.Setting
             this.panelTop.PerformLayout();
             this.panelBody.ResumeLayout(false);
             this.panelBody.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picBanner)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -474,5 +506,7 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.TextBox txtScanFolderPath;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

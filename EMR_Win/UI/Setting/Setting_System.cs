@@ -214,5 +214,10 @@ namespace EMR_Win.UI.Setting
                 this.txtScanFolderPath.Text = folderBrowserDialog1.SelectedPath;
             }
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

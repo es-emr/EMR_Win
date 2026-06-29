@@ -351,23 +351,23 @@ namespace EMR_Win.UI
                     break;
 
                 case "Lab Test Code":
-                    //Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
-                    //frmSetting11.ShowDialog();
+                    Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
+                    frmSetting11.ShowDialog();
                     break;
 
                 case "Lab Test Result Code":
-                    //Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
-                    //frmSetting12.ShowDialog();
+                    Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
+                    frmSetting12.ShowDialog();
                     break;
 
                 case "Procedure":
-                    //Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedure();
-                    //frmSetting13.ShowDialog();
+                    Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedures();
+                    frmSetting13.ShowDialog();
                     break;
 
                 case "Procedure Label":
-                    //Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedure_Label();
-                    //frmSetting14.ShowDialog();
+                    Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedures_Label();
+                    frmSetting14.ShowDialog();
                     break;
 
                 case "Oesophagus Type":
