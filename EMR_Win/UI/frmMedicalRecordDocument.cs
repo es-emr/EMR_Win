@@ -225,6 +225,10 @@ namespace EMR_Win.UI
                 {
                     children.Close();
                 }
+
+                string strPatientID = txtPatientID.Text;
+                strPatientID = strPatientID != "" ? strPatientID : "0";
+                int iPatientID = Convert.ToInt32(strPatientID);
                 Form ChildForm = new frmMedicalDischargeRecord();
                 ChildForm.MdiParent = this;
                 ChildForm.Dock = DockStyle.Fill;

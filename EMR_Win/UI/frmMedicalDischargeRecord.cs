@@ -17,15 +17,17 @@ namespace EMR_Win.UI
     {
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
-        private frmMedicalRecordGI frmMedicalRecordGI;
+        private frmMedicalRecordDocument frmMedicalRecordDocument;
         public frmMedicalDischargeRecord()
         {
             InitializeComponent();
+            
+            
         }
 
-        public frmMedicalDischargeRecord(frmMedicalRecordGI frmMedicalRecordGI)
+        public frmMedicalDischargeRecord(frmMedicalRecordDocument frmMedicalRecordDocument)
         {
-            this.frmMedicalRecordGI = frmMedicalRecordGI;
+            this.frmMedicalRecordDocument = frmMedicalRecordDocument;
         }
 
         public void Customize_Theme()
@@ -114,6 +116,8 @@ namespace EMR_Win.UI
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
             bsEntryTmp.DataSource = dtEntryTmp;
+
+            
         }
 
         private void Bind_Data()
@@ -205,6 +209,8 @@ namespace EMR_Win.UI
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp.DataSource = dtEntryTmp;
 
+            
+
             if (this.txtDocID.Text != "")
             {
                 LoadImagesFromDatabase();
@@ -278,6 +284,8 @@ namespace EMR_Win.UI
 
                         string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
                         this.lbFileCount.Text = strFCount + " file(s) selected.";
+
+                       
                     }
                     catch (Exception ex)
                     {
@@ -525,6 +533,9 @@ namespace EMR_Win.UI
             UtilitySystem.vTID = Int32.Parse(param[1].ToString());
             vNewID = Int32.Parse(param[1].ToString());
 
+            
+
+
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
@@ -533,6 +544,21 @@ namespace EMR_Win.UI
                             " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
+            
+            
+
+            txtPName.Text = UtilitySystem.Sys_PatientName;
+            txtRN.Text = UtilitySystem.Sys_SelectedRegNo;
+
+            txtAge.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            txtAge.Text = txtAge.Text != "" ? txtAge.Text : "0";
+
+            richTextBoxAddress.Text = UtilitySql.fExecSql("Select Address from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+
+            txtPhNo.Text = UtilitySql.fExecSql("Select Phone from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+
+
+
         }
 
         private void btnSave_Click(object sender, EventArgs e)
