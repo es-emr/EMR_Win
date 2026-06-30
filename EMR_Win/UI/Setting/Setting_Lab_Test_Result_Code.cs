@@ -145,12 +145,11 @@ namespace EMR_Win.UI.Setting
                 Object[] param = { "RESULT_CODE", vNewID };
                 UtilitySql.ReturnProcedure("GetLastID", param);
                 
-                dgvSetup[2, e.RowIndex].Value = vNewID;
+                dgvSetup[0, e.RowIndex].Value = vNewID;
                 this.txtID.Text = vNewID.ToString();
+                dgvSetup[6, e.RowIndex].Value = true;
+                dgvSetup[7, e.RowIndex].Value = UtilitySystem.Sys_UserID;
             }
-
-            dgvSetup[6, e.RowIndex].Value = true;
-            dgvSetup[7, e.RowIndex].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }
@@ -251,10 +250,9 @@ namespace EMR_Win.UI.Setting
             if (dgvSetup2[0, e.RowIndex].Value.ToString() == "")
             {
                 dgvSetup[0, e.RowIndex].Value = this.txtID.Text;
+                dgvSetup[4, e.RowIndex].Value = true;
+                dgvSetup[5, e.RowIndex].Value = UtilitySystem.Sys_UserID;
             }
-
-            dgvSetup[4, e.RowIndex].Value = true;
-            dgvSetup[5, e.RowIndex].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }

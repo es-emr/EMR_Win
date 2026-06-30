@@ -43,19 +43,9 @@ namespace EMR_Win.UI.Setting
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label1 = new System.Windows.Forms.Label();
             this.panelFill = new System.Windows.Forms.Panel();
+            this.panelFillBody = new System.Windows.Forms.Panel();
+            this.txtLabTestCode = new System.Windows.Forms.TextBox();
             this.dgvSetup = new System.Windows.Forms.DataGridView();
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.txtID = new System.Windows.Forms.TextBox();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-            this.panelLeft = new System.Windows.Forms.Panel();
-            this.panelBottom = new System.Windows.Forms.Panel();
-            this.Left_Tree = new System.Windows.Forms.TreeView();
             this.dgvTxtRCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtTCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtText = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -64,31 +54,40 @@ namespace EMR_Win.UI.Setting
             this.dgvCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dgvChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvSetup2 = new System.Windows.Forms.DataGridView();
             this.panelFillTop = new System.Windows.Forms.Panel();
-            this.panelBottomTop = new System.Windows.Forms.Panel();
-            this.panelFillBody = new System.Windows.Forms.Panel();
-            this.panelBottomBody = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.panelLeft = new System.Windows.Forms.Panel();
+            this.Left_Tree = new System.Windows.Forms.TreeView();
+            this.panelBottom = new System.Windows.Forms.Panel();
+            this.panelBottomBody = new System.Windows.Forms.Panel();
+            this.dgvSetup2 = new System.Windows.Forms.DataGridView();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtLowValue = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtHighValue = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvCboSex = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtLabTestCode = new System.Windows.Forms.TextBox();
+            this.panelBottomTop = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
             this.panelFill.SuspendLayout();
+            this.panelFillBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.panelFillTop.SuspendLayout();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panelLeft.SuspendLayout();
             this.panelBottom.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup2)).BeginInit();
-            this.panelFillTop.SuspendLayout();
-            this.panelBottomTop.SuspendLayout();
-            this.panelFillBody.SuspendLayout();
             this.panelBottomBody.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup2)).BeginInit();
+            this.panelBottomTop.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -116,6 +115,28 @@ namespace EMR_Win.UI.Setting
             this.panelFill.Padding = new System.Windows.Forms.Padding(6, 10, 6, 10);
             this.panelFill.Size = new System.Drawing.Size(1379, 317);
             this.panelFill.TabIndex = 20;
+            // 
+            // panelFillBody
+            // 
+            this.panelFillBody.Controls.Add(this.txtLabTestCode);
+            this.panelFillBody.Controls.Add(this.dgvSetup);
+            this.panelFillBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelFillBody.Location = new System.Drawing.Point(6, 49);
+            this.panelFillBody.Name = "panelFillBody";
+            this.panelFillBody.Size = new System.Drawing.Size(1367, 258);
+            this.panelFillBody.TabIndex = 35;
+            // 
+            // txtLabTestCode
+            // 
+            this.txtLabTestCode.BackColor = System.Drawing.SystemColors.Control;
+            this.txtLabTestCode.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtLabTestCode.Enabled = false;
+            this.txtLabTestCode.ForeColor = System.Drawing.Color.Gray;
+            this.txtLabTestCode.Location = new System.Drawing.Point(555, 88);
+            this.txtLabTestCode.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtLabTestCode.Name = "txtLabTestCode";
+            this.txtLabTestCode.Size = new System.Drawing.Size(41, 35);
+            this.txtLabTestCode.TabIndex = 36;
             // 
             // dgvSetup
             // 
@@ -156,6 +177,111 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellClick);
             this.dgvSetup.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup_DataError);
             this.dgvSetup.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvSetup_EditingControlShowing);
+            // 
+            // dgvTxtRCode
+            // 
+            this.dgvTxtRCode.DataPropertyName = "RESULT_CODE";
+            this.dgvTxtRCode.HeaderText = "RESULT_CODE";
+            this.dgvTxtRCode.MinimumWidth = 6;
+            this.dgvTxtRCode.Name = "dgvTxtRCode";
+            this.dgvTxtRCode.ReadOnly = true;
+            this.dgvTxtRCode.Visible = false;
+            this.dgvTxtRCode.Width = 125;
+            // 
+            // dgvTxtTCode
+            // 
+            this.dgvTxtTCode.DataPropertyName = "LAB_TEST_CODE";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtTCode.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvTxtTCode.HeaderText = "Test Code";
+            this.dgvTxtTCode.MinimumWidth = 6;
+            this.dgvTxtTCode.Name = "dgvTxtTCode";
+            this.dgvTxtTCode.Visible = false;
+            this.dgvTxtTCode.Width = 125;
+            // 
+            // dgvTxtText
+            // 
+            this.dgvTxtText.DataPropertyName = "PRINTED_TEXT";
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtText.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvTxtText.HeaderText = "Printed Text";
+            this.dgvTxtText.MinimumWidth = 6;
+            this.dgvTxtText.Name = "dgvTxtText";
+            this.dgvTxtText.ReadOnly = true;
+            this.dgvTxtText.Width = 200;
+            // 
+            // dgvTxtUnit
+            // 
+            this.dgvTxtUnit.DataPropertyName = "UNIT";
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle4.NullValue = null;
+            this.dgvTxtUnit.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvTxtUnit.HeaderText = "Unit";
+            this.dgvTxtUnit.MinimumWidth = 6;
+            this.dgvTxtUnit.Name = "dgvTxtUnit";
+            this.dgvTxtUnit.Width = 125;
+            // 
+            // dgvTxtNormal
+            // 
+            this.dgvTxtNormal.DataPropertyName = "NORMAL";
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtNormal.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvTxtNormal.HeaderText = "Normal";
+            this.dgvTxtNormal.MinimumWidth = 6;
+            this.dgvTxtNormal.Name = "dgvTxtNormal";
+            this.dgvTxtNormal.Width = 150;
+            // 
+            // dgvCboType
+            // 
+            this.dgvCboType.DataPropertyName = "HEADING";
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvCboType.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvCboType.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboType.HeaderText = "Type";
+            this.dgvCboType.MinimumWidth = 6;
+            this.dgvCboType.Name = "dgvCboType";
+            this.dgvCboType.Width = 150;
+            // 
+            // dgvChkUpdated
+            // 
+            this.dgvChkUpdated.DataPropertyName = "UPDATED";
+            this.dgvChkUpdated.HeaderText = "Updated";
+            this.dgvChkUpdated.MinimumWidth = 6;
+            this.dgvChkUpdated.Name = "dgvChkUpdated";
+            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvChkUpdated.Visible = false;
+            this.dgvChkUpdated.Width = 125;
+            // 
+            // dgvTxtUserID
+            // 
+            this.dgvTxtUserID.DataPropertyName = "USER_ID";
+            this.dgvTxtUserID.HeaderText = "EditUserID";
+            this.dgvTxtUserID.MinimumWidth = 6;
+            this.dgvTxtUserID.Name = "dgvTxtUserID";
+            this.dgvTxtUserID.ReadOnly = true;
+            this.dgvTxtUserID.Visible = false;
+            this.dgvTxtUserID.Width = 125;
+            // 
+            // panelFillTop
+            // 
+            this.panelFillTop.Controls.Add(this.label2);
+            this.panelFillTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelFillTop.Location = new System.Drawing.Point(6, 10);
+            this.panelFillTop.Name = "panelFillTop";
+            this.panelFillTop.Size = new System.Drawing.Size(1367, 39);
+            this.panelFillTop.TabIndex = 34;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(23, 4);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(106, 35);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "AFP Result";
             // 
             // chkUpdated
             // 
@@ -269,10 +395,6 @@ namespace EMR_Win.UI.Setting
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // openFileDialog1
-            // 
-            this.openFileDialog1.FileName = "openFileDialog1";
-            // 
             // panelLeft
             // 
             this.panelLeft.Controls.Add(this.Left_Tree);
@@ -281,6 +403,15 @@ namespace EMR_Win.UI.Setting
             this.panelLeft.Name = "panelLeft";
             this.panelLeft.Size = new System.Drawing.Size(318, 567);
             this.panelLeft.TabIndex = 21;
+            // 
+            // Left_Tree
+            // 
+            this.Left_Tree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Left_Tree.Location = new System.Drawing.Point(0, 0);
+            this.Left_Tree.Name = "Left_Tree";
+            this.Left_Tree.Size = new System.Drawing.Size(318, 567);
+            this.Left_Tree.TabIndex = 0;
+            this.Left_Tree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.Left_Tree_AfterSelect);
             // 
             // panelBottom
             // 
@@ -292,99 +423,14 @@ namespace EMR_Win.UI.Setting
             this.panelBottom.Size = new System.Drawing.Size(1379, 250);
             this.panelBottom.TabIndex = 22;
             // 
-            // Left_Tree
+            // panelBottomBody
             // 
-            this.Left_Tree.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Left_Tree.Location = new System.Drawing.Point(0, 0);
-            this.Left_Tree.Name = "Left_Tree";
-            this.Left_Tree.Size = new System.Drawing.Size(318, 567);
-            this.Left_Tree.TabIndex = 0;
-            this.Left_Tree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.Left_Tree_AfterSelect);
-            // 
-            // dgvTxtRCode
-            // 
-            this.dgvTxtRCode.DataPropertyName = "RESULT_CODE";
-            this.dgvTxtRCode.HeaderText = "RESULT_CODE";
-            this.dgvTxtRCode.MinimumWidth = 6;
-            this.dgvTxtRCode.Name = "dgvTxtRCode";
-            this.dgvTxtRCode.ReadOnly = true;
-            this.dgvTxtRCode.Visible = false;
-            this.dgvTxtRCode.Width = 125;
-            // 
-            // dgvTxtTCode
-            // 
-            this.dgvTxtTCode.DataPropertyName = "LAB_TEST_CODE";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvTxtTCode.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvTxtTCode.HeaderText = "Test Code";
-            this.dgvTxtTCode.MinimumWidth = 6;
-            this.dgvTxtTCode.Name = "dgvTxtTCode";
-            this.dgvTxtTCode.Visible = false;
-            this.dgvTxtTCode.Width = 125;
-            // 
-            // dgvTxtText
-            // 
-            this.dgvTxtText.DataPropertyName = "PRINTED_TEXT";
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvTxtText.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvTxtText.HeaderText = "Printed Text";
-            this.dgvTxtText.MinimumWidth = 6;
-            this.dgvTxtText.Name = "dgvTxtText";
-            this.dgvTxtText.ReadOnly = true;
-            this.dgvTxtText.Width = 200;
-            // 
-            // dgvTxtUnit
-            // 
-            this.dgvTxtUnit.DataPropertyName = "UNIT";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle4.NullValue = null;
-            this.dgvTxtUnit.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dgvTxtUnit.HeaderText = "Unit";
-            this.dgvTxtUnit.MinimumWidth = 6;
-            this.dgvTxtUnit.Name = "dgvTxtUnit";
-            // 
-            // dgvTxtNormal
-            // 
-            this.dgvTxtNormal.DataPropertyName = "NORMAL";
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtNormal.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dgvTxtNormal.HeaderText = "Normal";
-            this.dgvTxtNormal.MinimumWidth = 6;
-            this.dgvTxtNormal.Name = "dgvTxtNormal";
-            this.dgvTxtNormal.Width = 150;
-            // 
-            // dgvCboType
-            // 
-            this.dgvCboType.DataPropertyName = "HEADING";
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvCboType.DefaultCellStyle = dataGridViewCellStyle6;
-            this.dgvCboType.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.dgvCboType.HeaderText = "Type";
-            this.dgvCboType.MinimumWidth = 6;
-            this.dgvCboType.Name = "dgvCboType";
-            this.dgvCboType.Width = 150;
-            // 
-            // dgvChkUpdated
-            // 
-            this.dgvChkUpdated.DataPropertyName = "UPDATED";
-            this.dgvChkUpdated.HeaderText = "Updated";
-            this.dgvChkUpdated.MinimumWidth = 6;
-            this.dgvChkUpdated.Name = "dgvChkUpdated";
-            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgvChkUpdated.Visible = false;
-            this.dgvChkUpdated.Width = 125;
-            // 
-            // dgvTxtUserID
-            // 
-            this.dgvTxtUserID.DataPropertyName = "USER_ID";
-            this.dgvTxtUserID.HeaderText = "EditUserID";
-            this.dgvTxtUserID.MinimumWidth = 6;
-            this.dgvTxtUserID.Name = "dgvTxtUserID";
-            this.dgvTxtUserID.ReadOnly = true;
-            this.dgvTxtUserID.Visible = false;
-            this.dgvTxtUserID.Width = 125;
+            this.panelBottomBody.Controls.Add(this.dgvSetup2);
+            this.panelBottomBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBottomBody.Location = new System.Drawing.Point(0, 41);
+            this.panelBottomBody.Name = "panelBottomBody";
+            this.panelBottomBody.Size = new System.Drawing.Size(1379, 209);
+            this.panelBottomBody.TabIndex = 35;
             // 
             // dgvSetup2
             // 
@@ -421,63 +467,6 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup2.TabIndex = 15;
             this.dgvSetup2.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup2_CellBeginEdit);
             this.dgvSetup2.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup2_DataError);
-            // 
-            // panelFillTop
-            // 
-            this.panelFillTop.Controls.Add(this.label2);
-            this.panelFillTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelFillTop.Location = new System.Drawing.Point(6, 10);
-            this.panelFillTop.Name = "panelFillTop";
-            this.panelFillTop.Size = new System.Drawing.Size(1367, 39);
-            this.panelFillTop.TabIndex = 34;
-            // 
-            // panelBottomTop
-            // 
-            this.panelBottomTop.Controls.Add(this.label3);
-            this.panelBottomTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelBottomTop.Location = new System.Drawing.Point(0, 0);
-            this.panelBottomTop.Name = "panelBottomTop";
-            this.panelBottomTop.Size = new System.Drawing.Size(1379, 41);
-            this.panelBottomTop.TabIndex = 34;
-            // 
-            // panelFillBody
-            // 
-            this.panelFillBody.Controls.Add(this.txtLabTestCode);
-            this.panelFillBody.Controls.Add(this.dgvSetup);
-            this.panelFillBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelFillBody.Location = new System.Drawing.Point(6, 49);
-            this.panelFillBody.Name = "panelFillBody";
-            this.panelFillBody.Size = new System.Drawing.Size(1367, 258);
-            this.panelFillBody.TabIndex = 35;
-            // 
-            // panelBottomBody
-            // 
-            this.panelBottomBody.Controls.Add(this.dgvSetup2);
-            this.panelBottomBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBottomBody.Location = new System.Drawing.Point(0, 41);
-            this.panelBottomBody.Name = "panelBottomBody";
-            this.panelBottomBody.Size = new System.Drawing.Size(1379, 209);
-            this.panelBottomBody.TabIndex = 35;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(23, 4);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(106, 35);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "AFP Result";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(29, 6);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(129, 35);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "AFP Indicator";
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -543,19 +532,26 @@ namespace EMR_Win.UI.Setting
             this.dataGridViewTextBoxColumn6.Visible = false;
             this.dataGridViewTextBoxColumn6.Width = 125;
             // 
-            // txtLabTestCode
+            // panelBottomTop
             // 
-            this.txtLabTestCode.BackColor = System.Drawing.SystemColors.Control;
-            this.txtLabTestCode.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtLabTestCode.Enabled = false;
-            this.txtLabTestCode.ForeColor = System.Drawing.Color.Gray;
-            this.txtLabTestCode.Location = new System.Drawing.Point(555, 88);
-            this.txtLabTestCode.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.txtLabTestCode.Name = "txtLabTestCode";
-            this.txtLabTestCode.Size = new System.Drawing.Size(41, 35);
-            this.txtLabTestCode.TabIndex = 36;
+            this.panelBottomTop.Controls.Add(this.label3);
+            this.panelBottomTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelBottomTop.Location = new System.Drawing.Point(0, 0);
+            this.panelBottomTop.Name = "panelBottomTop";
+            this.panelBottomTop.Size = new System.Drawing.Size(1379, 41);
+            this.panelBottomTop.TabIndex = 34;
             // 
-            // Setting_Lab_Result_Code
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(29, 6);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(129, 35);
+            this.label3.TabIndex = 1;
+            this.label3.Text = "AFP Indicator";
+            // 
+            // Setting_Lab_Test_Result_Code
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -568,27 +564,27 @@ namespace EMR_Win.UI.Setting
             this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "Setting_Lab_Result_Code";
+            this.Name = "Setting_Lab_Test_Result_Code";
             this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
             this.Text = "Lab Result Code Setup";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Lab_Test_Result_Code_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Lab_Test_Result_Code_Load);
             this.panelFill.ResumeLayout(false);
             this.panelFill.PerformLayout();
+            this.panelFillBody.ResumeLayout(false);
+            this.panelFillBody.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.panelFillTop.ResumeLayout(false);
+            this.panelFillTop.PerformLayout();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panelLeft.ResumeLayout(false);
             this.panelBottom.ResumeLayout(false);
+            this.panelBottomBody.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup2)).EndInit();
-            this.panelFillTop.ResumeLayout(false);
-            this.panelFillTop.PerformLayout();
             this.panelBottomTop.ResumeLayout(false);
             this.panelBottomTop.PerformLayout();
-            this.panelFillBody.ResumeLayout(false);
-            this.panelFillBody.PerformLayout();
-            this.panelBottomBody.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -596,7 +592,6 @@ namespace EMR_Win.UI.Setting
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private System.Windows.Forms.Panel panelFill;
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.DataGridView dgvSetup;

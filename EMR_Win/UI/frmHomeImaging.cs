@@ -371,28 +371,28 @@ namespace EMR_Win.UI
                     break;
 
                 case "Oesophagus Type":
-                    //Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
-                    //frmSetting15.ShowDialog();
+                    Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
+                    frmSetting15.ShowDialog();
                     break;
 
                 case "Duodenum Type":
-                    //Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
-                    //frmSetting16.ShowDialog();
+                    Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
+                    frmSetting16.ShowDialog();
                     break;
 
                 case "Stomach Type":
-                    //Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
-                    //frmSetting17.ShowDialog();
+                    Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
+                    frmSetting17.ShowDialog();
                     break;
 
                 case "Therapeutic Procedure":
-                    //Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Therapeutic_Procedure();
-                    //frmSetting18.ShowDialog();
+                    Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Therapeutic_Procedure();
+                    frmSetting18.ShowDialog();
                     break;
 
                 case "Suggest":
-                    //Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
-                    //frmSetting19.ShowDialog();
+                    Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
+                    frmSetting19.ShowDialog();
                     break;
 
                 case "Village":

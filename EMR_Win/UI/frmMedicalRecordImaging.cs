@@ -788,48 +788,48 @@ namespace EMR_Win.UI
                     break;
 
                 case "Lab Test Code":
-                    //Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
-                    //frmSetting11.ShowDialog();
+                    Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
+                    frmSetting11.ShowDialog();
                     break;
 
                 case "Lab Test Result Code":
-                    //Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
-                    //frmSetting12.ShowDialog();
+                    Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
+                    frmSetting12.ShowDialog();
                     break;
 
                 case "Procedure":
-                    //Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedure();
-                    //frmSetting13.ShowDialog();
+                    Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedures();
+                    frmSetting13.ShowDialog();
                     break;
 
                 case "Procedure Label":
-                    //Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedure_Label();
-                    //frmSetting14.ShowDialog();
+                    Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedures_Label();
+                    frmSetting14.ShowDialog();
                     break;
 
                 case "Oesophagus Type":
-                    //Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
-                    //frmSetting15.ShowDialog();
+                    Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
+                    frmSetting15.ShowDialog();
                     break;
 
                 case "Duodenum Type":
-                    //Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
-                    //frmSetting16.ShowDialog();
+                    Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
+                    frmSetting16.ShowDialog();
                     break;
 
                 case "Stomach Type":
-                    //Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
-                    //frmSetting17.ShowDialog();
+                    Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
+                    frmSetting17.ShowDialog();
                     break;
 
-                case "Theraputic Procedure":
-                    //Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Theraputic_Procedure();
-                    //frmSetting18.ShowDialog();
+                case "Therapeutic Procedure":
+                    Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Therapeutic_Procedure();
+                    frmSetting18.ShowDialog();
                     break;
 
                 case "Suggest":
-                    //Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
-                    //frmSetting19.ShowDialog();
+                    Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
+                    frmSetting19.ShowDialog();
                     break;
 
                 case "Village":

@@ -1,0 +1,404 @@
+﻿
+namespace EMR_Win.UI.Setting
+{
+    partial class Setting_Suggest
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.label1 = new System.Windows.Forms.Label();
+            this.panelFill = new System.Windows.Forms.Panel();
+            this.panelFillBody = new System.Windows.Forms.Panel();
+            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.chkActive = new System.Windows.Forms.CheckBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtSortNo = new System.Windows.Forms.TextBox();
+            this.txtName = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.panelFillTop = new System.Windows.Forms.Panel();
+            this.label5 = new System.Windows.Forms.Label();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.txtUserID = new System.Windows.Forms.TextBox();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.panelLeft = new System.Windows.Forms.Panel();
+            this.Left_Tree = new System.Windows.Forms.TreeView();
+            this.panelFill.SuspendLayout();
+            this.panelFillBody.SuspendLayout();
+            this.panelFillTop.SuspendLayout();
+            this.panelTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panelLeft.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(107, 24);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(164, 41);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Suggest Setup";
+            // 
+            // panelFill
+            // 
+            this.panelFill.Controls.Add(this.panelFillBody);
+            this.panelFill.Controls.Add(this.panelFillTop);
+            this.panelFill.Controls.Add(this.chkUpdated);
+            this.panelFill.Controls.Add(this.label15);
+            this.panelFill.Controls.Add(this.txtID);
+            this.panelFill.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelFill.Location = new System.Drawing.Point(321, 79);
+            this.panelFill.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.panelFill.Name = "panelFill";
+            this.panelFill.Padding = new System.Windows.Forms.Padding(6, 10, 6, 10);
+            this.panelFill.Size = new System.Drawing.Size(871, 567);
+            this.panelFill.TabIndex = 20;
+            // 
+            // panelFillBody
+            // 
+            this.panelFillBody.Controls.Add(this.txtDescription);
+            this.panelFillBody.Controls.Add(this.label3);
+            this.panelFillBody.Controls.Add(this.chkActive);
+            this.panelFillBody.Controls.Add(this.label4);
+            this.panelFillBody.Controls.Add(this.txtSortNo);
+            this.panelFillBody.Controls.Add(this.txtName);
+            this.panelFillBody.Controls.Add(this.label2);
+            this.panelFillBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelFillBody.Location = new System.Drawing.Point(6, 49);
+            this.panelFillBody.Name = "panelFillBody";
+            this.panelFillBody.Size = new System.Drawing.Size(859, 508);
+            this.panelFillBody.TabIndex = 35;
+            // 
+            // txtDescription
+            // 
+            this.txtDescription.Location = new System.Drawing.Point(204, 108);
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(588, 42);
+            this.txtDescription.TabIndex = 6;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(69, 115);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(111, 35);
+            this.label3.TabIndex = 5;
+            this.label3.Text = "Description";
+            // 
+            // chkActive
+            // 
+            this.chkActive.AutoSize = true;
+            this.chkActive.Location = new System.Drawing.Point(704, 184);
+            this.chkActive.Name = "chkActive";
+            this.chkActive.Size = new System.Drawing.Size(88, 39);
+            this.chkActive.TabIndex = 4;
+            this.chkActive.Text = "Active";
+            this.chkActive.UseVisualStyleBackColor = true;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(69, 184);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(85, 35);
+            this.label4.TabIndex = 3;
+            this.label4.Text = "Sort No.";
+            // 
+            // txtSortNo
+            // 
+            this.txtSortNo.Location = new System.Drawing.Point(204, 177);
+            this.txtSortNo.Name = "txtSortNo";
+            this.txtSortNo.Size = new System.Drawing.Size(157, 42);
+            this.txtSortNo.TabIndex = 2;
+            // 
+            // txtName
+            // 
+            this.txtName.Location = new System.Drawing.Point(204, 37);
+            this.txtName.Name = "txtName";
+            this.txtName.Size = new System.Drawing.Size(588, 42);
+            this.txtName.TabIndex = 1;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(69, 44);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(65, 35);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Name";
+            // 
+            // panelFillTop
+            // 
+            this.panelFillTop.Controls.Add(this.label5);
+            this.panelFillTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelFillTop.Location = new System.Drawing.Point(6, 10);
+            this.panelFillTop.Name = "panelFillTop";
+            this.panelFillTop.Size = new System.Drawing.Size(859, 39);
+            this.panelFillTop.TabIndex = 34;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(23, 4);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(125, 35);
+            this.label5.TabIndex = 2;
+            this.label5.Text = "Suggest Info:";
+            // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(729, 159);
+            this.chkUpdated.Margin = new System.Windows.Forms.Padding(0);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(110, 39);
+            this.chkUpdated.TabIndex = 32;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.ForeColor = System.Drawing.Color.Gray;
+            this.label15.Location = new System.Drawing.Point(857, 162);
+            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(25, 35);
+            this.label15.TabIndex = 29;
+            this.label15.Text = "#";
+            // 
+            // txtID
+            // 
+            this.txtID.BackColor = System.Drawing.SystemColors.Control;
+            this.txtID.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtID.Enabled = false;
+            this.txtID.ForeColor = System.Drawing.Color.Gray;
+            this.txtID.Location = new System.Drawing.Point(639, 137);
+            this.txtID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtID.Name = "txtID";
+            this.txtID.Size = new System.Drawing.Size(41, 35);
+            this.txtID.TabIndex = 28;
+            // 
+            // txtUserID
+            // 
+            this.txtUserID.BackColor = System.Drawing.SystemColors.Control;
+            this.txtUserID.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtUserID.Enabled = false;
+            this.txtUserID.ForeColor = System.Drawing.Color.Gray;
+            this.txtUserID.Location = new System.Drawing.Point(169, 101);
+            this.txtUserID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtUserID.Name = "txtUserID";
+            this.txtUserID.Size = new System.Drawing.Size(41, 35);
+            this.txtUserID.TabIndex = 36;
+            // 
+            // panelTop
+            // 
+            this.panelTop.Controls.Add(this.btnAdd);
+            this.panelTop.Controls.Add(this.pictureBox1);
+            this.panelTop.Controls.Add(this.btnClose);
+            this.panelTop.Controls.Add(this.btnDelete);
+            this.panelTop.Controls.Add(this.btnSave);
+            this.panelTop.Controls.Add(this.label1);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(3, 0);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(1189, 79);
+            this.panelTop.TabIndex = 19;
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnAdd.BackgroundImage = global::EMR_Win.Properties.Resources.Plus;
+            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnAdd.FlatAppearance.BorderSize = 0;
+            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdd.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAdd.ForeColor = System.Drawing.Color.Black;
+            this.btnAdd.Location = new System.Drawing.Point(778, 19);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnAdd.Size = new System.Drawing.Size(55, 45);
+            this.btnAdd.TabIndex = 35;
+            this.btnAdd.Tag = "Add";
+            this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.JobStatus2;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox1.Location = new System.Drawing.Point(33, 20);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(58, 44);
+            this.pictureBox1.TabIndex = 34;
+            this.pictureBox1.TabStop = false;
+            // 
+            // btnClose
+            // 
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(1061, 19);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(55, 45);
+            this.btnClose.TabIndex = 33;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDelete.ForeColor = System.Drawing.Color.Black;
+            this.btnDelete.Location = new System.Drawing.Point(968, 19);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnDelete.Size = new System.Drawing.Size(55, 45);
+            this.btnDelete.TabIndex = 32;
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // btnSave
+            // 
+            this.btnSave.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSave.ForeColor = System.Drawing.Color.Black;
+            this.btnSave.Location = new System.Drawing.Point(875, 19);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnSave.Size = new System.Drawing.Size(55, 45);
+            this.btnSave.TabIndex = 31;
+            this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // panelLeft
+            // 
+            this.panelLeft.Controls.Add(this.Left_Tree);
+            this.panelLeft.Controls.Add(this.txtUserID);
+            this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelLeft.Location = new System.Drawing.Point(3, 79);
+            this.panelLeft.Name = "panelLeft";
+            this.panelLeft.Size = new System.Drawing.Size(318, 567);
+            this.panelLeft.TabIndex = 21;
+            // 
+            // Left_Tree
+            // 
+            this.Left_Tree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Left_Tree.Location = new System.Drawing.Point(0, 0);
+            this.Left_Tree.Name = "Left_Tree";
+            this.Left_Tree.Size = new System.Drawing.Size(318, 567);
+            this.Left_Tree.TabIndex = 0;
+            this.Left_Tree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.Left_Tree_AfterSelect);
+            // 
+            // Setting_Suggest
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1195, 650);
+            this.Controls.Add(this.panelFill);
+            this.Controls.Add(this.panelLeft);
+            this.Controls.Add(this.panelTop);
+            this.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "Setting_Suggest";
+            this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
+            this.Text = "Suggest Setup";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Suggest_FormClosing);
+            this.Load += new System.EventHandler(this.Setting_Suggest_Load);
+            this.panelFill.ResumeLayout(false);
+            this.panelFill.PerformLayout();
+            this.panelFillBody.ResumeLayout(false);
+            this.panelFillBody.PerformLayout();
+            this.panelFillTop.ResumeLayout(false);
+            this.panelFillTop.PerformLayout();
+            this.panelTop.ResumeLayout(false);
+            this.panelTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panelLeft.ResumeLayout(false);
+            this.panelLeft.PerformLayout();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel panelFill;
+        private System.Windows.Forms.Panel panelTop;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.TextBox txtID;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.CheckBox chkUpdated;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Panel panelLeft;
+        private System.Windows.Forms.TreeView Left_Tree;
+        private System.Windows.Forms.Panel panelFillBody;
+        private System.Windows.Forms.Panel panelFillTop;
+        private System.Windows.Forms.TextBox txtUserID;
+        private System.Windows.Forms.CheckBox chkActive;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtSortNo;
+        private System.Windows.Forms.TextBox txtName;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.TextBox txtDescription;
+        private System.Windows.Forms.Label label3;
+    }
+}

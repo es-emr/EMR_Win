@@ -394,6 +394,36 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Duodenum_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Duodenum_Type.designer.cs">
+      <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.designer.cs">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Suggest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Suggest.designer.cs">
+      <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Stomach_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Stomach_Type.designer.cs">
+      <DependentUpon>Setting_Stomach_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Oesophagus_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Oesophagus_Type.designer.cs">
+      <DependentUpon>Setting_Oesophagus_Type.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Procedures_Label.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -629,6 +659,21 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Duodenum_Type.resx">
+      <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Therapeutic_Procedure.resx">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
+      <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Stomach_Type.resx">
+      <DependentUpon>Setting_Stomach_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Oesophagus_Type.resx">
+      <DependentUpon>Setting_Oesophagus_Type.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Procedures_Label.resx">
       <DependentUpon>Setting_Procedures_Label.cs</DependentUpon>
