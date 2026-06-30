@@ -254,6 +254,19 @@ namespace EMR_Win.UI
             bsVaccinationTmp = new BindingSource();
             bsVaccinationTmp.DataSource = dtVaccinationTmp;
             dgvVaccination.DataSource = bsVaccinationTmp;
+
+            string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + this.txtPatientID.Text);
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatient.BackgroundImage = new Bitmap(vImgPath);
         }
 
         private void txtNRCNo_TextChanged(object sender, EventArgs e)
@@ -336,25 +349,7 @@ namespace EMR_Win.UI
         {
             try
             {
-                bsEntryTmp.EndEdit();
-                UtilitySql.SaveData("SELECT * FROM Patient_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
-
-                bsMedicationTmp.EndEdit();
-                UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
-
-                bsAllergyTmp.EndEdit();
-                UtilitySql.SaveData("SELECT * FROM Patient_Allergy_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtAllergyTmp);
-
-                bsVaccinationTmp.EndEdit();
-                UtilitySql.SaveData("SELECT * FROM Vaccination_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtVaccinationTmp);
-
-                UtilitySql.AppendProcedure("Patient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
-
-                this.Invalidate();
-
-                MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                this.Close();
+                ctxMenuOptions.Show(btnSaveClose, new Point(0, btnSaveClose.Height));                
             }
             catch (Exception ex)
             {
@@ -420,8 +415,15 @@ namespace EMR_Win.UI
 
         private void btnHistory_Click(object sender, EventArgs e)
         {
-            //Form frm = new Patient_History();
-            //frm.ShowDialog();
+            UtilitySystem.ChkSkip = true;
+            Form frm = new Patient_Browser();
+            frm.ShowDialog();
+            if (!UtilitySystem.ChkSkip)
+            {
+                UtilitySql.AppendProcedure("Patient_EditInsert", UtilitySystem.Sys_PatientID, UtilitySystem.Sys_UserID);
+                Reload_Data();
+                UtilitySystem.ChkSkip = true;
+            }
         }
 
         private void dgvCurMedication_UserAddedRow(object sender, DataGridViewRowEventArgs e)
@@ -616,6 +618,61 @@ namespace EMR_Win.UI
         private void trvDocument_AfterSelect(object sender, TreeViewEventArgs e)
         {
 
+        }
+
+        private void Save_Register()
+        {
+            bsEntryTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM Patient_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
+
+            bsMedicationTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
+
+            bsAllergyTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM Patient_Allergy_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtAllergyTmp);
+
+            bsVaccinationTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM Vaccination_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtVaccinationTmp);
+
+            UtilitySql.AppendProcedure("Patient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+
+            this.Invalidate();
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Save":
+
+                    Save_Register();
+
+                    MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    break;
+
+                case "Save && Close":
+
+                    Save_Register();
+
+                    MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    this.Close();
+
+                    break;
+
+                case "Close":
+                    this.Close();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
         }
     }
 }

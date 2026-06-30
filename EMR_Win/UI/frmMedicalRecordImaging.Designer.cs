@@ -50,12 +50,6 @@ namespace EMR_Win.UI
             this.dgVisitTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgVisitTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgVisitTxtPatientTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtCategoryID = new System.Windows.Forms.TextBox();
-            this.txtDocID = new System.Windows.Forms.TextBox();
-            this.txtConsultID = new System.Windows.Forms.TextBox();
-            this.txtAdmissionID = new System.Windows.Forms.TextBox();
-            this.txtUPregNo = new System.Windows.Forms.TextBox();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.panelLeftTop = new System.Windows.Forms.Panel();
             this.picPatientImg = new System.Windows.Forms.PictureBox();
             this.lblDoctorName = new System.Windows.Forms.Label();
@@ -71,6 +65,12 @@ namespace EMR_Win.UI
             this.lblPatientRegNo = new System.Windows.Forms.Label();
             this.lblStart = new System.Windows.Forms.Label();
             this.lblPatientName = new System.Windows.Forms.Label();
+            this.txtCategoryID = new System.Windows.Forms.TextBox();
+            this.txtDocID = new System.Windows.Forms.TextBox();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
+            this.txtAdmissionID = new System.Windows.Forms.TextBox();
+            this.txtUPregNo = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.gPanelRightSummary = new EMR_Win.Controls.GradientPanel();
             this.txtEDOB = new System.Windows.Forms.TextBox();
             this.label22 = new System.Windows.Forms.Label();
@@ -315,6 +315,7 @@ namespace EMR_Win.UI
             this.btnVisitSearch.TabIndex = 43;
             this.btnVisitSearch.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnVisitSearch.UseVisualStyleBackColor = true;
+            this.btnVisitSearch.Click += new System.EventHandler(this.btnVisitSearch_Click);
             // 
             // dgvVisitConsult
             // 
@@ -400,48 +401,6 @@ namespace EMR_Win.UI
             this.dgVisitTxtPatientTypeName.Name = "dgVisitTxtPatientTypeName";
             this.dgVisitTxtPatientTypeName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.dgVisitTxtPatientTypeName.Width = 125;
-            // 
-            // txtCategoryID
-            // 
-            this.txtCategoryID.Location = new System.Drawing.Point(71, 72);
-            this.txtCategoryID.Name = "txtCategoryID";
-            this.txtCategoryID.Size = new System.Drawing.Size(23, 30);
-            this.txtCategoryID.TabIndex = 61;
-            // 
-            // txtDocID
-            // 
-            this.txtDocID.Location = new System.Drawing.Point(103, 58);
-            this.txtDocID.Name = "txtDocID";
-            this.txtDocID.Size = new System.Drawing.Size(23, 30);
-            this.txtDocID.TabIndex = 60;
-            // 
-            // txtConsultID
-            // 
-            this.txtConsultID.Location = new System.Drawing.Point(71, 58);
-            this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(26, 30);
-            this.txtConsultID.TabIndex = 59;
-            // 
-            // txtAdmissionID
-            // 
-            this.txtAdmissionID.Location = new System.Drawing.Point(103, 22);
-            this.txtAdmissionID.Name = "txtAdmissionID";
-            this.txtAdmissionID.Size = new System.Drawing.Size(23, 30);
-            this.txtAdmissionID.TabIndex = 58;
-            // 
-            // txtUPregNo
-            // 
-            this.txtUPregNo.Location = new System.Drawing.Point(71, 22);
-            this.txtUPregNo.Name = "txtUPregNo";
-            this.txtUPregNo.Size = new System.Drawing.Size(26, 30);
-            this.txtUPregNo.TabIndex = 57;
-            // 
-            // txtPatientID
-            // 
-            this.txtPatientID.Location = new System.Drawing.Point(103, 72);
-            this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(23, 30);
-            this.txtPatientID.TabIndex = 63;
             // 
             // panelLeftTop
             // 
@@ -637,6 +596,48 @@ namespace EMR_Win.UI
             this.lblPatientName.Size = new System.Drawing.Size(71, 38);
             this.lblPatientName.TabIndex = 44;
             this.lblPatientName.Text = "Name";
+            // 
+            // txtCategoryID
+            // 
+            this.txtCategoryID.Location = new System.Drawing.Point(71, 72);
+            this.txtCategoryID.Name = "txtCategoryID";
+            this.txtCategoryID.Size = new System.Drawing.Size(23, 30);
+            this.txtCategoryID.TabIndex = 61;
+            // 
+            // txtDocID
+            // 
+            this.txtDocID.Location = new System.Drawing.Point(103, 58);
+            this.txtDocID.Name = "txtDocID";
+            this.txtDocID.Size = new System.Drawing.Size(23, 30);
+            this.txtDocID.TabIndex = 60;
+            // 
+            // txtConsultID
+            // 
+            this.txtConsultID.Location = new System.Drawing.Point(71, 58);
+            this.txtConsultID.Name = "txtConsultID";
+            this.txtConsultID.Size = new System.Drawing.Size(26, 30);
+            this.txtConsultID.TabIndex = 59;
+            // 
+            // txtAdmissionID
+            // 
+            this.txtAdmissionID.Location = new System.Drawing.Point(103, 22);
+            this.txtAdmissionID.Name = "txtAdmissionID";
+            this.txtAdmissionID.Size = new System.Drawing.Size(23, 30);
+            this.txtAdmissionID.TabIndex = 58;
+            // 
+            // txtUPregNo
+            // 
+            this.txtUPregNo.Location = new System.Drawing.Point(71, 22);
+            this.txtUPregNo.Name = "txtUPregNo";
+            this.txtUPregNo.Size = new System.Drawing.Size(26, 30);
+            this.txtUPregNo.TabIndex = 57;
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Location = new System.Drawing.Point(103, 72);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(23, 30);
+            this.txtPatientID.TabIndex = 63;
             // 
             // gPanelRightSummary
             // 

@@ -46,7 +46,6 @@ namespace EMR_Win.Reports
 
                     rptEndo.SetDataSource(dtTmp);
 
-
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();
                     dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_Gastroscopy Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
@@ -100,7 +99,6 @@ namespace EMR_Win.Reports
 
                     rptERCP.SetDataSource(dtTmp);
 
-
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();
                     dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_ERCP Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
@@ -126,7 +124,6 @@ namespace EMR_Win.Reports
                     //Set_Logo();
 
                     rptDBE.SetDataSource(dtTmp);
-
 
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();
@@ -154,7 +151,6 @@ namespace EMR_Win.Reports
 
                     rptEUS.SetDataSource(dtTmp);
 
-
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();
                     dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Multi_Photo_EUS Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
@@ -181,6 +177,7 @@ namespace EMR_Win.Reports
 
                     rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
                     rptPat.SetParameterValue("Logo_Url", logoUrl);
+                    rptPat.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
 
                     RptViewer.ReportSource = rptPat;
                     RptViewer.Refresh();
@@ -198,7 +195,6 @@ namespace EMR_Win.Reports
                     //Set_Logo();
 
                     rptMDR.SetDataSource(dtTmp);
-
 
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();

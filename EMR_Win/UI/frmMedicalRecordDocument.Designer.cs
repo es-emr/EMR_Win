@@ -39,45 +39,6 @@ namespace EMR_Win.UI
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
-            this.panelLeft = new EMR_Win.Controls.GradientPanel();
-            this.lblVistConsult = new System.Windows.Forms.Label();
-            this.btnVisitSearch = new System.Windows.Forms.Button();
-            this.trvDoc = new System.Windows.Forms.TreeView();
-            this.dgvVisitConsult = new System.Windows.Forms.DataGridView();
-            this.dgVisitTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtConsultType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtCTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgVisitTxtPatientTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lblDoc = new System.Windows.Forms.Label();
-            this.btnTrashBin = new System.Windows.Forms.Button();
-            this.btnPatientSearch = new System.Windows.Forms.Button();
-            this.lbGenderAge = new System.Windows.Forms.Label();
-            this.lbName = new System.Windows.Forms.Label();
-            this.lbPatient = new System.Windows.Forms.Label();
-            this.txtSearchPatient = new System.Windows.Forms.TextBox();
-            this.picPatientImg = new System.Windows.Forms.PictureBox();
-            this.txtDocID = new System.Windows.Forms.TextBox();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
-            this.txtDocTypeID = new System.Windows.Forms.TextBox();
-            this.txtConsultID = new System.Windows.Forms.TextBox();
-            this.panelTop = new EMR_Win.Controls.GradientPanel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnReport = new System.Windows.Forms.Button();
-            this.lbHome = new System.Windows.Forms.Label();
-            this.btnHome = new System.Windows.Forms.Button();
-            this.label14 = new System.Windows.Forms.Label();
-            this.btnExit = new System.Windows.Forms.Button();
-            this.lbSetting = new System.Windows.Forms.Label();
-            this.btnSetting = new System.Windows.Forms.Button();
-            this.lbBooking = new System.Windows.Forms.Label();
-            this.btnBooking = new System.Windows.Forms.Button();
-            this.lbRegister = new System.Windows.Forms.Label();
-            this.btnRegister = new System.Windows.Forms.Button();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.settingMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tspMenuSystem = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuUser = new System.Windows.Forms.ToolStripMenuItem();
@@ -107,14 +68,54 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
+            this.panelLeft = new EMR_Win.Controls.GradientPanel();
+            this.lblVistConsult = new System.Windows.Forms.Label();
+            this.btnVisitSearch = new System.Windows.Forms.Button();
+            this.trvDoc = new System.Windows.Forms.TreeView();
+            this.dgvVisitConsult = new System.Windows.Forms.DataGridView();
+            this.dgVisitTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtConsultType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtCTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgVisitTxtPatientTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvBtnDelete = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.lblDoc = new System.Windows.Forms.Label();
+            this.btnTrashBin = new System.Windows.Forms.Button();
+            this.btnPatientSearch = new System.Windows.Forms.Button();
+            this.lbGenderAge = new System.Windows.Forms.Label();
+            this.lbName = new System.Windows.Forms.Label();
+            this.lbPatient = new System.Windows.Forms.Label();
+            this.txtSearchPatient = new System.Windows.Forms.TextBox();
+            this.picPatientImg = new System.Windows.Forms.PictureBox();
+            this.txtDocID = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.txtDocTypeID = new System.Windows.Forms.TextBox();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
+            this.panelTop = new EMR_Win.Controls.GradientPanel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.btnReport = new System.Windows.Forms.Button();
+            this.lbHome = new System.Windows.Forms.Label();
+            this.btnHome = new System.Windows.Forms.Button();
+            this.label14 = new System.Windows.Forms.Label();
+            this.btnExit = new System.Windows.Forms.Button();
+            this.lbSetting = new System.Windows.Forms.Label();
+            this.btnSetting = new System.Windows.Forms.Button();
+            this.lbBooking = new System.Windows.Forms.Label();
+            this.btnBooking = new System.Windows.Forms.Button();
+            this.lbRegister = new System.Windows.Forms.Label();
+            this.btnRegister = new System.Windows.Forms.Button();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.statusStrip.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
+            this.settingMenuStrip.SuspendLayout();
             this.panelLeft.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).BeginInit();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.settingMenuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
             // statusStrip
@@ -171,6 +172,206 @@ namespace EMR_Win.UI
             this.toolStripExit.Size = new System.Drawing.Size(125, 24);
             this.toolStripExit.Text = "Exit";
             // 
+            // settingMenuStrip
+            // 
+            this.settingMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.settingMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuSystem,
+            this.tspMenuUser,
+            this.toolStripSeparator3,
+            this.tspMenuBranch,
+            this.tspMenuDepartment,
+            this.tspMenuPerson,
+            this.tspMenuMedicine,
+            this.tspMenuDocCategory,
+            this.tspMenuDisease,
+            this.tspMenuAllergy,
+            this.tspMenuInfection,
+            this.toolStripSeparator4,
+            this.tspMenuLabTestCode,
+            this.tspMenuLabTestResultCode,
+            this.toolStripSeparator1,
+            this.tspMenuProcedure,
+            this.tspMenuPLabel,
+            this.tspMenuOType,
+            this.tspMenuDType,
+            this.tspMenuSType,
+            this.tspMenuTProcedure,
+            this.tspMenuSuggest,
+            this.toolStripSeparator2,
+            this.tspMenuVillage,
+            this.tspMenuTownship,
+            this.tspMenuCity,
+            this.tspMenuState,
+            this.tspMenuNation});
+            this.settingMenuStrip.Name = "ctxMenuOptions";
+            this.settingMenuStrip.Size = new System.Drawing.Size(228, 604);
+            this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
+            // 
+            // tspMenuSystem
+            // 
+            this.tspMenuSystem.Name = "tspMenuSystem";
+            this.tspMenuSystem.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuSystem.Text = "System";
+            // 
+            // tspMenuUser
+            // 
+            this.tspMenuUser.Name = "tspMenuUser";
+            this.tspMenuUser.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuUser.Text = "User";
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(224, 6);
+            // 
+            // tspMenuBranch
+            // 
+            this.tspMenuBranch.Name = "tspMenuBranch";
+            this.tspMenuBranch.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuBranch.Text = "Branch";
+            // 
+            // tspMenuDepartment
+            // 
+            this.tspMenuDepartment.Name = "tspMenuDepartment";
+            this.tspMenuDepartment.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDepartment.Text = "Department";
+            // 
+            // tspMenuPerson
+            // 
+            this.tspMenuPerson.Name = "tspMenuPerson";
+            this.tspMenuPerson.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuPerson.Text = "Person";
+            // 
+            // tspMenuMedicine
+            // 
+            this.tspMenuMedicine.Name = "tspMenuMedicine";
+            this.tspMenuMedicine.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuMedicine.Text = "Medicine";
+            // 
+            // tspMenuDocCategory
+            // 
+            this.tspMenuDocCategory.Name = "tspMenuDocCategory";
+            this.tspMenuDocCategory.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDocCategory.Text = "Document Category";
+            // 
+            // tspMenuDisease
+            // 
+            this.tspMenuDisease.Name = "tspMenuDisease";
+            this.tspMenuDisease.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDisease.Text = "Disease";
+            // 
+            // tspMenuAllergy
+            // 
+            this.tspMenuAllergy.Name = "tspMenuAllergy";
+            this.tspMenuAllergy.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuAllergy.Text = "Allergy";
+            // 
+            // tspMenuInfection
+            // 
+            this.tspMenuInfection.Name = "tspMenuInfection";
+            this.tspMenuInfection.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuInfection.Text = "Infection";
+            // 
+            // toolStripSeparator4
+            // 
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new System.Drawing.Size(224, 6);
+            // 
+            // tspMenuLabTestCode
+            // 
+            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
+            this.tspMenuLabTestCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestCode.Text = "Lab Test Code";
+            // 
+            // tspMenuLabTestResultCode
+            // 
+            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
+            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(224, 6);
+            // 
+            // tspMenuProcedure
+            // 
+            this.tspMenuProcedure.Name = "tspMenuProcedure";
+            this.tspMenuProcedure.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuProcedure.Text = "Procedure";
+            // 
+            // tspMenuPLabel
+            // 
+            this.tspMenuPLabel.Name = "tspMenuPLabel";
+            this.tspMenuPLabel.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuPLabel.Text = "Procedure Label";
+            // 
+            // tspMenuOType
+            // 
+            this.tspMenuOType.Name = "tspMenuOType";
+            this.tspMenuOType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuOType.Text = "Oesophagus Type";
+            // 
+            // tspMenuDType
+            // 
+            this.tspMenuDType.Name = "tspMenuDType";
+            this.tspMenuDType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDType.Text = "Duodenum Type";
+            // 
+            // tspMenuSType
+            // 
+            this.tspMenuSType.Name = "tspMenuSType";
+            this.tspMenuSType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuSType.Text = "Stomach Type";
+            // 
+            // tspMenuTProcedure
+            // 
+            this.tspMenuTProcedure.Name = "tspMenuTProcedure";
+            this.tspMenuTProcedure.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuTProcedure.Text = "Therapeutic Procedure";
+            // 
+            // tspMenuSuggest
+            // 
+            this.tspMenuSuggest.Name = "tspMenuSuggest";
+            this.tspMenuSuggest.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuSuggest.Text = "Suggest";
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(224, 6);
+            // 
+            // tspMenuVillage
+            // 
+            this.tspMenuVillage.Name = "tspMenuVillage";
+            this.tspMenuVillage.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuVillage.Text = "Village";
+            // 
+            // tspMenuTownship
+            // 
+            this.tspMenuTownship.Name = "tspMenuTownship";
+            this.tspMenuTownship.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuTownship.Text = "Township";
+            // 
+            // tspMenuCity
+            // 
+            this.tspMenuCity.Name = "tspMenuCity";
+            this.tspMenuCity.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuCity.Text = "City";
+            // 
+            // tspMenuState
+            // 
+            this.tspMenuState.Name = "tspMenuState";
+            this.tspMenuState.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuState.Text = "State / Division";
+            // 
+            // tspMenuNation
+            // 
+            this.tspMenuNation.Name = "tspMenuNation";
+            this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuNation.Text = "Nation";
+            // 
             // panelLeft
             // 
             this.panelLeft.Angle = 90F;
@@ -224,6 +425,7 @@ namespace EMR_Win.UI
             this.btnVisitSearch.TabIndex = 52;
             this.btnVisitSearch.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnVisitSearch.UseVisualStyleBackColor = true;
+            this.btnVisitSearch.Click += new System.EventHandler(this.btnVisitSearch_Click);
             // 
             // trvDoc
             // 
@@ -248,7 +450,8 @@ namespace EMR_Win.UI
             this.dgVisitTxtCTime,
             this.dgVisitTxtConsultNo,
             this.dgVisitTxtDoctorName,
-            this.dgVisitTxtPatientTypeName});
+            this.dgVisitTxtPatientTypeName,
+            this.dgvBtnDelete});
             this.dgvVisitConsult.Location = new System.Drawing.Point(13, 197);
             this.dgvVisitConsult.Name = "dgvVisitConsult";
             this.dgvVisitConsult.ReadOnly = true;
@@ -328,6 +531,15 @@ namespace EMR_Win.UI
             this.dgVisitTxtPatientTypeName.ReadOnly = true;
             this.dgVisitTxtPatientTypeName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.dgVisitTxtPatientTypeName.Width = 125;
+            // 
+            // dgvBtnDelete
+            // 
+            this.dgvBtnDelete.HeaderText = "Delete";
+            this.dgvBtnDelete.MinimumWidth = 6;
+            this.dgvBtnDelete.Name = "dgvBtnDelete";
+            this.dgvBtnDelete.ReadOnly = true;
+            this.dgvBtnDelete.Visible = false;
+            this.dgvBtnDelete.Width = 50;
             // 
             // lblDoc
             // 
@@ -429,7 +641,7 @@ namespace EMR_Win.UI
             // 
             // txtDocID
             // 
-            this.txtDocID.Location = new System.Drawing.Point(78, 67);
+            this.txtDocID.Location = new System.Drawing.Point(78, 58);
             this.txtDocID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtDocID.Name = "txtDocID";
             this.txtDocID.Size = new System.Drawing.Size(33, 22);
@@ -437,7 +649,7 @@ namespace EMR_Win.UI
             // 
             // txtPatientID
             // 
-            this.txtPatientID.Location = new System.Drawing.Point(39, 67);
+            this.txtPatientID.Location = new System.Drawing.Point(39, 58);
             this.txtPatientID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(33, 22);
@@ -445,7 +657,7 @@ namespace EMR_Win.UI
             // 
             // txtDocTypeID
             // 
-            this.txtDocTypeID.Location = new System.Drawing.Point(39, 110);
+            this.txtDocTypeID.Location = new System.Drawing.Point(39, 101);
             this.txtDocTypeID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtDocTypeID.Name = "txtDocTypeID";
             this.txtDocTypeID.Size = new System.Drawing.Size(33, 22);
@@ -453,7 +665,7 @@ namespace EMR_Win.UI
             // 
             // txtConsultID
             // 
-            this.txtConsultID.Location = new System.Drawing.Point(76, 110);
+            this.txtConsultID.Location = new System.Drawing.Point(76, 101);
             this.txtConsultID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtConsultID.Name = "txtConsultID";
             this.txtConsultID.Size = new System.Drawing.Size(33, 22);
@@ -676,206 +888,6 @@ namespace EMR_Win.UI
             this.pictureBox1.TabIndex = 27;
             this.pictureBox1.TabStop = false;
             // 
-            // settingMenuStrip
-            // 
-            this.settingMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.settingMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuSystem,
-            this.tspMenuUser,
-            this.toolStripSeparator3,
-            this.tspMenuBranch,
-            this.tspMenuDepartment,
-            this.tspMenuPerson,
-            this.tspMenuMedicine,
-            this.tspMenuDocCategory,
-            this.tspMenuDisease,
-            this.tspMenuAllergy,
-            this.tspMenuInfection,
-            this.toolStripSeparator4,
-            this.tspMenuLabTestCode,
-            this.tspMenuLabTestResultCode,
-            this.toolStripSeparator1,
-            this.tspMenuProcedure,
-            this.tspMenuPLabel,
-            this.tspMenuOType,
-            this.tspMenuDType,
-            this.tspMenuSType,
-            this.tspMenuTProcedure,
-            this.tspMenuSuggest,
-            this.toolStripSeparator2,
-            this.tspMenuVillage,
-            this.tspMenuTownship,
-            this.tspMenuCity,
-            this.tspMenuState,
-            this.tspMenuNation});
-            this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 604);
-            this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
-            // 
-            // tspMenuSystem
-            // 
-            this.tspMenuSystem.Name = "tspMenuSystem";
-            this.tspMenuSystem.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuSystem.Text = "System";
-            // 
-            // tspMenuUser
-            // 
-            this.tspMenuUser.Name = "tspMenuUser";
-            this.tspMenuUser.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuUser.Text = "User";
-            // 
-            // toolStripSeparator3
-            // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(224, 6);
-            // 
-            // tspMenuBranch
-            // 
-            this.tspMenuBranch.Name = "tspMenuBranch";
-            this.tspMenuBranch.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuBranch.Text = "Branch";
-            // 
-            // tspMenuDepartment
-            // 
-            this.tspMenuDepartment.Name = "tspMenuDepartment";
-            this.tspMenuDepartment.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuDepartment.Text = "Department";
-            // 
-            // tspMenuPerson
-            // 
-            this.tspMenuPerson.Name = "tspMenuPerson";
-            this.tspMenuPerson.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuPerson.Text = "Person";
-            // 
-            // tspMenuMedicine
-            // 
-            this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuMedicine.Text = "Medicine";
-            // 
-            // tspMenuDocCategory
-            // 
-            this.tspMenuDocCategory.Name = "tspMenuDocCategory";
-            this.tspMenuDocCategory.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuDocCategory.Text = "Document Category";
-            // 
-            // tspMenuDisease
-            // 
-            this.tspMenuDisease.Name = "tspMenuDisease";
-            this.tspMenuDisease.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuDisease.Text = "Disease";
-            // 
-            // tspMenuAllergy
-            // 
-            this.tspMenuAllergy.Name = "tspMenuAllergy";
-            this.tspMenuAllergy.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuAllergy.Text = "Allergy";
-            // 
-            // tspMenuInfection
-            // 
-            this.tspMenuInfection.Name = "tspMenuInfection";
-            this.tspMenuInfection.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuInfection.Text = "Infection";
-            // 
-            // toolStripSeparator4
-            // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(224, 6);
-            // 
-            // tspMenuLabTestCode
-            // 
-            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
-            this.tspMenuLabTestCode.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuLabTestCode.Text = "Lab Test Code";
-            // 
-            // tspMenuLabTestResultCode
-            // 
-            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
-            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(224, 6);
-            // 
-            // tspMenuProcedure
-            // 
-            this.tspMenuProcedure.Name = "tspMenuProcedure";
-            this.tspMenuProcedure.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuProcedure.Text = "Procedure";
-            // 
-            // tspMenuPLabel
-            // 
-            this.tspMenuPLabel.Name = "tspMenuPLabel";
-            this.tspMenuPLabel.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuPLabel.Text = "Procedure Label";
-            // 
-            // tspMenuOType
-            // 
-            this.tspMenuOType.Name = "tspMenuOType";
-            this.tspMenuOType.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuOType.Text = "Oesophagus Type";
-            // 
-            // tspMenuDType
-            // 
-            this.tspMenuDType.Name = "tspMenuDType";
-            this.tspMenuDType.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuDType.Text = "Duodenum Type";
-            // 
-            // tspMenuSType
-            // 
-            this.tspMenuSType.Name = "tspMenuSType";
-            this.tspMenuSType.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuSType.Text = "Stomach Type";
-            // 
-            // tspMenuTProcedure
-            // 
-            this.tspMenuTProcedure.Name = "tspMenuTProcedure";
-            this.tspMenuTProcedure.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuTProcedure.Text = "Therapeutic Procedure";
-            // 
-            // tspMenuSuggest
-            // 
-            this.tspMenuSuggest.Name = "tspMenuSuggest";
-            this.tspMenuSuggest.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuSuggest.Text = "Suggest";
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(224, 6);
-            // 
-            // tspMenuVillage
-            // 
-            this.tspMenuVillage.Name = "tspMenuVillage";
-            this.tspMenuVillage.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuVillage.Text = "Village";
-            // 
-            // tspMenuTownship
-            // 
-            this.tspMenuTownship.Name = "tspMenuTownship";
-            this.tspMenuTownship.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuTownship.Text = "Township";
-            // 
-            // tspMenuCity
-            // 
-            this.tspMenuCity.Name = "tspMenuCity";
-            this.tspMenuCity.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuCity.Text = "City";
-            // 
-            // tspMenuState
-            // 
-            this.tspMenuState.Name = "tspMenuState";
-            this.tspMenuState.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuState.Text = "State / Division";
-            // 
-            // tspMenuNation
-            // 
-            this.tspMenuNation.Name = "tspMenuNation";
-            this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuNation.Text = "Nation";
-            // 
             // frmMedicalRecordDocument
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -893,6 +905,7 @@ namespace EMR_Win.UI
             this.statusStrip.ResumeLayout(false);
             this.statusStrip.PerformLayout();
             this.ctxMenuOptions.ResumeLayout(false);
+            this.settingMenuStrip.ResumeLayout(false);
             this.panelLeft.ResumeLayout(false);
             this.panelLeft.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).EndInit();
@@ -900,7 +913,6 @@ namespace EMR_Win.UI
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.settingMenuStrip.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -943,13 +955,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Button btnVisitSearch;
         private System.Windows.Forms.TreeView trvDoc;
         private System.Windows.Forms.DataGridView dgvVisitConsult;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtDoctorName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtPatientTypeName;
         private System.Windows.Forms.Label lblDoc;
         private System.Windows.Forms.Button btnTrashBin;
         private System.Windows.Forms.TextBox txtConsultID;
@@ -982,6 +987,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuCity;
         private System.Windows.Forms.ToolStripMenuItem tspMenuState;
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtCTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtConsultNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtDoctorName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgVisitTxtPatientTypeName;
+        private System.Windows.Forms.DataGridViewButtonColumn dgvBtnDelete;
     }
 }
 

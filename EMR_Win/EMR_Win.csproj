@@ -376,6 +376,18 @@
     <Compile Include="UI\Medication_Browser.Designer.cs">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Consult_Browser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Consult_Browser.Designer.cs">
+      <DependentUpon>Consult_Browser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Patient_Browser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Browser.Designer.cs">
+      <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Registration_Allergies.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -400,17 +412,17 @@
     <Compile Include="UI\Setting\Setting_Duodenum_Type.designer.cs">
       <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.designer.cs">
-      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\Setting\Setting_Suggest.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Setting\Setting_Suggest.designer.cs">
       <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.designer.cs">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Stomach_Type.cs">
       <SubType>Form</SubType>
@@ -453,12 +465,6 @@
     </Compile>
     <Compile Include="UI\Setting\Setting_Lab_Test_Code.designer.cs">
       <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\Setting\Setting_Suggest.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\Setting\Setting_Suggest.Designer.cs">
-      <DependentUpon>Setting_Suggest.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_User.cs">
       <SubType>Form</SubType>
@@ -651,6 +657,12 @@
     <EmbeddedResource Include="UI\Medication_Browser.resx">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Consult_Browser.resx">
+      <DependentUpon>Consult_Browser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Patient_Browser.resx">
+      <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Registration_Allergies.resx">
       <DependentUpon>Registration_Allergies.cs</DependentUpon>
     </EmbeddedResource>
@@ -663,11 +675,11 @@
     <EmbeddedResource Include="UI\Setting\Setting_Duodenum_Type.resx">
       <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Setting\Setting_Therapeutic_Procedure.resx">
-      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
       <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Therapeutic_Procedure.resx">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Stomach_Type.resx">
       <DependentUpon>Setting_Stomach_Type.cs</DependentUpon>
@@ -686,9 +698,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code_BK.resx">
       <DependentUpon>Setting_Lab_Test_Code_BK.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
-      <DependentUpon>Setting_Suggest.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_System.resx">
       <DependentUpon>Setting_System.cs</DependentUpon>

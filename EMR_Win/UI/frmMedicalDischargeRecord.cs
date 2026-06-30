@@ -65,7 +65,7 @@ namespace EMR_Win.UI
                 vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
                 this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
                 this.btnUpDown.Tag = "2";
-                this.splitContainerBody.SplitterDistance = 0;
+                this.splitContainerBody.SplitterDistance = 75;
             }
             else
             {
@@ -99,6 +99,11 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
+            this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
+            this.btnUpDown.Tag = "2";
+            this.splitContainerBody.SplitterDistance = 75;
+
             this.txtDocTypeID.Text = "106";
 
             this.cboConsultants.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);

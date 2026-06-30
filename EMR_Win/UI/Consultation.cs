@@ -357,7 +357,15 @@ namespace EMR_Win.UI
 
         private void btnHistory_Click(object sender, EventArgs e)
         {
-
+            UtilitySystem.ChkSkip = true;
+            Form frm = new Consult_Browser();
+            frm.ShowDialog();
+            if (!UtilitySystem.ChkSkip)
+            {
+                UtilitySql.AppendProcedure("Consult_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
+                Reload_Data();
+                UtilitySystem.ChkSkip = true;
+            }
         }
 
         private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)

@@ -184,8 +184,15 @@ namespace EMR_Win.UI
             }
             else
             {
-                MessageBox.Show("Patient record not found!", UtilitySystem.Msg_Title);
-                return;
+                UtilitySystem.ChkSkip = true;
+                Form frm = new Patient_Browser();
+                frm.ShowDialog();
+                if (!UtilitySystem.ChkSkip)
+                {
+                    this.txtPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                    UtilitySystem.ChkSkip = true;
+                    btnPatientSearch_Click(null, null);
+                }
             }
         }
 
@@ -609,6 +616,19 @@ namespace EMR_Win.UI
                 default:
                     MessageBox.Show("Unknown option clicked.");
                     break;
+            }
+        }
+
+        private void btnDocSearch_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.ChkSkip = true;
+            Form frm = new Consult_Browser();
+            frm.ShowDialog();
+            if (!UtilitySystem.ChkSkip)
+            {
+                this.txtPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                UtilitySystem.ChkSkip = true;
+                btnPatientSearch_Click(null, null);
             }
         }
     }

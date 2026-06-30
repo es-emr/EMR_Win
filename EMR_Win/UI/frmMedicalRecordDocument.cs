@@ -254,6 +254,18 @@ namespace EMR_Win.UI
                 UtilitySystem.Sys_SelectedRegNo = txtSearchPatient.Text;
                 Search_Patient(UtilitySystem.Sys_PatientID);
             }
+            else
+            {
+                UtilitySystem.ChkSkip = true;
+                Form frm = new Patient_Browser();
+                frm.ShowDialog();
+                if (!UtilitySystem.ChkSkip)
+                {
+                    this.txtSearchPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                    UtilitySystem.ChkSkip = true;
+                    btnPatientSearch_Click(null, null);
+                }
+            }
         }
 
         private void Search_Patient(int iPatientID)
@@ -461,8 +473,38 @@ namespace EMR_Win.UI
             string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
             int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
             this.txtConsultID.Text = iConsultID.ToString();
+            if (e.ColumnIndex == 7)
+            {
+                this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
 
-            Fill_Tree();
+                if ((this.txtConsultID.Text != "") && (this.txtConsultID.Text != "0"))
+                {
+                    if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                    {
+                        UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
+                        UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
+                        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
+                        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                        UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+
+                        this.txtDocID.Text = "0";
+
+                        bsVisit.RemoveCurrent();
+
+                        Fill_Tree();
+                    }
+                    else
+                    {
+                        Fill_Tree();
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                Fill_Tree();
+            }
+            
         }
 
         private void btnReport_Click(object sender, EventArgs e)
@@ -670,6 +712,19 @@ namespace EMR_Win.UI
                     e.Cancel = true;
                     return;
                 }
+            }
+        }
+
+        private void btnVisitSearch_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.ChkSkip = true;
+            Form frm = new Consult_Browser();
+            frm.ShowDialog();
+            if (!UtilitySystem.ChkSkip)
+            {
+                this.txtSearchPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                UtilitySystem.ChkSkip = true;
+                btnPatientSearch_Click(null, null);
             }
         }
     }
