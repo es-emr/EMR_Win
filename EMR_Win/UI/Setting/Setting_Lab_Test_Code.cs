@@ -99,11 +99,10 @@ namespace EMR_Win.UI.Setting
                 
                 dgvSetup[2, e.RowIndex].Value = vNewID;
                 this.txtID.Text = vNewID.ToString();
+                dgvSetup[18, e.RowIndex].Value = true;
+                dgvSetup[19, e.RowIndex].Value = true;
+                dgvSetup[20, e.RowIndex].Value = UtilitySystem.Sys_UserID;
             }
-
-            dgvSetup[18, e.RowIndex].Value = true;
-            dgvSetup[19, e.RowIndex].Value = true;
-            dgvSetup[20, e.RowIndex].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }
