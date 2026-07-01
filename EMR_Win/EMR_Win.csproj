@@ -308,6 +308,12 @@
     <Compile Include="UI\frmImage.Designer.cs">
       <DependentUpon>frmImage.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmMedicalDischargeRecordBK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalDischargeRecordBK.Designer.cs">
+      <DependentUpon>frmMedicalDischargeRecordBK.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmMedicalDischargeRecord.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -627,6 +633,9 @@
     <EmbeddedResource Include="UI\frmImage.resx">
       <DependentUpon>frmImage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalDischargeRecordBK.resx">
+      <DependentUpon>frmMedicalDischargeRecordBK.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
       <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
     </EmbeddedResource>
@@ -729,8 +738,12 @@
     <None Include="Fonts\Roboto-Regular.ttf" />
     <None Include="Fonts\Roboto-Thin.ttf" />
     <None Include="Fonts\Roboto-ThinItalic.ttf" />
-    <None Include="Images\Button\Buttons.psd" />
-    <None Include="Images\Setting\Setting.psd" />
+    <Content Include="Images\Button\Buttons.psd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Images\Setting\Setting.psd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -749,197 +762,584 @@
     <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Images\Button\AddDoc.png" />
-    <Content Include="Images\Button\AddForm.png" />
-    <Content Include="Images\Button\AddScan.png" />
-    <Content Include="Images\Button\Clear_Filter.png" />
-    <Content Include="Images\Button\Collapse.png" />
-    <Content Include="Images\Button\CrossRed.png" />
-    <Content Include="Images\Button\DeleteCrossRedRoundCorner.png" />
-    <Content Include="Images\Button\down-arrow-2.png" />
-    <Content Include="Images\Button\Expand.png" />
-    <Content Include="Images\Button\FolderClosed.png" />
-    <Content Include="Images\Button\FolderOpened.png" />
-    <Content Include="Images\Button\History.png" />
-    <Content Include="Images\Button\Minus.png" />
-    <Content Include="Images\Button\More2.png" />
-    <Content Include="Images\Button\MoreRoundBlack.png" />
-    <Content Include="Images\Button\MoreRoundBlue.png" />
-    <Content Include="Images\Button\New.jpg" />
-    <Content Include="Images\Button\NextRoundBlack.png" />
-    <Content Include="Images\Button\NextRoundBlack_MR.png" />
-    <Content Include="Images\Button\NextRoundBlue.png" />
-    <Content Include="Images\Button\NextRoundBlue_MR.png" />
-    <Content Include="Images\Button\Pause.png" />
-    <Content Include="Images\Button\PauseRoundBlack_MR.png" />
-    <Content Include="Images\Button\PauseRoundBlue_MR.png" />
-    <Content Include="Images\Button\Play.png" />
-    <Content Include="Images\Button\PlayRoundBlack_MR.png" />
-    <Content Include="Images\Button\PlayRoundBlue_MR.png" />
-    <Content Include="Images\Button\Plus.png" />
-    <Content Include="Images\Button\Plus2.png" />
-    <Content Include="Images\Button\PreviousRoundBlack.png" />
-    <Content Include="Images\Button\PreviousRoundBlack_MR.png" />
-    <Content Include="Images\Button\PreviousRoundBlue.png" />
-    <Content Include="Images\Button\PreviousRoundBlue_MR.png" />
-    <Content Include="Images\Button\PrintBlue.png" />
-    <Content Include="Images\Button\PrintPurple.png" />
-    <Content Include="Images\Button\PrintWhite.png" />
-    <Content Include="Images\Button\PrintYellow.png" />
-    <Content Include="Images\Button\qr-code-blank.png" />
-    <Content Include="Images\Button\qr-code.png" />
-    <Content Include="Images\Button\Record.png" />
-    <Content Include="Images\Button\RecordStop.png" />
-    <Content Include="Images\Button\Refresh.png" />
-    <Content Include="Images\Button\RefreshBlue.png" />
-    <Content Include="Images\Button\RegisterRectGreen.png" />
-    <Content Include="Images\Button\Save.png" />
-    <Content Include="Images\Button\SaveGray.png" />
-    <Content Include="Images\Button\Scanner.png" />
-    <Content Include="Images\Button\SearchBlue.gif" />
-    <Content Include="Images\Button\SearchBlueRoundCorner.jpg" />
-    <Content Include="Images\Button\StockRoundBlack_MR.png" />
-    <Content Include="Images\Button\StopPlay.png" />
-    <Content Include="Images\Button\StopRoundBlack.png" />
-    <Content Include="Images\Button\StopRoundBlue.png" />
-    <Content Include="Images\Button\StopRoundBlue_MR.png" />
-    <Content Include="Images\Button\Sync_DB.png" />
-    <Content Include="Images\Button\TrashBinRed.png" />
-    <Content Include="Images\Button\TrashBinRoundGreen.png" />
-    <Content Include="Images\Button\TrashBinRoundRed.png" />
-    <Content Include="Images\Button\up-arrow-2.png" />
-    <Content Include="Images\Button\Update_DB.png" />
-    <Content Include="Images\Button\Windows.png" />
-    <Content Include="Images\Button\Windows2.png" />
-    <Content Include="Images\Button\WindowsRoundBlue.png" />
-    <Content Include="Images\Common\address-book--pencil.png" />
-    <Content Include="Images\Common\address-book-open.png" />
-    <Content Include="Images\Common\alarm-clock-blue.png" />
-    <Content Include="Images\Common\bullet.bmp" />
-    <Content Include="Images\Common\bulletred.bmp" />
-    <Content Include="Images\Common\Cashier.bmp" />
-    <Content Include="Images\Common\CostCentre.bmp" />
-    <Content Include="Images\Common\Department.bmp" />
-    <Content Include="Images\Common\Doctor_Female.png" />
-    <Content Include="Images\Common\Doctor_Male.png" />
-    <Content Include="Images\Common\document.png" />
-    <Content Include="Images\Common\Education.bmp" />
-    <Content Include="Images\Common\Family.bmp" />
-    <Content Include="Images\Common\Holiday.bmp" />
-    <Content Include="Images\Common\Inbox.bmp" />
-    <Content Include="Images\Common\JobStatus.bmp" />
-    <Content Include="Images\Common\JobStatus2.bmp" />
-    <Content Include="Images\Common\LabTechnician.png" />
-    <Content Include="Images\Common\Lang.png" />
-    <Content Include="Images\Common\LeaveType.bmp" />
-    <Content Include="Images\Common\Mail.bmp" />
-    <Content Include="Images\Common\MailType.bmp" />
-    <Content Include="Images\Common\Nationality.bmp" />
-    <Content Include="Images\Common\Nurse_Female.png" />
-    <Content Include="Images\Common\Nurse_Male.png" />
-    <Content Include="Images\Common\Options.bmp" />
-    <Content Include="Images\Common\OptionsDim.bmp" />
-    <Content Include="Images\Common\patient.png" />
-    <Content Include="Images\Common\Patient_Female.png" />
-    <Content Include="Images\Common\Patient_Male.png" />
-    <Content Include="Images\Common\PayGroup.bmp" />
-    <Content Include="Images\Common\Post.bmp" />
-    <Content Include="Images\Common\profile.png" />
-    <Content Include="Images\Common\property-blue.png" />
-    <Content Include="Images\Common\recycle.bmp" />
-    <Content Include="Images\Common\RosterGroup.bmp" />
-    <Content Include="Images\Common\RuleAward.bmp" />
-    <Content Include="Images\Common\ScrollDown.bmp" />
-    <Content Include="Images\Common\ScrollUp.bmp" />
-    <Content Include="Images\Common\SentItem.bmp" />
-    <Content Include="Images\Common\SetupButtom.bmp" />
-    <Content Include="Images\Common\Shift.bmp" />
-    <Content Include="Images\Common\SplitLeft.bmp" />
-    <Content Include="Images\Common\SplitRight.bmp" />
-    <Content Include="Images\Common\System_Setting.bmp" />
-    <Content Include="Images\Common\User.bmp" />
-    <Content Include="Images\Default_Icon.ico" />
-    <Content Include="Images\Default_Logo.png" />
-    <Content Include="Images\Logos\EMR.ico" />
-    <Content Include="Images\Logos\EMR2.ico" />
-    <Content Include="Images\Logos\ES.png" />
-    <Content Include="Images\Logos\ESLogo%28Small%29.JPG" />
-    <Content Include="Images\Logos\ESLogo.png" />
-    <Content Include="Images\Logos\GI.png" />
-    <Content Include="Images\Logos\GI_Icon.ico" />
-    <Content Include="Images\Logos\GI_Logo.png" />
-    <Content Include="Images\Logos\OriginalLogo.png" />
-    <Content Include="Images\Logos\Pinlon-Logo.png" />
-    <Content Include="Images\Logos\SSC-Banner.png" />
-    <Content Include="Images\Logos\SSC_Icon.ico" />
-    <Content Include="Images\Logos\SSC_Logo.png" />
-    <Content Include="Images\Logos\YAML-banner.jpg" />
-    <Content Include="Images\Logos\YAML-banner.png" />
-    <Content Include="Images\Logos\YAML.jpg" />
-    <Content Include="Images\Logos\YAML.png" />
-    <Content Include="Images\Logos\YGH.png" />
-    <Content Include="Images\Logos\YGHG_Icon.ico" />
-    <Content Include="Images\Logos\YGHG_Logo.png" />
-    <Content Include="Images\MainButton\Consultation.png" />
-    <Content Include="Images\MainButton\Consultation2.png" />
-    <Content Include="Images\MainButton\Exit-Menu.png" />
-    <Content Include="Images\MainButton\Exit.png" />
-    <Content Include="Images\MainButton\Logout-Menu.png" />
-    <Content Include="Images\MainButton\Logout.png" />
-    <Content Include="Images\MainButton\OPDBlueCross.png" />
-    <Content Include="Images\MainButton\Person.png" />
-    <Content Include="Images\MainButton\Register.png" />
-    <Content Include="Images\MainButton\register2.png" />
-    <Content Include="Images\MainButton\Report.png" />
-    <Content Include="Images\MainButton\Setting.png" />
-    <Content Include="Images\MainButton\Setting2.png" />
-    <Content Include="Images\MainButton\Setup.png" />
-    <Content Include="Images\Report\Anaesthetic.png" />
-    <Content Include="Images\Report\Bronchoscopy.jpg" />
-    <Content Include="Images\Report\Colonoscopy.png" />
-    <Content Include="Images\Report\colposcopy.png" />
-    <Content Include="Images\Report\OGDS.jpg" />
-    <Content Include="Images\Sample\sign_000.bmp" />
-    <Content Include="Images\Sample\sign_001.bmp" />
-    <Content Include="Images\ScannedImages\photo_tmp.jpg" />
-    <Content Include="Images\Setting\138x140\Brand.png" />
-    <Content Include="Images\Setting\138x140\Category.png" />
-    <Content Include="Images\Setting\138x140\Chemical.png" />
-    <Content Include="Images\Setting\138x140\City.png" />
-    <Content Include="Images\Setting\138x140\Country.png" />
-    <Content Include="Images\Setting\138x140\Disease.png" />
-    <Content Include="Images\Setting\138x140\Doctor.png" />
-    <Content Include="Images\Setting\138x140\Generic.png" />
-    <Content Include="Images\Setting\138x140\Initial.png" />
-    <Content Include="Images\Setting\138x140\Medicine.png" />
-    <Content Include="Images\Setting\138x140\Reaction.png" />
-    <Content Include="Images\Setting\138x140\Scope.png" />
-    <Content Include="Images\Setting\138x140\Special.png" />
-    <Content Include="Images\Setting\138x140\Township.png" />
-    <Content Include="Images\Setting\138x140\User.png" />
-    <Content Include="Images\Setting\138x140\Village.png" />
-    <Content Include="Images\Setting\Brand.png" />
-    <Content Include="Images\Setting\Category.png" />
-    <Content Include="Images\Setting\Chemical.png" />
-    <Content Include="Images\Setting\City.png" />
-    <Content Include="Images\Setting\Country.png" />
-    <Content Include="Images\Setting\Disease.png" />
-    <Content Include="Images\Setting\Doctor.png" />
-    <Content Include="Images\Setting\Generic.png" />
-    <Content Include="Images\Setting\Initial.png" />
-    <Content Include="Images\Setting\LabTechnician.png" />
-    <Content Include="Images\Setting\LabTestClass.png" />
-    <Content Include="Images\Setting\LabTestCode.png" />
-    <Content Include="Images\Setting\LabTestResultCode.png" />
-    <Content Include="Images\Setting\Medicine.png" />
-    <Content Include="Images\Setting\Reaction.png" />
-    <Content Include="Images\Setting\Scope.png" />
-    <Content Include="Images\Setting\Special.png" />
-    <Content Include="Images\Setting\SystemSetting.png" />
-    <Content Include="Images\Setting\Township.png" />
-    <Content Include="Images\Setting\Unit.png" />
-    <Content Include="Images\Setting\User.png" />
-    <Content Include="Images\Setting\Village.png" />
+    <Content Include="Images\Button\AddDoc.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\AddForm.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\AddScan.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Clear_Filter.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Collapse.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\CrossRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\DeleteCrossRedRoundCorner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\down-arrow-2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Expand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Exp_Img2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\FolderClosed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\FolderOpened.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\History.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Minus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\More2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\MoreRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\MoreRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\New.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Pause.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PauseRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PauseRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Play.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PlayRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PlayRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Plus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Plus2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintPurple.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintWhite.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintYellow.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\qr-code-blank.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\qr-code.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Record.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RecordStop.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Refresh.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RefreshBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RegisterRectGreen.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Save.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SaveGray.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Scanner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SearchBlue.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SearchBlueRoundCorner.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StockRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopPlay.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Sync_DB.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRoundGreen.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRoundRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\up-arrow-2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Update_DB.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Windows.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Windows2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\WindowsRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\address-book--pencil.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\address-book-open.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\alarm-clock-blue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\bullet.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\bulletred.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Cashier.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\CostCentre.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Department.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Doctor_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Doctor_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\document.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Education.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Family.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Holiday.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Inbox.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\JobStatus.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\JobStatus2.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\LabTechnician.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Lang.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\LeaveType.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Mail.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\MailType.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nationality.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nurse_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nurse_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Options.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\OptionsDim.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\patient.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Patient_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Patient_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\PayGroup.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Post.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\profile.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\property-blue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\recycle.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\RosterGroup.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\RuleAward.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\ScrollDown.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\ScrollUp.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SentItem.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SetupButtom.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Shift.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SplitLeft.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SplitRight.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\System_Setting.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\User.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Default_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Default_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\EMR.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\EMR2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ES.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ESLogo%28Small%29.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ESLogo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\OriginalLogo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\Pinlon-Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC-Banner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML-banner.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML-banner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGH.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGHG_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGHG_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Consultation.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Consultation2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Exit-Menu.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Exit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Logout-Menu.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Logout.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\OPDBlueCross.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Person.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Register.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\register2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Report.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setting.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setting2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setup.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Anaesthetic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Bronchoscopy.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Colonoscopy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\colposcopy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\OGDS.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Sample\sign_000.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Sample\sign_001.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\ScannedImages\photo_tmp.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Brand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Category.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Chemical.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\City.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Country.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Disease.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Doctor.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Generic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Initial.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Medicine.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Reaction.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Scope.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Special.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Township.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\User.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Village.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Brand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Category.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Chemical.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\City.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Country.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Disease.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Doctor.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Generic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Initial.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTechnician.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestClass.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestCode.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestResultCode.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Medicine.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Reaction.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Scope.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Special.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\SystemSetting.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Township.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Unit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\User.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Village.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\Exp_Img2.png" />
+    <None Include="Resources\Exp_Img.jfif" />
     <None Include="Resources\EMR.ico" />
   </ItemGroup>
   <ItemGroup>

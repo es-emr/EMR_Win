@@ -209,6 +209,12 @@ namespace EMR_Win
             _captionBgColor.Add(captionBackgroundColor);
         }
 
+        public Image CurrentImage
+        {
+            set;
+            get;
+        }
+
         public int CaptionHeight
         {
             set;
@@ -235,6 +241,12 @@ namespace EMR_Win
         }
 
         public int CaptionOpacity
+        {
+            set;
+            get;
+        }
+
+        public string CurrentCaption
         {
             set;
             get;
@@ -280,6 +292,9 @@ namespace EMR_Win
                 g.FillRectangle(new SolidBrush(captionBgColor), new Rectangle(0, this.Height - this.CaptionHeight, this.Width, this.Height));
 
                 string caption = _captionList[_pageIndex];
+                CurrentCaption = caption;
+
+                CurrentImage = _imageList[_pageIndex];
 
                 //SizeF fontSize = g.MeasureString(_captionList[_pageIndex], this.Font);
 

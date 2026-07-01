@@ -192,7 +192,7 @@ namespace EMR_Win.UI
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
         {
-            if (this.txtSearchPatient.Text != "0")
+            if ((this.txtSearchPatient.Text != "0") && (this.txtSearchPatient.Text != ""))
             {
                 txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
                 txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
@@ -266,6 +266,7 @@ namespace EMR_Win.UI
             this.txtERegNo.Text = this.txtSearchPatient.Text;
 
             this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
+            //if ((this.txtPatientID.Text != "") && (this.txtPatientID.Text != "0"))
             if (this.txtPatientID.Text != "")
             {
                 this.txtEName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
@@ -885,6 +886,54 @@ namespace EMR_Win.UI
                 this.txtSearchPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
                 UtilitySystem.ChkSkip = true;
                 btnPatientSearch_Click(null, null);
+            }
+        }
+
+        private void Clear_Data()
+        {
+            this.txtSearchPatient.Text = "";
+            this.txtPatientID.Text = "0";
+            this.txtDocID.Text = "0";
+            UtilitySystem.Sys_PatientID = 0;
+            UtilitySystem.Sys_SelectedRegNo = "";
+
+            this.lblPatientName.Text = "";
+            UtilitySystem.Sys_PatientName = "";
+            string strSex = "2";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
+            this.lblGender.Text = "";
+            this.lblAge.Text = "";
+            this.lblPatientRegNo.Text = "";
+            this.lblUCode.Text = "";
+            this.lblAddress.Text = "";
+
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+            bsVisit.DataSource = dtVisit;
+            dgvVisitConsult.DataSource = bsVisit;
+            dgvVisitConsult.Invalidate();
+            dgvVisitConsult.Refresh();
+
+            Search_Summary();
+
+            Fill_Tree();
+        }
+
+        private void lblSearchPatient_DoubleClick(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Clear Patient Info?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                Clear_Data();
             }
         }
     }

@@ -239,14 +239,69 @@ namespace EMR_Win.UI
 
         private void lbPatient_DoubleClick(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Clear Patient Info?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                Clear_Data();
+            }
+        }
+
+        private void Clear_Data()
+        {
             this.txtSearchPatient.Text = "";
             this.txtPatientID.Text = "0";
             this.txtDocID.Text = "0";
+            UtilitySystem.Sys_PatientID = 0;
+            UtilitySystem.Sys_SelectedRegNo = "";
+
+            this.lbName.Text = "";
+            UtilitySystem.Sys_PatientName = "";
+            string strSex = "2";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
+            this.lbGenderAge.Text = "";
+
+            this.dgvVisitConsult.AutoGenerateColumns = false;
+
+            UtilitySql.ExecSql("Delete From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
+            bsVisit.DataSource = dtVisit;
+            dgvVisitConsult.DataSource = bsVisit;
+
+            foreach (DataGridViewColumn col in dgvVisitConsult.Columns)
+            {
+                if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
+                {
+                    col.Visible = false;
+                    break;
+                }
+            }
+            dgvVisitConsult.Invalidate();
+            dgvVisitConsult.Refresh();
+
+            //Search_Summary();
+
+            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            Fill_Tree();
+
+            Set_Entry_Form();
         }
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
         {
-            if (this.txtSearchPatient.Text != "0")
+            if ((this.txtSearchPatient.Text != "0") && (this.txtSearchPatient.Text != ""))
             {
                 txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
                 txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
@@ -312,7 +367,8 @@ namespace EMR_Win.UI
                                     " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
                                     " Select ConsultID, PatientType, 'OPD', 1, 'OPD', ConsultNo, 0, " +
                                     " CDate, CTime, null, null, null, DoctorID, null, PatientID, null, " + UtilitySystem.Sys_UserID +
-                                    " From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ConsultID=" + UtilitySystem.Sys_ConsultID);
+                                    " From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ConsultID=" + UtilitySystem.Sys_ConsultID + " And ConsultID Not In " +
+                                    " (Select ConsultID From Visit_His_Tmp Where PatientID=" + UtilitySystem.Sys_PatientID + " And UserID=" + UtilitySystem.Sys_UserID + ")");
 
                 UtilitySql.ExecSql("Update Visit_His_Tmp Set Doctor_Name=p.Person_Name From Visit_His_Tmp t Join Person p On t.DoctorID=p.Person_ID Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
                 UtilitySql.ExecSql("Update Visit_His_Tmp Set Patient_Name=p.Patient_Name From Visit_His_Tmp t Join Patient p On t.PatientID=p.PatientID Where UserID=" + UtilitySystem.Sys_UserID + " And t.PatientID=" + UtilitySystem.Sys_PatientID);
@@ -473,10 +529,12 @@ namespace EMR_Win.UI
             string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
             int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
             this.txtConsultID.Text = iConsultID.ToString();
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+
             if (e.ColumnIndex == 7)
             {
-                this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
-
                 if ((this.txtConsultID.Text != "") && (this.txtConsultID.Text != "0"))
                 {
                     if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
@@ -503,8 +561,7 @@ namespace EMR_Win.UI
             else
             {
                 Fill_Tree();
-            }
-            
+            }            
         }
 
         private void btnReport_Click(object sender, EventArgs e)

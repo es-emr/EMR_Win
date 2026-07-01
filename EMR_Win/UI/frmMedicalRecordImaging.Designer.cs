@@ -166,6 +166,7 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
+            this.lblSearchPatient = new System.Windows.Forms.Label();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -1021,6 +1022,8 @@ namespace EMR_Win.UI
             this.imageSliderPhoto.CaptionHeight = 50;
             this.imageSliderPhoto.CaptionOpacity = 100;
             this.imageSliderPhoto.CaptionTextLeft = 20;
+            this.imageSliderPhoto.CurrentCaption = null;
+            this.imageSliderPhoto.CurrentImage = null;
             this.imageSliderPhoto.Location = new System.Drawing.Point(214, 202);
             this.imageSliderPhoto.Name = "imageSliderPhoto";
             this.imageSliderPhoto.Size = new System.Drawing.Size(347, 396);
@@ -1109,7 +1112,7 @@ namespace EMR_Win.UI
             this.btnPatientSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnPatientSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPatientSearch.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPatientSearch.Location = new System.Drawing.Point(344, 26);
+            this.btnPatientSearch.Location = new System.Drawing.Point(376, 26);
             this.btnPatientSearch.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnPatientSearch.Name = "btnPatientSearch";
             this.btnPatientSearch.Size = new System.Drawing.Size(34, 35);
@@ -1147,6 +1150,7 @@ namespace EMR_Win.UI
             this.panelTop.Controls.Add(this.btnRegister);
             this.panelTop.Controls.Add(this.label2);
             this.panelTop.Controls.Add(this.label6);
+            this.panelTop.Controls.Add(this.lblSearchPatient);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
@@ -1157,10 +1161,10 @@ namespace EMR_Win.UI
             // 
             this.txtSearchPatient.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSearchPatient.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchPatient.Location = new System.Drawing.Point(166, 24);
+            this.txtSearchPatient.Location = new System.Drawing.Point(251, 24);
             this.txtSearchPatient.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtSearchPatient.Name = "txtSearchPatient";
-            this.txtSearchPatient.Size = new System.Drawing.Size(172, 42);
+            this.txtSearchPatient.Size = new System.Drawing.Size(119, 42);
             this.txtSearchPatient.TabIndex = 2;
             this.txtSearchPatient.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -1591,6 +1595,19 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
             this.tspMenuNation.Text = "Nation";
             // 
+            // lblSearchPatient
+            // 
+            this.lblSearchPatient.AutoSize = true;
+            this.lblSearchPatient.BackColor = System.Drawing.Color.Transparent;
+            this.lblSearchPatient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblSearchPatient.Font = new System.Drawing.Font("Pyidaungsu", 13F);
+            this.lblSearchPatient.Location = new System.Drawing.Point(82, 27);
+            this.lblSearchPatient.Name = "lblSearchPatient";
+            this.lblSearchPatient.Size = new System.Drawing.Size(170, 38);
+            this.lblSearchPatient.TabIndex = 105;
+            this.lblSearchPatient.Text = "Search Patient #";
+            this.lblSearchPatient.DoubleClick += new System.EventHandler(this.lblSearchPatient_DoubleClick);
+            // 
             // frmMedicalRecordImaging
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
@@ -1769,5 +1786,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
         private System.Windows.Forms.Panel panelLeftBody;
         private System.Windows.Forms.Panel panelLeftTop2;
+        private System.Windows.Forms.Label lblSearchPatient;
     }
 }

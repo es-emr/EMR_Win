@@ -185,6 +185,7 @@ namespace EMR_Win.UI
             this.chkAll.TabIndex = 41;
             this.chkAll.Text = "All";
             this.chkAll.UseVisualStyleBackColor = false;
+            this.chkAll.CheckedChanged += new System.EventHandler(this.chkAll_CheckedChanged);
             // 
             // btnClear
             // 
@@ -417,8 +418,10 @@ namespace EMR_Win.UI
             this.dgvConsult.RowTemplate.Height = 24;
             this.dgvConsult.Size = new System.Drawing.Size(1114, 488);
             this.dgvConsult.TabIndex = 0;
-            this.dgvConsult.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPatient_CellClick);
-            this.dgvConsult.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPatient_CellDoubleClick);
+            this.dgvConsult.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvConsult_CellClick);
+            this.dgvConsult.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvConsult_CellClick);
+            this.dgvConsult.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvConsult_CellDoubleClick);
+            this.dgvConsult.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvConsult_CellDoubleClick);
             // 
             // dgvTxtPatientID
             // 

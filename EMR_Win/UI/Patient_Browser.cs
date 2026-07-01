@@ -76,7 +76,7 @@ namespace EMR_Win.UI
             string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
             string vDoctor = (this.cboFilDoctor.Text.Trim() != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
             string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";
-            string vDept = (this.cboFilDepartment.Text.Trim() != "") ? this.cboFilDepartment.Text.Trim() : "";
+            string vDept = (this.cboFilDepartment.Text.Trim() != "") ? this.cboFilDepartment.Text.Trim() : "-9";
             
             UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, vDept, UtilitySystem.Sys_UserID);
 
@@ -100,12 +100,18 @@ namespace EMR_Win.UI
 
         private void dgvPatient_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            this.txtPatientID.Text = dgvPatient[0, e.RowIndex].Value.ToString();
+            if (e.RowIndex >= 0)
+            {
+                this.txtPatientID.Text = dgvPatient[0, e.RowIndex].Value.ToString();
+            }
         }
 
         private void dgvPatient_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            btnSearch_Click(null, null);
+            if (e.RowIndex >= 0)
+            {
+                btnSelect_Click(null, null);
+            }
         }
 
         private void btnSelect_Click(object sender, EventArgs e)
@@ -119,6 +125,20 @@ namespace EMR_Win.UI
             UtilitySystem.ChkSkip = false;
             UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
             this.Close();
+        }
+
+        private void chkAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkAll.Checked)
+            {
+                this.dtpStartDate.Value = Convert.ToDateTime("01-Jan-2000");
+                this.dtpEndDate.Value = Convert.ToDateTime("31-Dec-" + DateTime.Today.Year.ToString());
+            }
+            else
+            {
+                this.dtpStartDate.Value = DateTime.Today;
+                this.dtpEndDate.Value = DateTime.Today;
+            }
         }
     }
 }

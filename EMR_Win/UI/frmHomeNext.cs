@@ -84,11 +84,21 @@ namespace EMR_Win.UI
 
                 UtilitySql.ExecSql("Insert Into Patient_Tmp (PatientID, RegNo, Patient_Name, Reg_Date, Reg_Time, " +
                                 " Sex, Age, Age_Month, Date_Of_Birth, Doctor_ID, Procedure_ID, Dis_Date, Exp_Date, User_ID, Deleted) " +
-                                " Values (" + vPatientID + ", '" + strRegNo + "', '" + Convert.ToDateTime(this.txtNDOB.Text).ToString("dd-MMM-yyyy") + "', '" + dtpNRegDate.Value.ToString("dd-MMM-yyyy") + "', " + 
+                                " Values (" + vPatientID + ", '" + strRegNo + "', N'" + this.txtNName.Text + "', '" + this.dtpNRegDate.Value.ToString("dd-MMM-yyyy") + "', '" + dtpNRegDate.Value.ToString("dd-MMM-yyyy hh:mm") + "', " + 
                                 " " + strGender + ", " + strAge + ", " + strAgeM + ", '" + dtpNDOB.Value.ToString("dd-MMM-yyyy") + "', " + strDoctor + ", " + strProcedure + ", " + 
-                                " '" + dtpNDisDate.Value.ToString("dd-MMM-yyyy") + "', '" + dtpNExpDate.Value.ToString("dd-MMM-yyyy") + "', " + UtilitySystem.Sys_UserID + ", 0)");
+                                " null, null, " + UtilitySystem.Sys_UserID + ", 0)");
 
-                UtilitySql.AppendProcedure("Patient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+                if (this.chkNDischarge.Checked)
+                {
+                    UtilitySql.ExecSql("Update Patient_Tmp Set Dis_Date='" + this.dtpNDisDate.Value.ToString("dd-MMM-yyyy") + "' Where PatientID=" + vPatientID + " And User_ID=" + UtilitySystem.Sys_UserID);
+                }
+
+                if (this.chkNExpire.Checked)
+                {
+                    UtilitySql.ExecSql("Update Patient_Tmp Set Exp_Date='" + this.dtpNExpDate.Value.ToString("dd-MMM-yyyy") + "' Where PatientID=" + vPatientID + " And User_ID=" + UtilitySystem.Sys_UserID);
+                }
+
+                UtilitySql.AppendProcedure("Patient_Confirm", vPatientID, UtilitySystem.Sys_UserID);
 
                 UtilitySql.ExecSql("Insert Into Consult_Tmp (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
                                 " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser, UserID, Updated) " +
@@ -137,8 +147,18 @@ namespace EMR_Win.UI
 
                 UtilitySql.ExecSql("Update Patient Set Patient_Name=N'" + strName + "', Reg_Date='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', Reg_Time='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', " +
                                 " Sex = " + strGender + ", Age= " + strAge + ", Age_Month=" + strAgeM + ", Date_Of_Birth='" + Convert.ToDateTime(this.txtEDOB.Text).ToString("dd-MMM-yyyy") + "', " +
-                                " Doctor_ID=" + strDoctor + ", Procedure_ID=" + strProcedure + ", Dis_Date='" + this.dtpEDisDate.Value.ToString("dd-MMM-yyyy") + "', Exp_Date='" + this.dtpEExpDate.Value.ToString("dd-MMM-yyyy") + "' " +
+                                " Doctor_ID=" + strDoctor + ", Procedure_ID=" + strProcedure + ", Dis_Date=null, Exp_Date=null " +
                                 " Where PatientID=" + vPatientID);
+
+                if (this.chkEDischarge.Checked)
+                {
+                    UtilitySql.ExecSql("Update Patient Set Dis_Date='" + this.dtpEDisDate.Value.ToString("dd-MMM-yyyy") + "' Where PatientID=" + vPatientID);
+                }
+
+                if (this.chkEExpire.Checked)
+                {
+                    UtilitySql.ExecSql("Update Patient Set Exp_Date='" + this.dtpEExpDate.Value.ToString("dd-MMM-yyyy") + "' Where PatientID=" + vPatientID);
+                }
 
                 UtilitySql.ExecSql("Insert Into Consult_Tmp (PatientID, ConsultID, ConsultNo, CDate, CTime, ConsultType, PatientType, EntryType, " +
                                 " DoctorID, Procedure_ID, Edited, Deleted, CreateDT, CreateUser, UserID, Updated) " +
@@ -155,8 +175,10 @@ namespace EMR_Win.UI
         private void frmHomeNext_Load(object sender, EventArgs e)
         {
             UtilitySystem.ChkSkip = true;
+            UtilitySql.FillCombo(this.cboNType, "PatientType", "Name", "Select PatientType, Name From Patient_Type Order By PatientType");
             UtilitySql.FillCombo(this.cboNDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cboNProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name");
+            UtilitySql.FillCombo(this.cboEType, "PatientType", "Name", "Select PatientType, Name From Patient_Type Order By PatientType");
             UtilitySql.FillCombo(this.cboEDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cboEProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name");
 
@@ -263,6 +285,15 @@ namespace EMR_Win.UI
                 {
                     dtTmp = Convert.ToDateTime(strDisDate);
                     this.dtpEDisDate.Value = dtTmp;
+                    this.chkEDischarge.Checked = true;
+                    this.dtpEDisDate.Visible = true;
+                    this.lblEDisDate.Visible = true;
+                }
+                else
+                {
+                    this.chkEDischarge.Checked = false;
+                    this.dtpEDisDate.Visible = false;
+                    this.lblEDisDate.Visible = false;
                 }
 
                 string strExpDate = UtilitySql.fExecSql("Select EXP_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
@@ -270,6 +301,15 @@ namespace EMR_Win.UI
                 {
                     dtTmp = Convert.ToDateTime(strExpDate);
                     this.dtpEExpDate.Value = dtTmp;
+                    this.chkEExpire.Checked = true;
+                    this.dtpEExpDate.Visible = true;
+                    this.lblEExpDate.Visible = true;
+                }
+                else
+                {
+                    this.chkEExpire.Checked = false;
+                    this.dtpEExpDate.Visible = false;
+                    this.lblEExpDate.Visible = false;
                 }
 
                 this.txtEName.Enabled = true;
@@ -415,7 +455,69 @@ namespace EMR_Win.UI
 
         private void txtNRegNo_Validated(object sender, EventArgs e)
         {
-            btnPatientSearch_Click(null, null);
+            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
+            if (this.txtPatientID.Text != "")
+            {
+                string vName = UtilitySql.fExecSql("Select PatientName From Patient Where PatientID=" + this.txtPatientID.Text);
+                MessageBox.Show("There is patient name with '" + vName + "' already exist!");
+                return;
+            }
+        }
+
+        private void chkNDischarge_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkNDischarge.Checked)
+            {
+                this.dtpNDisDate.Visible = true;
+                this.lblNDisDate.Visible = true;
+            }
+            else
+            {
+                this.dtpNDisDate.Visible = false;
+                this.lblNDisDate.Visible = false;
+            }
+        }
+
+        private void chkNExpire_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkNExpire.Checked)
+            {
+                this.dtpNExpDate.Visible = true;
+                this.lblNExpDate.Visible = true;
+            }
+            else
+            {
+                this.dtpNExpDate.Visible = false;
+                this.lblNExpDate.Visible = false;
+            }
+        }
+
+        private void chkEDischarge_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkEDischarge.Checked)
+            {
+                this.dtpEDisDate.Visible = true;
+                this.lblEDisDate.Visible = true;
+            }
+            else
+            {
+                this.dtpEDisDate.Visible = false;
+                this.lblEDisDate.Visible = false;
+            }
+        }
+
+        private void chkEExpire_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkEExpire.Checked)
+            {
+                this.dtpEExpDate.Visible = true;
+                this.lblEExpDate.Visible = true;
+            }
+            else
+            {
+                this.dtpEExpDate.Visible = false;
+                this.lblEExpDate.Visible = false;
+            }
         }
     }
 }
