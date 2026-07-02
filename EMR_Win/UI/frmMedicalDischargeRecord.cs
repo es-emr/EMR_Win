@@ -289,7 +289,7 @@ namespace EMR_Win.UI
                 ImageFile image = dialog.ShowAcquireImage(
                     WiaDeviceType.ScannerDeviceType,
                     WiaImageIntent.ColorIntent,
-                    WiaImageBias.MaximizeQuality,
+                    WiaImageBias.MinimizeSize,
                     wiaFormatJPEG,
                     false, true, false);
 
@@ -718,6 +718,26 @@ namespace EMR_Win.UI
 
                     MessageBox.Show("Image exported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            string PhotoDesp = imageSliderPhoto.CurrentCaption;
+            string PhotoID = UtilitySql.fExecSql("Select PhotoID From PD_Photo_MedicalDischargeRecord_Tmp Where Description='" + PhotoDesp + "' And DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
+
+            if (PhotoID == "")
+            {
+                MessageBox.Show("There is no current photo!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            if (MessageBox.Show("Are you sure to delete this photo?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From EMR_IMG..PD_Photo Where DocID=" + txtDocID.Text + " And DocTypeID=106");
+                MessageBox.Show("Delete Complete.", UtilitySystem.Msg_Title);
+                btnReload_Click(null, null);
             }
         }
     }

@@ -412,11 +412,83 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Allergy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Allergy.designer.cs">
+      <DependentUpon>Setting_Allergy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Branch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Branch.designer.cs">
+      <DependentUpon>Setting_Branch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Category.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Category.designer.cs">
+      <DependentUpon>Setting_Category.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Chemical.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Chemical.designer.cs">
+      <DependentUpon>Setting_Chemical.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_City.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_City.designer.cs">
+      <DependentUpon>Setting_City.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Department.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Department.designer.cs">
+      <DependentUpon>Setting_Department.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Disease.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Disease.designer.cs">
+      <DependentUpon>Setting_Disease.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Duodenum_Type.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Setting\Setting_Duodenum_Type.designer.cs">
       <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Infection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Infection.designer.cs">
+      <DependentUpon>Setting_Infection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.designer.cs">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Brand.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Brand.designer.cs">
+      <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Nation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Nation.designer.cs">
+      <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_State_Division.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_State_Division.designer.cs">
+      <DependentUpon>Setting_State_Division.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Suggest.cs">
       <SubType>Form</SubType>
@@ -472,17 +544,17 @@
     <Compile Include="UI\Setting\Setting_Lab_Test_Code.designer.cs">
       <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Township.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Township.designer.cs">
+      <DependentUpon>Setting_Township.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_User.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Setting\Setting_User.designer.cs">
       <DependentUpon>Setting_User.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\Setting\Setting_Medicine.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\Setting\Setting_Medicine.Designer.cs">
-      <DependentUpon>Setting_Medicine.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Person.cs">
       <SubType>Form</SubType>
@@ -495,6 +567,12 @@
     </Compile>
     <Compile Include="UI\Setting\Setting_System.Designer.cs">
       <DependentUpon>Setting_System.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Village.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Village.designer.cs">
+      <DependentUpon>Setting_Village.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\UtilityExcel.cs" />
     <Compile Include="Utilities\UtilitySql.cs" />
@@ -681,8 +759,41 @@
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Allergy.resx">
+      <DependentUpon>Setting_Allergy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Branch.resx">
+      <DependentUpon>Setting_Branch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Chemical.resx">
+      <DependentUpon>Setting_Chemical.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_City.resx">
+      <DependentUpon>Setting_City.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Department.resx">
+      <DependentUpon>Setting_Department.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Disease.resx">
+      <DependentUpon>Setting_Disease.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Duodenum_Type.resx">
       <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Infection.resx">
+      <DependentUpon>Setting_Infection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine.resx">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine_Brand.resx">
+      <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Nation.resx">
+      <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_State_Division.resx">
+      <DependentUpon>Setting_State_Division.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
       <DependentUpon>Setting_Suggest.cs</DependentUpon>
@@ -714,14 +825,17 @@
     <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code.resx">
       <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Township.resx">
+      <DependentUpon>Setting_Township.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_User.resx">
       <DependentUpon>Setting_User.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Setting\Setting_Medicine.resx">
-      <DependentUpon>Setting_Medicine.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Person.resx">
       <DependentUpon>Setting_Person.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Village.resx">
+      <DependentUpon>Setting_Village.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Fonts\PYIDAUNGSU-1.8.3_BOLD.TTF" />
     <None Include="Fonts\PYIDAUNGSU-1.8.3_NUMBERS.TTF" />

@@ -1,0 +1,257 @@
+﻿
+namespace EMR_Win.UI.Setting
+{
+    partial class Setting_Department
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.Department = new System.Windows.Forms.Label();
+            this.dgvSetup = new System.Windows.Forms.DataGridView();
+            this.dgvTxtDeptID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCreateDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCreateUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtDefConsultType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEditDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEditUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtMain = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtShort = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvTxtParentID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboBranchID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.button2);
+            this.panel1.Controls.Add(this.button1);
+            this.panel1.Controls.Add(this.Department);
+            this.panel1.Location = new System.Drawing.Point(2, 1);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(813, 141);
+            this.panel1.TabIndex = 0;
+            // 
+            // button2
+            // 
+            this.button2.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button2.Location = new System.Drawing.Point(717, 52);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(70, 61);
+            this.button2.TabIndex = 2;
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // button1
+            // 
+            this.button1.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button1.Location = new System.Drawing.Point(595, 52);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(71, 61);
+            this.button1.TabIndex = 1;
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // Department
+            // 
+            this.Department.AutoSize = true;
+            this.Department.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Department.Location = new System.Drawing.Point(77, 67);
+            this.Department.Name = "Department";
+            this.Department.Size = new System.Drawing.Size(109, 30);
+            this.Department.TabIndex = 0;
+            this.Department.Text = "Department";
+            // 
+            // dgvSetup
+            // 
+            this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvTxtDeptID,
+            this.dgvTxtCreateDT,
+            this.dgvTxtCreateUser,
+            this.dgvTxtDefConsultType,
+            this.dgvTxtEditDT,
+            this.dgvTxtEditUser,
+            this.dgvTxtMain,
+            this.dgvTxtName,
+            this.dgvTxtShort,
+            this.dgvChkActive,
+            this.dgvTxtParentID,
+            this.dgvCboBranchID,
+            this.dgvTxtUserID,
+            this.dgvChkUpdated});
+            this.dgvSetup.Location = new System.Drawing.Point(-1, 137);
+            this.dgvSetup.Name = "dgvSetup";
+            this.dgvSetup.Size = new System.Drawing.Size(813, 301);
+            this.dgvSetup.TabIndex = 1;
+            this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
+            // 
+            // dgvTxtDeptID
+            // 
+            this.dgvTxtDeptID.DataPropertyName = "DeptID";
+            this.dgvTxtDeptID.HeaderText = "ID";
+            this.dgvTxtDeptID.Name = "dgvTxtDeptID";
+            this.dgvTxtDeptID.Visible = false;
+            // 
+            // dgvTxtCreateDT
+            // 
+            this.dgvTxtCreateDT.DataPropertyName = "CreateDT";
+            this.dgvTxtCreateDT.HeaderText = "CreateDT";
+            this.dgvTxtCreateDT.Name = "dgvTxtCreateDT";
+            // 
+            // dgvTxtCreateUser
+            // 
+            this.dgvTxtCreateUser.DataPropertyName = "CreateUser";
+            this.dgvTxtCreateUser.HeaderText = "CreateUser";
+            this.dgvTxtCreateUser.Name = "dgvTxtCreateUser";
+            // 
+            // dgvTxtDefConsultType
+            // 
+            this.dgvTxtDefConsultType.DataPropertyName = "DefConsultType";
+            this.dgvTxtDefConsultType.HeaderText = "Consult Type";
+            this.dgvTxtDefConsultType.Name = "dgvTxtDefConsultType";
+            // 
+            // dgvTxtEditDT
+            // 
+            this.dgvTxtEditDT.DataPropertyName = "EditDT";
+            this.dgvTxtEditDT.HeaderText = "Edit DT";
+            this.dgvTxtEditDT.Name = "dgvTxtEditDT";
+            // 
+            // dgvTxtEditUser
+            // 
+            this.dgvTxtEditUser.DataPropertyName = "EditUser";
+            this.dgvTxtEditUser.HeaderText = "Edit User";
+            this.dgvTxtEditUser.Name = "dgvTxtEditUser";
+            // 
+            // dgvTxtMain
+            // 
+            this.dgvTxtMain.DataPropertyName = "Main";
+            this.dgvTxtMain.HeaderText = "Main";
+            this.dgvTxtMain.Name = "dgvTxtMain";
+            // 
+            // dgvTxtName
+            // 
+            this.dgvTxtName.DataPropertyName = "Name";
+            this.dgvTxtName.HeaderText = "Name";
+            this.dgvTxtName.Name = "dgvTxtName";
+            // 
+            // dgvTxtShort
+            // 
+            this.dgvTxtShort.DataPropertyName = "Short";
+            this.dgvTxtShort.HeaderText = "Short Name";
+            this.dgvTxtShort.Name = "dgvTxtShort";
+            // 
+            // dgvChkActive
+            // 
+            this.dgvChkActive.DataPropertyName = "Active";
+            this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.Name = "dgvChkActive";
+            this.dgvChkActive.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvChkActive.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // dgvTxtParentID
+            // 
+            this.dgvTxtParentID.DataPropertyName = "ParentID";
+            this.dgvTxtParentID.HeaderText = "Parent ";
+            this.dgvTxtParentID.Name = "dgvTxtParentID";
+            this.dgvTxtParentID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvTxtParentID.Visible = false;
+            // 
+            // dgvCboBranchID
+            // 
+            this.dgvCboBranchID.DataPropertyName = "BranchID";
+            this.dgvCboBranchID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboBranchID.HeaderText = "Branch ";
+            this.dgvCboBranchID.Name = "dgvCboBranchID";
+            this.dgvCboBranchID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCboBranchID.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // dgvTxtUserID
+            // 
+            this.dgvTxtUserID.DataPropertyName = "UserID";
+            this.dgvTxtUserID.HeaderText = "UserID";
+            this.dgvTxtUserID.Name = "dgvTxtUserID";
+            this.dgvTxtUserID.Visible = false;
+            // 
+            // dgvChkUpdated
+            // 
+            this.dgvChkUpdated.DataPropertyName = "Updated";
+            this.dgvChkUpdated.HeaderText = "Updated";
+            this.dgvChkUpdated.Name = "dgvChkUpdated";
+            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvChkUpdated.Visible = false;
+            // 
+            // Setting_Department
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(813, 450);
+            this.Controls.Add(this.dgvSetup);
+            this.Controls.Add(this.panel1);
+            this.Name = "Setting_Department";
+            this.Text = "Department";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Branch_FormClosing);
+            this.Load += new System.EventHandler(this.Setting_Department_Load);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.DataGridView dgvSetup;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Label Department;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtDeptID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCreateDT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCreateUser;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtDefConsultType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEditDT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEditUser;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtMain;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtShort;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtParentID;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboBranchID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkUpdated;
+    }
+}

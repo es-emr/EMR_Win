@@ -179,6 +179,8 @@ namespace EMR_Win.UI
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.lblDischargeRecord = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.gPanelFill.SuspendLayout();
             this.tabControlBody.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -288,6 +290,8 @@ namespace EMR_Win.UI
             // 
             // panelFillRight
             // 
+            this.panelFillRight.Controls.Add(this.label13);
+            this.panelFillRight.Controls.Add(this.btnDelete);
             this.panelFillRight.Controls.Add(this.label12);
             this.panelFillRight.Controls.Add(this.label8);
             this.panelFillRight.Controls.Add(this.label1);
@@ -396,7 +400,7 @@ namespace EMR_Win.UI
             // 
             this.btnReload.BackgroundImage = global::EMR_Win.Properties.Resources.Refresh;
             this.btnReload.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReload.Location = new System.Drawing.Point(125, 271);
+            this.btnReload.Location = new System.Drawing.Point(125, 319);
             this.btnReload.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnReload.Name = "btnReload";
             this.btnReload.Size = new System.Drawing.Size(52, 35);
@@ -422,7 +426,7 @@ namespace EMR_Win.UI
             this.lbFileCount.AutoSize = true;
             this.lbFileCount.BackColor = System.Drawing.Color.Transparent;
             this.lbFileCount.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbFileCount.Location = new System.Drawing.Point(181, 276);
+            this.lbFileCount.Location = new System.Drawing.Point(181, 324);
             this.lbFileCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbFileCount.Name = "lbFileCount";
             this.lbFileCount.Size = new System.Drawing.Size(60, 30);
@@ -1902,6 +1906,31 @@ namespace EMR_Win.UI
             this.lblDischargeRecord.TabIndex = 0;
             this.lblDischargeRecord.Text = "Medical Discharge Record";
             // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.ForeColor = System.Drawing.Color.Crimson;
+            this.label13.Location = new System.Drawing.Point(181, 261);
+            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(57, 30);
+            this.label13.TabIndex = 94;
+            this.label13.Text = "Delete";
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.TrashBinRed;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(125, 255);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(52, 36);
+            this.btnDelete.TabIndex = 93;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
             // frmMedicalDischargeRecord
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
@@ -2087,5 +2116,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Button btnDelete;
     }
 }
