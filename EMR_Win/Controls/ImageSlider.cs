@@ -209,6 +209,12 @@ namespace EMR_Win
             _captionBgColor.Add(captionBackgroundColor);
         }
 
+        public int PhotoIndex
+        {
+            set;
+            get;
+        }
+
         public Image CurrentImage
         {
             set;
@@ -295,6 +301,8 @@ namespace EMR_Win
                 CurrentCaption = caption;
 
                 CurrentImage = _imageList[_pageIndex];
+
+                PhotoIndex = _pageIndex;
 
                 //SizeF fontSize = g.MeasureString(_captionList[_pageIndex], this.Font);
 

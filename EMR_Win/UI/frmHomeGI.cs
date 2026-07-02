@@ -394,23 +394,23 @@ namespace EMR_Win.UI
                     break;
 
                 case "Document Category":
-                    //Form frmSetting7 = new EMR_Win.UI.Setting.Setting_Category();
-                    //frmSetting7.ShowDialog();
+                    Form frmSetting7 = new EMR_Win.UI.Setting.Setting_Category();
+                    frmSetting7.ShowDialog();
                     break;
 
                 case "Disease":
-                    //Form frmSetting8 = new EMR_Win.UI.Setting.Setting_Disease();
-                    //frmSetting8.ShowDialog();
+                    Form frmSetting8 = new EMR_Win.UI.Setting.Setting_Disease();
+                    frmSetting8.ShowDialog();
                     break;
 
                 case "Allergy":
-                    //Form frmSetting9 = new EMR_Win.UI.Setting.Setting_Allergy();
-                    //frmSetting9.ShowDialog();
+                    Form frmSetting9 = new EMR_Win.UI.Setting.Setting_Allergy();
+                    frmSetting9.ShowDialog();
                     break;
 
                 case "Infection":
-                    //Form frmSetting10 = new EMR_Win.UI.Setting.Setting_Infection();
-                    //frmSetting10.ShowDialog();
+                    Form frmSetting10 = new EMR_Win.UI.Setting.Setting_Infection();
+                    frmSetting10.ShowDialog();
                     break;
 
                 case "Lab Test Code":
@@ -459,28 +459,28 @@ namespace EMR_Win.UI
                     break;
 
                 case "Village":
-                    //Form frmSetting20 = new EMR_Win.UI.Setting.Setting_Village();
-                    //frmSetting20.ShowDialog();
+                    Form frmSetting20 = new EMR_Win.UI.Setting.Setting_Village();
+                    frmSetting20.ShowDialog();
                     break;
 
                 case "Township":
-                    //Form frmSetting21 = new EMR_Win.UI.Setting.Setting_Township();
-                    //frmSetting21.ShowDialog();
+                    Form frmSetting21 = new EMR_Win.UI.Setting.Setting_Township();
+                    frmSetting21.ShowDialog();
                     break;
 
                 case "City":
-                    //Form frmSetting22 = new EMR_Win.UI.Setting.Setting_City();
-                    //frmSetting22.ShowDialog();
+                    Form frmSetting22 = new EMR_Win.UI.Setting.Setting_City();
+                    frmSetting22.ShowDialog();
                     break;
 
                 case "State / Division":
-                    //Form frmSetting23 = new EMR_Win.UI.Setting.Setting_State_Division();
-                    //frmSetting23.ShowDialog();
+                    Form frmSetting23 = new EMR_Win.UI.Setting.Setting_State_Division();
+                    frmSetting23.ShowDialog();
                     break;
 
                 case "Nation":
-                    //Form frmSetting24 = new EMR_Win.UI.Setting.Setting_Nation();
-                    //frmSetting24.ShowDialog();
+                    Form frmSetting24 = new EMR_Win.UI.Setting.Setting_Nation();
+                    frmSetting24.ShowDialog();
                     break;
 
                 default:

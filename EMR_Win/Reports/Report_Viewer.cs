@@ -202,6 +202,8 @@ namespace EMR_Win.Reports
 
                     bsDetTmp.DataSource = dtDetTmp;
 
+                    //MessageBox.Show(dtDetTmp.Columns["Photo"].DataType.ToString());
+
                     rptMDR.Subreports[0].SetDataSource(dtTmp);
                     rptMDR.Subreports[1].SetDataSource(dtDetTmp);
 

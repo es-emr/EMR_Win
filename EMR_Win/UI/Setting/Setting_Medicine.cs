@@ -214,9 +214,26 @@ namespace EMR_Win.UI.Setting
 
         }
 
-        private void btnClose_Click(object sender, EventArgs e)
+        private void btnChemical_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_Chemical();
+            frmPopup.ShowDialog();
+        }
+
+        private void btnBrand_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_Medicine_Brand();
+            frmPopup.ShowDialog();
+        }
+
+        private void cboBrand_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboChemical_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
