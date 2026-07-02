@@ -304,5 +304,10 @@ namespace EMR_Win.UI.Setting
                 }
             }
         }
+
+        private void chkActive_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

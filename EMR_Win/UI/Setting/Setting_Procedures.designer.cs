@@ -92,16 +92,17 @@ namespace EMR_Win.UI.Setting
             this.panelFill.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.panelFill.Name = "panelFill";
             this.panelFill.Padding = new System.Windows.Forms.Padding(6, 10, 6, 10);
-            this.panelFill.Size = new System.Drawing.Size(1697, 567);
+            this.panelFill.Size = new System.Drawing.Size(1436, 567);
             this.panelFill.TabIndex = 20;
             // 
             // dgvSetup
             // 
+            this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvSetup.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10F);
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -127,13 +128,13 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.dgvSetup.Name = "dgvSetup";
             this.dgvSetup.RowHeadersWidth = 25;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold);
             this.dgvSetup.RowsDefaultCellStyle = dataGridViewCellStyle11;
             this.dgvSetup.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvSetup.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkSlateGray;
             this.dgvSetup.RowTemplate.Height = 30;
             this.dgvSetup.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.dgvSetup.Size = new System.Drawing.Size(1685, 547);
+            this.dgvSetup.Size = new System.Drawing.Size(1424, 547);
             this.dgvSetup.TabIndex = 14;
             this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
             this.dgvSetup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellClick);
@@ -148,7 +149,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtID.Name = "dgvTxtID";
             this.dgvTxtID.ReadOnly = true;
             this.dgvTxtID.Visible = false;
-            this.dgvTxtID.Width = 125;
             // 
             // dgvTxtName
             // 
@@ -159,7 +159,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtName.MinimumWidth = 6;
             this.dgvTxtName.Name = "dgvTxtName";
             this.dgvTxtName.ReadOnly = true;
-            this.dgvTxtName.Width = 300;
             // 
             // dgvTxtCode
             // 
@@ -170,7 +169,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtCode.HeaderText = "Short Code";
             this.dgvTxtCode.MinimumWidth = 6;
             this.dgvTxtCode.Name = "dgvTxtCode";
-            this.dgvTxtCode.Width = 150;
             // 
             // dgvTxtSun
             // 
@@ -181,7 +179,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtSun.HeaderText = "Sun";
             this.dgvTxtSun.MinimumWidth = 6;
             this.dgvTxtSun.Name = "dgvTxtSun";
-            this.dgvTxtSun.Width = 125;
             // 
             // dgvTxtMon
             // 
@@ -191,7 +188,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtMon.HeaderText = "Mon";
             this.dgvTxtMon.MinimumWidth = 6;
             this.dgvTxtMon.Name = "dgvTxtMon";
-            this.dgvTxtMon.Width = 125;
             // 
             // dgvTxtTue
             // 
@@ -201,7 +197,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtTue.HeaderText = "Tue";
             this.dgvTxtTue.MinimumWidth = 6;
             this.dgvTxtTue.Name = "dgvTxtTue";
-            this.dgvTxtTue.Width = 125;
             // 
             // dgvTxtWed
             // 
@@ -211,7 +206,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtWed.HeaderText = "Wed";
             this.dgvTxtWed.MinimumWidth = 6;
             this.dgvTxtWed.Name = "dgvTxtWed";
-            this.dgvTxtWed.Width = 125;
             // 
             // dgvTxtThu
             // 
@@ -221,7 +215,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtThu.HeaderText = "Thu";
             this.dgvTxtThu.MinimumWidth = 6;
             this.dgvTxtThu.Name = "dgvTxtThu";
-            this.dgvTxtThu.Width = 125;
             // 
             // dgvTxtFri
             // 
@@ -231,7 +224,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtFri.HeaderText = "Fri";
             this.dgvTxtFri.MinimumWidth = 6;
             this.dgvTxtFri.Name = "dgvTxtFri";
-            this.dgvTxtFri.Width = 125;
             // 
             // dgvTxtSat
             // 
@@ -241,7 +233,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtSat.HeaderText = "Sat";
             this.dgvTxtSat.MinimumWidth = 6;
             this.dgvTxtSat.Name = "dgvTxtSat";
-            this.dgvTxtSat.Width = 125;
             // 
             // dgvChkActive
             // 
@@ -249,7 +240,6 @@ namespace EMR_Win.UI.Setting
             this.dgvChkActive.HeaderText = "Active";
             this.dgvChkActive.MinimumWidth = 6;
             this.dgvChkActive.Name = "dgvChkActive";
-            this.dgvChkActive.Width = 125;
             // 
             // dgvChkUpdated
             // 
@@ -260,7 +250,6 @@ namespace EMR_Win.UI.Setting
             this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.dgvChkUpdated.Visible = false;
-            this.dgvChkUpdated.Width = 125;
             // 
             // dgvTxtUserID
             // 
@@ -270,7 +259,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtUserID.Name = "dgvTxtUserID";
             this.dgvTxtUserID.ReadOnly = true;
             this.dgvTxtUserID.Visible = false;
-            this.dgvTxtUserID.Width = 125;
             // 
             // chkUpdated
             // 
@@ -317,7 +305,7 @@ namespace EMR_Win.UI.Setting
             this.panelTop.Location = new System.Drawing.Point(3, 0);
             this.panelTop.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1697, 79);
+            this.panelTop.Size = new System.Drawing.Size(1436, 79);
             this.panelTop.TabIndex = 19;
             // 
             // pictureBox1
@@ -339,11 +327,11 @@ namespace EMR_Win.UI.Setting
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.Color.Black;
-            this.btnClose.Location = new System.Drawing.Point(1442, 19);
+            this.btnClose.Location = new System.Drawing.Point(1355, 24);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
             this.btnClose.Name = "btnClose";
             this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnClose.Size = new System.Drawing.Size(55, 45);
+            this.btnClose.Size = new System.Drawing.Size(41, 37);
             this.btnClose.TabIndex = 33;
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -357,11 +345,11 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.ForeColor = System.Drawing.Color.Black;
-            this.btnDelete.Location = new System.Drawing.Point(1349, 19);
+            this.btnDelete.Location = new System.Drawing.Point(1262, 24);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnDelete.Size = new System.Drawing.Size(55, 45);
+            this.btnDelete.Size = new System.Drawing.Size(41, 37);
             this.btnDelete.TabIndex = 32;
             this.btnDelete.UseVisualStyleBackColor = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -375,11 +363,12 @@ namespace EMR_Win.UI.Setting
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Location = new System.Drawing.Point(1256, 19);
+            this.btnSave.Location = new System.Drawing.Point(1169, 20);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
             this.btnSave.Name = "btnSave";
             this.btnSave.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnSave.Size = new System.Drawing.Size(55, 45);
+            this.btnSave.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.btnSave.Size = new System.Drawing.Size(41, 37);
             this.btnSave.TabIndex = 31;
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -388,7 +377,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1703, 650);
+            this.ClientSize = new System.Drawing.Size(1442, 650);
             this.Controls.Add(this.panelFill);
             this.Controls.Add(this.panelTop);
             this.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -397,6 +386,7 @@ namespace EMR_Win.UI.Setting
             this.MinimizeBox = false;
             this.Name = "Setting_Procedures";
             this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Procedure Setup";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Procedures_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Procedures_Load);
