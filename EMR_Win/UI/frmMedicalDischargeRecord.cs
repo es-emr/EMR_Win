@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using WIA;
 using System.IO;
+using System.Drawing.Imaging;
 
 namespace EMR_Win.UI
 {
@@ -21,8 +22,6 @@ namespace EMR_Win.UI
         public frmMedicalDischargeRecord()
         {
             InitializeComponent();
-            
-            
         }
 
         public frmMedicalDischargeRecord(frmMedicalRecordDocument frmMedicalRecordDocument)
@@ -40,9 +39,9 @@ namespace EMR_Win.UI
                 gradientPanelTop.Angle = 260f;
 
                 // panelBody
-                //gra.Color1 = Color.Azure;
-                //panelBody.Color2 = Color.CadetBlue;
-                //panelBody.Angle = 90f;
+                gPanelFill.Color1 = Color.Azure;
+                gPanelFill.Color2 = Color.CadetBlue;
+                gPanelFill.Angle = 90f;
 
             }
             catch (Exception ex)
@@ -55,25 +54,6 @@ namespace EMR_Win.UI
         private void tabPage2_Click(object sender, EventArgs e)
         {
 
-        }
-
-        private void btnUpDown_Click(object sender, EventArgs e)
-        {
-            string vImgPath = "";
-            if (this.btnUpDown.Tag.ToString() == "1")
-            {
-                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
-                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
-                this.btnUpDown.Tag = "2";
-                this.splitContainerBody.SplitterDistance = 75;
-            }
-            else
-            {
-                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\up-arrow-2.png";
-                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
-                this.btnUpDown.Tag = "1";
-                this.splitContainerBody.SplitterDistance = 145;
-            }
         }
 
         private void lstPhoto_MouseClick(object sender, MouseEventArgs e)
@@ -100,10 +80,7 @@ namespace EMR_Win.UI
         private void Default_Load()
         {
             string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
-            this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
-            this.btnUpDown.Tag = "2";
-            this.splitContainerBody.SplitterDistance = 75;
-
+            
             this.txtDocTypeID.Text = "106";
 
             this.cboConsultants.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);
@@ -121,8 +98,6 @@ namespace EMR_Win.UI
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
             bsEntryTmp.DataSource = dtEntryTmp;
-
-            
         }
 
         private void Bind_Data()
@@ -212,28 +187,23 @@ namespace EMR_Win.UI
         private void Reload_Data()
         {
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryTmp.DataSource = dtEntryTmp;
-
-            
+            bsEntryTmp.DataSource = dtEntryTmp;            
 
             if (this.txtDocID.Text != "")
             {
                 LoadImagesFromDatabase();
+                LoadImagesFromDatabase_ImageSlider();
             }
 
             if (dtEntryTmp.Rows.Count == 0)
             {
-                panelBodyTop.Enabled = false;
-                panelBodyFill.Enabled = false;
+                gPanelFill.Enabled = false;
             }
             else
             {
-                panelBodyTop.Enabled = true;
-                panelBodyFill.Enabled = true;
+                gPanelFill.Enabled = true;
             }
         }
-
-        
 
         private void LoadImagesFromDatabase()
         {
@@ -289,8 +259,6 @@ namespace EMR_Win.UI
 
                         string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
                         this.lbFileCount.Text = strFCount + " file(s) selected.";
-
-                       
                     }
                     catch (Exception ex)
                     {
@@ -301,12 +269,13 @@ namespace EMR_Win.UI
         }
 
         private void btnReload_Click(object sender, EventArgs e)
-                {
-                    if (this.txtDocID.Text != "")
-                    {
-                        LoadImagesFromDatabase();
-                    }
-                }
+        {
+            if (this.txtDocID.Text != "")
+            {
+                LoadImagesFromDatabase();
+                LoadImagesFromDatabase_ImageSlider();
+            }
+        }
 
         private void ScanAndUpload()
         {
@@ -371,13 +340,14 @@ namespace EMR_Win.UI
                 int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
 
                 //dUtil.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + userId + " And DocID=" + docId);
+                //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
                 int procedureId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Procedure_ID) From Category_Procedures Where Category_ID=" + docTypeId + "), 0)"));
                 int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
 
-                int photoSr = 1;
+                int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
 
-                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                photoSr++;
 
                 using (SqlConnection con = new SqlConnection(UtilitySql.Sql_CnnStr))
                 {
@@ -403,10 +373,70 @@ namespace EMR_Win.UI
                     cmd.ExecuteNonQuery();
 
                 }
+
+                LoadImagesFromDatabase_ImageSlider();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Scan failed: " + ex.Message);
+            }
+        }
+
+        private void LoadImagesFromDatabase_ImageSlider()
+        {
+            // 1. Initialize components
+            //ImageList myImageList = new ImageList();
+            //myImageList.ImageSize = new Size(64, 64); // Customize size
+            //myImageList.ColorDepth = ColorDepth.Depth32Bit;
+
+            // 2. Fetch from Database
+            string connectionString = UtilitySql.Sql_CnnStr;
+            string query = "SELECT PhotoID, DocID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            int imageIndex = 0;
+
+                            while (reader.Read())
+                            {
+                                string name = reader["Description"].ToString();
+
+                                // Check if the image cell is not null
+                                if (reader["Photo"] != DBNull.Value)
+                                {
+                                    byte[] imageBytes = (byte[])reader["Photo"];
+
+                                    // Convert byte array to Image object
+                                    using (MemoryStream ms = new MemoryStream(imageBytes))
+                                    {
+                                        Image img = Image.FromStream(ms);
+                                        imageSliderPhoto.AddImage(img, name, Color.Maroon);
+                                    }
+
+                                    // 3. Add item to ListView referencing the current image index
+                                    //ListViewItem item = new ListViewItem(name, imageIndex);
+                                    //lstPhoto.Items.Add(item);
+
+                                    imageIndex++; // Increment index for the next photo
+                                }
+                            }
+                        }
+
+                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
+                        this.lbFileCount.Text = strFCount + " file(s) selected.";
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error loading images: " + ex.Message);
+                    }
+                }
             }
         }
 
@@ -475,6 +505,8 @@ namespace EMR_Win.UI
                         }
                     }
 
+                    LoadImagesFromDatabase_ImageSlider();
+
                     if (successCount > 0)
                     {
                         MessageBox.Show($"{successCount} photo(s) saved and added successfully!");
@@ -538,15 +570,15 @@ namespace EMR_Win.UI
             UtilitySystem.vTID = Int32.Parse(param[1].ToString());
             vNewID = Int32.Parse(param[1].ToString());
 
-            
-
-
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_MedicalDischargeRecord_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
                             " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+
+            UtilitySql.ExecSql("Update PD_MedicalDischargeRecord_Tmp Set RegNo=p.RegNo, PatientName=p.Patient_Name, GenderID=p.Sex, GenderName=Case When p.Sex=1 Then 'Male' Else 'Female' End, " +
+                            " Age=p.Age, Address=p.Address, PhNum=p.Phone From PD_MedicalDischargeRecord_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
 
             Reload_Data();
             
@@ -573,7 +605,7 @@ namespace EMR_Win.UI
                 bsEntryTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM PD_MedicalDischargeRecord_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
 
-                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
@@ -645,6 +677,48 @@ namespace EMR_Win.UI
         private void btnScan_Click(object sender, EventArgs e)
         {
             ScanAndUpload();
+        }
+
+        private void btnExport_Click(object sender, EventArgs e)
+        {
+            Image image = (Image)imageSliderPhoto.CurrentImage;
+
+            if (image == null)
+            {
+                MessageBox.Show("No image available to export.");
+                return;
+            }
+
+            // Configure the save dialog
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Title = "Export Image File";
+                saveFileDialog.Filter = "PNG Image|*.png|JPEG Image|*.jpg|Bitmap Image|*.bmp";
+                saveFileDialog.DefaultExt = "png";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    ImageFormat format = ImageFormat.Png;
+
+                    switch (saveFileDialog.FilterIndex)
+                    {
+                        case 2:
+                            format = ImageFormat.Jpeg;
+                            break;
+                        case 3:
+                            format = ImageFormat.Bmp;
+                            break;
+                    }
+
+                    // FIX: Create a fresh copy in memory to bypass GDI+ file locks
+                    using (Bitmap bitmapCopy = new Bitmap(image))
+                    {
+                        bitmapCopy.Save(saveFileDialog.FileName, format);
+                    }
+
+                    MessageBox.Show("Image exported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
         }
     }
 }

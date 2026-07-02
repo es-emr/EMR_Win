@@ -160,6 +160,15 @@ namespace EMR_Win.UI
                 {
                     dtTmp = Convert.ToDateTime(strDisDate);
                     this.dtpEDisDate.Value = dtTmp;
+                    this.chkEDischarge.Checked = true;
+                    this.dtpEDisDate.Visible = true;
+                    this.lblEDisDate.Visible = true;
+                }
+                else
+                {
+                    this.chkEDischarge.Checked = false;
+                    this.dtpEDisDate.Visible = false;
+                    this.lblEDisDate.Visible = false;
                 }
 
                 string strExpDate = UtilitySql.fExecSql("Select EXP_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
@@ -167,6 +176,15 @@ namespace EMR_Win.UI
                 {
                     dtTmp = Convert.ToDateTime(strExpDate);
                     this.dtpEExpDate.Value = dtTmp;
+                    this.chkEExpire.Checked = true;
+                    this.dtpEExpDate.Visible = true;
+                    this.lblEExpDate.Visible = true;
+                }
+                else
+                {
+                    this.chkEExpire.Checked = false;
+                    this.dtpEExpDate.Visible = false;
+                    this.lblEExpDate.Visible = false;
                 }
 
                 this.txtEName.Enabled = true;
@@ -189,7 +207,7 @@ namespace EMR_Win.UI
                 //this.dtpEDOB.Enabled = false;
                 this.txtEDOB.Enabled = false;
 
-                MessageBox.Show("Not Found Patient Record!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                //MessageBox.Show("Not Found Patient Record!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
         }
@@ -328,6 +346,34 @@ namespace EMR_Win.UI
             //        btnSave_Click(null, null);
             //    }
             //}
+        }
+
+        private void chkEDischarge_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkEDischarge.Checked)
+            {
+                this.dtpEDisDate.Visible = true;
+                this.lblEDisDate.Visible = true;
+            }
+            else
+            {
+                this.dtpEDisDate.Visible = false;
+                this.lblEDisDate.Visible = false;
+            }
+        }
+
+        private void chkEExpire_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkEExpire.Checked)
+            {
+                this.dtpEExpDate.Visible = true;
+                this.lblEExpDate.Visible = true;
+            }
+            else
+            {
+                this.dtpEExpDate.Visible = false;
+                this.lblEExpDate.Visible = false;
+            }
         }
     }
 }

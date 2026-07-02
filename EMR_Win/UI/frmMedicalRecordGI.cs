@@ -166,9 +166,76 @@ namespace EMR_Win.UI
 
         private void lbPatient_DoubleClick(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Clear Patient Info?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                Clear_Data();
+            }
+        }
+
+        private void Clear_Data()
+        {
             this.txtPatient.Text = "";
             this.txtPatientID.Text = "0";
             this.txtDocID.Text = "0";
+            UtilitySystem.Sys_PatientID = 0;
+            UtilitySystem.Sys_SelectedRegNo = "";
+
+            this.lbName.Text = "";
+            UtilitySystem.Sys_PatientName = "";
+            string strSex = "2";
+            strSex = strSex != "" ? strSex : "0";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
+            this.lbGenderAge.Text = "";
+
+            this.lbName.Visible = true;
+            this.lbGenderAge.Visible = true;
+
+            this.dgvEGD.AutoGenerateColumns = false;
+            this.dgvColono.AutoGenerateColumns = false;
+            this.dgvERCP.AutoGenerateColumns = false;
+            this.dgvDBE.AutoGenerateColumns = false;
+            this.dgvEUS.AutoGenerateColumns = false;
+
+            dtEGD = UtilitySql.GetDataTable("Select * From PD_Gastroscopy_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
+            bsEGD.DataSource = dtEGD;
+            dgvEGD.DataSource = bsEGD;
+            dgvEGD.Invalidate();
+            dgvEGD.Refresh();
+
+            dtColono = UtilitySql.GetDataTable("Select * From PD_Colonoscopy_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
+            bsColono.DataSource = dtColono;
+            dgvColono.DataSource = bsColono;
+            dgvColono.Invalidate();
+            dgvColono.Refresh();
+
+            dtERCP = UtilitySql.GetDataTable("Select * From PD_ERCP_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
+            bsERCP.DataSource = dtERCP;
+            dgvERCP.DataSource = bsERCP;
+            dgvERCP.Invalidate();
+            dgvERCP.Refresh();
+
+            dtDBE = UtilitySql.GetDataTable("Select * From PD_DBE_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
+            bsDBE.DataSource = dtDBE;
+            dgvDBE.DataSource = bsDBE;
+            dgvDBE.Invalidate();
+            dgvDBE.Refresh();
+
+            dtEUS = UtilitySql.GetDataTable("Select * From PD_EUS_List Where PatientID = " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo Desc", fillOptions.normal);
+            bsEUS.DataSource = dtEUS;
+            dgvEUS.DataSource = bsEUS;
+            dgvEUS.Invalidate();
+            dgvEUS.Refresh();
         }
 
         private void btnPatientSearch_Click(object sender, EventArgs e)

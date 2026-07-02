@@ -98,15 +98,21 @@ namespace EMR_Win.UI
             this.cboFilDoctor.Text = "";
         }
 
-        private void dgvPatient_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvConsult_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            this.txtPatientID.Text = dgvConsult[0, e.RowIndex].Value.ToString();
-            this.txtConsultID.Text = dgvConsult[1, e.RowIndex].Value.ToString();
+            if (e.RowIndex >= 0)
+            {
+                this.txtPatientID.Text = dgvConsult[0, e.RowIndex].Value.ToString();
+                this.txtConsultID.Text = dgvConsult[1, e.RowIndex].Value.ToString();
+            }
         }
 
-        private void dgvPatient_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            btnSearch_Click(null, null);
+            if (e.RowIndex >= 0)
+            {
+                btnSelect_Click(null, null);
+            }
         }
 
         private void btnSelect_Click(object sender, EventArgs e)
@@ -121,6 +127,20 @@ namespace EMR_Win.UI
             UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
             UtilitySystem.Sys_SelectedConsultID = Convert.ToInt32(this.txtConsultID.Text);
             this.Close();
+        }
+
+        private void chkAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkAll.Checked)
+            {
+                this.dtpStartDate.Value = Convert.ToDateTime("01-Jan-2000");
+                this.dtpEndDate.Value = Convert.ToDateTime("31-Dec-" + DateTime.Today.Year.ToString());
+            }
+            else
+            {
+                this.dtpStartDate.Value = DateTime.Today;
+                this.dtpEndDate.Value = DateTime.Today;
+            }
         }
     }
 }

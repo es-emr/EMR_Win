@@ -43,9 +43,9 @@ namespace EMR_Win.UI
             this.dtpNDOB = new System.Windows.Forms.DateTimePicker();
             this.label7 = new System.Windows.Forms.Label();
             this.txtNAgeY = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
+            this.lblNExpDate = new System.Windows.Forms.Label();
             this.dtpNExpDate = new System.Windows.Forms.DateTimePicker();
-            this.label5 = new System.Windows.Forms.Label();
+            this.lblNDisDate = new System.Windows.Forms.Label();
             this.dtpNDisDate = new System.Windows.Forms.DateTimePicker();
             this.label4 = new System.Windows.Forms.Label();
             this.dtpNTranDate = new System.Windows.Forms.DateTimePicker();
@@ -72,9 +72,9 @@ namespace EMR_Win.UI
             this.dtpEDOB = new System.Windows.Forms.DateTimePicker();
             this.label14 = new System.Windows.Forms.Label();
             this.txtEAgeY = new System.Windows.Forms.TextBox();
-            this.label15 = new System.Windows.Forms.Label();
+            this.lblEExpDate = new System.Windows.Forms.Label();
             this.dtpEExpDate = new System.Windows.Forms.DateTimePicker();
-            this.label16 = new System.Windows.Forms.Label();
+            this.lblEDisDate = new System.Windows.Forms.Label();
             this.dtpEDisDate = new System.Windows.Forms.DateTimePicker();
             this.label17 = new System.Windows.Forms.Label();
             this.dtpETranDate = new System.Windows.Forms.DateTimePicker();
@@ -91,6 +91,10 @@ namespace EMR_Win.UI
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
             this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.chkNExpire = new System.Windows.Forms.CheckBox();
+            this.chkNDischarge = new System.Windows.Forms.CheckBox();
+            this.chkEExpire = new System.Windows.Forms.CheckBox();
+            this.chkEDischarge = new System.Windows.Forms.CheckBox();
             this.tabCtrlNext.SuspendLayout();
             this.tabN.SuspendLayout();
             this.gBoxNGender.SuspendLayout();
@@ -113,6 +117,8 @@ namespace EMR_Win.UI
             // 
             // tabN
             // 
+            this.tabN.Controls.Add(this.chkNExpire);
+            this.tabN.Controls.Add(this.chkNDischarge);
             this.tabN.Controls.Add(this.txtNDOB);
             this.tabN.Controls.Add(this.label21);
             this.tabN.Controls.Add(this.cboNType);
@@ -125,9 +131,9 @@ namespace EMR_Win.UI
             this.tabN.Controls.Add(this.dtpNDOB);
             this.tabN.Controls.Add(this.label7);
             this.tabN.Controls.Add(this.txtNAgeY);
-            this.tabN.Controls.Add(this.label6);
+            this.tabN.Controls.Add(this.lblNExpDate);
             this.tabN.Controls.Add(this.dtpNExpDate);
-            this.tabN.Controls.Add(this.label5);
+            this.tabN.Controls.Add(this.lblNDisDate);
             this.tabN.Controls.Add(this.dtpNDisDate);
             this.tabN.Controls.Add(this.label4);
             this.tabN.Controls.Add(this.dtpNTranDate);
@@ -188,9 +194,9 @@ namespace EMR_Win.UI
             // 
             this.cboNProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboNProcedure.FormattingEnabled = true;
-            this.cboNProcedure.Location = new System.Drawing.Point(568, 230);
+            this.cboNProcedure.Location = new System.Drawing.Point(588, 230);
             this.cboNProcedure.Name = "cboNProcedure";
-            this.cboNProcedure.Size = new System.Drawing.Size(256, 38);
+            this.cboNProcedure.Size = new System.Drawing.Size(155, 38);
             this.cboNProcedure.TabIndex = 86;
             // 
             // label9
@@ -206,9 +212,9 @@ namespace EMR_Win.UI
             // 
             this.cboNDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboNDoctor.FormattingEnabled = true;
-            this.cboNDoctor.Location = new System.Drawing.Point(567, 168);
+            this.cboNDoctor.Location = new System.Drawing.Point(587, 168);
             this.cboNDoctor.Name = "cboNDoctor";
-            this.cboNDoctor.Size = new System.Drawing.Size(256, 38);
+            this.cboNDoctor.Size = new System.Drawing.Size(155, 38);
             this.cboNDoctor.TabIndex = 84;
             // 
             // txtNAgeM
@@ -259,41 +265,45 @@ namespace EMR_Win.UI
             this.txtNAgeY.TabIndex = 79;
             this.txtNAgeY.Validated += new System.EventHandler(this.txtNAgeY_Validated);
             // 
-            // label6
+            // lblNExpDate
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(466, 358);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(81, 30);
-            this.label6.TabIndex = 78;
-            this.label6.Text = "Exp: Date";
+            this.lblNExpDate.AutoSize = true;
+            this.lblNExpDate.Location = new System.Drawing.Point(749, 355);
+            this.lblNExpDate.Name = "lblNExpDate";
+            this.lblNExpDate.Size = new System.Drawing.Size(81, 30);
+            this.lblNExpDate.TabIndex = 78;
+            this.lblNExpDate.Text = "Exp: Date";
+            this.lblNExpDate.Visible = false;
             // 
             // dtpNExpDate
             // 
             this.dtpNExpDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNExpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNExpDate.Location = new System.Drawing.Point(567, 353);
+            this.dtpNExpDate.Location = new System.Drawing.Point(587, 353);
             this.dtpNExpDate.Name = "dtpNExpDate";
-            this.dtpNExpDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNExpDate.Size = new System.Drawing.Size(156, 37);
             this.dtpNExpDate.TabIndex = 77;
+            this.dtpNExpDate.Visible = false;
             // 
-            // label5
+            // lblNDisDate
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(466, 297);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(76, 30);
-            this.label5.TabIndex = 76;
-            this.label5.Text = "Dis: Date";
+            this.lblNDisDate.AutoSize = true;
+            this.lblNDisDate.Location = new System.Drawing.Point(748, 296);
+            this.lblNDisDate.Name = "lblNDisDate";
+            this.lblNDisDate.Size = new System.Drawing.Size(76, 30);
+            this.lblNDisDate.TabIndex = 76;
+            this.lblNDisDate.Text = "Dis: Date";
+            this.lblNDisDate.Visible = false;
             // 
             // dtpNDisDate
             // 
             this.dtpNDisDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNDisDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNDisDate.Location = new System.Drawing.Point(567, 292);
+            this.dtpNDisDate.Location = new System.Drawing.Point(587, 292);
             this.dtpNDisDate.Name = "dtpNDisDate";
-            this.dtpNDisDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNDisDate.Size = new System.Drawing.Size(156, 37);
             this.dtpNDisDate.TabIndex = 75;
+            this.dtpNDisDate.Visible = false;
             // 
             // label4
             // 
@@ -308,9 +318,9 @@ namespace EMR_Win.UI
             // 
             this.dtpNTranDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNTranDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNTranDate.Location = new System.Drawing.Point(567, 104);
+            this.dtpNTranDate.Location = new System.Drawing.Point(587, 104);
             this.dtpNTranDate.Name = "dtpNTranDate";
-            this.dtpNTranDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNTranDate.Size = new System.Drawing.Size(156, 37);
             this.dtpNTranDate.TabIndex = 73;
             // 
             // label3
@@ -326,9 +336,9 @@ namespace EMR_Win.UI
             // 
             this.dtpNRegDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNRegDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNRegDate.Location = new System.Drawing.Point(567, 38);
+            this.dtpNRegDate.Location = new System.Drawing.Point(587, 38);
             this.dtpNRegDate.Name = "dtpNRegDate";
-            this.dtpNRegDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpNRegDate.Size = new System.Drawing.Size(156, 37);
             this.dtpNRegDate.TabIndex = 71;
             // 
             // gBoxNGender
@@ -401,6 +411,8 @@ namespace EMR_Win.UI
             // 
             // tabE
             // 
+            this.tabE.Controls.Add(this.chkEExpire);
+            this.tabE.Controls.Add(this.chkEDischarge);
             this.tabE.Controls.Add(this.btnPatientSearch);
             this.tabE.Controls.Add(this.txtEDOB);
             this.tabE.Controls.Add(this.label22);
@@ -414,9 +426,9 @@ namespace EMR_Win.UI
             this.tabE.Controls.Add(this.dtpEDOB);
             this.tabE.Controls.Add(this.label14);
             this.tabE.Controls.Add(this.txtEAgeY);
-            this.tabE.Controls.Add(this.label15);
+            this.tabE.Controls.Add(this.lblEExpDate);
             this.tabE.Controls.Add(this.dtpEExpDate);
-            this.tabE.Controls.Add(this.label16);
+            this.tabE.Controls.Add(this.lblEDisDate);
             this.tabE.Controls.Add(this.dtpEDisDate);
             this.tabE.Controls.Add(this.label17);
             this.tabE.Controls.Add(this.dtpETranDate);
@@ -493,9 +505,9 @@ namespace EMR_Win.UI
             // 
             this.cboEProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEProcedure.FormattingEnabled = true;
-            this.cboEProcedure.Location = new System.Drawing.Point(568, 230);
+            this.cboEProcedure.Location = new System.Drawing.Point(589, 230);
             this.cboEProcedure.Name = "cboEProcedure";
-            this.cboEProcedure.Size = new System.Drawing.Size(256, 38);
+            this.cboEProcedure.Size = new System.Drawing.Size(176, 38);
             this.cboEProcedure.TabIndex = 86;
             // 
             // label12
@@ -511,9 +523,9 @@ namespace EMR_Win.UI
             // 
             this.cboEDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEDoctor.FormattingEnabled = true;
-            this.cboEDoctor.Location = new System.Drawing.Point(567, 168);
+            this.cboEDoctor.Location = new System.Drawing.Point(588, 168);
             this.cboEDoctor.Name = "cboEDoctor";
-            this.cboEDoctor.Size = new System.Drawing.Size(256, 38);
+            this.cboEDoctor.Size = new System.Drawing.Size(176, 38);
             this.cboEDoctor.TabIndex = 84;
             // 
             // txtEAgeM
@@ -567,41 +579,45 @@ namespace EMR_Win.UI
             this.txtEAgeY.TabIndex = 79;
             this.txtEAgeY.Validated += new System.EventHandler(this.txtEAgeY_Validated);
             // 
-            // label15
+            // lblEExpDate
             // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(466, 358);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(81, 30);
-            this.label15.TabIndex = 78;
-            this.label15.Text = "Exp: Date";
+            this.lblEExpDate.AutoSize = true;
+            this.lblEExpDate.Location = new System.Drawing.Point(771, 355);
+            this.lblEExpDate.Name = "lblEExpDate";
+            this.lblEExpDate.Size = new System.Drawing.Size(81, 30);
+            this.lblEExpDate.TabIndex = 78;
+            this.lblEExpDate.Text = "Exp: Date";
+            this.lblEExpDate.Visible = false;
             // 
             // dtpEExpDate
             // 
             this.dtpEExpDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpEExpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpEExpDate.Location = new System.Drawing.Point(567, 353);
+            this.dtpEExpDate.Location = new System.Drawing.Point(588, 353);
             this.dtpEExpDate.Name = "dtpEExpDate";
-            this.dtpEExpDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpEExpDate.Size = new System.Drawing.Size(177, 37);
             this.dtpEExpDate.TabIndex = 77;
+            this.dtpEExpDate.Visible = false;
             // 
-            // label16
+            // lblEDisDate
             // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(466, 297);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(76, 30);
-            this.label16.TabIndex = 76;
-            this.label16.Text = "Dis: Date";
+            this.lblEDisDate.AutoSize = true;
+            this.lblEDisDate.Location = new System.Drawing.Point(771, 294);
+            this.lblEDisDate.Name = "lblEDisDate";
+            this.lblEDisDate.Size = new System.Drawing.Size(76, 30);
+            this.lblEDisDate.TabIndex = 76;
+            this.lblEDisDate.Text = "Dis: Date";
+            this.lblEDisDate.Visible = false;
             // 
             // dtpEDisDate
             // 
             this.dtpEDisDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpEDisDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpEDisDate.Location = new System.Drawing.Point(567, 292);
+            this.dtpEDisDate.Location = new System.Drawing.Point(588, 292);
             this.dtpEDisDate.Name = "dtpEDisDate";
-            this.dtpEDisDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpEDisDate.Size = new System.Drawing.Size(177, 37);
             this.dtpEDisDate.TabIndex = 75;
+            this.dtpEDisDate.Visible = false;
             // 
             // label17
             // 
@@ -616,9 +632,9 @@ namespace EMR_Win.UI
             // 
             this.dtpETranDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpETranDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpETranDate.Location = new System.Drawing.Point(567, 104);
+            this.dtpETranDate.Location = new System.Drawing.Point(588, 104);
             this.dtpETranDate.Name = "dtpETranDate";
-            this.dtpETranDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpETranDate.Size = new System.Drawing.Size(177, 37);
             this.dtpETranDate.TabIndex = 73;
             // 
             // label18
@@ -634,9 +650,9 @@ namespace EMR_Win.UI
             // 
             this.dtpERegDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpERegDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpERegDate.Location = new System.Drawing.Point(567, 38);
+            this.dtpERegDate.Location = new System.Drawing.Point(588, 38);
             this.dtpERegDate.Name = "dtpERegDate";
-            this.dtpERegDate.Size = new System.Drawing.Size(257, 37);
+            this.dtpERegDate.Size = new System.Drawing.Size(177, 37);
             this.dtpERegDate.TabIndex = 71;
             // 
             // gBoxEGender
@@ -748,9 +764,53 @@ namespace EMR_Win.UI
             this.txtPatientID.Size = new System.Drawing.Size(22, 37);
             this.txtPatientID.TabIndex = 88;
             // 
+            // chkNExpire
+            // 
+            this.chkNExpire.AutoSize = true;
+            this.chkNExpire.Location = new System.Drawing.Point(471, 357);
+            this.chkNExpire.Name = "chkNExpire";
+            this.chkNExpire.Size = new System.Drawing.Size(88, 34);
+            this.chkNExpire.TabIndex = 121;
+            this.chkNExpire.Text = "Expired";
+            this.chkNExpire.UseVisualStyleBackColor = true;
+            this.chkNExpire.CheckedChanged += new System.EventHandler(this.chkNExpire_CheckedChanged);
+            // 
+            // chkNDischarge
+            // 
+            this.chkNDischarge.AutoSize = true;
+            this.chkNDischarge.Location = new System.Drawing.Point(471, 295);
+            this.chkNDischarge.Name = "chkNDischarge";
+            this.chkNDischarge.Size = new System.Drawing.Size(114, 34);
+            this.chkNDischarge.TabIndex = 120;
+            this.chkNDischarge.Text = "Discharged";
+            this.chkNDischarge.UseVisualStyleBackColor = true;
+            this.chkNDischarge.CheckedChanged += new System.EventHandler(this.chkNDischarge_CheckedChanged);
+            // 
+            // chkEExpire
+            // 
+            this.chkEExpire.AutoSize = true;
+            this.chkEExpire.Location = new System.Drawing.Point(472, 358);
+            this.chkEExpire.Name = "chkEExpire";
+            this.chkEExpire.Size = new System.Drawing.Size(88, 34);
+            this.chkEExpire.TabIndex = 123;
+            this.chkEExpire.Text = "Expired";
+            this.chkEExpire.UseVisualStyleBackColor = true;
+            this.chkEExpire.CheckedChanged += new System.EventHandler(this.chkEExpire_CheckedChanged);
+            // 
+            // chkEDischarge
+            // 
+            this.chkEDischarge.AutoSize = true;
+            this.chkEDischarge.Location = new System.Drawing.Point(472, 296);
+            this.chkEDischarge.Name = "chkEDischarge";
+            this.chkEDischarge.Size = new System.Drawing.Size(114, 34);
+            this.chkEDischarge.TabIndex = 122;
+            this.chkEDischarge.Text = "Discharged";
+            this.chkEDischarge.UseVisualStyleBackColor = true;
+            this.chkEDischarge.CheckedChanged += new System.EventHandler(this.chkEDischarge_CheckedChanged);
+            // 
             // frmHomeNext
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 30F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 30F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 520);
             this.Controls.Add(this.tabCtrlNext);
@@ -791,9 +851,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DateTimePicker dtpNDOB;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txtNAgeY;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblNExpDate;
         private System.Windows.Forms.DateTimePicker dtpNExpDate;
-        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblNDisDate;
         private System.Windows.Forms.DateTimePicker dtpNDisDate;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.DateTimePicker dtpNTranDate;
@@ -815,9 +875,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DateTimePicker dtpEDOB;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox txtEAgeY;
-        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label lblEExpDate;
         private System.Windows.Forms.DateTimePicker dtpEExpDate;
-        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label lblEDisDate;
         private System.Windows.Forms.DateTimePicker dtpEDisDate;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.DateTimePicker dtpETranDate;
@@ -839,5 +899,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtNDOB;
         private System.Windows.Forms.TextBox txtEDOB;
         private System.Windows.Forms.Button btnPatientSearch;
+        private System.Windows.Forms.CheckBox chkNExpire;
+        private System.Windows.Forms.CheckBox chkNDischarge;
+        private System.Windows.Forms.CheckBox chkEExpire;
+        private System.Windows.Forms.CheckBox chkEDischarge;
     }
 }

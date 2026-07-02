@@ -210,7 +210,7 @@ namespace EMR_Win.UI
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
         {
-            if (this.txtSearchPatient.Text != "")
+            if ((this.txtSearchPatient.Text != "0") && (this.txtSearchPatient.Text != ""))
             {
                 txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
                 txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
