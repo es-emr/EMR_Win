@@ -53,6 +53,10 @@ namespace EMR_Win.UI
         private void frmPatientSummaryForm_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
+
+            UtilitySql.FillCombo(this.cboEDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillCombo(this.cboEProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name");
+            UtilitySql.FillCombo(this.cboEType, "PatientType", "Name", "Select PatientType, Name From Patient_Type Order By PatientType");
             Customize_Theme();
             Default_Load();
             Bind_Data();
