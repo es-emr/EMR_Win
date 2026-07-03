@@ -29,11 +29,11 @@ namespace EMR_Win.UI.Setting
         {
             dgvSetup.AutoGenerateColumns = false;
 
-            UtilitySql.ExecSql("Delete From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Medicine_Chemical_Tmp(Chemical_ID,Chemical_Name,UserID,Updated) " +
+            UtilitySql.ExecSql("Delete From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Medicine_Chemical_Tmp(Chemical_ID,Chemical_Name,User_ID,Updated) " +
                             " Select Chemical_ID,Chemical_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Chemical");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -41,22 +41,11 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-            this.Invalidate();
-
-            UtilitySql.ExecSql("Delete Medicine_Chemical From Medicine_Chemical mc Join Medicine_Chemical_Tmp mct ON mc.Chemical_ID=mct.Chemical_ID Where mct.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Medicine_Chemical(Chemical_ID,Chemical_Name) " +
-                            " Select Chemical_ID,Chemical_Name From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            MessageBox.Show("Save Complete.");
-        }
+       
 
        
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -95,9 +84,9 @@ namespace EMR_Win.UI.Setting
         private void Setting_Chemical_FormClosing(object sender, FormClosingEventArgs e)
         {
             bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            UtilitySql.SaveData("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
 
-            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Chemical_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
                 {
@@ -145,16 +134,29 @@ namespace EMR_Win.UI.Setting
             dgvSetup[3, rIndex].Value = 1;
         }
 
-        private void btnDelete_Click_1(object sender, EventArgs e)
-        {
-            Delete_Action();
-        }
+      
 
         private void Setting_Chemical_AutoSizeChanged(object sender, EventArgs e)
         {
 
         }
 
-       
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Delete_Action();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
+            this.Invalidate();
+
+            UtilitySql.ExecSql("Delete Medicine_Chemical From Medicine_Chemical mc Join Medicine_Chemical_Tmp mct ON mc.Chemical_ID=mct.Chemical_ID Where mct.User_ID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Medicine_Chemical(Chemical_ID,Chemical_Name) " +
+                            " Select Chemical_ID,Chemical_Name From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
+
+            MessageBox.Show("Save Complete.");
+        }
     }
 }

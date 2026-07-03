@@ -32,8 +32,8 @@ namespace EMR_Win.UI.Setting
             dgvSetup.AutoGenerateColumns = false;
 
             UtilitySql.ExecSql("Delete From Branch_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("INSERT INTO Branch_Tmp (BranchID, BranchName, BranchShort, HO, UserID, Updated) " +
-                                 "SELECT BranchID, BranchName, BranchShort, HO, " + UtilitySystem.Sys_UserID + ", 0 FROM Branch");
+            UtilitySql.ExecSql("INSERT INTO Branch_Tmp (BranchID, BranchName, BranchShort, HO,Active, UserID, Updated) " +
+                                 "SELECT BranchID, BranchName, BranchShort, HO, Active , " + UtilitySystem.Sys_UserID + ", 0 FROM Branch");
             dtSetup = UtilitySql.GetDataTable("Select * From Branch_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By BranchName", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
@@ -46,10 +46,7 @@ namespace EMR_Win.UI.Setting
             dgvSetup.DataSource = bsSetup;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-           
-        }
+       
 
 
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -125,15 +122,18 @@ namespace EMR_Win.UI.Setting
             dgvSetup[6, e.RowIndex].Value = 1;
         }
 
-        private void btnSave_Click_1(object sender, EventArgs e)
+       
+
+
+        private void btnSave_Click(object sender, EventArgs e)
         {
             bsSetup.EndEdit();
             UtilitySql.SaveData("Select * From Branch_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
             this.Invalidate();
 
             UtilitySql.ExecSql("Delete Branch From Branch b Join Branch_Tmp bt ON b.BranchID=bt.BranchID Where bt.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Branch(BranchID,BranchName,BranchShort,HO) " +
-                            " Select BranchID,BranchName , BranchShort , HO From Branch_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Branch(BranchID,BranchName,BranchShort,HO,Active) " +
+                            " Select BranchID,BranchName , BranchShort , HO , Active From Branch_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
         }

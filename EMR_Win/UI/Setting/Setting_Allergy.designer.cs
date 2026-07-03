@@ -39,7 +39,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvCboAllergyCategory = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Active = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gPanel1.SuspendLayout();
@@ -73,6 +72,7 @@ namespace EMR_Win.UI.Setting
             this.btnSave.Size = new System.Drawing.Size(56, 41);
             this.btnSave.TabIndex = 6;
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnDelete
             // 
@@ -85,6 +85,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.Size = new System.Drawing.Size(56, 41);
             this.btnDelete.TabIndex = 6;
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // pictureBox1
             // 
@@ -124,7 +125,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtID,
             this.dgvTxtName,
             this.dgvCboAllergyCategory,
-            this.Active,
             this.dgvTxtUserID,
             this.dgvTxtUpdated});
             this.dgvSetup.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -160,14 +160,6 @@ namespace EMR_Win.UI.Setting
             this.dgvCboAllergyCategory.Name = "dgvCboAllergyCategory";
             this.dgvCboAllergyCategory.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvCboAllergyCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // Active
-            // 
-            this.Active.DataPropertyName = "Active";
-            this.Active.HeaderText = "Active";
-            this.Active.MinimumWidth = 6;
-            this.Active.Name = "Active";
-            this.Active.ReadOnly = true;
             // 
             // dgvTxtUserID
             // 
@@ -214,13 +206,12 @@ namespace EMR_Win.UI.Setting
             private System.Windows.Forms.Panel panel2;
             private System.Windows.Forms.DataGridView dgvSetup;
             private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboAllergyCategory;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn Active;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUpdated;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnSave;
     }
     }

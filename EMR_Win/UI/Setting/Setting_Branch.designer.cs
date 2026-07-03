@@ -72,6 +72,7 @@
             this.btnSave.Size = new System.Drawing.Size(56, 41);
             this.btnSave.TabIndex = 6;
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnDelete
             // 
@@ -84,6 +85,7 @@
             this.btnDelete.Size = new System.Drawing.Size(56, 41);
             this.btnDelete.TabIndex = 6;
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // pictureBox1
             // 
@@ -174,7 +176,6 @@
             this.Active.HeaderText = "Active";
             this.Active.MinimumWidth = 6;
             this.Active.Name = "Active";
-            this.Active.ReadOnly = true;
             // 
             // dgvTxtUserID
             // 
@@ -220,6 +221,8 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridView dgvSetup;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvBranch_Short;
@@ -227,7 +230,5 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn Active;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUpdated;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnSave;
     }
 }
