@@ -98,6 +98,12 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.cs">
+      <DependentUpon>CR_Rpt_MedicalDischargeRecord_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\CR_Rpt_Patient_Info.cs">
       <DependentUpon>CR_Rpt_Patient_Info.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -178,12 +184,6 @@
     </Compile>
     <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Main.cs">
       <DependentUpon>CR_Rpt_MedicalDischargeRecord_Main.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.cs">
-      <DependentUpon>CR_Rpt_MedicalDischargeRecord_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -590,6 +590,10 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_MedicalDischargeRecord_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\CR_Rpt_Patient_Info.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CR_Rpt_Patient_Info.cs</LastGenOutput>
@@ -645,10 +649,6 @@
     <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord_Main.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CR_Rpt_MedicalDischargeRecord_Main.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>CR_Rpt_MedicalDischargeRecord_Photo.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
