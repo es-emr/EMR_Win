@@ -147,9 +147,10 @@ namespace EMR_Win.UI.Setting
                 Delete_Action();
             }
 
-            
+        private void btnDelete_Click_1(object sender, EventArgs e)
+        {
 
-            
+        }
     }
     }
 

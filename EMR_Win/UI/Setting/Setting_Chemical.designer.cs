@@ -52,38 +52,44 @@
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(422, 73);
+            this.panel1.Size = new System.Drawing.Size(1084, 73);
             this.panel1.TabIndex = 0;
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(313, 19);
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Location = new System.Drawing.Point(895, 14);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(75, 37);
+            this.btnDelete.Size = new System.Drawing.Size(58, 37);
             this.btnDelete.TabIndex = 2;
-            this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click_1);
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(220, 19);
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Location = new System.Drawing.Point(1014, 14);
             this.btnSave.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 37);
+            this.btnSave.Size = new System.Drawing.Size(58, 37);
             this.btnSave.TabIndex = 1;
-            this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(31, 29);
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(33, 16);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 27);
+            this.label1.Size = new System.Drawing.Size(103, 38);
             this.label1.TabIndex = 0;
             this.label1.Text = "Chemical";
             // 
@@ -94,11 +100,12 @@
             this.panel2.Location = new System.Drawing.Point(0, 73);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(422, 406);
+            this.panel2.Size = new System.Drawing.Size(1084, 479);
             this.panel2.TabIndex = 1;
             // 
             // dgvSetup
             // 
+            this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtID,
@@ -108,7 +115,8 @@
             this.dgvSetup.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvSetup.Location = new System.Drawing.Point(0, 0);
             this.dgvSetup.Name = "dgvSetup";
-            this.dgvSetup.Size = new System.Drawing.Size(422, 406);
+            this.dgvSetup.RowHeadersWidth = 51;
+            this.dgvSetup.Size = new System.Drawing.Size(1084, 479);
             this.dgvSetup.TabIndex = 0;
             this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
             this.dgvSetup.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellContentClick);
@@ -119,6 +127,7 @@
             // 
             this.dgvTxtID.DataPropertyName = "Chemical_ID";
             this.dgvTxtID.HeaderText = "ID";
+            this.dgvTxtID.MinimumWidth = 6;
             this.dgvTxtID.Name = "dgvTxtID";
             this.dgvTxtID.Visible = false;
             // 
@@ -126,13 +135,14 @@
             // 
             this.dgvTxtName.DataPropertyName = "Chemical_Name";
             this.dgvTxtName.HeaderText = "Chemical Name";
+            this.dgvTxtName.MinimumWidth = 6;
             this.dgvTxtName.Name = "dgvTxtName";
-            this.dgvTxtName.Width = 300;
             // 
             // dgvTxtUserID
             // 
             this.dgvTxtUserID.DataPropertyName = "UserID";
             this.dgvTxtUserID.HeaderText = "UserID";
+            this.dgvTxtUserID.MinimumWidth = 6;
             this.dgvTxtUserID.Name = "dgvTxtUserID";
             this.dgvTxtUserID.Visible = false;
             // 
@@ -140,14 +150,15 @@
             // 
             this.dgvTxtUpdated.DataPropertyName = "Updated";
             this.dgvTxtUpdated.HeaderText = "Updated";
+            this.dgvTxtUpdated.MinimumWidth = 6;
             this.dgvTxtUpdated.Name = "dgvTxtUpdated";
             this.dgvTxtUpdated.Visible = false;
             // 
             // Setting_Chemical
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(422, 479);
+            this.ClientSize = new System.Drawing.Size(1084, 552);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

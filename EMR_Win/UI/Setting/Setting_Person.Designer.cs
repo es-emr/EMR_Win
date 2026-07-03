@@ -32,6 +32,7 @@ namespace EMR_Win.UI.Setting
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Setting_Person));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnClose = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
@@ -81,7 +82,6 @@ namespace EMR_Win.UI.Setting
             this.txtName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.txtCode = new System.Windows.Forms.TextBox();
-            this.btnClose = new System.Windows.Forms.Button();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -109,6 +109,24 @@ namespace EMR_Win.UI.Setting
             this.gPanelTop.Size = new System.Drawing.Size(1101, 75);
             this.gPanelTop.TabIndex = 0;
             this.gPanelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.gPanelTop_Paint);
+            // 
+            // btnClose
+            // 
+            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
+            this.btnClose.Location = new System.Drawing.Point(1013, 20);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.btnClose.Size = new System.Drawing.Size(42, 37);
+            this.btnClose.TabIndex = 34;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // pictureBox1
             // 
@@ -202,6 +220,7 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.AllowUserToOrderColumns = true;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.dgvLeft.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvLeft.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvLeft.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLeft.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtID,
@@ -226,7 +245,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtID.Name = "dgvTxtID";
             this.dgvTxtID.ReadOnly = true;
             this.dgvTxtID.Visible = false;
-            this.dgvTxtID.Width = 125;
             // 
             // dgvTxtCode
             // 
@@ -235,7 +253,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtCode.MinimumWidth = 6;
             this.dgvTxtCode.Name = "dgvTxtCode";
             this.dgvTxtCode.ReadOnly = true;
-            this.dgvTxtCode.Width = 70;
             // 
             // dgvTxtName
             // 
@@ -244,7 +261,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtName.MinimumWidth = 6;
             this.dgvTxtName.Name = "dgvTxtName";
             this.dgvTxtName.ReadOnly = true;
-            this.dgvTxtName.Width = 150;
             // 
             // dgvCboType
             // 
@@ -253,7 +269,6 @@ namespace EMR_Win.UI.Setting
             this.dgvCboType.MinimumWidth = 6;
             this.dgvCboType.Name = "dgvCboType";
             this.dgvCboType.ReadOnly = true;
-            this.dgvCboType.Width = 125;
             // 
             // dgvChkActive
             // 
@@ -262,7 +277,6 @@ namespace EMR_Win.UI.Setting
             this.dgvChkActive.MinimumWidth = 6;
             this.dgvChkActive.Name = "dgvChkActive";
             this.dgvChkActive.ReadOnly = true;
-            this.dgvChkActive.Width = 50;
             // 
             // txtID
             // 
@@ -637,24 +651,6 @@ namespace EMR_Win.UI.Setting
             this.txtCode.Name = "txtCode";
             this.txtCode.Size = new System.Drawing.Size(172, 33);
             this.txtCode.TabIndex = 0;
-            // 
-            // btnClose
-            // 
-            this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
-            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnClose.FlatAppearance.BorderSize = 0;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.ForeColor = System.Drawing.Color.Black;
-            this.btnClose.Location = new System.Drawing.Point(1013, 20);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 9, 4, 9);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.btnClose.Size = new System.Drawing.Size(42, 37);
-            this.btnClose.TabIndex = 34;
-            this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // Setting_Person
             // 
