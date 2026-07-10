@@ -34,6 +34,63 @@ namespace EMR_Win.Reports
 
             switch (rptName)
             {
+                case "Patient_List":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Patient_List rptPatList = new EMR_Win.Reports.CR_Rpt_Patient_List();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Patient_List Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptPatList.SetDataSource(dtTmp);
+
+                    rptPatList.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptPatList.SetParameterValue("Logo_Url", logoUrl);
+                    rptPatList.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptPatList;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "Patient_Info_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Patient_Info rptPat = new EMR_Win.Reports.CR_Rpt_Patient_Info();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Registration Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptPat.SetDataSource(dtTmp);
+
+                    rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptPat.SetParameterValue("Logo_Url", logoUrl);
+                    rptPat.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptPat;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "Visit_History":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Visit_History rptVisitHis = new EMR_Win.Reports.CR_Rpt_Visit_History();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Visit_History Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptVisitHis.SetDataSource(dtTmp);
+
+                    rptVisitHis.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptVisitHis.SetParameterValue("Logo_Url", logoUrl);
+                    rptVisitHis.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptVisitHis;
+                    RptViewer.Refresh();
+
+                    break;
+
                 case "PD_Gastroscopy_Print":
                     bsTmp = new BindingSource();
                     dtTmp = new DataTable();
@@ -165,45 +222,66 @@ namespace EMR_Win.Reports
 
                     break;
 
-                case "Patient_Info_Print":
-                    bsTmp = new BindingSource();
-                    dtTmp = new DataTable();
-                    EMR_Win.Reports.CR_Rpt_Patient_Info rptPat = new EMR_Win.Reports.CR_Rpt_Patient_Info();
-
-                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Registration Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-                    bsTmp.DataSource = dtTmp;
-
-                    rptPat.SetDataSource(dtTmp);
-
-                    rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
-                    rptPat.SetParameterValue("Logo_Url", logoUrl);
-                    rptPat.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
-
-                    RptViewer.ReportSource = rptPat;
-                    RptViewer.Refresh();
-
-                    break;
-
                 case "PD_MedicalDischargeRecord_Print":
                     bsTmp = new BindingSource();
                     dtTmp = new DataTable();
                     EMR_Win.Reports.CR_Rpt_MedicalDischargeRecord_Main rptMDR = new EMR_Win.Reports.CR_Rpt_MedicalDischargeRecord_Main();
-                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_MedicalDischargeRecord Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
 
+                    // 1. Get main report data
+                    dtTmp = UtilitySql.GetDataTable("Select * From Rpt_MedicalDischargeRecord Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
                     bsTmp.DataSource = dtTmp;
-
-                    //Set_Logo();
-
                     rptMDR.SetDataSource(dtTmp);
 
+                    // 2. Get photo subreport data
                     bsDetTmp = new BindingSource();
                     dtDetTmp = new DataTable();
-                    dtDetTmp = UtilitySql.GetDataTable(" Select * From Rpt_PD_Main_Photo_MedicalDischargeRecord Where UserID =  " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    dtDetTmp = UtilitySql.GetDataTable("Select * From Rpt_PD_Main_Photo_MedicalDischargeRecord Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    // --- SCHEMA CRITICAL CHECK ---
+                    // If the DB column is returning text/Base64, we must map it manually to a Byte array column
+                    //if (dtDetTmp.Columns["Photo"].DataType == typeof(string))
+                    //{
+                    //    // Create a temporary cloned table with a proper Byte[] definition for the photo
+                    //    DataTable dtCorrected = dtDetTmp.Clone();
+                    //    dtCorrected.Columns["Photo"].DataType = typeof(byte[]);
+
+                    //    foreach (DataRow row in dtDetTmp.Rows)
+                    //    {
+                    //        DataRow newRow = dtCorrected.NewRow();
+                    //        newRow.ItemArray = row.ItemArray; // Copies all other matching columns
+
+                    //        // Convert the string representation of your image back into raw bytes
+                    //        string base64String = row["Photo"].ToString();
+                    //        if (!string.IsNullOrEmpty(base64String))
+                    //        {
+                    //            newRow["Photo"] = Convert.FromBase64String(base64String);
+                    //        }
+                    //        dtCorrected.Rows.Add(newRow);
+                    //    }
+                    //    dtDetTmp = dtCorrected; // Swap with corrected byte array table
+                    //}
+                    // -----------------------------
+
+                    foreach (DataRow row in dtDetTmp.Rows)
+                    {
+                        if (row["Photo"] != DBNull.Value)
+                        {
+                            byte[] rawBytes = (byte[])row["Photo"];
+
+                            // Check if it contains an OLE Header (common with older 'image' types)
+                            if (rawBytes.Length > 78 && rawBytes[0] == 0x15 && rawBytes[1] == 0x1C)
+                            {
+                                byte[] strippedBytes = new byte[rawBytes.Length - 78];
+                                Array.Copy(rawBytes, 78, strippedBytes, 0, strippedBytes.Length);
+                                row["Photo"] = strippedBytes;
+                            }
+                        }
+                    }
 
                     bsDetTmp.DataSource = dtDetTmp;
 
-                    //MessageBox.Show(dtDetTmp.Columns["Photo"].DataType.ToString());
-
+                    // 3. Bind subreports safely by their exact Design Name instead of index numbers
+                    // (Replace "NameOfYourSubreport" with the actual object names found in properties)
                     rptMDR.Subreports[0].SetDataSource(dtTmp);
                     rptMDR.Subreports[1].SetDataSource(dtDetTmp);
 

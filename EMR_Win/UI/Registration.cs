@@ -407,9 +407,9 @@ namespace EMR_Win.UI
                 return;
             }
 
-            UtilitySql.AppendProcedure("Patient_Print", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Patient_Info_Print", this.dtpRegDate.Value.ToString("dd-MMM-yyyy"), this.dtpRegDate.Value.ToString("dd-MMM-yyyy"), -9, -9, -9, -9, -9, -9, "", "", "", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
 
-            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("Patient_Print");
+            EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("Patient_Info_Print");
             rptPrint.ShowDialog();
         }
 

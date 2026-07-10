@@ -16,6 +16,7 @@ using System.Data.OleDb;
 using System.IO;
 using Microsoft.Office.Interop.Excel;
 //using System.Windows.Media;
+using System.Data;
 
 namespace EMR_Win.UI
 {
@@ -38,6 +39,34 @@ namespace EMR_Win.UI
         }
 
         private void frmReport_Load(object sender, EventArgs e)
+        {
+            Customize_Theme();
+            Default_Load();
+        }
+
+        public void Customize_Theme()
+        {
+            try
+            {
+                // gPanelTop
+                gPanelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                gPanelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                gPanelTop.Angle = 90f;
+
+                // gPanelBody
+                gPanelBody.Color1 = Color.Azure;
+                gPanelBody.Color2 = Color.CadetBlue;
+                gPanelBody.Angle = 90f;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
+
+        private void Default_Load()
         {
             txtID.Text = "1";
             dgvReport.AutoGenerateColumns = false;
@@ -69,7 +98,7 @@ namespace EMR_Win.UI
             UtilitySql.FillCombo(cboCategory, "Category_ID", "CategoryDesp", "Select 0 Category_ID, '' CategoryDesp Union Select Category_ID, CategoryDesp From Category Order By CategoryDesp");
             UtilitySql.FillCombo(cboProcedure, "Procedure_ID", "Procedure_Name", "Select 0 Procedure_ID, '' Procedure_Name Union Select Procedure_ID, Procedure_Name From [Procedures] Order By Procedure_Name");
 
-            dtReport = UtilitySql.GetDataTable("Select * From Web_Report Order By Rpt_Module, RptSort_ID", fillOptions.normal);
+            dtReport = UtilitySql.GetDataTable("Select * From Web_Report Where isnull(Active,0)<>0 Order By Rpt_Module, RptSort_ID", fillOptions.normal);
             bsReport.DataSource = dtReport;
             dgvReport.DataSource = bsReport;
         }
@@ -91,6 +120,7 @@ namespace EMR_Win.UI
             this.txtPatientName.Text = "";
             this.txtPhone.Text = "";
             this.txtDiagnosis.Text = "";
+            this.txtVisitNo.Text = "";
         }
 
         private void cboDate_SelectedIndexChanged(object sender, EventArgs e)
@@ -233,72 +263,186 @@ namespace EMR_Win.UI
 
         }
 
+        private void Report_Filter_Status(bool bGender, bool bAgeRange, bool bBranch, bool bDept, bool bDoctor, bool bCategory, bool bVisitNo, bool bProcedure, 
+            bool bDiagnosis, bool bRegNo, bool bPhone, bool bName)
+        {
+            this.cboGender.Enabled = bGender;
+            this.cboAge.Enabled = bAgeRange;
+            this.cboBranch.Enabled = bBranch;
+            this.cboDepartment.Enabled = bDept;
+            this.cboDoctor.Enabled = bDoctor;
+            this.cboCategory.Enabled = bCategory;
+            this.txtVisitNo.Enabled = bVisitNo;
+            this.cboProcedure.Enabled = bProcedure;
+            this.txtDiagnosis.Enabled = bDiagnosis;
+            this.txtRegNo.Enabled = bRegNo;
+            this.txtPhone.Enabled = bPhone;
+            this.txtPatientName.Enabled = bName;
+        }
+
         private void dgvReport_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (dgvReport[0, e.RowIndex].Value.ToString() != "")
             {
                 txtID.Text = dgvReport[0, e.RowIndex].Value.ToString();
+
+                this.btnPrint.Focus();
+
+                this.btnExcel.Visible = false;
+
+                //bool bGender, bool bAgeRange, bool bBranch, bool bDept, bool bDoctor, bool bCategory,
+                //bool bVisitNo, bool bProcedure, bool bDiagnosis, bool bRegNo, bool bPhone, bool bName
+
+                switch (this.txtID.Text)
+                {
+                    case "1": // Booking
+                        Report_Filter_Status(false, false, false, false, false, false, 
+                                            false, false, false, false, false, false);
+                        break;
+
+                    case "2": // Patient List
+                        Report_Filter_Status(true, true, true, true, true, true, 
+                                            false, true, true, true, true, true);
+                        this.btnExcel.Visible = true;
+                        break;
+
+                    case "3": // Patient Info
+                        Report_Filter_Status(true, true, true, true, true, true,
+                                            false, true, true, true, true, true);
+                        break;
+
+                    case "4": // Visit History
+                        Report_Filter_Status(true, true, true, true, true, true,
+                                            true, true, true, true, true, true);
+                        this.btnExcel.Visible = true;
+                        break;
+
+                    case "13": // MedicalDischargeRecord
+                        Report_Filter_Status(true, true, true, true, true, true,
+                                            true, true, true, true, true, true);
+                        this.btnExcel.Visible = true;
+                        break;
+
+                    default:
+                        break;
+                }
             }
+        }
+
+        private void dgvReport_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            btnPrint_Click(null, null);
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            Report_Generate(false);
         }
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            if ((this.txtID.Text=="") || (this.txtID.Text == "0"))
+            Report_Generate(true);
+        }
+
+        private void Report_Generate(bool bXls)
+        {
+            if ((this.txtID.Text == "") || (this.txtID.Text == "0"))
             {
                 MessageBox.Show("You've to select report to export excel!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
-            string vWhere = " Where 1=1 ";
             string strFrom = "", strTo = "", strBranchID = "-9", strDeptID = "-9", strDoctorID = "-9", strEndoscopistID = "-9", strAssistantID = "-9", strMO = "-9", strTechnician = "-9";
-            string strCategoryID="-9", strProcedureID="-9", strAgeRangeID="-9", strGenderID="-9", strRegNo="", strPatientName="", strPhone="", strDiagnosis="",strConsultNo="",strUserID="",strDocNo="";
+            string strCategoryID = "-9", strProcedureID = "-9", strAgeRangeID = "-9", strGenderID = "-9", strRegNo = "", strPatientName = "", strPhone = "", strDiagnosis = "", strConsultNo = "", strUserID = "", strDocNo = "";
 
             if ((this.dtpFrom.Value.ToString() != "") && (this.dtpFrom.Value.ToString() != ""))
             {
-                vWhere += " And pd.DocDate Between '" + this.dtpFrom.Value.ToString("dd-MMM-yyyy") + "' And '" + this.dtpTo.Value.ToString("dd-MMM-yyyy") + "'";
                 strFrom = this.dtpFrom.Value.ToString("dd-MMM-yyyy");
                 strTo = this.dtpTo.Value.ToString("dd-MMM-yyyy");
             }
 
-            if (this.cboBranch.Text != "")
+            if (this.cboGender.Text != "")
             {
-                vWhere += " And pd.Branch_ID=" + this.cboBranch.SelectedValue.ToString();
-                strBranchID = this.cboBranch.SelectedValue.ToString();
+                strGenderID = this.cboGender.SelectedValue.ToString();
+                strGenderID = ((strGenderID == "") || (strGenderID == "0")) ? "-9" : strGenderID;
+            }
+
+            if (this.cboAge.Text != "")
+            {
+                strAgeRangeID = this.cboAge.SelectedValue.ToString();
+                strAgeRangeID = ((strAgeRangeID == "") || (strAgeRangeID == "0")) ? "-9" : strAgeRangeID;
             }
 
             if (this.cboDepartment.Text != "")
             {
-                vWhere += " And pd.Dept_ID=" + this.cboDepartment.SelectedValue.ToString();
                 strDeptID = this.cboDepartment.SelectedValue.ToString();
+                strDeptID = ((strDeptID == "") || (strDeptID == "0")) ? "-9" : strDeptID;
             }
 
             if (this.cboDoctor.Text != "")
             {
-                vWhere += " And pd.Doctor_ID=" + this.cboDoctor.SelectedValue.ToString();
                 strDoctorID = this.cboDoctor.SelectedValue.ToString();
+                strDoctorID = ((strDoctorID == "") || (strDoctorID == "0")) ? "-9" : strDoctorID;
+            }
+
+            if (this.cboEndoscopist.Text != "")
+            {
+                strEndoscopistID = this.cboEndoscopist.SelectedValue.ToString();
+                strEndoscopistID = ((strEndoscopistID == "") || (strEndoscopistID == "0")) ? "-9" : strEndoscopistID;
+            }
+
+            if (this.cboAssistant.Text != "")
+            {
+                strAssistantID = this.cboAssistant.SelectedValue.ToString();
+                strAssistantID = ((strAssistantID == "") || (strAssistantID == "0")) ? "-9" : strAssistantID;
+            }
+
+            if (this.cboMO.Text != "")
+            {
+                strMO = this.cboMO.SelectedValue.ToString();
+                strMO = ((strMO == "") || (strMO == "0")) ? "-9" : strMO;
+            }
+
+            if (this.cboTechnician.Text != "")
+            {
+                strTechnician = this.cboTechnician.SelectedValue.ToString();
+                strTechnician = ((strTechnician == "") || (strTechnician == "0")) ? "-9" : strTechnician;
+            }
+
+            if (this.cboCategory.Text != "")
+            {
+                strCategoryID = this.cboCategory.SelectedValue.ToString();
+                strCategoryID = ((strCategoryID == "") || (strCategoryID == "0")) ? "-9" : strCategoryID;
+            }
+
+            if (this.cboProcedure.Text != "")
+            {
+                strProcedureID = this.cboProcedure.SelectedValue.ToString();
+                strProcedureID = ((strProcedureID == "") || (strProcedureID == "0")) ? "-9" : strProcedureID;
             }
 
             if (this.txtRegNo.Text != "")
             {
-                vWhere += " And pd.RegNo='" + this.txtRegNo.Text + "'";
                 strRegNo = this.txtRegNo.Text;
             }
 
             if (this.txtPatientName.Text != "")
             {
-                vWhere += " And pd.Patient_Name Like N'%" + this.txtPatientName.Text + "%'";
                 strPatientName = this.txtPatientName.Text;
             }
 
             if (this.txtPhone.Text != "")
             {
-                vWhere += " And pd.Phone Like N'%" + this.txtPhone.Text + "%'";
                 strPhone = this.txtPhone.Text;
+            }
+
+            if (this.txtVisitNo.Text != "")
+            {
+                strConsultNo = this.txtVisitNo.Text;
             }
 
             if (this.txtDiagnosis.Text != "")
             {
-                vWhere += " And pd.Diagnosis Like N'%" + this.txtDiagnosis.Text + "%'";
                 strDiagnosis = this.txtDiagnosis.Text;
             }
 
@@ -307,162 +451,157 @@ namespace EMR_Win.UI
                 case "1":
                     break;
 
-                case "13":
-                    UtilitySql.AppendProcedure("Insert_Xls_MedicalDischargeRecord", strFrom, strTo,strConsultNo,strDocNo,UtilitySystem.Sys_UserID);
-                    Xls_Excel_MedicalDischargeRecord();
+                case "2":
+                    UtilitySql.AppendProcedure("Insert_Rpt_Patient_List", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, UtilitySystem.Sys_UserID);
+
+                    if (!bXls)
+                    {
+                        EMR_Win.Reports.Report_Viewer rptPrint2 = new EMR_Win.Reports.Report_Viewer("Patient_List");
+                        rptPrint2.ShowDialog();
+                    }
+                    else
+                    {
+                        System.Data.DataTable dt = UtilitySql.GetDataTable(" SELECT * FROM Rpt_Patient_List where User_ID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                        for (int i = dt.Columns.Count - 1; i >= 0; i--)
+                        {
+                            DataColumn dc = dt.Columns[i];
+                            if (dc.ColumnName.Contains("User_ID"))
+                            {
+                                dt.Columns.Remove("User_ID");
+                            }
+                            else if (dc.ColumnName.Contains("PatientID"))
+                            {
+                                dt.Columns.Remove("PatientID");
+                            }
+                            else if (dc.ColumnName.Contains("AutoID"))
+                            {
+                                dt.Columns.Remove("AutoID");
+                            }
+                            else if (dc.ColumnName.Contains("ConsultID"))
+                            {
+                                dt.Columns.Remove("ConsultID");
+                            }
+                            else if (dc.ColumnName.Contains("Doctor_ID"))
+                            {
+                                dt.Columns.Remove("Doctor_ID");
+                            }
+                            else if (dc.ColumnName.Contains("Procedure_ID"))
+                            {
+                                dt.Columns.Remove("Procedure_ID");
+                            }
+                            else if (dc.ColumnName.Contains("ProcedureID"))
+                            {
+                                dt.Columns.Remove("ProcedureID");
+                            }
+                            else if (dc.ColumnName.Contains("GenderID"))
+                            {
+                                dt.Columns.Remove("GenderID");
+                            }
+                        }
+                        UtilityExcel.WriteDataTableToExcel(dt, "Patient_List", System.Windows.Forms.Application.StartupPath + "\\Patient_List.xlsx", "xlsx");
+
+                        if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\Patient_List.xlsx"))
+                        {
+                            MessageBox.Show("Export Excel To File - '" + System.Windows.Forms.Application.StartupPath + @"\Patient_List.xlsx" + "' Complete.", UtilitySystem.Msg_Title);
+                            //File.Open(Application.StartupPath + @"\Medical_Discharge_Record.xlsx", FileMode.Open);
+                            System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\Patient_List.xlsx");
+                        }
+                        else
+                        {
+                            MessageBox.Show("Export Excel Fail.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        }
+                    }
                     break;
 
+                case "3":
 
+                    UtilitySql.AppendProcedure("Patient_Info_Print", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, -9, UtilitySystem.Sys_UserID);
+
+                    EMR_Win.Reports.Report_Viewer rptPrint3 = new EMR_Win.Reports.Report_Viewer("Patient_Info_Print");
+                    rptPrint3.ShowDialog();
+
+                    break;
+
+                case "4":
+                    UtilitySql.AppendProcedure("Insert_Rpt_Visit_History", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, strConsultNo, strDiagnosis, UtilitySystem.Sys_UserID);
+                    if (!bXls)
+                    {
+                        EMR_Win.Reports.Report_Viewer rptPrint4 = new EMR_Win.Reports.Report_Viewer("Visit_History");
+                        rptPrint4.ShowDialog();
+                    }
+                    else
+                    {
+                        System.Data.DataTable dt = UtilitySql.GetDataTable(" SELECT * FROM Rpt_Visit_History where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                        for (int i = dt.Columns.Count - 1; i >= 0; i--)
+                        {
+                            DataColumn dc = dt.Columns[i];
+                            if (dc.ColumnName.Contains("UserID"))
+                            {
+                                dt.Columns.Remove("UserID");
+                            }
+                            else if (dc.ColumnName.Contains("PatientID"))
+                            {
+                                dt.Columns.Remove("PatientID");
+                            }
+                            else if (dc.ColumnName.Contains("AutoID"))
+                            {
+                                dt.Columns.Remove("AutoID");
+                            }
+                            else if (dc.ColumnName.Contains("ConsultID"))
+                            {
+                                dt.Columns.Remove("ConsultID");
+                            }
+                            else if (dc.ColumnName.Contains("DoctorID"))
+                            {
+                                dt.Columns.Remove("DoctorID");
+                            }
+                            else if (dc.ColumnName.Contains("ProcedureID"))
+                            {
+                                dt.Columns.Remove("ProcedureID");
+                            }
+                            else if (dc.ColumnName.Contains("Procedure_ID"))
+                            {
+                                dt.Columns.Remove("Procedure_ID");
+                            }
+                            else if (dc.ColumnName.Contains("GenderID"))
+                            {
+                                dt.Columns.Remove("GenderID");
+                            }
+                        }
+                        UtilityExcel.WriteDataTableToExcel(dt,"Visit_History", System.Windows.Forms.Application.StartupPath + "\\Visit_History.xlsx", "xlsx");
+
+                        if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\Visit_History.xlsx"))
+                        {
+                            MessageBox.Show("Export Excel To File - '" + System.Windows.Forms.Application.StartupPath + @"\Visit_History.xlsx" + "' Complete.", UtilitySystem.Msg_Title);
+                            //File.Open(Application.StartupPath + @"\Medical_Discharge_Record.xlsx", FileMode.Open);
+                            System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\Visit_History.xlsx");
+                        }
+                        else
+                        {
+                            MessageBox.Show("Export Excel Fail.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        }
+                    }
+                    break;
+
+                case "13":
+                    if (!bXls)
+                    {
+                        UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", strFrom, strTo, strConsultNo, strDocNo, -9, UtilitySystem.Sys_UserID);
+                        EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
+                        rptPrint13.ShowDialog();
+                    }
+                    else
+                    {
+                        UtilitySql.AppendProcedure("Insert_Xls_MedicalDischargeRecord", strFrom, strTo, strConsultNo, strDocNo, UtilitySystem.Sys_UserID);
+                        Xls_Excel_MedicalDischargeRecord();
+                    }
+                    
+                    break;
 
                 default:
                     break;
             }
         }
-
-        private void Xls_Excel(string vWhere)
-        {
-            try
-            {
-                Microsoft.Office.Interop.Excel.Application excel;
-                Workbook excelworkBook;
-                Worksheet excelSheet;
-                Range excelCellrange;
-                Microsoft.Office.Interop.Excel.Borders border;
-
-                string worksheetName = "Tournament Round Storkes";
-
-                System.Data.DataTable dtReport = UtilitySql.GetDataTable("Select Distinct tr.ClubID, tr.TID, tr.RoundID From Tournament_Round tr Join Tournament_Player tp On tr.TID=tp.TID " + vWhere, fillOptions.normal);
-
-                string CurGender = "", PrevGender = "";
-
-                excel = new Microsoft.Office.Interop.Excel.Application();
-
-                excel.Visible = false;
-                excel.DisplayAlerts = false;
-                excelworkBook = excel.Workbooks.Add(Type.Missing);
-                excelSheet = (Worksheet)excelworkBook.ActiveSheet;
-                excelSheet.Name = worksheetName;
-
-                excelSheet.Range["A1"].Value = "Rpt Title";
-                var fontrange = excelSheet.Range["A1"];
-                fontrange.Cells.Font.Name = "Pyidaungsu";
-                fontrange.Cells.Font.Bold = true;
-                fontrange.Cells.Font.Color = ColorTranslator.FromHtml("#054709");
-
-                excelSheet.Range["A1:D1"].Merge();
-
-                int RowSr = 1, sr = 0;
-
-                foreach (DataRow drReport in dtReport.Rows)
-                {
-                    sr = 0;
-
-                    RowSr++; RowSr++;
-
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["A" + RowSr + ":D" + RowSr].Merge();
-                    fontrange = excelSheet.Range["A" + RowSr];
-                    fontrange.Cells.Font.Name = "Pyidaungsu";
-                    fontrange.Cells.Font.Bold = true;
-
-                    RowSr++;
-
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["A" + RowSr + ":D" + RowSr].Merge();
-
-                    fontrange = excelSheet.Range["A" + RowSr];
-                    fontrange.Cells.Font.Name = "Pyidaungsu";
-                    fontrange.Cells.Font.Bold = true;
-
-                    RowSr++;
-
-                    excelSheet.Range["A" + RowSr].Value = "";
-                    excelSheet.Range["B" + RowSr].Value = "";
-                    excelSheet.Range["B" + RowSr].NumberFormat = "dd/MM/yyyy";
-                    excelSheet.Range["B" + RowSr + ":C" + RowSr].Merge();
-
-                    CurGender = ""; PrevGender = "";
-
-                    System.Data.DataTable table = UtilitySql.GetDataTable(" Select * From PD Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Patient_Name", fillOptions.normal);
-
-                    foreach (DataRow row in table.Rows)
-                    {
-                        CurGender = row["Gender"].ToString();
-                        if (CurGender != PrevGender)
-                        {
-                            sr = 0;
-
-                            RowSr++;
-
-                            excelSheet.Range["A" + RowSr].Value = CurGender;
-                            fontrange = excelSheet.Range["A" + RowSr];
-                            fontrange.Cells.Font.Name = "Pyidaungsu";
-                            fontrange.Cells.Font.Bold = true;
-
-                            RowSr++;
-
-                            fontrange = excelSheet.Range["A" + RowSr + ":Z" + RowSr];
-
-                            border = fontrange.Borders;
-                            border[XlBordersIndex.xlEdgeTop].LineStyle = Microsoft.Office.Interop.Excel.XlLineStyle.xlContinuous;
-                            border.Color = Color.Aquamarine;
-                            fontrange.Interior.Color = Color.Aquamarine;
-
-                            excelSheet.Range["A" + RowSr].Value = "";
-                            excelSheet.Range["B" + RowSr].Value = "";
-                            excelSheet.Range["U" + RowSr].Cells.HorizontalAlignment = HorizontalAlignment.Right;
-                            
-                            fontrange = excelSheet.Range["A" + RowSr + ":Z" + RowSr];
-                            fontrange.Style.Font.Name = "Pyidaungsu";
-                            fontrange.Style.Font.Bold = true;
-
-                            RowSr++;
-
-                            excelSheet.Range["C" + RowSr].Value = "";
-                            
-                            fontrange = excelSheet.Range["A" + RowSr + ":Z" + RowSr];
-                            fontrange.Style.Font.Name = "Pyidaungsu";
-                            fontrange.Style.Font.Bold = true;
-
-                            border = fontrange.Borders;
-                            border[XlBordersIndex.xlEdgeBottom].LineStyle = Microsoft.Office.Interop.Excel.XlLineStyle.xlContinuous;
-                            border.Color = Color.Aquamarine;
-                            fontrange.Interior.Color = Color.Aquamarine;
-
-                            PrevGender = CurGender;
-                        }
-
-                        sr++;
-                        RowSr++;
-
-                        excelSheet.Range["A" + RowSr].Value = sr;
-                        excelSheet.Range["B" + RowSr].Value = row["Patient_Name"].ToString();
-
-                        fontrange = excelSheet.Range["U" + RowSr + ":Z" + RowSr];
-                        fontrange.Style.Font.Name = "Pyidaungsu";
-                        fontrange.Style.Font.Bold = true;
-                        fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
-                    }
-                }
-
-                excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\Tournament_Round_Strokes.xlsx");
-                //wb.SaveAsCsv("DataTable_to_Excel_IronXL.csv");
-                //wb.SaveAsJson("DataTable_to_Excel_IronXL.json");
-                //wb.SaveAsXml("DataTable_to_Excel_IronXL.xml");
-
-                if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\Tournament_Round_Strokes.xlsx"))
-                {
-                    //File.Open(Application.StartupPath + @"\Tournament_Round_Strokes.xlsx", FileMode.Open);
-                    System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\Tournament_Round_Strokes.xlsx");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }
-        }
-
-
 
         private void Xls_Excel_MedicalDischargeRecord()
         {
@@ -651,11 +790,6 @@ namespace EMR_Win.UI
             {
                 MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
-        }
-
-        private void dgvReport_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            btnExcel_Click(null, null);
         }
 
     }

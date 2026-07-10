@@ -625,7 +625,7 @@ namespace EMR_Win.UI
                 return;
             }
 
-            UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
             EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
             rptPrint.ShowDialog();

@@ -233,6 +233,16 @@ namespace EMR_Win.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Clear_Filter_Icon {
+            get {
+                object obj = ResourceManager.GetObject("Clear_Filter_Icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Collapse {
             get {
                 object obj = ResourceManager.GetObject("Collapse", resourceCulture);
@@ -456,6 +466,16 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap ESLogo_Small_ {
             get {
                 object obj = ResourceManager.GetObject("ESLogo_Small_", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Excel_Icon {
+            get {
+                object obj = ResourceManager.GetObject("Excel_Icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1116,6 +1136,16 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap PreviousRoundBlue_MR {
             get {
                 object obj = ResourceManager.GetObject("PreviousRoundBlue_MR", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Print_White_Icon {
+            get {
+                object obj = ResourceManager.GetObject("Print_White_Icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
