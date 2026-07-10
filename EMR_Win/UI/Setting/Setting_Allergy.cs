@@ -52,10 +52,7 @@ namespace EMR_Win.UI.Setting
                 dgvSetup.DataSource = bsSetup;
             }
 
-            private void btnSave_Click(object sender, EventArgs e)
-            {
-
-            }
+           
 
 
             private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -131,23 +128,17 @@ namespace EMR_Win.UI.Setting
                 dgvSetup[5, e.RowIndex].Value = 1;
             }
 
-            private void btnSave_Click_1(object sender, EventArgs e)
-            {
-            }
+          
 
-            private void btnDelete_Click(object sender, EventArgs e)
-            {
-                Delete_Action();
-            }
+           
 
         private void gPanel1_Paint(object sender, PaintEventArgs e)
         {
 
         }
 
-        private void btnSave_Click_2(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
-
             bsSetup.EndEdit();
             UtilitySql.SaveData("Select * From Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
             this.Invalidate();
@@ -157,6 +148,11 @@ namespace EMR_Win.UI.Setting
                             " Select AllergyID,AllergyName,AllergyCategoryID From Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Delete_Action();
         }
     }
     }

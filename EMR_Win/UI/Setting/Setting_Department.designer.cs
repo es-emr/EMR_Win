@@ -42,10 +42,10 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtEditUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtShort = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtMain = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboBranchID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Main = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvTxtParentID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvCboBranchID = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.panel1.SuspendLayout();
@@ -72,7 +72,7 @@ namespace EMR_Win.UI.Setting
             this.button2.Location = new System.Drawing.Point(990, 29);
             this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(66, 38);
+            this.button2.Size = new System.Drawing.Size(56, 41);
             this.button2.TabIndex = 2;
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.btnDelete_Click);
@@ -86,7 +86,7 @@ namespace EMR_Win.UI.Setting
             this.button1.Location = new System.Drawing.Point(860, 29);
             this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(66, 38);
+            this.button1.Size = new System.Drawing.Size(56, 41);
             this.button1.TabIndex = 1;
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.btnSave_Click);
@@ -115,13 +115,13 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtEditUser,
             this.dgvTxtName,
             this.dgvTxtShort,
-            this.dgvTxtMain,
+            this.dgvCboBranchID,
+            this.Main,
             this.dgvChkActive,
             this.dgvTxtParentID,
-            this.dgvCboBranchID,
             this.dgvTxtUserID,
             this.dgvChkUpdated});
-            this.dgvSetup.Location = new System.Drawing.Point(3, 87);
+            this.dgvSetup.Location = new System.Drawing.Point(3, 86);
             this.dgvSetup.Margin = new System.Windows.Forms.Padding(4);
             this.dgvSetup.Name = "dgvSetup";
             this.dgvSetup.RowHeadersWidth = 51;
@@ -191,12 +191,23 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtShort.MinimumWidth = 6;
             this.dgvTxtShort.Name = "dgvTxtShort";
             // 
-            // dgvTxtMain
+            // dgvCboBranchID
             // 
-            this.dgvTxtMain.DataPropertyName = "Main";
-            this.dgvTxtMain.HeaderText = "Main";
-            this.dgvTxtMain.MinimumWidth = 6;
-            this.dgvTxtMain.Name = "dgvTxtMain";
+            this.dgvCboBranchID.DataPropertyName = "BranchID";
+            this.dgvCboBranchID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvCboBranchID.HeaderText = "Branch ";
+            this.dgvCboBranchID.MinimumWidth = 6;
+            this.dgvCboBranchID.Name = "dgvCboBranchID";
+            this.dgvCboBranchID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvCboBranchID.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // Main
+            // 
+            this.Main.HeaderText = "Main";
+            this.Main.MinimumWidth = 6;
+            this.Main.Name = "Main";
+            this.Main.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Main.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             // 
             // dgvChkActive
             // 
@@ -215,16 +226,6 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtParentID.Name = "dgvTxtParentID";
             this.dgvTxtParentID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvTxtParentID.Visible = false;
-            // 
-            // dgvCboBranchID
-            // 
-            this.dgvCboBranchID.DataPropertyName = "BranchID";
-            this.dgvCboBranchID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.dgvCboBranchID.HeaderText = "Branch ";
-            this.dgvCboBranchID.MinimumWidth = 6;
-            this.dgvCboBranchID.Name = "dgvCboBranchID";
-            this.dgvCboBranchID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvCboBranchID.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             // 
             // dgvTxtUserID
             // 
@@ -279,10 +280,10 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEditUser;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtShort;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtMain;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboBranchID;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Main;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtParentID;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboBranchID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkUpdated;
     }

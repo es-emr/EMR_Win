@@ -33,8 +33,6 @@ namespace EMR_Win.UI.Setting
             this.gPanel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnDelete = new System.Windows.Forms.PictureBox();
-            this.btnSave = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.dgvSetup = new System.Windows.Forms.DataGridView();
             this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -42,34 +40,34 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
             this.gPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnSave)).BeginInit();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
             this.SuspendLayout();
             // 
             // gPanel1
             // 
+            this.gPanel1.Controls.Add(this.btnSave);
+            this.gPanel1.Controls.Add(this.btnDelete);
             this.gPanel1.Controls.Add(this.label1);
             this.gPanel1.Controls.Add(this.pictureBox1);
-            this.gPanel1.Controls.Add(this.btnDelete);
-            this.gPanel1.Controls.Add(this.btnSave);
             this.gPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.gPanel1.Location = new System.Drawing.Point(0, 0);
             this.gPanel1.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.gPanel1.Name = "gPanel1";
-            this.gPanel1.Size = new System.Drawing.Size(440, 73);
+            this.gPanel1.Size = new System.Drawing.Size(1083, 73);
             this.gPanel1.TabIndex = 0;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(104, 26);
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(120, 13);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(150, 36);
+            this.label1.Size = new System.Drawing.Size(143, 38);
             this.label1.TabIndex = 0;
             this.label1.Text = "State Division";
             // 
@@ -79,31 +77,9 @@ namespace EMR_Win.UI.Setting
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pictureBox1.Location = new System.Drawing.Point(29, 3);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(85, 70);
+            this.pictureBox1.Size = new System.Drawing.Size(85, 57);
             this.pictureBox1.TabIndex = 3;
             this.pictureBox1.TabStop = false;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnDelete.Location = new System.Drawing.Point(366, 12);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(51, 39);
-            this.btnDelete.TabIndex = 5;
-            this.btnDelete.TabStop = false;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // btnSave
-            // 
-            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
-            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnSave.Location = new System.Drawing.Point(297, 12);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(51, 39);
-            this.btnSave.TabIndex = 4;
-            this.btnSave.TabStop = false;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // panel2
             // 
@@ -112,11 +88,12 @@ namespace EMR_Win.UI.Setting
             this.panel2.Location = new System.Drawing.Point(0, 73);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(440, 406);
+            this.panel2.Size = new System.Drawing.Size(1083, 481);
             this.panel2.TabIndex = 1;
             // 
             // dgvSetup
             // 
+            this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtID,
@@ -127,7 +104,8 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvSetup.Location = new System.Drawing.Point(0, 0);
             this.dgvSetup.Name = "dgvSetup";
-            this.dgvSetup.Size = new System.Drawing.Size(440, 406);
+            this.dgvSetup.RowHeadersWidth = 51;
+            this.dgvSetup.Size = new System.Drawing.Size(1083, 481);
             this.dgvSetup.TabIndex = 0;
             this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
             this.dgvSetup.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellEndEdit);
@@ -137,6 +115,7 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvTxtID.DataPropertyName = "StateDivisionID";
             this.dgvTxtID.HeaderText = "ID";
+            this.dgvTxtID.MinimumWidth = 6;
             this.dgvTxtID.Name = "dgvTxtID";
             this.dgvTxtID.Visible = false;
             // 
@@ -144,19 +123,21 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvTxtCode.DataPropertyName = "Code";
             this.dgvTxtCode.HeaderText = "Code";
+            this.dgvTxtCode.MinimumWidth = 6;
             this.dgvTxtCode.Name = "dgvTxtCode";
             // 
             // dgvTxtName
             // 
             this.dgvTxtName.DataPropertyName = "Name";
             this.dgvTxtName.HeaderText = "State Division Name";
+            this.dgvTxtName.MinimumWidth = 6;
             this.dgvTxtName.Name = "dgvTxtName";
-            this.dgvTxtName.Width = 300;
             // 
             // dgvTxtUserID
             // 
             this.dgvTxtUserID.DataPropertyName = "UserID";
             this.dgvTxtUserID.HeaderText = "UserID";
+            this.dgvTxtUserID.MinimumWidth = 6;
             this.dgvTxtUserID.Name = "dgvTxtUserID";
             this.dgvTxtUserID.Visible = false;
             // 
@@ -164,14 +145,39 @@ namespace EMR_Win.UI.Setting
             // 
             this.dgvTxtUpdated.DataPropertyName = "Updated";
             this.dgvTxtUpdated.HeaderText = "Updated";
+            this.dgvTxtUpdated.MinimumWidth = 6;
             this.dgvTxtUpdated.Name = "dgvTxtUpdated";
             this.dgvTxtUpdated.Visible = false;
             // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Location = new System.Drawing.Point(886, 20);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(56, 41);
+            this.btnDelete.TabIndex = 4;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            // 
+            // btnSave
+            // 
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSave.FlatAppearance.BorderSize = 0;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Location = new System.Drawing.Point(1011, 17);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(56, 41);
+            this.btnSave.TabIndex = 4;
+            this.btnSave.UseVisualStyleBackColor = true;
+            // 
             // Setting_State_Division
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(440, 479);
+            this.ClientSize = new System.Drawing.Size(1083, 554);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.gPanel1);
             this.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -183,8 +189,6 @@ namespace EMR_Win.UI.Setting
             this.gPanel1.ResumeLayout(false);
             this.gPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnSave)).EndInit();
             this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
             this.ResumeLayout(false);
@@ -197,12 +201,12 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridView dgvSetup;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.PictureBox btnDelete;
-        private System.Windows.Forms.PictureBox btnSave;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUpdated;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnDelete;
     }
 }
