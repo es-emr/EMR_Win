@@ -47,24 +47,7 @@ namespace EMR_Win.UI.Setting
             }
 
            
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-            this.Invalidate();
-
-            UtilitySql.ExecSql("Delete State_Division From State_Division sd Join State_Division_Tmp sdt ON sd.StateDivisionID=sdt.StateDivisionID Where sdt.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into State_Division(Code,StateDivisionID,Name,) " +
-                            " Select Code,State_DivisionID,Name From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            MessageBox.Show("Save Complete.");
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            Delete_Action();
-        }
-
+ 
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
             {
                 if (!Delete_Action())
@@ -124,20 +107,34 @@ namespace EMR_Win.UI.Setting
 
                     dgvSetup[0, e.RowIndex].Value = newID;
                    
-                    dgvSetup[4, e.RowIndex].Value = UtilitySystem.Sys_UserID;
-                    dgvSetup[5, e.RowIndex].Value = 1;
+                    dgvSetup[3, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+                    dgvSetup[4, e.RowIndex].Value = 1;
                 }
             }
 
 
             private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
             {
-                dgvSetup[5, e.RowIndex].Value = 1;
+                dgvSetup[4, e.RowIndex].Value = 1;
             }
 
-          
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            this.Invalidate();
 
-       
+            UtilitySql.ExecSql("Delete State_Division From State_Division sd Join State_Division_Tmp sdt ON sd.StateDivisionID=sdt.StateDivisionID Where sdt.UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into State_Division(Code,StateDivisionID,Name) " +
+                            " Select Code,StateDivisionID,Name From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            MessageBox.Show("Save Complete.");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Delete_Action();
+        }
     }
 
     }

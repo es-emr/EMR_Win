@@ -46,18 +46,7 @@ namespace EMR_Win.UI.Setting
             dgvSetup.DataSource = bsSetup;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-            this.Invalidate();
-
-            UtilitySql.ExecSql("Delete Infection From Infection mc Join Infection_Tmp mct ON mc.InfectionID=mct.InfectionID Where mct.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Infection(InfectionID,Name) " +
-                            " Select InfectionID,Name From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            MessageBox.Show("Save Complete.");
-        }
+       
 
 
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -134,10 +123,7 @@ namespace EMR_Win.UI.Setting
 
        
 
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            Delete_Action();
-        }
+        
 
         private void Setting_Infection_AutoSizeChanged(object sender, EventArgs e)
         {
@@ -153,6 +139,24 @@ namespace EMR_Win.UI.Setting
         private void dgvSetup_UserAddedRow(object sender, DataGridViewRowEventArgs e)
         {
 
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            this.Invalidate();
+
+            UtilitySql.ExecSql("Delete Infection From Infection mc Join Infection_Tmp mct ON mc.InfectionID=mct.InfectionID Where mct.UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Infection(InfectionID,Name) " +
+                            " Select InfectionID,Name From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            MessageBox.Show("Save Complete.");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Delete_Action();
         }
     }
 }

@@ -17,23 +17,9 @@ namespace EMR_Win.UI.Setting
             InitializeComponent();
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            Delete_Action();
-        }
+       
 
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-            this.Invalidate();
-
-            UtilitySql.ExecSql("Delete Village From Village v Join Village_Tmp vt ON v.VillageID = vt.VillageID Where vt.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Village(VillageID,VillageName) " +
-                            " Select VillageID,VillageName From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            MessageBox.Show("Save Complete.");
-        }
+     
       
             DataTable dtSetup;
             BindingSource bsSetup;
@@ -116,16 +102,32 @@ namespace EMR_Win.UI.Setting
 
             private void dgvSetup_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
             {
-            int newID = 0;
-            Object[] param = { "VillageID", newID };
-            UtilitySql.ReturnProcedure("GetLastID", param);
-            newID = Convert.ToInt32(param[1].ToString());
+            if (dgvSetup[0, e.RowIndex].Value.ToString() == "") {
+                int newID = 0;
+                Object[] param = { "VillageID", newID };
+                UtilitySql.ReturnProcedure("GetLastID", param);
+                newID = Convert.ToInt32(param[1].ToString());
 
-            int rIndex = dgvSetup.CurrentRow.Index;
+                int rIndex = dgvSetup.CurrentRow.Index;
 
-            dgvSetup[0, rIndex].Value = newID;
-            dgvSetup[2, rIndex].Value = UtilitySystem.Sys_UserID;
-            dgvSetup[3, rIndex].Value = 1;
+                dgvSetup[0, rIndex].Value = newID;
+                dgvSetup[2, rIndex].Value = UtilitySystem.Sys_UserID;
+                dgvSetup[3, rIndex].Value = 1;
+            }
+            
+
+            //if (dgvSetUp[0, e.RowIndex].Value.ToString() == "")
+            //{
+            //    int newID = 0;
+            //    Object[] param = { "NATION_ID", newID };
+            //    UtilitySql.ReturnProcedure("GetLastID", param);
+            //    newID = Convert.ToInt32(param[1].ToString());
+            //    dgvSetUp[0, e.RowIndex].Value = newID;
+            //    dgvSetUp[3, e.RowIndex].Value = 1;
+            //    dgvSetUp[4, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+            //    dgvSetUp[5, e.RowIndex].Value = 1;
+
+            //}
         }
 
             private void dgvSetup_DataError(object sender, DataGridViewDataErrorEventArgs e)
@@ -138,9 +140,22 @@ namespace EMR_Win.UI.Setting
                 dgvSetup[3, e.RowIndex].Value = 1;
             }
 
-          
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            this.Invalidate();
 
-           
-        
+            UtilitySql.ExecSql("Delete Village From Village v Join Village_Tmp vt ON v.VillageID = vt.VillageID Where vt.UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Village(VillageID,VillageName) " +
+                            " Select VillageID,VillageName From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            MessageBox.Show("Save Complete.");
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Delete_Action();
+        }
     }
     }

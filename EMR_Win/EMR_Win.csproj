@@ -469,7 +469,7 @@
     <Compile Include="UI\Setting\Setting_Medicine.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Setting\Setting_Medicine.designer.cs">
+    <Compile Include="UI\Setting\Setting_Medicine.Designer.cs">
       <DependentUpon>Setting_Medicine.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Medicine_Brand.cs">

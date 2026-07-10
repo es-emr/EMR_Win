@@ -52,19 +52,7 @@ namespace EMR_Win.UI.Setting
                 dgvSetup.DataSource = bsSetup;
             }
 
-            private void btnSave_Click(object sender, EventArgs e)
-            {
-
-            bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-            this.Invalidate();
-
-            UtilitySql.ExecSql("Delete Township From Township t Join Township_Tmp tt ON tt.TownshipID=tt.TownshipID Where tt.UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Insert Into Township(TownshipID,Code,Name,StateDivisionID) " +
-                            " Select TownshipID,Code,Name,StateDivisionID From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            MessageBox.Show("Save Complete.");
-        }
+           
 
 
             private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -125,8 +113,8 @@ namespace EMR_Win.UI.Setting
 
                     dgvSetup[0, e.RowIndex].Value = newID;
                     
-                    dgvSetup[5, e.RowIndex].Value = UtilitySystem.Sys_UserID;
-                    dgvSetup[6, e.RowIndex].Value = 1;
+                    dgvSetup[4, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+                    dgvSetup[5, e.RowIndex].Value = 1;
                 }
             }
 
@@ -137,19 +125,25 @@ namespace EMR_Win.UI.Setting
 
             private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
             {
-                dgvSetup[6, e.RowIndex].Value = 1;
+                dgvSetup[5, e.RowIndex].Value = 1;
             }
 
-            
-
-            private void btnDelete_Click(object sender, EventArgs e)
-            {
-                Delete_Action();
-            }
-
-        private void btnDelete_Click_1(object sender, EventArgs e)
+        private void btnDelete_Click(object sender, EventArgs e)
         {
+            Delete_Action();
+        }
 
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            this.Invalidate();
+
+            UtilitySql.ExecSql("Delete Township From Township t Join Township_Tmp tt ON tt.TownshipID=tt.TownshipID Where tt.UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Township(TownshipID,Code,Name,StateDivisionID) " +
+                            " Select TownshipID,Code,Name,StateDivisionID From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            MessageBox.Show("Save Complete.");
         }
     }
     }
