@@ -34,6 +34,63 @@ namespace EMR_Win.Reports
 
             switch (rptName)
             {
+                case "Patient_List":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Patient_List rptPatList = new EMR_Win.Reports.CR_Rpt_Patient_List();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Patient_List Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptPatList.SetDataSource(dtTmp);
+
+                    rptPatList.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptPatList.SetParameterValue("Logo_Url", logoUrl);
+                    rptPatList.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptPatList;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "Patient_Info_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Patient_Info rptPat = new EMR_Win.Reports.CR_Rpt_Patient_Info();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Registration Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptPat.SetDataSource(dtTmp);
+
+                    rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptPat.SetParameterValue("Logo_Url", logoUrl);
+                    rptPat.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptPat;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "Visit_History":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Visit_History rptVisitHis = new EMR_Win.Reports.CR_Rpt_Visit_History();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Visit_History Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptVisitHis.SetDataSource(dtTmp);
+
+                    rptVisitHis.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptVisitHis.SetParameterValue("Logo_Url", logoUrl);
+                    rptVisitHis.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptVisitHis;
+                    RptViewer.Refresh();
+
+                    break;
+
                 case "PD_Gastroscopy_Print":
                     bsTmp = new BindingSource();
                     dtTmp = new DataTable();
@@ -161,25 +218,6 @@ namespace EMR_Win.Reports
                     rptEUS.Subreports[1].SetDataSource(dtDetTmp);
 
                     RptViewer.ReportSource = rptEUS;
-                    RptViewer.Refresh();
-
-                    break;
-
-                case "Patient_Info_Print":
-                    bsTmp = new BindingSource();
-                    dtTmp = new DataTable();
-                    EMR_Win.Reports.CR_Rpt_Patient_Info rptPat = new EMR_Win.Reports.CR_Rpt_Patient_Info();
-
-                    dtTmp = UtilitySql.GetDataTable(" Select * From Rpt_Registration Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-                    bsTmp.DataSource = dtTmp;
-
-                    rptPat.SetDataSource(dtTmp);
-
-                    rptPat.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
-                    rptPat.SetParameterValue("Logo_Url", logoUrl);
-                    rptPat.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
-
-                    RptViewer.ReportSource = rptPat;
                     RptViewer.Refresh();
 
                     break;

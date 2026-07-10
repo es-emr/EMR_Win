@@ -23,7 +23,7 @@ namespace EMR_Win
         //    MessageBox.Show("Excel created/saved on the desktop.xlsx");
         //}
 
-        public bool WriteDataTableToExcel(System.Data.DataTable dataTable, string worksheetName, string saveAsLocation, string ReporType)
+        public static bool WriteDataTableToExcel(System.Data.DataTable dataTable, string worksheetName, string saveAsLocation, string ReportType)
         {
             Microsoft.Office.Interop.Excel.Application excel;
             Workbook excelworkBook;
@@ -81,7 +81,7 @@ namespace EMR_Win
                 excelSheet.Columns.AutoFit();
 
 
-                excelworkBook.SaveAs(saveAsLocation); ;
+                excelworkBook.SaveAs(saveAsLocation);
                 excelworkBook.Close();
                 excel.Quit();
                 return true;
