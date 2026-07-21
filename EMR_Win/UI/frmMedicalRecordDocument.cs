@@ -618,6 +618,11 @@ namespace EMR_Win.UI
                     frmSettingChemical.ShowDialog();
                     break;
 
+                case "Brand":
+                    Form frmsettingBrand = new EMR_Win.UI.Setting.Setting_Medicine_Brand();
+                    frmsettingBrand.ShowDialog();
+                    break;
+
                 case "Document Category":
                     Form frmSetting7 = new EMR_Win.UI.Setting.Setting_Category();
                     frmSetting7.ShowDialog();
