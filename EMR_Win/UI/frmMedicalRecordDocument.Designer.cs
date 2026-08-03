@@ -680,15 +680,17 @@ namespace EMR_Win.UI
             // 
             // btnCollapse
             // 
-            this.btnCollapse.BackgroundImage = global::EMR_Win.Properties.Resources.Collapse;
             this.btnCollapse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnCollapse.FlatAppearance.BorderSize = 0;
             this.btnCollapse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCollapse.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCollapse.Location = new System.Drawing.Point(492, 28);
+            this.btnCollapse.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCollapse.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnCollapse.Location = new System.Drawing.Point(484, 24);
             this.btnCollapse.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.btnCollapse.Name = "btnCollapse";
-            this.btnCollapse.Size = new System.Drawing.Size(23, 23);
+            this.btnCollapse.Size = new System.Drawing.Size(44, 37);
             this.btnCollapse.TabIndex = 53;
+            this.btnCollapse.Text = "<<";
             this.btnCollapse.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.toolTip.SetToolTip(this.btnCollapse, "Collapse");
             this.btnCollapse.UseVisualStyleBackColor = true;
@@ -860,15 +862,17 @@ namespace EMR_Win.UI
             // 
             // btnExpand
             // 
-            this.btnExpand.BackgroundImage = global::EMR_Win.Properties.Resources.Expand;
             this.btnExpand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnExpand.FlatAppearance.BorderSize = 0;
             this.btnExpand.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnExpand.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExpand.Location = new System.Drawing.Point(492, 28);
+            this.btnExpand.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExpand.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnExpand.Location = new System.Drawing.Point(484, 25);
             this.btnExpand.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.btnExpand.Name = "btnExpand";
-            this.btnExpand.Size = new System.Drawing.Size(23, 23);
+            this.btnExpand.Size = new System.Drawing.Size(44, 37);
             this.btnExpand.TabIndex = 54;
+            this.btnExpand.Text = ">>";
             this.btnExpand.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.toolTip.SetToolTip(this.btnExpand, "Expand");
             this.btnExpand.UseVisualStyleBackColor = true;

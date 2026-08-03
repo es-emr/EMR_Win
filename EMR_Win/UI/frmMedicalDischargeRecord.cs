@@ -214,6 +214,8 @@ namespace EMR_Win.UI
             this.cboCertifiedDoctor.DataBindings.Add("SelectedValue", bsEntryTmp, "CertifiedDoctorName", true);
             this.txtCertifiedDoctorSAMA.DataBindings.Add("Text", bsEntryTmp, "CertifiedDoctorSama", true);
 
+            this.lblFileCount.DataBindings.Add("Text", bsEntryTmp, "PhotoCount", true);
+
             // ---------------------------------------------------------------------------------------------
             // Detail
 
@@ -361,7 +363,10 @@ namespace EMR_Win.UI
                         }
 
                         string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                        this.lbFileCount.Text = strFCount + " file(s) selected.";
+                        this.lblFileCount.Text = strFCount;
+                        this.lbFileCountDesp.Text = " file(s) selected.";
+
+                        Check_Noti();
                     }
                     catch (Exception ex)
                     {
@@ -380,7 +385,7 @@ namespace EMR_Win.UI
 
             // 2. Fetch from Database
             string connectionString = UtilitySql.Sql_CnnStr;
-            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+            string query = "SELECT PhotoID, PhotoSr, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -396,10 +401,12 @@ namespace EMR_Win.UI
 
                             while (reader.Read())
                             {
+                                string page = reader["PhotoSr"].ToString();
                                 string name = reader["Description"].ToString();
 
                                 if (imageIndex == 0)
                                 {
+                                    this.lblPage.Text = page;
                                     this.txtDescription.Text = name;
                                     this.cboDocType.SelectedValue = reader["DocTypeID"].ToString();                                    
                                 }
@@ -427,9 +434,11 @@ namespace EMR_Win.UI
                         }
 
                         imageSliderPhoto.Refresh();
+                        Check_Noti();
 
                         string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                        this.lbFileCount.Text = strFCount + " file(s) selected.";
+                        this.lblFileCount.Text = strFCount;
+                        this.lbFileCountDesp.Text = " file(s) selected.";
                     }
                     catch (Exception ex)
                     {
@@ -736,7 +745,7 @@ namespace EMR_Win.UI
                             byte[] imageBytes = File.ReadAllBytes(filePath);
 
                             // 4. Save to DB (Uses the same SaveImageToDatabase method from earlier)
-                            int newId = SaveImageToDatabase(fileSr, fileName, imageBytes);
+                            int newId = SaveImageToDatabase(fileSr, fileName, imageBytes, true);
 
                             // 5. Convert bytes back to an Image object for visual cache
                             using (MemoryStream ms = new MemoryStream(imageBytes))
@@ -773,14 +782,44 @@ namespace EMR_Win.UI
             }
         }
 
-        private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes)
+        private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes, bool bNew)
         {
+            byte[] jpgBytes;
+
             int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : 106;
             string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
 
             //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
+            using (var msIn = new MemoryStream(imageBytes))
+            using (var bmp = new Bitmap(msIn))
+            using (var msOut = new MemoryStream())
+            {
+                // keep 100 DPI
+                bmp.SetResolution(100, 100);
+
+                // save as JPEG with quality 85
+                var jpgEncoder = ImageCodecInfo.GetImageEncoders()
+                    .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                var encParams = new EncoderParameters(1);
+                encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
+
+                bmp.Save(msOut, jpgEncoder, encParams);
+
+                jpgBytes = msOut.ToArray();
+
+                // save jpgBytes to SQL Server VARBINARY(MAX)
+            }
+            
+            if ((bNew) || (fileSr == 0))
+            {
+                fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
+            }
+            else
+            {
+                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + this.txtDocID.Text + " And PhotoSr=" + fileSr);
+            }
 
             string connectionString = UtilitySql.Sql_CnnStr;
             // The query returns the new ID of the inserted row
@@ -801,7 +840,7 @@ namespace EMR_Win.UI
                     command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
                     command.Parameters.AddWithValue("@PhotoSr", fileSr);
                     command.Parameters.AddWithValue("@Description", strDesp);
-                    command.Parameters.AddWithValue("@Photo", imageBytes);
+                    command.Parameters.AddWithValue("@Photo", jpgBytes);
                     command.Parameters.AddWithValue("@MultiSelected", 0);
                     command.Parameters.AddWithValue("@MainSelected", 1);
                     command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
@@ -1191,6 +1230,40 @@ namespace EMR_Win.UI
         private void btnSaveImage_Click(object sender, EventArgs e)
         {
 
+            try
+            {
+                int fileSr = 0;
+                if ((this.lblPage.Text != "") && (this.lblPage.Text != "Page Index"))
+                {
+                    fileSr = Convert.ToInt32(this.lblPage.Text);
+                }
+                
+                string fileName = this.txtDescription.Text;
+
+                // 3. Read file into a byte array
+                Image image = (Image) imageSliderPhoto.CurrentImage;
+
+                byte[] bmpBytes;
+                if (image == null)
+                {
+                    return;
+                }
+                else
+                {
+                    bmpBytes = UtilitySystem.ImageToByteArray(image);
+                }
+
+
+                // 4. Save to DB (Uses the same SaveImageToDatabase method from earlier)
+                int newId = SaveImageToDatabase(fileSr, fileName, bmpBytes, false);
+            }
+            catch (Exception ex)
+            {
+                // Log or show error for the specific failed image, then continue with the rest
+                MessageBox.Show($"Failed to upload {this.txtDescription.Text}. Error: {ex.Message}");
+            }
+
+            MessageBox.Show("Temporary Saving Image Complete.", UtilitySystem.Msg_Title);
         }
 
         private void imageSliderPhoto_LeftButtonClicked(object sender, EventArgs e)

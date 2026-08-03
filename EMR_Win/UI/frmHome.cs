@@ -69,6 +69,14 @@ namespace EMR_Win.UI
             this.cboFilDoctor.ValueMember = "Person_ID";
             this.cboFilDoctor.DisplayMember = "Person_Name";
 
+            this.cboFilStateDivision.DataSource = UtilitySql.GetDataTable("Select 0 As StateDivsionID, '' As Name Union All Select StateDivisionID, Name From State_Division Order By Name", 0);
+            this.cboFilStateDivision.ValueMember = "StateDivsionID";
+            this.cboFilStateDivision.DisplayMember = "Name";
+
+            this.cboFilTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union All Select TownshipID, Name From Township Order By Name", 0);
+            this.cboFilTownship.ValueMember = "TownshipID";
+            this.cboFilTownship.DisplayMember = "Name";
+
             this.dgvDocument.AutoGenerateColumns = false;
 
             bsDocument = new BindingSource();
@@ -100,6 +108,8 @@ namespace EMR_Win.UI
             this.rdoAll.Checked = true;
             this.txtFilFatherName.Text = "";
             this.txtFilNRC.Text = "";
+            this.cboFilStateDivision.Text = "";
+            this.cboFilTownship.Text = "";
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -158,6 +168,10 @@ namespace EMR_Win.UI
             string vDoctor = (this.cboFilDoctor.Text.Trim() != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
             string vICDCode = (this.txtFilICDCode.Text.Trim() != "") ? this.txtFilICDCode.Text.ToString() : "-9";            
             string vDiagnosis = (this.txtFilDiagnosis.Text.Trim() != "") ? this.txtFilDiagnosis.Text.Trim() : "";
+
+            string vStateDivision = (this.cboFilStateDivision.Text.Trim() != "") ? this.cboFilStateDivision.SelectedValue.ToString() : "0";
+            string vTownship = (this.cboFilTownship.Text.Trim() != "") ? this.cboFilTownship.SelectedValue.ToString() : "0";
+
             int vStatus = -9;
 
             if (rdoDisRecovered.Checked)
@@ -181,7 +195,7 @@ namespace EMR_Win.UI
                 vStatus = -9;
             }
 
-            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vFather, vNRC, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
             dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
             bsDocument.DataSource = dtDocument;
@@ -470,6 +484,22 @@ namespace EMR_Win.UI
                 this.txtFilICDCode.Text = UtilitySystem.Sys_SelectedText;
                 //this.txtFilICDCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
                 UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void cboFilStateDivision_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if ((this.cboFilStateDivision.Text != "0") && (this.cboFilStateDivision.Text != "") && (this.cboFilStateDivision.Text != "System.Data.DataRowView"))
+            {
+                this.cboFilTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union All Select TownshipID, Name From Township Where StateDivisionID=" + this.cboFilStateDivision.SelectedValue.ToString() + " Order By Name", 0);
+                this.cboFilTownship.ValueMember = "TownshipID";
+                this.cboFilTownship.DisplayMember = "Name";
+            }
+            else
+            {
+                this.cboFilTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union All Select TownshipID, Name From Township Order By Name", 0);
+                this.cboFilTownship.ValueMember = "TownshipID";
+                this.cboFilTownship.DisplayMember = "Name";
             }
         }
     }

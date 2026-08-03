@@ -89,6 +89,9 @@ namespace EMR_Win.UI
             UtilitySql.FillCombo(cboAge, "AgeRangeID", "Desp", "Select AgeRangeID, Desp From Age_Range Order By AgeRangeID");
             UtilitySql.FillCombo(cboCategory, "Category_ID", "CategoryDesp", "Select 0 Category_ID, '' CategoryDesp Union Select Category_ID, CategoryDesp From Category Order By CategoryDesp");
             UtilitySql.FillCombo(cboProcedure, "Procedure_ID", "Procedure_Name", "Select 0 Procedure_ID, '' Procedure_Name Union Select Procedure_ID, Procedure_Name From [Procedures] Order By Procedure_Name");
+            UtilitySql.FillCombo(cboDischargeStatus, "StatusID", "StatusName", "Select 0 StatusID, '' StatusName Union Select 1 As StatusID, 'Recovered' As StatusName Union Select 2 As StatusID, 'Improved' As StatusName Union Select 3 As StatusID, 'Not Improved' As StatusName Union Select 4 As StatusID, 'Expired' As StatusName");
+            UtilitySql.FillCombo(cboStateDivision, "StateDivisionID", "Name", "Select 0 StateDivisionID, '' Name Union Select StateDivisionID, Name From [State_Division] Order By Name");
+            UtilitySql.FillCombo(cboTownship, "TownshipID", "Name", "Select 0 TownshipID, '' Name Union Select TownshipID, Name From [Township] Order By Name");
 
             dtReport = UtilitySql.GetDataTable("Select * From Web_Report Where isnull(Active,0)<>0 Order By Rpt_Module, RptSort_ID", fillOptions.normal);
             bsReport.DataSource = dtReport;
@@ -113,6 +116,12 @@ namespace EMR_Win.UI
             this.txtPhone.Text = "";
             this.txtDiagnosis.Text = "";
             this.txtVisitNo.Text = "";
+            this.cboStateDivision.Text = "";
+            this.cboTownship.Text = "";
+            this.txtNRC.Text = "";
+            this.txtICDCode.Text = "";
+            this.cboDischargeStatus.Text = "";
+            this.txtFatherName.Text = "";
         }
 
         private void cboDate_SelectedIndexChanged(object sender, EventArgs e)
@@ -315,6 +324,18 @@ namespace EMR_Win.UI
                         this.btnExcel.Visible = true;
                         break;
 
+                    case "14": // DC Summary
+                        Report_Filter_Status(true, true, true, true, true, true,
+                                            true, true, true, true, true, true);
+                        this.btnExcel.Visible = true;
+                        break;
+
+                    case "15": // DC Summary COD
+                        Report_Filter_Status(true, true, true, true, true, true,
+                                            true, true, true, true, true, true);
+                        this.btnExcel.Visible = true;
+                        break;
+
                     default:
                         break;
                 }
@@ -346,6 +367,7 @@ namespace EMR_Win.UI
 
             string strFrom = "", strTo = "", strBranchID = "-9", strDeptID = "-9", strDoctorID = "-9", strEndoscopistID = "-9", strAssistantID = "-9", strMO = "-9", strTechnician = "-9";
             string strCategoryID = "-9", strProcedureID = "-9", strAgeRangeID = "-9", strGenderID = "-9", strRegNo = "", strPatientName = "", strPhone = "", strDiagnosis = "", strConsultNo = "", strUserID = "", strDocNo = "";
+            string strDischargeStatus = "0", strStateDivision = "0", strTownship = "", strNRC = "", strFather = "", strICDCode="";
 
             if ((this.dtpFrom.Value.ToString() != "") && (this.dtpFrom.Value.ToString() != ""))
             {
@@ -436,6 +458,39 @@ namespace EMR_Win.UI
             if (this.txtDiagnosis.Text != "")
             {
                 strDiagnosis = this.txtDiagnosis.Text;
+            }
+
+            if (this.txtICDCode.Text != "")
+            {
+                strICDCode = this.txtICDCode.Text;
+            }
+
+            if (this.txtNRC.Text != "")
+            {
+                strICDCode = this.txtNRC.Text;
+            }
+
+            if (this.txtFatherName.Text != "")
+            {
+                strICDCode = this.txtFatherName.Text;
+            }
+
+            if (this.cboDischargeStatus.Text != "")
+            {
+                strDischargeStatus = this.cboDischargeStatus.SelectedValue.ToString();
+                strDischargeStatus = ((strDischargeStatus == "") || (strDischargeStatus == "0")) ? "0" : strDischargeStatus;
+            }
+
+            if (this.cboStateDivision.Text != "")
+            {
+                strStateDivision = this.cboStateDivision.SelectedValue.ToString();
+                strStateDivision = ((strStateDivision == "") || (strStateDivision == "0")) ? "0" : strStateDivision;
+            }
+
+            if (this.cboTownship.Text != "")
+            {
+                strTownship = this.cboTownship.SelectedValue.ToString();
+                strTownship = ((strTownship == "") || (strTownship == "0")) ? "0" : strTownship;
             }
 
             switch (this.txtID.Text)
@@ -588,6 +643,38 @@ namespace EMR_Win.UI
                         Xls_Excel_MedicalDischargeRecord();
                     }
                     
+                    break;
+
+                case "14":
+
+                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary", strFrom, strTo, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+
+                    if (!bXls)
+                    {
+                        EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary");
+                        rptPrint13.ShowDialog();
+                    }
+                    else
+                    {
+                        Xls_Excel_DC_Summary();
+                    }
+
+                    break;
+
+                case "15":
+
+                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary_COD", strFrom, strTo, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+
+                    if (!bXls)
+                    {
+                        EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary_COD");
+                        rptPrint13.ShowDialog();
+                    }
+                    else
+                    {
+                        Xls_Excel_DC_Summary_COD();
+                    }
+
                     break;
 
                 default:
@@ -784,5 +871,235 @@ namespace EMR_Win.UI
             }
         }
 
+        private void Xls_Excel_DC_Summary()
+        {
+            try
+            {
+                Microsoft.Office.Interop.Excel.Application excel;
+                Workbook excelworkBook;
+                Worksheet excelSheet;
+                Range excelCellrange;
+                Microsoft.Office.Interop.Excel.Borders border;
+
+                string worksheetName = "In patient DC Summary";
+
+                System.Data.DataTable dtReport = UtilitySql.GetDataTable("Select * From Xls_DC_Summary Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Sr", fillOptions.normal);
+                excel = new Microsoft.Office.Interop.Excel.Application();
+
+                excel.Visible = false;
+                excel.DisplayAlerts = false;
+                excelworkBook = excel.Workbooks.Add(Type.Missing);
+                excelSheet = (Worksheet)excelworkBook.ActiveSheet;
+                excelSheet.Name = worksheetName;
+
+                excelSheet.Range["A1"].Value = "In patient DC Summary";
+                var fontrange = excelSheet.Range["A1"];
+                fontrange.Cells.Font.Name = "Pyidaungsu";
+                fontrange.Cells.Font.Bold = true;
+                fontrange.Cells.Font.Color = ColorTranslator.FromHtml("#054709");
+
+                excelSheet.Range["A1:D1"].Merge();
+
+                excelSheet.Range["A2"].Value = "No";
+                excelSheet.Range["B2"].Value = "H2.05 Date of Admission";
+                excelSheet.Range["C2"].Value = "H2.06 Date of Discharge";
+                excelSheet.Range["D2"].Value = "H2.02 ADMISSION NUMBER";
+                excelSheet.Range["E2"].Value = "Patient Name";
+                excelSheet.Range["F2"].Value = "Address";
+                excelSheet.Range["G2"].Value = "H2.03 SEX";
+                excelSheet.Range["H2"].Value = "H2.04 Age (Years)";
+                excelSheet.Range["I2"].Value = "H2.07 Principal Diagnosis";
+                excelSheet.Range["J2"].Value = "H2.07 Principal Diagnosis (ICD-10 Coding)";
+                excelSheet.Range["K2"].Value = "H2.081 Co-morbidity1";
+                excelSheet.Range["L2"].Value = "H2.081 Co-morbidity1 (ICD-10 Coding)";
+                excelSheet.Range["M2"].Value = "H2.082 Co-morbidity2";
+                excelSheet.Range["N2"].Value = "H2.082 Co-morbidity2 (ICD-10 Coding)";
+                excelSheet.Range["O2"].Value = "H2.09 Operation Performed";
+                excelSheet.Range["P2"].Value = "H2.11 Discharge Status";
+                excelSheet.Range["Q2"].Value = "H2.10 Type of Discharge";
+
+                fontrange = excelSheet.Range["A2:Q2"];
+                fontrange.Style.Font.Name = "Pyidaungsu";
+                fontrange.Style.Font.Bold = true;
+                fontrange.WrapText = true;
+                //fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
+
+                int RowSr = 2, sr = 0;
+
+                foreach (DataRow row in dtReport.Rows)
+                {
+                    sr++;
+                    RowSr++;
+
+                    excelSheet.Range["A" + RowSr].Value = sr;
+                    excelSheet.Range["B" + RowSr].Value = row["Admission_Date"] != DBNull.Value ? Convert.ToDateTime(row["Admission_Date"]).ToString("dd/MM/yyyy") : "";
+                    excelSheet.Range["C" + RowSr].Value = row["Discharge_Date"] != DBNull.Value ? Convert.ToDateTime(row["Discharge_Date"]).ToString("dd/MM/yyyy") : "";
+                    excelSheet.Range["D" + RowSr].Value = row["Admission_No"].ToString();
+                    excelSheet.Range["E" + RowSr].Value = row["Patient_Name"].ToString();
+                    excelSheet.Range["F" + RowSr].Value = row["Address"].ToString();
+                    excelSheet.Range["G" + RowSr].Value = row["Sex_Name"].ToString();
+                    excelSheet.Range["H" + RowSr].Value = row["Age"].ToString();
+                    excelSheet.Range["I" + RowSr].Value = row["Pricipal_Diagnosis"].ToString();
+                    excelSheet.Range["J" + RowSr].Value = row["PCode"].ToString();
+                    excelSheet.Range["K" + RowSr].Value = row["C1_Diagnosis"].ToString();
+                    excelSheet.Range["L" + RowSr].Value = row["C1_Code"].ToString();
+                    excelSheet.Range["M" + RowSr].Value = row["C2_Diagnosis"].ToString();
+
+                    excelSheet.Range["N" + RowSr].Value = row["C2_Code"].ToString();
+                    excelSheet.Range["O" + RowSr].Value = row["Operation"].ToString();
+                    excelSheet.Range["P" + RowSr].Value = row["Discharge_Status"].ToString();
+
+                    excelSheet.Range["Q" + RowSr].Value = row["Discharge_Type"].ToString();
+
+                    // Entire row
+                    excelSheet.Range["A" + RowSr + ":Q" + RowSr].Font.Name = "Pyidaungsu";
+                    excelSheet.Range["A" + RowSr + ":Q" + RowSr].Borders.LineStyle = BorderStyle.FixedSingle;
+
+                }
+
+                excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\DC_Summary.xlsx");
+                //wb.SaveAsCsv("DataTable_to_Excel_IronXL.csv");
+                //wb.SaveAsJson("DataTable_to_Excel_IronXL.json");
+                //wb.SaveAsXml("DataTable_to_Excel_IronXL.xml");
+
+                if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\DC_Summary.xlsx"))
+                {
+                    //File.Open(Application.StartupPath + @"\Medical_Discharge_Record.xlsx", FileMode.Open);
+                    System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\DC_Summary.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void Xls_Excel_DC_Summary_COD()
+        {
+            try
+            {
+                Microsoft.Office.Interop.Excel.Application excel;
+                Workbook excelworkBook;
+                Worksheet excelSheet;
+                Range excelCellrange;
+                Microsoft.Office.Interop.Excel.Borders border;
+
+                string worksheetName = "In patient DC Summary (COD)";
+
+                System.Data.DataTable dtReport = UtilitySql.GetDataTable("Select * From Xls_DC_Summary_COD Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Sr", fillOptions.normal);
+                excel = new Microsoft.Office.Interop.Excel.Application();
+
+                excel.Visible = false;
+                excel.DisplayAlerts = false;
+                excelworkBook = excel.Workbooks.Add(Type.Missing);
+                excelSheet = (Worksheet)excelworkBook.ActiveSheet;
+                excelSheet.Name = worksheetName;
+
+                excelSheet.Range["A1"].Value = "In patient DC Summary - Medical Certificate of Cause of Death";
+                var fontrange = excelSheet.Range["A1"];
+                fontrange.Cells.Font.Name = "Pyidaungsu";
+                fontrange.Cells.Font.Bold = true;
+                fontrange.Cells.Font.Color = ColorTranslator.FromHtml("#054709");
+
+                excelSheet.Range["A1:D1"].Merge();
+
+                excelSheet.Range["A2"].Value = "No";
+                excelSheet.Range["B2"].Value = "H2.05 Date of Admission";
+                excelSheet.Range["C2"].Value = "H2.06 Date of Discharge";
+                excelSheet.Range["D2"].Value = "H2.02 ADMISSION NUMBER";
+                excelSheet.Range["E2"].Value = "Patient Name";
+                excelSheet.Range["F2"].Value = "Address";
+                excelSheet.Range["G2"].Value = "Disease or Condition directly leading to death *";
+                excelSheet.Range["H2"].Value = "COD I(a) ICD-10 coding *";
+                excelSheet.Range["I2"].Value = "COD I(a) Time Interval";
+                excelSheet.Range["J2"].Value = "COD I(b) Antecedent Cause";
+                excelSheet.Range["K2"].Value = "COD I(b) Antecedent Cause(coding)";
+                excelSheet.Range["L2"].Value = "COD I(b) Time Interval";
+                excelSheet.Range["M2"].Value = "COD I(c) Antecedent Cause";
+                excelSheet.Range["N2"].Value = "COD I(c) Antecedent Cause(coding)";
+                excelSheet.Range["O2"].Value = "COD I(c) Time Interval";
+                excelSheet.Range["P2"].Value = "COD I(d) Underlying Cause of Death";
+                excelSheet.Range["Q2"].Value = "COD I(d) Underlying Cause of Death(coding)";
+                excelSheet.Range["R2"].Value = "COD I(d) Time Interval";
+                excelSheet.Range["S2"].Value = "COD Part II Other Significant Conditions";
+                excelSheet.Range["T2"].Value = "COD Part II Other Significant Conditions(coding)";
+                excelSheet.Range["U2"].Value = "COD Part II Time Interval";
+
+                fontrange = excelSheet.Range["A2:U2"];
+                fontrange.Style.Font.Name = "Pyidaungsu";
+                fontrange.Style.Font.Bold = true;
+                fontrange.WrapText = true;
+                //fontrange.Style.BackgroundColor = ColorTranslator.FromHtml("#e8f6fa");
+
+                int RowSr = 2, sr = 0;
+
+                foreach (DataRow row in dtReport.Rows)
+                {
+                    sr++;
+                    RowSr++;
+
+                    excelSheet.Range["A" + RowSr].Value = sr;
+                    excelSheet.Range["B" + RowSr].Value = row["Admission_Date"] != DBNull.Value ? Convert.ToDateTime(row["Admission_Date"]).ToString("dd/MM/yyyy") : "";
+                    excelSheet.Range["C" + RowSr].Value = row["Discharge_Date"] != DBNull.Value ? Convert.ToDateTime(row["Discharge_Date"]).ToString("dd/MM/yyyy") : "";
+                    excelSheet.Range["D" + RowSr].Value = row["Admission_No"].ToString();
+                    excelSheet.Range["E" + RowSr].Value = row["Patient_Name"].ToString();
+                    excelSheet.Range["F" + RowSr].Value = row["Address"].ToString();
+                    excelSheet.Range["G" + RowSr].Value = row["Disease_To_Death"].ToString();
+                    excelSheet.Range["H" + RowSr].Value = row["COD1a_Code"].ToString();
+                    excelSheet.Range["I" + RowSr].Value = row["COD1a_Time"].ToString();
+                    excelSheet.Range["J" + RowSr].Value = row["COD1b_Diagnosis"].ToString();
+                    excelSheet.Range["K" + RowSr].Value = row["COD1b_Code"].ToString();
+                    excelSheet.Range["L" + RowSr].Value = row["COD1b_Time"].ToString();
+                    excelSheet.Range["M" + RowSr].Value = row["COD1c_Diagnosis"].ToString();
+
+                    excelSheet.Range["N" + RowSr].Value = row["COD1c_Code"].ToString();
+                    excelSheet.Range["O" + RowSr].Value = row["COD1c_Time"].ToString();
+                    excelSheet.Range["P" + RowSr].Value = row["COD1d_Diagnosis"].ToString();
+
+                    excelSheet.Range["Q" + RowSr].Value = row["COD1d_Code"].ToString();
+                    excelSheet.Range["R" + RowSr].Value = row["COD1d_Time"].ToString();
+
+                    excelSheet.Range["S" + RowSr].Value = row["COD2_Diagnosis"].ToString();
+                    excelSheet.Range["T" + RowSr].Value = row["COD2_Code"].ToString();
+                    excelSheet.Range["U" + RowSr].Value = row["COD2_Time"].ToString();
+
+                    // Entire row
+                    excelSheet.Range["A" + RowSr + ":U" + RowSr].Font.Name = "Pyidaungsu";
+                    excelSheet.Range["A" + RowSr + ":U" + RowSr].Borders.LineStyle = BorderStyle.FixedSingle;
+
+                }
+
+                excelworkBook.SaveAs(System.Windows.Forms.Application.StartupPath + @"\DC_Summary_COD.xlsx");
+                //wb.SaveAsCsv("DataTable_to_Excel_IronXL.csv");
+                //wb.SaveAsJson("DataTable_to_Excel_IronXL.json");
+                //wb.SaveAsXml("DataTable_to_Excel_IronXL.xml");
+
+                if (File.Exists(System.Windows.Forms.Application.StartupPath + @"\DC_Summary_COD.xlsx"))
+                {
+                    //File.Open(Application.StartupPath + @"\Medical_Discharge_Record.xlsx", FileMode.Open);
+                    System.Diagnostics.Process.Start(System.Windows.Forms.Application.StartupPath + @"\DC_Summary_COD.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void cboStateDivision_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if ((this.cboStateDivision.Text != "0") && (this.cboStateDivision.Text != "") && (this.cboStateDivision.Text != "System.Data.DataRowView"))
+            {
+                this.cboTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union All Select TownshipID, Name From Township Where StateDivisionID=" + this.cboStateDivision.SelectedValue.ToString() + " Order By Name", 0);
+                this.cboTownship.ValueMember = "TownshipID";
+                this.cboTownship.DisplayMember = "Name";
+            }
+            else
+            {
+                this.cboTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union All Select TownshipID, Name From Township Order By Name", 0);
+                this.cboTownship.ValueMember = "TownshipID";
+                this.cboTownship.DisplayMember = "Name";
+            }
+        }
     }
 }

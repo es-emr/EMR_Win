@@ -290,6 +290,44 @@ namespace EMR_Win.Reports
 
                     break;
 
+                case "PD_DC_Summary":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_DC_Summary rptDCSum = new EMR_Win.Reports.CR_Rpt_DC_Summary();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Xls_DC_Summary Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptDCSum.SetDataSource(dtTmp);
+
+                    rptDCSum.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptDCSum.SetParameterValue("Logo_Url", logoUrl);
+                    rptDCSum.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptDCSum;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_DC_Summary_COD":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_DC_Summary_COD rptDCSumCOD = new EMR_Win.Reports.CR_Rpt_DC_Summary_COD();
+
+                    dtTmp = UtilitySql.GetDataTable(" Select * From Xls_DC_Summary_COD Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+
+                    rptDCSumCOD.SetDataSource(dtTmp);
+
+                    rptDCSumCOD.SetParameterValue("Org_Name", UtilitySystem.Sys_Title);
+                    rptDCSumCOD.SetParameterValue("Logo_Url", logoUrl);
+                    rptDCSumCOD.SetParameterValue("Sys_ImagePath", UtilitySystem.Sys_ImagePath);
+
+                    RptViewer.ReportSource = rptDCSumCOD;
+                    RptViewer.Refresh();
+
+                    break;
+
                 default:
                     break;
 

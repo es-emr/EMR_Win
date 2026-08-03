@@ -115,6 +115,18 @@
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\CR_Rpt_DC_Summary_COD.cs">
+      <DependentUpon>CR_Rpt_DC_Summary_COD.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DC_Summary.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CR_Rpt_DC_Summary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Reports\CR_Rpt_Visit_History.cs">
       <DependentUpon>CR_Rpt_Visit_History.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -632,6 +644,14 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Reports\CR_Rpt_DC_Summary_COD.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DC_Summary_COD.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_DC_Summary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DC_Summary.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\CR_Rpt_Visit_History.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CR_Rpt_Visit_History.cs</LastGenOutput>

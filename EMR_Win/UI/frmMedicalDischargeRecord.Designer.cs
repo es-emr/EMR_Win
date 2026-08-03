@@ -258,7 +258,7 @@ namespace EMR_Win.UI
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnBrowse = new System.Windows.Forms.Button();
             this.label12 = new System.Windows.Forms.Label();
-            this.lbFileCount = new System.Windows.Forms.Label();
+            this.lbFileCountDesp = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.btnReload = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -286,6 +286,7 @@ namespace EMR_Win.UI
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtDocTypeID = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
+            this.lblFileCount = new System.Windows.Forms.Label();
             this.gPanelFill.SuspendLayout();
             this.tabControlBody.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -2727,6 +2728,7 @@ namespace EMR_Win.UI
             // 
             // panelFillSlider
             // 
+            this.panelFillSlider.Controls.Add(this.lblFileCount);
             this.panelFillSlider.Controls.Add(this.lblPage);
             this.panelFillSlider.Controls.Add(this.imageSliderPhoto);
             this.panelFillSlider.Controls.Add(this.label13);
@@ -2734,7 +2736,7 @@ namespace EMR_Win.UI
             this.panelFillSlider.Controls.Add(this.btnDelete);
             this.panelFillSlider.Controls.Add(this.btnBrowse);
             this.panelFillSlider.Controls.Add(this.label12);
-            this.panelFillSlider.Controls.Add(this.lbFileCount);
+            this.panelFillSlider.Controls.Add(this.lbFileCountDesp);
             this.panelFillSlider.Controls.Add(this.label8);
             this.panelFillSlider.Controls.Add(this.btnReload);
             this.panelFillSlider.Controls.Add(this.label1);
@@ -2838,17 +2840,17 @@ namespace EMR_Win.UI
             this.label12.TabIndex = 92;
             this.label12.Text = "Export";
             // 
-            // lbFileCount
+            // lbFileCountDesp
             // 
-            this.lbFileCount.AutoSize = true;
-            this.lbFileCount.BackColor = System.Drawing.Color.Transparent;
-            this.lbFileCount.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbFileCount.Location = new System.Drawing.Point(689, 288);
-            this.lbFileCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lbFileCount.Name = "lbFileCount";
-            this.lbFileCount.Size = new System.Drawing.Size(60, 30);
-            this.lbFileCount.TabIndex = 35;
-            this.lbFileCount.Text = "File(s).";
+            this.lbFileCountDesp.AutoSize = true;
+            this.lbFileCountDesp.BackColor = System.Drawing.Color.Transparent;
+            this.lbFileCountDesp.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbFileCountDesp.Location = new System.Drawing.Point(714, 288);
+            this.lbFileCountDesp.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lbFileCountDesp.Name = "lbFileCountDesp";
+            this.lbFileCountDesp.Size = new System.Drawing.Size(60, 30);
+            this.lbFileCountDesp.TabIndex = 35;
+            this.lbFileCountDesp.Text = "File(s).";
             // 
             // label8
             // 
@@ -3159,6 +3161,18 @@ namespace EMR_Win.UI
             this.label11.TabIndex = 81;
             this.label11.Text = "Doc No.";
             // 
+            // lblFileCount
+            // 
+            this.lblFileCount.AutoSize = true;
+            this.lblFileCount.BackColor = System.Drawing.Color.Transparent;
+            this.lblFileCount.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFileCount.Location = new System.Drawing.Point(689, 288);
+            this.lblFileCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblFileCount.Name = "lblFileCount";
+            this.lblFileCount.Size = new System.Drawing.Size(21, 30);
+            this.lblFileCount.TabIndex = 99;
+            this.lblFileCount.Text = "0";
+            // 
             // frmMedicalDischargeRecord
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
@@ -3362,7 +3376,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Button btnScan;
         private System.Windows.Forms.Button btnReload;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label lbFileCount;
+        private System.Windows.Forms.Label lbFileCountDesp;
         private System.Windows.Forms.Button btnBrowse;
         private System.Windows.Forms.TabPage tabAlive;
         private System.Windows.Forms.TabPage tabDischarge;
@@ -3470,5 +3484,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblPage;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label txtDocID;
+        private System.Windows.Forms.Label lblFileCount;
     }
 }

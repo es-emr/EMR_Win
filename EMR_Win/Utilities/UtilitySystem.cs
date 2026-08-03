@@ -8,6 +8,8 @@ using System.Data.SqlClient;
 using System.Configuration;
 using System.Windows.Forms;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 
 namespace EMR_Win
 {
@@ -699,6 +701,16 @@ namespace EMR_Win
             cDBName = UtilitySql.fExecSql("Select dbo.Get_Mid('" + UtilitySql.Sql_CnnStr + "', " + (nStart + 16) + ", " + nEnd3 + ")");
             return cDBName;
 
+        }
+
+        public static byte[] ImageToByteArray(Image image)
+        {
+            using (Bitmap bmp = new Bitmap(image))
+            using (MemoryStream ms = new MemoryStream())
+            {
+                bmp.Save(ms, ImageFormat.Jpeg);
+                return ms.ToArray();
+            }
         }
 
         private static bool _ChkSkip;

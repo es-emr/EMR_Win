@@ -31,14 +31,14 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -74,8 +74,38 @@ namespace EMR_Win.UI
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.txtFilICDCode = new System.Windows.Forms.TextBox();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
+            this.dgvTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtFather = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtNRC = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtConsultant = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvChkRecovered = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkNotImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkExpired = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvTxtPCodeText = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtC1Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtC2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1aCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1bCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1cCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1dCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBooking = new System.Windows.Forms.DataGridView();
             this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -97,7 +127,6 @@ namespace EMR_Win.UI
             this.txtFilNRC = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.txtFilFatherName = new System.Windows.Forms.TextBox();
-            this.txtFilICDCode = new System.Windows.Forms.TextBox();
             this.groupBoxStatus = new System.Windows.Forms.GroupBox();
             this.rdoDisNotImproved = new System.Windows.Forms.RadioButton();
             this.rdoDisImproved = new System.Windows.Forms.RadioButton();
@@ -141,35 +170,10 @@ namespace EMR_Win.UI
             this.btnExit = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.dgvTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtFather = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtNRC = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtConsultant = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvChkRecovered = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkNotImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkExpired = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvTxtPCodeText = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtC1Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtC2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1aCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1bCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1cCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1dCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label13 = new System.Windows.Forms.Label();
+            this.cboFilStateDivision = new System.Windows.Forms.ComboBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.cboFilTownship = new System.Windows.Forms.ComboBox();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelBody.SuspendLayout();
@@ -417,6 +421,17 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
             this.tspMenuNation.Text = "Nation";
             // 
+            // txtFilICDCode
+            // 
+            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
+            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtFilICDCode.Name = "txtFilICDCode";
+            this.txtFilICDCode.Size = new System.Drawing.Size(143, 33);
+            this.txtFilICDCode.TabIndex = 28;
+            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
+            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
+            // 
             // panelBody
             // 
             this.panelBody.Angle = 90F;
@@ -435,17 +450,17 @@ namespace EMR_Win.UI
             // dgvDocument
             // 
             this.dgvDocument.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDocument.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDocument.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dgvDocument.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDocument.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtConsultID,
@@ -477,41 +492,309 @@ namespace EMR_Win.UI
             this.dgvTxtCOD2Code,
             this.dgvDTxtPhotoCount,
             this.dgvDTxtDiagnosis});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvDocument.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvDocument.DefaultCellStyle = dataGridViewCellStyle11;
             this.dgvDocument.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDocument.Location = new System.Drawing.Point(0, 179);
             this.dgvDocument.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvDocument.Name = "dgvDocument";
             this.dgvDocument.ReadOnly = true;
             this.dgvDocument.RowHeadersWidth = 51;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle12;
             this.dgvDocument.RowTemplate.Height = 24;
             this.dgvDocument.Size = new System.Drawing.Size(1569, 542);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
             // 
+            // dgvTxtConsultID
+            // 
+            this.dgvTxtConsultID.DataPropertyName = "ConsultID";
+            this.dgvTxtConsultID.HeaderText = "ConsultID";
+            this.dgvTxtConsultID.MinimumWidth = 6;
+            this.dgvTxtConsultID.Name = "dgvTxtConsultID";
+            this.dgvTxtConsultID.ReadOnly = true;
+            this.dgvTxtConsultID.Visible = false;
+            this.dgvTxtConsultID.Width = 125;
+            // 
+            // dgvDTxtDocID
+            // 
+            this.dgvDTxtDocID.DataPropertyName = "DocID";
+            this.dgvDTxtDocID.HeaderText = "DocID";
+            this.dgvDTxtDocID.MinimumWidth = 6;
+            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
+            this.dgvDTxtDocID.ReadOnly = true;
+            this.dgvDTxtDocID.Visible = false;
+            this.dgvDTxtDocID.Width = 125;
+            // 
+            // dgvDDocTypeID
+            // 
+            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
+            this.dgvDDocTypeID.HeaderText = "DocTypeID";
+            this.dgvDDocTypeID.MinimumWidth = 6;
+            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
+            this.dgvDDocTypeID.ReadOnly = true;
+            this.dgvDDocTypeID.Visible = false;
+            this.dgvDDocTypeID.Width = 125;
+            // 
+            // dgvDTxtPatientID
+            // 
+            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvDTxtPatientID.HeaderText = "Patient ID";
+            this.dgvDTxtPatientID.MinimumWidth = 6;
+            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
+            this.dgvDTxtPatientID.ReadOnly = true;
+            this.dgvDTxtPatientID.Visible = false;
+            this.dgvDTxtPatientID.Width = 125;
+            // 
+            // dgvDTxtDate
+            // 
+            this.dgvDTxtDate.DataPropertyName = "DocDate";
+            this.dgvDTxtDate.HeaderText = "Date";
+            this.dgvDTxtDate.MinimumWidth = 6;
+            this.dgvDTxtDate.Name = "dgvDTxtDate";
+            this.dgvDTxtDate.ReadOnly = true;
+            this.dgvDTxtDate.Width = 125;
+            // 
+            // dgvDTxtDocNo
+            // 
+            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
+            this.dgvDTxtDocNo.HeaderText = "Doc No.";
+            this.dgvDTxtDocNo.MinimumWidth = 6;
+            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
+            this.dgvDTxtDocNo.ReadOnly = true;
+            this.dgvDTxtDocNo.Width = 125;
+            // 
+            // dgvDTxtRegNo
+            // 
+            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
+            this.dgvDTxtRegNo.HeaderText = "Reg No.";
+            this.dgvDTxtRegNo.MinimumWidth = 6;
+            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
+            this.dgvDTxtRegNo.ReadOnly = true;
+            this.dgvDTxtRegNo.Width = 125;
+            // 
+            // dgvDTxtName
+            // 
+            this.dgvDTxtName.DataPropertyName = "PatientName";
+            this.dgvDTxtName.HeaderText = "Patient Name";
+            this.dgvDTxtName.MinimumWidth = 6;
+            this.dgvDTxtName.Name = "dgvDTxtName";
+            this.dgvDTxtName.ReadOnly = true;
+            this.dgvDTxtName.Width = 200;
+            // 
+            // dgvTxtAge
+            // 
+            this.dgvTxtAge.DataPropertyName = "Age";
+            this.dgvTxtAge.HeaderText = "Age";
+            this.dgvTxtAge.MinimumWidth = 6;
+            this.dgvTxtAge.Name = "dgvTxtAge";
+            this.dgvTxtAge.ReadOnly = true;
+            this.dgvTxtAge.Width = 125;
+            // 
+            // dgvTxtFather
+            // 
+            this.dgvTxtFather.DataPropertyName = "FatherName";
+            this.dgvTxtFather.HeaderText = "Father Name";
+            this.dgvTxtFather.MinimumWidth = 6;
+            this.dgvTxtFather.Name = "dgvTxtFather";
+            this.dgvTxtFather.ReadOnly = true;
+            this.dgvTxtFather.Width = 125;
+            // 
+            // dgvTxtNRC
+            // 
+            this.dgvTxtNRC.DataPropertyName = "NRC";
+            this.dgvTxtNRC.HeaderText = "NRC";
+            this.dgvTxtNRC.MinimumWidth = 6;
+            this.dgvTxtNRC.Name = "dgvTxtNRC";
+            this.dgvTxtNRC.ReadOnly = true;
+            this.dgvTxtNRC.Width = 125;
+            // 
+            // dgvTxtPhone
+            // 
+            this.dgvTxtPhone.DataPropertyName = "Phone";
+            this.dgvTxtPhone.HeaderText = "Phone";
+            this.dgvTxtPhone.MinimumWidth = 6;
+            this.dgvTxtPhone.Name = "dgvTxtPhone";
+            this.dgvTxtPhone.ReadOnly = true;
+            this.dgvTxtPhone.Width = 125;
+            // 
+            // dgvTxtEmail
+            // 
+            this.dgvTxtEmail.DataPropertyName = "Email";
+            this.dgvTxtEmail.HeaderText = "Email";
+            this.dgvTxtEmail.MinimumWidth = 6;
+            this.dgvTxtEmail.Name = "dgvTxtEmail";
+            this.dgvTxtEmail.ReadOnly = true;
+            this.dgvTxtEmail.Visible = false;
+            this.dgvTxtEmail.Width = 125;
+            // 
+            // dgvDTxtConsultant
+            // 
+            this.dgvDTxtConsultant.DataPropertyName = "Consultant";
+            this.dgvDTxtConsultant.HeaderText = "Consultant";
+            this.dgvDTxtConsultant.MinimumWidth = 6;
+            this.dgvDTxtConsultant.Name = "dgvDTxtConsultant";
+            this.dgvDTxtConsultant.ReadOnly = true;
+            this.dgvDTxtConsultant.Width = 200;
+            // 
+            // dgvDTxtProcedure
+            // 
+            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
+            this.dgvDTxtProcedure.HeaderText = "Document Type";
+            this.dgvDTxtProcedure.MinimumWidth = 6;
+            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
+            this.dgvDTxtProcedure.ReadOnly = true;
+            this.dgvDTxtProcedure.Visible = false;
+            this.dgvDTxtProcedure.Width = 150;
+            // 
+            // dgvChkRecovered
+            // 
+            this.dgvChkRecovered.DataPropertyName = "DCRecovered";
+            this.dgvChkRecovered.HeaderText = "Recovered";
+            this.dgvChkRecovered.MinimumWidth = 6;
+            this.dgvChkRecovered.Name = "dgvChkRecovered";
+            this.dgvChkRecovered.ReadOnly = true;
+            this.dgvChkRecovered.Width = 80;
+            // 
+            // dgvChkImproved
+            // 
+            this.dgvChkImproved.DataPropertyName = "DCImproved";
+            this.dgvChkImproved.HeaderText = "Improved";
+            this.dgvChkImproved.MinimumWidth = 6;
+            this.dgvChkImproved.Name = "dgvChkImproved";
+            this.dgvChkImproved.ReadOnly = true;
+            this.dgvChkImproved.Width = 80;
+            // 
+            // dgvChkNotImproved
+            // 
+            this.dgvChkNotImproved.DataPropertyName = "DCNotImproved";
+            this.dgvChkNotImproved.HeaderText = "Not Improved";
+            this.dgvChkNotImproved.MinimumWidth = 6;
+            this.dgvChkNotImproved.Name = "dgvChkNotImproved";
+            this.dgvChkNotImproved.ReadOnly = true;
+            this.dgvChkNotImproved.Width = 80;
+            // 
+            // dgvChkExpired
+            // 
+            this.dgvChkExpired.DataPropertyName = "DCDied";
+            this.dgvChkExpired.HeaderText = "Expired";
+            this.dgvChkExpired.MinimumWidth = 6;
+            this.dgvChkExpired.Name = "dgvChkExpired";
+            this.dgvChkExpired.ReadOnly = true;
+            this.dgvChkExpired.Width = 80;
+            // 
+            // dgvTxtPCodeText
+            // 
+            this.dgvTxtPCodeText.DataPropertyName = "PCodeText";
+            this.dgvTxtPCodeText.HeaderText = "Principal Diagnosis";
+            this.dgvTxtPCodeText.MinimumWidth = 6;
+            this.dgvTxtPCodeText.Name = "dgvTxtPCodeText";
+            this.dgvTxtPCodeText.ReadOnly = true;
+            this.dgvTxtPCodeText.Width = 125;
+            // 
+            // dgvTxtC1Code
+            // 
+            this.dgvTxtC1Code.DataPropertyName = "C1CodeText";
+            this.dgvTxtC1Code.HeaderText = "Co-morbidity 1";
+            this.dgvTxtC1Code.MinimumWidth = 6;
+            this.dgvTxtC1Code.Name = "dgvTxtC1Code";
+            this.dgvTxtC1Code.ReadOnly = true;
+            this.dgvTxtC1Code.Width = 125;
+            // 
+            // dgvTxtC2Code
+            // 
+            this.dgvTxtC2Code.DataPropertyName = "C2CodeText";
+            this.dgvTxtC2Code.HeaderText = "Co-morbidity 2";
+            this.dgvTxtC2Code.MinimumWidth = 6;
+            this.dgvTxtC2Code.Name = "dgvTxtC2Code";
+            this.dgvTxtC2Code.ReadOnly = true;
+            this.dgvTxtC2Code.Width = 125;
+            // 
+            // dgvTxtCOD1aCode
+            // 
+            this.dgvTxtCOD1aCode.DataPropertyName = "COD1aCodeText";
+            this.dgvTxtCOD1aCode.HeaderText = "COD I(a)";
+            this.dgvTxtCOD1aCode.MinimumWidth = 6;
+            this.dgvTxtCOD1aCode.Name = "dgvTxtCOD1aCode";
+            this.dgvTxtCOD1aCode.ReadOnly = true;
+            this.dgvTxtCOD1aCode.Width = 125;
+            // 
+            // dgvTxtCOD1bCode
+            // 
+            this.dgvTxtCOD1bCode.DataPropertyName = "COD1bCodeText";
+            this.dgvTxtCOD1bCode.HeaderText = "COD I(b)";
+            this.dgvTxtCOD1bCode.MinimumWidth = 6;
+            this.dgvTxtCOD1bCode.Name = "dgvTxtCOD1bCode";
+            this.dgvTxtCOD1bCode.ReadOnly = true;
+            this.dgvTxtCOD1bCode.Width = 125;
+            // 
+            // dgvTxtCOD1cCode
+            // 
+            this.dgvTxtCOD1cCode.DataPropertyName = "COD1cCodeText";
+            this.dgvTxtCOD1cCode.HeaderText = "COD I(c)";
+            this.dgvTxtCOD1cCode.MinimumWidth = 6;
+            this.dgvTxtCOD1cCode.Name = "dgvTxtCOD1cCode";
+            this.dgvTxtCOD1cCode.ReadOnly = true;
+            this.dgvTxtCOD1cCode.Width = 125;
+            // 
+            // dgvTxtCOD1dCode
+            // 
+            this.dgvTxtCOD1dCode.DataPropertyName = "COD1dCodeText";
+            this.dgvTxtCOD1dCode.HeaderText = "COD I(d)";
+            this.dgvTxtCOD1dCode.MinimumWidth = 6;
+            this.dgvTxtCOD1dCode.Name = "dgvTxtCOD1dCode";
+            this.dgvTxtCOD1dCode.ReadOnly = true;
+            this.dgvTxtCOD1dCode.Width = 125;
+            // 
+            // dgvTxtCOD2Code
+            // 
+            this.dgvTxtCOD2Code.DataPropertyName = "COD2CodeText";
+            this.dgvTxtCOD2Code.HeaderText = "COD II";
+            this.dgvTxtCOD2Code.MinimumWidth = 6;
+            this.dgvTxtCOD2Code.Name = "dgvTxtCOD2Code";
+            this.dgvTxtCOD2Code.ReadOnly = true;
+            this.dgvTxtCOD2Code.Width = 125;
+            // 
+            // dgvDTxtPhotoCount
+            // 
+            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
+            this.dgvDTxtPhotoCount.HeaderText = "Photo";
+            this.dgvDTxtPhotoCount.MinimumWidth = 6;
+            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
+            this.dgvDTxtPhotoCount.ReadOnly = true;
+            this.dgvDTxtPhotoCount.Width = 125;
+            // 
+            // dgvDTxtDiagnosis
+            // 
+            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
+            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
+            this.dgvDTxtDiagnosis.MinimumWidth = 6;
+            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
+            this.dgvDTxtDiagnosis.ReadOnly = true;
+            this.dgvDTxtDiagnosis.Visible = false;
+            this.dgvDTxtDiagnosis.Width = 550;
+            // 
             // dgvBooking
             // 
             this.dgvBooking.AllowUserToAddRows = false;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvBooking.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBooking.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvBooking.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBooking.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvBTxtBookID,
@@ -529,22 +812,22 @@ namespace EMR_Win.UI
             this.dgvBTxtProcedure,
             this.dgvBTxtDiagnosis,
             this.dgvBBtnAction});
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvBooking.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvBooking.DefaultCellStyle = dataGridViewCellStyle15;
             this.dgvBooking.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvBooking.Location = new System.Drawing.Point(0, 179);
             this.dgvBooking.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvBooking.Name = "dgvBooking";
             this.dgvBooking.ReadOnly = true;
             this.dgvBooking.RowHeadersWidth = 51;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle16;
             this.dgvBooking.RowTemplate.Height = 24;
             this.dgvBooking.Size = new System.Drawing.Size(1569, 542);
             this.dgvBooking.TabIndex = 2;
@@ -696,6 +979,10 @@ namespace EMR_Win.UI
             this.panelFilter.Angle = 90F;
             this.panelFilter.Color1 = System.Drawing.Color.White;
             this.panelFilter.Color2 = System.Drawing.Color.White;
+            this.panelFilter.Controls.Add(this.label15);
+            this.panelFilter.Controls.Add(this.cboFilTownship);
+            this.panelFilter.Controls.Add(this.label13);
+            this.panelFilter.Controls.Add(this.cboFilStateDivision);
             this.panelFilter.Controls.Add(this.label12);
             this.panelFilter.Controls.Add(this.txtFilNRC);
             this.panelFilter.Controls.Add(this.label11);
@@ -739,7 +1026,7 @@ namespace EMR_Win.UI
             this.label12.BackColor = System.Drawing.Color.Transparent;
             this.label12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label12.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(875, 91);
+            this.label12.Location = new System.Drawing.Point(547, 90);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(40, 26);
@@ -749,10 +1036,10 @@ namespace EMR_Win.UI
             // txtFilNRC
             // 
             this.txtFilNRC.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilNRC.Location = new System.Drawing.Point(880, 120);
+            this.txtFilNRC.Location = new System.Drawing.Point(552, 119);
             this.txtFilNRC.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtFilNRC.Name = "txtFilNRC";
-            this.txtFilNRC.Size = new System.Drawing.Size(282, 33);
+            this.txtFilNRC.Size = new System.Drawing.Size(93, 33);
             this.txtFilNRC.TabIndex = 31;
             // 
             // label11
@@ -776,17 +1063,6 @@ namespace EMR_Win.UI
             this.txtFilFatherName.Name = "txtFilFatherName";
             this.txtFilFatherName.Size = new System.Drawing.Size(207, 33);
             this.txtFilFatherName.TabIndex = 29;
-            // 
-            // txtFilICDCode
-            // 
-            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
-            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtFilICDCode.Name = "txtFilICDCode";
-            this.txtFilICDCode.Size = new System.Drawing.Size(244, 33);
-            this.txtFilICDCode.TabIndex = 28;
-            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
-            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
             // 
             // groupBoxStatus
             // 
@@ -875,7 +1151,7 @@ namespace EMR_Win.UI
             this.label10.BackColor = System.Drawing.Color.Transparent;
             this.label10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(547, 91);
+            this.label10.Location = new System.Drawing.Point(437, 91);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(66, 26);
@@ -885,7 +1161,7 @@ namespace EMR_Win.UI
             // txtFilDocNo
             // 
             this.txtFilDocNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilDocNo.Location = new System.Drawing.Point(551, 120);
+            this.txtFilDocNo.Location = new System.Drawing.Point(441, 120);
             this.txtFilDocNo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtFilDocNo.Name = "txtFilDocNo";
             this.txtFilDocNo.Size = new System.Drawing.Size(94, 33);
@@ -1322,273 +1598,50 @@ namespace EMR_Win.UI
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // dgvTxtConsultID
+            // label13
             // 
-            this.dgvTxtConsultID.DataPropertyName = "ConsultID";
-            this.dgvTxtConsultID.HeaderText = "ConsultID";
-            this.dgvTxtConsultID.MinimumWidth = 6;
-            this.dgvTxtConsultID.Name = "dgvTxtConsultID";
-            this.dgvTxtConsultID.ReadOnly = true;
-            this.dgvTxtConsultID.Visible = false;
-            this.dgvTxtConsultID.Width = 125;
+            this.label13.AutoSize = true;
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(876, 91);
+            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(108, 26);
+            this.label13.TabIndex = 34;
+            this.label13.Text = "State / Division";
             // 
-            // dgvDTxtDocID
+            // cboFilStateDivision
             // 
-            this.dgvDTxtDocID.DataPropertyName = "DocID";
-            this.dgvDTxtDocID.HeaderText = "DocID";
-            this.dgvDTxtDocID.MinimumWidth = 6;
-            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
-            this.dgvDTxtDocID.ReadOnly = true;
-            this.dgvDTxtDocID.Visible = false;
-            this.dgvDTxtDocID.Width = 125;
+            this.cboFilStateDivision.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboFilStateDivision.FormattingEnabled = true;
+            this.cboFilStateDivision.Location = new System.Drawing.Point(880, 120);
+            this.cboFilStateDivision.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.cboFilStateDivision.Name = "cboFilStateDivision";
+            this.cboFilStateDivision.Size = new System.Drawing.Size(116, 34);
+            this.cboFilStateDivision.TabIndex = 33;
+            this.cboFilStateDivision.SelectedValueChanged += new System.EventHandler(this.cboFilStateDivision_SelectedValueChanged);
             // 
-            // dgvDDocTypeID
+            // label15
             // 
-            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
-            this.dgvDDocTypeID.HeaderText = "DocTypeID";
-            this.dgvDDocTypeID.MinimumWidth = 6;
-            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
-            this.dgvDDocTypeID.ReadOnly = true;
-            this.dgvDDocTypeID.Visible = false;
-            this.dgvDDocTypeID.Width = 125;
+            this.label15.AutoSize = true;
+            this.label15.BackColor = System.Drawing.Color.Transparent;
+            this.label15.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.Location = new System.Drawing.Point(1000, 91);
+            this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(73, 26);
+            this.label15.TabIndex = 36;
+            this.label15.Text = "Township";
             // 
-            // dgvDTxtPatientID
+            // cboFilTownship
             // 
-            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
-            this.dgvDTxtPatientID.HeaderText = "Patient ID";
-            this.dgvDTxtPatientID.MinimumWidth = 6;
-            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
-            this.dgvDTxtPatientID.ReadOnly = true;
-            this.dgvDTxtPatientID.Visible = false;
-            this.dgvDTxtPatientID.Width = 125;
-            // 
-            // dgvDTxtDate
-            // 
-            this.dgvDTxtDate.DataPropertyName = "DocDate";
-            this.dgvDTxtDate.HeaderText = "Date";
-            this.dgvDTxtDate.MinimumWidth = 6;
-            this.dgvDTxtDate.Name = "dgvDTxtDate";
-            this.dgvDTxtDate.ReadOnly = true;
-            this.dgvDTxtDate.Width = 125;
-            // 
-            // dgvDTxtDocNo
-            // 
-            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
-            this.dgvDTxtDocNo.HeaderText = "Doc No.";
-            this.dgvDTxtDocNo.MinimumWidth = 6;
-            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
-            this.dgvDTxtDocNo.ReadOnly = true;
-            this.dgvDTxtDocNo.Width = 125;
-            // 
-            // dgvDTxtRegNo
-            // 
-            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
-            this.dgvDTxtRegNo.HeaderText = "Reg No.";
-            this.dgvDTxtRegNo.MinimumWidth = 6;
-            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
-            this.dgvDTxtRegNo.ReadOnly = true;
-            this.dgvDTxtRegNo.Width = 125;
-            // 
-            // dgvDTxtName
-            // 
-            this.dgvDTxtName.DataPropertyName = "PatientName";
-            this.dgvDTxtName.HeaderText = "Patient Name";
-            this.dgvDTxtName.MinimumWidth = 6;
-            this.dgvDTxtName.Name = "dgvDTxtName";
-            this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 200;
-            // 
-            // dgvTxtAge
-            // 
-            this.dgvTxtAge.DataPropertyName = "Age";
-            this.dgvTxtAge.HeaderText = "Age";
-            this.dgvTxtAge.MinimumWidth = 6;
-            this.dgvTxtAge.Name = "dgvTxtAge";
-            this.dgvTxtAge.ReadOnly = true;
-            this.dgvTxtAge.Width = 125;
-            // 
-            // dgvTxtFather
-            // 
-            this.dgvTxtFather.DataPropertyName = "FatherName";
-            this.dgvTxtFather.HeaderText = "Father Name";
-            this.dgvTxtFather.MinimumWidth = 6;
-            this.dgvTxtFather.Name = "dgvTxtFather";
-            this.dgvTxtFather.ReadOnly = true;
-            this.dgvTxtFather.Width = 125;
-            // 
-            // dgvTxtNRC
-            // 
-            this.dgvTxtNRC.DataPropertyName = "NRC";
-            this.dgvTxtNRC.HeaderText = "NRC";
-            this.dgvTxtNRC.MinimumWidth = 6;
-            this.dgvTxtNRC.Name = "dgvTxtNRC";
-            this.dgvTxtNRC.ReadOnly = true;
-            this.dgvTxtNRC.Width = 125;
-            // 
-            // dgvTxtPhone
-            // 
-            this.dgvTxtPhone.DataPropertyName = "Phone";
-            this.dgvTxtPhone.HeaderText = "Phone";
-            this.dgvTxtPhone.MinimumWidth = 6;
-            this.dgvTxtPhone.Name = "dgvTxtPhone";
-            this.dgvTxtPhone.ReadOnly = true;
-            this.dgvTxtPhone.Width = 125;
-            // 
-            // dgvTxtEmail
-            // 
-            this.dgvTxtEmail.DataPropertyName = "Email";
-            this.dgvTxtEmail.HeaderText = "Email";
-            this.dgvTxtEmail.MinimumWidth = 6;
-            this.dgvTxtEmail.Name = "dgvTxtEmail";
-            this.dgvTxtEmail.ReadOnly = true;
-            this.dgvTxtEmail.Visible = false;
-            this.dgvTxtEmail.Width = 125;
-            // 
-            // dgvDTxtConsultant
-            // 
-            this.dgvDTxtConsultant.DataPropertyName = "Consultant";
-            this.dgvDTxtConsultant.HeaderText = "Consultant";
-            this.dgvDTxtConsultant.MinimumWidth = 6;
-            this.dgvDTxtConsultant.Name = "dgvDTxtConsultant";
-            this.dgvDTxtConsultant.ReadOnly = true;
-            this.dgvDTxtConsultant.Width = 200;
-            // 
-            // dgvDTxtProcedure
-            // 
-            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
-            this.dgvDTxtProcedure.HeaderText = "Document Type";
-            this.dgvDTxtProcedure.MinimumWidth = 6;
-            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
-            this.dgvDTxtProcedure.ReadOnly = true;
-            this.dgvDTxtProcedure.Visible = false;
-            this.dgvDTxtProcedure.Width = 150;
-            // 
-            // dgvChkRecovered
-            // 
-            this.dgvChkRecovered.DataPropertyName = "DCRecovered";
-            this.dgvChkRecovered.HeaderText = "Recovered";
-            this.dgvChkRecovered.MinimumWidth = 6;
-            this.dgvChkRecovered.Name = "dgvChkRecovered";
-            this.dgvChkRecovered.ReadOnly = true;
-            this.dgvChkRecovered.Width = 80;
-            // 
-            // dgvChkImproved
-            // 
-            this.dgvChkImproved.DataPropertyName = "DCImproved";
-            this.dgvChkImproved.HeaderText = "Improved";
-            this.dgvChkImproved.MinimumWidth = 6;
-            this.dgvChkImproved.Name = "dgvChkImproved";
-            this.dgvChkImproved.ReadOnly = true;
-            this.dgvChkImproved.Width = 80;
-            // 
-            // dgvChkNotImproved
-            // 
-            this.dgvChkNotImproved.DataPropertyName = "DCNotImproved";
-            this.dgvChkNotImproved.HeaderText = "Not Improved";
-            this.dgvChkNotImproved.MinimumWidth = 6;
-            this.dgvChkNotImproved.Name = "dgvChkNotImproved";
-            this.dgvChkNotImproved.ReadOnly = true;
-            this.dgvChkNotImproved.Width = 80;
-            // 
-            // dgvChkExpired
-            // 
-            this.dgvChkExpired.DataPropertyName = "DCDied";
-            this.dgvChkExpired.HeaderText = "Expired";
-            this.dgvChkExpired.MinimumWidth = 6;
-            this.dgvChkExpired.Name = "dgvChkExpired";
-            this.dgvChkExpired.ReadOnly = true;
-            this.dgvChkExpired.Width = 80;
-            // 
-            // dgvTxtPCodeText
-            // 
-            this.dgvTxtPCodeText.DataPropertyName = "PCodeText";
-            this.dgvTxtPCodeText.HeaderText = "Principal Diagnosis";
-            this.dgvTxtPCodeText.MinimumWidth = 6;
-            this.dgvTxtPCodeText.Name = "dgvTxtPCodeText";
-            this.dgvTxtPCodeText.ReadOnly = true;
-            this.dgvTxtPCodeText.Width = 125;
-            // 
-            // dgvTxtC1Code
-            // 
-            this.dgvTxtC1Code.DataPropertyName = "C1CodeText";
-            this.dgvTxtC1Code.HeaderText = "Co-morbidity 1";
-            this.dgvTxtC1Code.MinimumWidth = 6;
-            this.dgvTxtC1Code.Name = "dgvTxtC1Code";
-            this.dgvTxtC1Code.ReadOnly = true;
-            this.dgvTxtC1Code.Width = 125;
-            // 
-            // dgvTxtC2Code
-            // 
-            this.dgvTxtC2Code.DataPropertyName = "C2CodeText";
-            this.dgvTxtC2Code.HeaderText = "Co-morbidity 2";
-            this.dgvTxtC2Code.MinimumWidth = 6;
-            this.dgvTxtC2Code.Name = "dgvTxtC2Code";
-            this.dgvTxtC2Code.ReadOnly = true;
-            this.dgvTxtC2Code.Width = 125;
-            // 
-            // dgvTxtCOD1aCode
-            // 
-            this.dgvTxtCOD1aCode.DataPropertyName = "COD1aCodeText";
-            this.dgvTxtCOD1aCode.HeaderText = "COD I(a)";
-            this.dgvTxtCOD1aCode.MinimumWidth = 6;
-            this.dgvTxtCOD1aCode.Name = "dgvTxtCOD1aCode";
-            this.dgvTxtCOD1aCode.ReadOnly = true;
-            this.dgvTxtCOD1aCode.Width = 125;
-            // 
-            // dgvTxtCOD1bCode
-            // 
-            this.dgvTxtCOD1bCode.DataPropertyName = "COD1bCodeText";
-            this.dgvTxtCOD1bCode.HeaderText = "COD I(b)";
-            this.dgvTxtCOD1bCode.MinimumWidth = 6;
-            this.dgvTxtCOD1bCode.Name = "dgvTxtCOD1bCode";
-            this.dgvTxtCOD1bCode.ReadOnly = true;
-            this.dgvTxtCOD1bCode.Width = 125;
-            // 
-            // dgvTxtCOD1cCode
-            // 
-            this.dgvTxtCOD1cCode.DataPropertyName = "COD1cCodeText";
-            this.dgvTxtCOD1cCode.HeaderText = "COD I(c)";
-            this.dgvTxtCOD1cCode.MinimumWidth = 6;
-            this.dgvTxtCOD1cCode.Name = "dgvTxtCOD1cCode";
-            this.dgvTxtCOD1cCode.ReadOnly = true;
-            this.dgvTxtCOD1cCode.Width = 125;
-            // 
-            // dgvTxtCOD1dCode
-            // 
-            this.dgvTxtCOD1dCode.DataPropertyName = "COD1dCodeText";
-            this.dgvTxtCOD1dCode.HeaderText = "COD I(d)";
-            this.dgvTxtCOD1dCode.MinimumWidth = 6;
-            this.dgvTxtCOD1dCode.Name = "dgvTxtCOD1dCode";
-            this.dgvTxtCOD1dCode.ReadOnly = true;
-            this.dgvTxtCOD1dCode.Width = 125;
-            // 
-            // dgvTxtCOD2Code
-            // 
-            this.dgvTxtCOD2Code.DataPropertyName = "COD2CodeText";
-            this.dgvTxtCOD2Code.HeaderText = "COD II";
-            this.dgvTxtCOD2Code.MinimumWidth = 6;
-            this.dgvTxtCOD2Code.Name = "dgvTxtCOD2Code";
-            this.dgvTxtCOD2Code.ReadOnly = true;
-            this.dgvTxtCOD2Code.Width = 125;
-            // 
-            // dgvDTxtPhotoCount
-            // 
-            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
-            this.dgvDTxtPhotoCount.HeaderText = "Photo";
-            this.dgvDTxtPhotoCount.MinimumWidth = 6;
-            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
-            this.dgvDTxtPhotoCount.ReadOnly = true;
-            this.dgvDTxtPhotoCount.Width = 125;
-            // 
-            // dgvDTxtDiagnosis
-            // 
-            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
-            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
-            this.dgvDTxtDiagnosis.MinimumWidth = 6;
-            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
-            this.dgvDTxtDiagnosis.ReadOnly = true;
-            this.dgvDTxtDiagnosis.Visible = false;
-            this.dgvDTxtDiagnosis.Width = 550;
+            this.cboFilTownship.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboFilTownship.FormattingEnabled = true;
+            this.cboFilTownship.Location = new System.Drawing.Point(1004, 120);
+            this.cboFilTownship.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.cboFilTownship.Name = "cboFilTownship";
+            this.cboFilTownship.Size = new System.Drawing.Size(158, 34);
+            this.cboFilTownship.TabIndex = 35;
             // 
             // frmHome
             // 
@@ -1751,5 +1804,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCOD2Code;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtPhotoCount;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDiagnosis;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.ComboBox cboFilTownship;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.ComboBox cboFilStateDivision;
     }
 }
