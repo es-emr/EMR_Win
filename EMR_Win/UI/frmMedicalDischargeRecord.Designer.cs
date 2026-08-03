@@ -2757,8 +2757,9 @@ namespace EMR_Win.UI
             // imageSliderPhoto
             // 
             this.imageSliderPhoto.Animation = false;
+            this.imageSliderPhoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.imageSliderPhoto.CaptionAnimationSpeed = 0;
-            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Black;
+            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Gray;
             this.imageSliderPhoto.CaptionHeight = 50;
             this.imageSliderPhoto.CaptionOpacity = 100;
             this.imageSliderPhoto.CaptionTextLeft = 20;
