@@ -18,6 +18,10 @@ namespace EMR_Win.UI
     {
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
+
+        DataTable dtEntryDetTmp;
+        BindingSource bsEntryDetTmp;
+
         private frmMedicalRecordDocument frmMedicalRecordDocument;
         public frmMedicalDischargeRecord()
         {
@@ -72,6 +76,7 @@ namespace EMR_Win.UI
         {
             this.WindowState = FormWindowState.Maximized;
             Customize_Theme();
+
             Default_Load();
             Bind_Data();
             Reload_Data();
@@ -82,6 +87,29 @@ namespace EMR_Win.UI
             string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
             
             this.txtDocTypeID.Text = "106";
+
+            this.lbRegNo.Text = "R/N: " + UtilitySystem.Sys_SelectedRegNo;
+            this.lblPatientName.Text = "Name: " + UtilitySystem.Sys_PatientName;
+
+            this.cboDocType.DataSource = UtilitySql.GetDataTable("Select Category_ID, CategoryDesp From Category Where IsNull(Active,0)<>0 Order By CategoryDesp", 0);
+            this.cboDocType.ValueMember = "Category_ID";
+            this.cboDocType.DisplayMember = "CategoryDesp";
+
+            this.cboTypeOperation.DataSource = UtilitySql.GetDataTable("Select Procedure_ID, Procedure_Name From [Procedures] Where IsNull(Active,0)<>0 Order By Procedure_Name", 0);
+            this.cboTypeOperation.ValueMember = "Procedure_ID";
+            this.cboTypeOperation.DisplayMember = "Procedure_Name";
+
+            this.cboOrganisationUnit.DataSource = UtilitySql.GetDataTable("Select N'10.01. ရွှေဂုံတိုင်ပုဂ္ဂလိကဆေးရုံ' As OrgName", 0);
+            this.cboOrganisationUnit.ValueMember = "OrgName";
+            this.cboOrganisationUnit.DisplayMember = "OrgName";
+
+            this.cboState.DataSource = UtilitySql.GetDataTable("Select StateDivisionID, Name From State_Division Order By Name", 0);
+            this.cboState.ValueMember = "StateDivisionID";
+            this.cboState.DisplayMember = "Name";
+
+            this.cboTownship.DataSource = UtilitySql.GetDataTable("Select TownshipID, Name From Township Order By Name", 0);
+            this.cboTownship.ValueMember = "TownshipID";
+            this.cboTownship.DisplayMember = "Name";
 
             this.cboConsultants.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);
             this.cboConsultants.ValueMember = "Person_ID";
@@ -98,6 +126,10 @@ namespace EMR_Win.UI
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
             bsEntryTmp.DataSource = dtEntryTmp;
+
+            dtEntryDetTmp = UtilitySql.GetDataTable("Select * From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryDetTmp = new BindingSource();
+            bsEntryDetTmp.DataSource = dtEntryDetTmp;
         }
 
         private void Bind_Data()
@@ -182,12 +214,75 @@ namespace EMR_Win.UI
             this.cboCertifiedDoctor.DataBindings.Add("SelectedValue", bsEntryTmp, "CertifiedDoctorName", true);
             this.txtCertifiedDoctorSAMA.DataBindings.Add("Text", bsEntryTmp, "CertifiedDoctorSama", true);
 
+            // ---------------------------------------------------------------------------------------------
+            // Detail
+
+            this.dtpEventDate.DataBindings.Add("Value", bsEntryDetTmp, "EventDate", true);
+            this.cboOrganisationUnit.DataBindings.Add("SelectedValue", bsEntryDetTmp, "OrgUnit", true);
+            this.cboTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true);
+            this.cboState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true);
+            this.txtAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true);
+
+            this.rdoMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true);
+            this.rdoFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true);
+
+            this.rdoAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true);
+            this.rdoAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true);
+            this.rdoAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true);
+            this.rdoAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true);
+
+            this.txtAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true);
+
+            this.dtpAdmission.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true);
+            this.dtpDischarge.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true);
+            this.richTextBoxDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true);
+            this.txtPCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true);
+            this.txtPCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true);
+            this.richTextBoxComorbid1.DataBindings.Add("Text", bsEntryDetTmp, "C1Diagnosis", true);
+            this.txtC1Code.DataBindings.Add("Text", bsEntryDetTmp, "C1Code", true);
+            this.txtC1CodeText.DataBindings.Add("Text", bsEntryDetTmp, "C1CodeText", true);
+            this.richTextBoxComorbid2.DataBindings.Add("Text", bsEntryDetTmp, "C2Diagnosis", true);
+            this.txtC2Code.DataBindings.Add("Text", bsEntryDetTmp, "C2Code", true);
+            this.txtC2CodeText.DataBindings.Add("Text", bsEntryDetTmp, "C2CodeText", true);
+            this.richTextBoxCauseofInjury.DataBindings.Add("Text", bsEntryDetTmp, "ExternalCauseInjury", true);
+            this.richTextBoxDiseasetoDeath.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
+            this.txtCOD1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
+            this.txtCOD1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
+            this.txtCOD1a.DataBindings.Add("Text", bsEntryDetTmp, "COD1aTime", true);
+            
+            this.richTextBoxCOD1b.DataBindings.Add("Text", bsEntryDetTmp, "COD1bAntecedent", true);
+            this.txtCOD1bCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1bCode", true);
+            this.txtCOD1bCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1bCodeText", true);
+            this.txtCOD1b.DataBindings.Add("Text", bsEntryDetTmp, "COD1bTime", true);
+
+            this.richTextBoxCOD1c.DataBindings.Add("Text", bsEntryDetTmp, "COD1cAntecedent", true);
+            this.txtCOD1cCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1cCode", true);
+            this.txtCOD1cCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1cCodeText", true);
+            this.txtCOD1c.DataBindings.Add("Text", bsEntryDetTmp, "COD1cTime", true);
+
+            this.richTextBoxCod1d.DataBindings.Add("Text", bsEntryDetTmp, "COD1dAntecedent", true);
+            this.txtCOD1dCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1dCode", true);
+            this.txtCOD1dCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1dCodeText", true);
+            this.txtCod1d.DataBindings.Add("Text", bsEntryDetTmp, "COD1dTime", true);
+
+            this.richTextBoxCODPartII.DataBindings.Add("Text", bsEntryDetTmp, "COD2Condition", true);
+            this.txtCOD2Code.DataBindings.Add("Text", bsEntryDetTmp, "COD2Code", true);
+            this.txtCOD2CodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD2CodeText", true);
+            this.txtCodPartII.DataBindings.Add("Text", bsEntryDetTmp, "COD2Time", true);
+
+
         }
 
         private void Reload_Data()
         {
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryTmp.DataSource = dtEntryTmp;            
+            bsEntryTmp.DataSource = dtEntryTmp;
+
+            dtEntryDetTmp = UtilitySql.GetDataTable("Select * From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryDetTmp.DataSource = dtEntryDetTmp;
+
+            this.lbRegNo.Text = "R/N: " + this.txtRN.Text;
+            this.lbPatientName.Text = "Name: " + this.txtPName.Text;
 
             if (this.txtDocID.Text != "")
             {
@@ -195,7 +290,9 @@ namespace EMR_Win.UI
                 LoadImagesFromDatabase_ImageSlider();
             }
 
-            if (dtEntryTmp.Rows.Count == 0)
+            Check_Noti();
+
+            if ((dtEntryTmp.Rows.Count == 0) && (dtEntryDetTmp.Rows.Count == 0))
             {
                 gPanelFill.Enabled = false;
             }
@@ -203,7 +300,7 @@ namespace EMR_Win.UI
             {
                 gPanelFill.Enabled = true;
             }
-        }
+        }        
 
         private void LoadImagesFromDatabase()
         {
@@ -219,7 +316,7 @@ namespace EMR_Win.UI
 
             // 2. Fetch from Database
             string connectionString = UtilitySql.Sql_CnnStr;
-            string query = "SELECT PhotoID, DocID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -235,6 +332,12 @@ namespace EMR_Win.UI
                             while (reader.Read())
                             {
                                 string name = reader["Description"].ToString();
+
+                                if (imageIndex == 0)
+                                {
+                                    this.txtDescription.Text = name;
+                                    this.cboDocType.SelectedValue = reader["DocTypeID"].ToString();
+                                }
 
                                 // Check if the image cell is not null
                                 if (reader["Photo"] != DBNull.Value)
@@ -268,6 +371,74 @@ namespace EMR_Win.UI
             }
         }
 
+        private void LoadImagesFromDatabase_ImageSlider()
+        {
+            // 1. Initialize components
+            //ImageList myImageList = new ImageList();
+            //myImageList.ImageSize = new Size(64, 64); // Customize size
+            //myImageList.ColorDepth = ColorDepth.Depth32Bit;
+
+            // 2. Fetch from Database
+            string connectionString = UtilitySql.Sql_CnnStr;
+            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            int imageIndex = 0;
+                            int iDocTypeID = 0;
+
+                            while (reader.Read())
+                            {
+                                string name = reader["Description"].ToString();
+
+                                if (imageIndex == 0)
+                                {
+                                    this.txtDescription.Text = name;
+                                    this.cboDocType.SelectedValue = reader["DocTypeID"].ToString();                                    
+                                }
+
+                                // Check if the image cell is not null
+                                if (reader["Photo"] != DBNull.Value)
+                                {
+                                    iDocTypeID = Convert.ToInt32(reader["DocTypeID"].ToString());
+                                    byte[] imageBytes = (byte[])reader["Photo"];
+
+                                    // Convert byte array to Image object
+                                    using (MemoryStream ms = new MemoryStream(imageBytes))
+                                    {
+                                        Image img = Image.FromStream(ms);
+                                        imageSliderPhoto.AddImage(img, iDocTypeID, name, Color.Maroon);
+                                    }
+
+                                    // 3. Add item to ListView referencing the current image index
+                                    //ListViewItem item = new ListViewItem(name, imageIndex);
+                                    //lstPhoto.Items.Add(item);
+
+                                    imageIndex++; // Increment index for the next photo
+                                }
+                            }
+                        }
+
+                        imageSliderPhoto.Refresh();
+
+                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
+                        this.lbFileCount.Text = strFCount + " file(s) selected.";
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error loading images: " + ex.Message);
+                    }
+                }
+            }
+        }
+
         private void btnReload_Click(object sender, EventArgs e)
         {
             if (this.txtDocID.Text != "")
@@ -277,23 +448,165 @@ namespace EMR_Win.UI
             }
         }
 
+        private void Check_Noti()
+        {
+            this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+
+            if (chkInvestOther.Checked)
+            {
+                if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp " +
+                                    " Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + this.txtDocID.Text + " And DocTypeID=107")) == 0)
+                {
+                    this.lbNotiLab.Visible = true;
+                }
+                else
+                {
+                    this.lbNotiLab.Visible = false;
+                }
+            }
+
+            if (chkImageOther.Checked)
+            {
+                if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp " +
+                                    " Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + this.txtDocID.Text + " And DocTypeID=108")) == 0)
+                {
+                    this.lbNotiImaging.Visible = true;
+                }
+                else
+                {
+                    this.lbNotiImaging.Visible = false;
+                }
+            }
+        }
+
         private void ScanAndUpload()
         {
+            byte[] jpgBytes;
+
             try
             {
-                WIA.CommonDialog dialog = new WIA.CommonDialog();
+                //WIA.CommonDialog dialog = new WIA.CommonDialog();
 
-                // Use correct JPEG GUID format
-                const string wiaFormatJPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+                //// Use correct JPEG GUID format
+                //const string wiaFormatJPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
 
-                ImageFile image = dialog.ShowAcquireImage(
-                    WiaDeviceType.ScannerDeviceType,
-                    WiaImageIntent.ColorIntent,
-                    WiaImageBias.MinimizeSize,
-                    wiaFormatJPEG,
-                    false, true, false);
+                //ImageFile image = dialog.ShowAcquireImage(
+                //    WiaDeviceType.ScannerDeviceType,
+                //    WiaImageIntent.ColorIntent,
+                //    WiaImageBias.MinimizeSize,
+                //    wiaFormatJPEG,
+                //    false, true, false);
 
-                if (image == null) return;
+                DeviceManager manager = new DeviceManager();
+                DeviceInfo scannerInfo = null;
+
+                // Get first scanner
+                foreach (DeviceInfo info in manager.DeviceInfos)
+                {
+                    if (info.Type == WiaDeviceType.ScannerDeviceType)
+                    {
+                        scannerInfo = info;
+                        break;
+                    }
+                }
+
+                if (scannerInfo == null)
+                {
+                    MessageBox.Show("No scanner found.");
+                    return;
+                }
+
+                Device device = scannerInfo.Connect();
+                Item item = device.Items[1];
+
+                // WIA property IDs
+                const int WIA_HORIZONTAL_DPI = 6147;
+                const int WIA_VERTICAL_DPI = 6148;
+                const int WIA_HORIZONTAL_EXTENT = 6151;
+                const int WIA_VERTICAL_EXTENT = 6152;
+
+                //// Set resolution to 100 DPI
+                //item.Properties[WIA_HORIZONTAL_DPI].set_Value(100);
+                //item.Properties[WIA_VERTICAL_DPI].set_Value(100);
+
+                //// Optional: set scan area size (in pixels)
+                //// Example: 8.27 x 11.69 in (A4) at 100 DPI
+                //item.Properties[WIA_HORIZONTAL_EXTENT].set_Value(827);
+                //item.Properties[WIA_VERTICAL_EXTENT].set_Value(1169);
+
+                try
+                {
+                    bool hFound = false;
+                    bool vFound = false;
+
+                    foreach (Property prop in item.Properties)
+                    {
+                        if (prop.PropertyID == WIA_HORIZONTAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            hFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_HORIZONTAL_EXTENT)
+                        {
+                            prop.set_Value(827);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_EXTENT)
+                        {
+                            prop.set_Value(1169);
+                            vFound = true;
+                        }
+                    }
+
+                    //MessageBox.Show($"H-DPI found: {hFound}, V-DPI found: {vFound}");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+
+                // Transfer as JPEG
+                const string WIA_FORMAT_JPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+
+                ImageFile image = (ImageFile)item.Transfer(WIA_FORMAT_JPEG);
+
+                if (image == null)
+                {
+                    return;
+                }
+                else
+                {
+                    byte[] bmpBytes = (byte[])image.FileData.get_BinaryData();
+
+                    using (var msIn = new MemoryStream(bmpBytes))
+                    using (var bmp = new Bitmap(msIn))
+                    using (var msOut = new MemoryStream())
+                    {
+                        // keep 100 DPI
+                        bmp.SetResolution(100, 100);
+
+                        // save as JPEG with quality 85
+                        var jpgEncoder = ImageCodecInfo.GetImageEncoders()
+                            .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                        var encParams = new EncoderParameters(1);
+                        encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
+
+                        bmp.Save(msOut, jpgEncoder, encParams);
+
+                        jpgBytes = msOut.ToArray();
+
+                        // save jpgBytes to SQL Server VARBINARY(MAX)
+                    }
+                }
 
                 string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
 
@@ -331,11 +644,12 @@ namespace EMR_Win.UI
                     Object[] paramTran = { "DocID", NewDocID };
                     UtilitySql.ReturnProcedure("GetLastID", paramTran);
                     NewDocID = paramTran[1].ToString();
+                    UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
                     this.txtDocID.Text = NewDocID;
                     docId = Convert.ToInt32(NewDocID);
                 }
 
-                int docTypeId = Convert.ToInt32(this.txtDocTypeID.Text);
+                int docTypeId = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : Convert.ToInt32(this.txtDocTypeID.Text);
                 int consultId = UtilitySystem.Sys_ConsultID;
                 int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
 
@@ -346,6 +660,8 @@ namespace EMR_Win.UI
                 int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
 
                 int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+
+                string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
 
                 photoSr++;
 
@@ -366,8 +682,8 @@ namespace EMR_Win.UI
                     cmd.Parameters.AddWithValue("@PhotoSr", photoSr);
                     cmd.Parameters.AddWithValue("@Procedure_ID", procedureId);
                     cmd.Parameters.AddWithValue("@Label_ID", labelId);
-                    cmd.Parameters.AddWithValue("@Desc", fileName);
-                    cmd.Parameters.Add("@Photo", SqlDbType.VarBinary).Value = bytes;
+                    cmd.Parameters.AddWithValue("@Desc", strDesp);
+                    cmd.Parameters.Add("@Photo", SqlDbType.VarBinary).Value = jpgBytes;
                     cmd.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
 
                     cmd.ExecuteNonQuery();
@@ -379,64 +695,6 @@ namespace EMR_Win.UI
             catch (Exception ex)
             {
                 MessageBox.Show("Scan failed: " + ex.Message);
-            }
-        }
-
-        private void LoadImagesFromDatabase_ImageSlider()
-        {
-            // 1. Initialize components
-            //ImageList myImageList = new ImageList();
-            //myImageList.ImageSize = new Size(64, 64); // Customize size
-            //myImageList.ColorDepth = ColorDepth.Depth32Bit;
-
-            // 2. Fetch from Database
-            string connectionString = UtilitySql.Sql_CnnStr;
-            string query = "SELECT PhotoID, DocID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    try
-                    {
-                        connection.Open();
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            int imageIndex = 0;
-
-                            while (reader.Read())
-                            {
-                                string name = reader["Description"].ToString();
-
-                                // Check if the image cell is not null
-                                if (reader["Photo"] != DBNull.Value)
-                                {
-                                    byte[] imageBytes = (byte[])reader["Photo"];
-
-                                    // Convert byte array to Image object
-                                    using (MemoryStream ms = new MemoryStream(imageBytes))
-                                    {
-                                        Image img = Image.FromStream(ms);
-                                        imageSliderPhoto.AddImage(img, name, Color.Maroon);
-                                    }
-
-                                    // 3. Add item to ListView referencing the current image index
-                                    //ListViewItem item = new ListViewItem(name, imageIndex);
-                                    //lstPhoto.Items.Add(item);
-
-                                    imageIndex++; // Increment index for the next photo
-                                }
-                            }
-                        }
-
-                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                        this.lbFileCount.Text = strFCount + " file(s) selected.";
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error loading images: " + ex.Message);
-                    }
-                }
             }
         }
 
@@ -517,7 +775,12 @@ namespace EMR_Win.UI
 
         private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes)
         {
-            UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : 106;
+            string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
+
+            //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
 
             string connectionString = UtilitySql.Sql_CnnStr;
             // The query returns the new ID of the inserted row
@@ -531,13 +794,13 @@ namespace EMR_Win.UI
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
-                    command.Parameters.AddWithValue("@DocTypeID", 106);
+                    command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
                     command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
                     command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
                     command.Parameters.AddWithValue("@ConsultID", UtilitySystem.Sys_ConsultID);
                     command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
                     command.Parameters.AddWithValue("@PhotoSr", fileSr);
-                    command.Parameters.AddWithValue("@Description", fileName);
+                    command.Parameters.AddWithValue("@Description", strDesp);
                     command.Parameters.AddWithValue("@Photo", imageBytes);
                     command.Parameters.AddWithValue("@MultiSelected", 0);
                     command.Parameters.AddWithValue("@MainSelected", 1);
@@ -570,9 +833,13 @@ namespace EMR_Win.UI
             UtilitySystem.vTID = Int32.Parse(param[1].ToString());
             vNewID = Int32.Parse(param[1].ToString());
 
+            UtilitySystem.Sys_DocID = vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_MedicalDischargeRecord_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
                             " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
@@ -580,21 +847,25 @@ namespace EMR_Win.UI
             UtilitySql.ExecSql("Update PD_MedicalDischargeRecord_Tmp Set RegNo=p.RegNo, PatientName=p.Patient_Name, GenderID=p.Sex, GenderName=Case When p.Sex=1 Then 'Male' Else 'Female' End, " +
                             " Age=p.Age, Address=p.Address, PhNum=p.Phone From PD_MedicalDischargeRecord_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
 
+            UtilitySql.ExecSql("Insert Into PD_MDR_Detail_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+
+            UtilitySql.ExecSql("Update PD_MDR_Detail_Tmp Set RegNo=p.RegNo, Sex=p.Sex " +
+                            " From PD_MDR_Detail_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
+
             Reload_Data();
-            
-            
 
-            txtPName.Text = UtilitySystem.Sys_PatientName;
-            txtRN.Text = UtilitySystem.Sys_SelectedRegNo;
+            this.txtDocID.Text = vNewID.ToString();
 
-            txtAge.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
-            txtAge.Text = txtAge.Text != "" ? txtAge.Text : "0";
+            this.txtPName.Text = UtilitySystem.Sys_PatientName;
+            this.txtRN.Text = UtilitySystem.Sys_SelectedRegNo;
 
-            richTextBoxAddress.Text = UtilitySql.fExecSql("Select Address from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.txtAge.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.txtAge.Text = txtAge.Text != "" ? txtAge.Text : "0";
 
-            txtPhNo.Text = UtilitySql.fExecSql("Select Phone from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.richTextBoxAddress.Text = UtilitySql.fExecSql("Select Address from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
 
-
+            this.txtPhNo.Text = UtilitySql.fExecSql("Select Phone from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
 
         }
 
@@ -604,6 +875,9 @@ namespace EMR_Win.UI
             {
                 bsEntryTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM PD_MedicalDischargeRecord_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
+
+                bsEntryDetTmp.EndEdit();
+                UtilitySql.SaveData("SELECT * FROM PD_MDR_Detail_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryDetTmp);
 
                 UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
@@ -740,5 +1014,214 @@ namespace EMR_Win.UI
                 btnReload_Click(null, null);
             }
         }
+
+        private void cboState_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if (this.cboState.SelectedIndex <= 0) { return; }
+            string vStateDivisionID = this.cboState.SelectedValue.ToString();
+            this.cboTownship.DataSource = UtilitySql.GetDataTable("Select TownshipID, Name From Township Where StateDivisionID=" + vStateDivisionID + " Order By Name", 0);
+            this.cboTownship.ValueMember = "TownshipID";
+            this.cboTownship.DisplayMember = "Name";
+        }
+
+        private void lblPrincipalDiagnosisCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtPCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtPCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbC1Code_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtC1Code.Text = UtilitySystem.Sys_SelectedText;
+                this.txtC1CodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbC2Code_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtC2Code.Text = UtilitySystem.Sys_SelectedText;
+                this.txtC2CodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbCOD1aCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtCOD1aCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtCOD1aCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbCOD1bCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtCOD1bCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtCOD1bCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbCOD1cCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtCOD1cCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtCOD1cCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbCOD1dCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtCOD1dCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtCOD1dCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void lbCODPart2Code_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtCOD2Code.Text = UtilitySystem.Sys_SelectedText;
+                this.txtCOD2CodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
+
+        private void txtPCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lblPrincipalDiagnosisCode_DoubleClick(null, null);
+        }
+
+        private void txtC1CodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbC1Code_DoubleClick(null, null);
+        }
+
+        private void txtC2CodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbC2Code_DoubleClick(null, null);
+        }
+
+        private void txtCOD1aCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCOD1aCode_DoubleClick(null, null);
+        }
+
+        private void txtCOD1bCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCOD1bCode_DoubleClick(null, null);
+        }
+
+        private void txtCOD1cCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCOD1cCode_DoubleClick(null, null);
+        }
+
+        private void txtCOD1dCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCOD1dCode_DoubleClick(null, null);
+        }
+
+        private void txtCOD2CodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCODPart2Code_DoubleClick(null, null);
+        }
+
+        private void chkInvestOther_CheckedChanged(object sender, EventArgs e)
+        {
+            Check_Noti();
+        }
+
+        private void chkInvestSSC_CheckedChanged(object sender, EventArgs e)
+        {
+            Check_Noti();
+        }
+
+        private void chkImageOther_CheckedChanged(object sender, EventArgs e)
+        {
+            Check_Noti();
+        }
+
+        private void chkSSC_CheckedChanged(object sender, EventArgs e)
+        {
+            Check_Noti();
+        }
+
+        private void btnSaveImage_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void imageSliderPhoto_LeftButtonClicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void imageSliderPhoto_RightButtonClicked(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void imageSliderPhoto_ImageChanged(object sender, ImageChangedEventArgs e)
+        {
+            lblPage.Text = (e.PageIndex + 1).ToString();
+            this.cboDocType.SelectedValue = e.DocTypeID;
+            this.txtDescription.Text = e.Caption;
+        }
+
+        private void txtPrinciple_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtPCode.Text = UtilitySystem.Sys_SelectedText;
+                this.txtPrinciple.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
+        }
     }
+
 }

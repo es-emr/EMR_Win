@@ -130,6 +130,7 @@ namespace EMR_Win.UI
             this.btnRegister = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.lblSearchPatient = new System.Windows.Forms.Label();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -166,7 +167,7 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
-            this.lblSearchPatient = new System.Windows.Forms.Label();
+            this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -1026,6 +1027,7 @@ namespace EMR_Win.UI
             this.imageSliderPhoto.CurrentImage = null;
             this.imageSliderPhoto.Location = new System.Drawing.Point(214, 202);
             this.imageSliderPhoto.Name = "imageSliderPhoto";
+            this.imageSliderPhoto.PhotoIndex = 0;
             this.imageSliderPhoto.Size = new System.Drawing.Size(347, 396);
             this.imageSliderPhoto.TabIndex = 59;
             // 
@@ -1326,6 +1328,19 @@ namespace EMR_Win.UI
             this.label6.TabIndex = 48;
             this.label6.Text = "Exit";
             // 
+            // lblSearchPatient
+            // 
+            this.lblSearchPatient.AutoSize = true;
+            this.lblSearchPatient.BackColor = System.Drawing.Color.Transparent;
+            this.lblSearchPatient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblSearchPatient.Font = new System.Drawing.Font("Pyidaungsu", 13F);
+            this.lblSearchPatient.Location = new System.Drawing.Point(82, 27);
+            this.lblSearchPatient.Name = "lblSearchPatient";
+            this.lblSearchPatient.Size = new System.Drawing.Size(170, 38);
+            this.lblSearchPatient.TabIndex = 105;
+            this.lblSearchPatient.Text = "Search Patient #";
+            this.lblSearchPatient.DoubleClick += new System.EventHandler(this.lblSearchPatient_DoubleClick);
+            // 
             // ctxMenuOptions
             // 
             this.ctxMenuOptions.ImageScalingSize = new System.Drawing.Size(20, 20);
@@ -1410,6 +1425,7 @@ namespace EMR_Win.UI
             this.tspMenuDisease,
             this.tspMenuAllergy,
             this.tspMenuInfection,
+            this.iCDCodeToolStripMenuItem,
             this.toolStripSeparator4,
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode,
@@ -1428,7 +1444,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 604);
+            this.settingMenuStrip.Size = new System.Drawing.Size(228, 628);
             this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
             // 
             // tspMenuSystem
@@ -1595,18 +1611,11 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
             this.tspMenuNation.Text = "Nation";
             // 
-            // lblSearchPatient
+            // iCDCodeToolStripMenuItem
             // 
-            this.lblSearchPatient.AutoSize = true;
-            this.lblSearchPatient.BackColor = System.Drawing.Color.Transparent;
-            this.lblSearchPatient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblSearchPatient.Font = new System.Drawing.Font("Pyidaungsu", 13F);
-            this.lblSearchPatient.Location = new System.Drawing.Point(82, 27);
-            this.lblSearchPatient.Name = "lblSearchPatient";
-            this.lblSearchPatient.Size = new System.Drawing.Size(170, 38);
-            this.lblSearchPatient.TabIndex = 105;
-            this.lblSearchPatient.Text = "Search Patient #";
-            this.lblSearchPatient.DoubleClick += new System.EventHandler(this.lblSearchPatient_DoubleClick);
+            this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(227, 24);
+            this.iCDCodeToolStripMenuItem.Text = "ICD Code";
             // 
             // frmMedicalRecordImaging
             // 
@@ -1787,5 +1796,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Panel panelLeftBody;
         private System.Windows.Forms.Panel panelLeftTop2;
         private System.Windows.Forms.Label lblSearchPatient;
+        private System.Windows.Forms.ToolStripMenuItem iCDCodeToolStripMenuItem;
     }
 }

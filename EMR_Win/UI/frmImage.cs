@@ -69,7 +69,7 @@ namespace EMR_Win.UI
             this.dgvVisitConsult.AutoGenerateColumns = false;
 
             imageSliderPhoto.CaptionOpacity = 200;
-            imageSliderPhoto.AddImage(Application.StartupPath + "\\Images\\Button\\New.jpg", "Default", Color.Maroon);
+            imageSliderPhoto.AddImage(Application.StartupPath + "\\Images\\Button\\New.jpg", UtilitySystem.Sys_DocTypeID, "Default", Color.Maroon);
             //txtInterval.Text = "10000";
 
             if (this.txtPatientID.Text != "")

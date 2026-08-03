@@ -12,13 +12,8 @@ namespace EMR_Win.UI
 {
     public partial class frmMedicalRecordDocument : Form
     {
-        BindingSource bsVisit;
-        DataTable dtVisit;
-
-        DataTable dtTreeParent;
-        DataTable dtTreeChild;
-
-        private static int noteID;
+        BindingSource bsDoc;
+        DataTable dtDoc;
 
         public frmMedicalRecordDocument()
         {
@@ -51,7 +46,16 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             this.WindowState = FormWindowState.Maximized;
-            
+
+            DataGridViewImageColumn colDelete = new DataGridViewImageColumn();
+            colDelete.Name = "colDelete";
+            colDelete.HeaderText = "";
+            colDelete.Width = 50;
+            colDelete.Image = Properties.Resources.delete_bin_blue;   // 16x16 or 24x24 PNG
+            colDelete.ImageLayout = DataGridViewImageCellLayout.Zoom;
+
+            dgvDoc.Columns.Add(colDelete);
+
             Default_Load();
         }
 
@@ -87,154 +91,39 @@ namespace EMR_Win.UI
             this.txtSearchPatient.Text = UtilitySystem.Sys_SelectedRegNo;
             this.txtDocTypeID.Text = "105";
 
-            this.dgvVisitConsult.AutoGenerateColumns = false;
+            this.dgvDoc.AutoGenerateColumns = false;
 
-            bsVisit = new BindingSource();
-            dtVisit = new DataTable();
+            bsDoc = new BindingSource();
+            dtDoc = new DataTable();
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
-            bsVisit.DataSource = dtVisit;
-            dgvVisitConsult.DataSource = bsVisit;
+            dtDoc = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_List Where PatientID=" + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo", fillOptions.normal);
+            bsDoc.DataSource = dtDoc;
+            dgvDoc.DataSource = bsDoc;
 
             if (this.txtSearchPatient.Text != "")
             {
                 btnPatientSearch_Click(null, null);
-            }
-            else
-            {
-                Fill_Tree();
-            }
-        }
-
-        private void Fill_Tree()
-        {
-            this.trvDoc.Nodes.Clear();
-            string vKey, vText;
-
-            vKey = "root";
-            vText = "Patient Documents";
-
-            //TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
-
-            TreeNode nodeParent;
-
-            dtTreeParent = new DataTable();
-            dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By Category_ID", fillOptions.normal);
-
-            dtTreeChild = new DataTable();
-
-            //TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
-
-            string strConsultID = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
-
-            foreach (DataRow parent in dtTreeParent.Rows)
-            {
-                nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
-
-                dtTreeChild = UtilitySql.GetDataTable("Select DocID, convert(char(11),DocDate,13) + ' (' + isnull(DocNo,DocID) + ')' As Desp " +
-                                                    " From [Patient_Documents] Where ConsultID=" + strConsultID + " And DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
-                                                    " Order By DocDate,DocNo", fillOptions.normal);
-                foreach (DataRow child in dtTreeChild.Rows)
-                {
-                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
-                }
-            }
-
-            //foreach (TreeNode rootNode in trvDoc.Nodes)
-            //{
-            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
-            //}
-
-            trvDoc.ExpandAll();
-        }
-
-        private static bool FindNode(TreeNode n)
-        {
-            if (n.Nodes.Count == 0)
-                return n.Name == noteID.ToString();
-            else
-            {
-                while (n.Nodes.Count > 0)
-                {
-                    foreach (TreeNode tn in n.Nodes)
-                    {
-                        if (tn.Name == noteID.ToString())
-                            return true;
-                        else
-                            n = tn;
-                    }
-                }
-                return false;
-            }
-        }
-
-        protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
-        {
-            foreach (TreeNode childNode in root.Nodes)
-            {
-                if (childNode.Nodes.Count > 0)
-                {
-                    root.ForeColor = secondColor;
-                }
-                else
-                {
-
-                }
-            }
-        }
-
-        protected void ColorNodes2(TreeNode root, Color firstColor, Color secondColor)
-        {
-            root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
-
-            foreach (TreeNode childNode in root.Nodes)
-            {
-                Color nextColor = childNode.ForeColor = childNode.Index % 2 == 0 ? firstColor : secondColor;
-
-                if (childNode.Nodes.Count > 0)
-                {
-                    // alternate colors for the next node
-                    if (nextColor == firstColor)
-                        ColorNodes2(childNode, secondColor, firstColor);
-                    else
-                        ColorNodes2(childNode, firstColor, secondColor);
-                }
             }
         }
 
         private void Set_Entry_Form()
         {
 
-            this.txtDocTypeID.Text = this.txtDocTypeID.Text != "" ? this.txtDocTypeID.Text : "105";
+            this.txtDocTypeID.Text = this.txtDocTypeID.Text != "" ? this.txtDocTypeID.Text : "106";
 
-            if (this.txtDocTypeID.Text == "105")
+            foreach (Form children in this.MdiChildren)
             {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
-                Form ChildForm = new frmPatientSummaryForm();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
+                children.Close();
             }
-            else if (this.txtDocTypeID.Text == "106")
-            {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
 
-                string strPatientID = txtPatientID.Text;
-                strPatientID = strPatientID != "" ? strPatientID : "0";
-                int iPatientID = Convert.ToInt32(strPatientID);
-                Form ChildForm = new frmMedicalDischargeRecord();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
-            }
+            string strPatientID = txtPatientID.Text;
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+            Form ChildForm = new frmMedicalDischargeRecord();
+            ChildForm.MdiParent = this;
+            ChildForm.Dock = DockStyle.Fill;
+            ChildForm.Show();
+            ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void lbPatient_DoubleClick(object sender, EventArgs e)
@@ -270,15 +159,13 @@ namespace EMR_Win.UI
 
             this.lbGenderAge.Text = "";
 
-            this.dgvVisitConsult.AutoGenerateColumns = false;
+            this.dgvDoc.AutoGenerateColumns = false;
 
-            UtilitySql.ExecSql("Delete From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            dtDoc = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_List Where PatientID= " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo", fillOptions.normal);
+            bsDoc.DataSource = dtDoc;
+            dgvDoc.DataSource = bsDoc;
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
-            bsVisit.DataSource = dtVisit;
-            dgvVisitConsult.DataSource = bsVisit;
-
-            foreach (DataGridViewColumn col in dgvVisitConsult.Columns)
+            foreach (DataGridViewColumn col in dgvDoc.Columns)
             {
                 if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
                 {
@@ -286,15 +173,13 @@ namespace EMR_Win.UI
                     break;
                 }
             }
-            dgvVisitConsult.Invalidate();
-            dgvVisitConsult.Refresh();
+            dgvDoc.Invalidate();
+            dgvDoc.Refresh();
 
             //Search_Summary();
 
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-            Fill_Tree();
 
             Set_Entry_Form();
         }
@@ -353,31 +238,13 @@ namespace EMR_Win.UI
                 //this.lblUCode.Text = UtilitySql.fExecSql("Select UCode From Patient Where PatientID=" + iPatientID);
                 //this.lblAddress.Text = UtilitySql.fExecSql("Select Address From Patient Where PatientID=" + iPatientID);
 
-                this.dgvVisitConsult.AutoGenerateColumns = false;
+                this.dgvDoc.AutoGenerateColumns = false;
+                
+                dtDoc = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_List Where PatientID= " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo", fillOptions.normal);
+                bsDoc.DataSource = dtDoc; 
+                dgvDoc.DataSource = bsDoc;
 
-                UtilitySql.ExecSql("Delete From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-                UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
-                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
-                                    " Select ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
-                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, " + UtilitySystem.Sys_UserID +
-                                    " From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0");
-
-                UtilitySql.ExecSql("Insert Into Visit_His_Tmp (ConsultID, PatientType, PatientTypeName, ConsultType, ConsultTypeName, ConsultNo, Deleted, " +
-                                    " CDate, CTime, Diagnosis, Procedure_ID, Procedure_Name, DoctorID, Doctor_Name, PatientID, Patient_Name, UserID) " +
-                                    " Select ConsultID, PatientType, 'OPD', 1, 'OPD', ConsultNo, 0, " +
-                                    " CDate, CTime, null, null, null, DoctorID, null, PatientID, null, " + UtilitySystem.Sys_UserID +
-                                    " From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ConsultID=" + UtilitySystem.Sys_ConsultID + " And ConsultID Not In " +
-                                    " (Select ConsultID From Visit_His_Tmp Where PatientID=" + UtilitySystem.Sys_PatientID + " And UserID=" + UtilitySystem.Sys_UserID + ")");
-
-                UtilitySql.ExecSql("Update Visit_His_Tmp Set Doctor_Name=p.Person_Name From Visit_His_Tmp t Join Person p On t.DoctorID=p.Person_ID Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
-                UtilitySql.ExecSql("Update Visit_His_Tmp Set Patient_Name=p.Patient_Name From Visit_His_Tmp t Join Patient p On t.PatientID=p.PatientID Where UserID=" + UtilitySystem.Sys_UserID + " And t.PatientID=" + UtilitySystem.Sys_PatientID);
-
-                dtVisit = UtilitySql.GetDataTable("Select * From Visit_His_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo Desc", fillOptions.normal);
-                bsVisit.DataSource = dtVisit; 
-                dgvVisitConsult.DataSource = bsVisit;
-
-                foreach (DataGridViewColumn col in dgvVisitConsult.Columns)
+                foreach (DataGridViewColumn col in dgvDoc.Columns)
                 {
                     if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
                     {
@@ -385,15 +252,12 @@ namespace EMR_Win.UI
                         break;
                     }
                 }
-                dgvVisitConsult.Invalidate();
-                dgvVisitConsult.Refresh();
+                dgvDoc.Invalidate();
+                dgvDoc.Refresh();
 
                 //Search_Summary();
 
-                UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-                Fill_Tree();
+                Set_Entry_Form();
             }
             else
             {
@@ -404,7 +268,7 @@ namespace EMR_Win.UI
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            Form Main = new EMR_Win.UI.frmHomeImaging();
+            Form Main = new EMR_Win.UI.frmHome();
             Main.Show();
             this.Close();
         }
@@ -472,96 +336,62 @@ namespace EMR_Win.UI
             }
         }
 
-        private void trvDoc_AfterSelect(object sender, TreeViewEventArgs e)
+        private void Load_Entry(int iDocID)
         {
-            string strNodeKey = "", strNodeText = "";
-            int GetCategory = 0, GetDoc = 0;
-            string vCategory = "", vDoc = "";
+            this.txtDocTypeID.Text = "106";
+            this.txtDocID.Text = iDocID.ToString();
 
-            try
-            {
-                if ((this.txtSearchPatient.Text == "") || (this.txtPatientID.Text == ""))
-                {
-                    MessageBox.Show("You've to select patient first!", UtilitySystem.Msg_Title);
-                    return;
-                }
+            this.txtConsultID.Text = UtilitySql.fExecSql("Select Max(ConsultID) From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
 
-                this.txtDocTypeID.Text = "0";
-                this.txtDocID.Text = "0";
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+            UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
 
-                if (trvDoc.SelectedNode.Text == "Patient Summary Form")
-                {
-                    this.txtDocTypeID.Text = "105";
-                }
-                else if (trvDoc.SelectedNode.Text == "Medical Discharge Record")
-                {
-                    this.txtDocTypeID.Text = "106";
-                }
-                else
-                {
-                    this.txtDocTypeID.Text = "106";
-                    string eKey = e.Node.Name;
-                    if (eKey.StartsWith("c-"))
-                    {
-                        this.txtDocID.Text = eKey.Substring(2);
-                        this.txtConsultID.Text = UtilitySql.fExecSql("Select isnull(ConsultID,0) From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
-                        this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
-                        UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+            UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-                        UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
-                    }
-                }
-                Set_Entry_Form();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
-            }
+            Set_Entry_Form();
         }
 
-        private void dgvVisitConsult_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        private void dgvDoc_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
 
         }
 
-        private void dgvVisitConsult_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvDoc_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            if (e.RowIndex < 0) { return; }
+
+            string strConsultID = this.dgvDoc[0, e.RowIndex].Value.ToString();
             int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
             this.txtConsultID.Text = iConsultID.ToString();
             this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
 
             UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
 
-            if (e.ColumnIndex == 7)
+            if (e.RowIndex >= 0 && dgvDoc.Columns[e.ColumnIndex].Name == "colDelete")
             {
-                if ((this.txtConsultID.Text != "") && (this.txtConsultID.Text != "0"))
+                if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
-                    if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                    {
-                        UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
-                        UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
-                        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
-                        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                        UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                    UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
 
-                        this.txtDocID.Text = "0";
+                    this.txtDocID.Text = "0";
 
-                        bsVisit.RemoveCurrent();
-
-                        Fill_Tree();
-                    }
-                    else
-                    {
-                        Fill_Tree();
-                        return;
-                    }
+                    bsDoc.RemoveCurrent();
+                }
+                else
+                {
+                    Set_Entry_Form();
+                    return;
                 }
             }
             else
             {
-                Fill_Tree();
-            }            
+                int iDocID = Convert.ToInt32(dgvDoc[1, e.RowIndex].Value.ToString());
+                Load_Entry(iDocID);
+            }        
         }
 
         private void btnReport_Click(object sender, EventArgs e)
@@ -719,46 +549,9 @@ namespace EMR_Win.UI
             }
         }
 
-        private void btnTrashBin_Click(object sender, EventArgs e)
+        private void dgvDoc_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
         {
-            if (trvDoc.SelectedNode.Text == "Patient Summary Form")
-            {
-                this.txtDocTypeID.Text = "105";
-            }
-            else if (trvDoc.SelectedNode.Text == "Medical Discharge Record")
-            {
-                this.txtDocTypeID.Text = "106";
-            }
-            else
-            {
-                this.txtDocTypeID.Text = "106";
-                string eKey = trvDoc.SelectedNode.Name;
-                if (eKey.StartsWith("c-"))
-                {
-                    this.txtDocID.Text = eKey.Substring(2);
-                    this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
-                    this.txtConsultID.Text = UtilitySql.fExecSql("Select isnull(ConsultID,0) From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
-                    this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
-
-                    if ((this.txtDocID.Text != "") && (this.txtDocID.Text != "0"))
-                    {
-                        if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                        {
-                            UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
-                            UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
-                            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text + " And DocID=" + this.txtDocID.Text);
-                            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                            this.txtDocID.Text = "0";
-                            Fill_Tree();
-                        }
-                    }
-                }
-            }
-        }
-
-        private void dgvVisitConsult_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
-        {
-            this.txtConsultID.Text = dgvVisitConsult[0, e.Row.Index].Value.ToString();
+            this.txtConsultID.Text = dgvDoc[0, e.Row.Index].Value.ToString();
             this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
 
             if ((this.txtConsultID.Text != "") && (this.txtConsultID.Text != "0"))
@@ -769,10 +562,11 @@ namespace EMR_Win.UI
                     UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
                     UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
                     UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                    UtilitySql.ExecSql("Delete From PD_MDR_Detail Where ConsultID=" + this.txtConsultID.Text);
+                    UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                     UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
 
                     this.txtDocID.Text = "0";
-                    Fill_Tree();
                 }
                 else
                 {
@@ -793,6 +587,22 @@ namespace EMR_Win.UI
                 UtilitySystem.ChkSkip = true;
                 btnPatientSearch_Click(null, null);
             }
+        }
+
+        private void btnCollapse_Click(object sender, EventArgs e)
+        {
+            btnExpand.Visible = true;
+            btnExpand.Focus();
+            btnCollapse.Visible = false;
+            panelLeft.Width = 0;
+        }
+
+        private void btnExpand_Click(object sender, EventArgs e)
+        {
+            btnCollapse.Visible = true;
+            btnCollapse.Focus();
+            btnExpand.Visible = false;
+            panelLeft.Width = 380;
         }
     }
 }

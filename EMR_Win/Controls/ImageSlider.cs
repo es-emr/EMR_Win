@@ -8,6 +8,22 @@ using System.Windows.Forms;
 
 namespace EMR_Win
 {
+    public class ImageChangedEventArgs : EventArgs
+    {
+        public int PageIndex { get; }
+        public int DocTypeID { get; }
+        public string Caption { get; }
+        public Image Image { get; }
+
+        public ImageChangedEventArgs(int pageIndex, int docTypeID, string caption, Image image)
+        {
+            PageIndex = pageIndex;
+            DocTypeID = docTypeID;
+            Caption = caption;
+            Image = image;
+        }
+    }
+
     public class ImageSlider : Panel
     {
         Timer _autoTimer;
@@ -18,6 +34,7 @@ namespace EMR_Win
         int _pageIndex = 0;
 
         protected List<Image> _imageList = new List<Image>();
+        protected List<int> _docTypeIDList = new List<int>();
         protected List<String> _captionList = new List<String>();
         protected List<Color> _captionBgColor = new List<Color>();
 
@@ -25,6 +42,20 @@ namespace EMR_Win
         xButton rightButton;
 
         bool autoTimer = false;
+
+        public event EventHandler LeftButtonClicked;
+        public event EventHandler RightButtonClicked;
+        public event EventHandler<ImageChangedEventArgs> ImageChanged;
+
+        protected virtual void OnImageChanged()
+        {
+            ImageChanged?.Invoke(this,
+                new ImageChangedEventArgs(
+                    _pageIndex,
+                    _docTypeIDList[_pageIndex],
+                    _captionList[_pageIndex],
+                    _imageList[_pageIndex]));
+        }
 
         public ImageSlider()
         {
@@ -40,12 +71,16 @@ namespace EMR_Win
             //leftButton.Visible = false;
             leftButton.Visible = true;
             leftButton.Text = "<";
+            leftButton.BackColor = Color.Gray;
+            leftButton.ForeColor = Color.DarkBlue;
             leftButton.Click += new EventHandler(leftButton_Click);
 
             rightButton = new xButton();
             //rightButton.Visible = false;
             rightButton.Visible = true;
             rightButton.Text = ">";
+            rightButton.BackColor = Color.Gray;
+            rightButton.ForeColor = Color.DarkBlue;
             rightButton.Click += new EventHandler(rightButton_Click);
 
             this.Resize += ImageSlider_Resize;
@@ -90,6 +125,10 @@ namespace EMR_Win
                 _captionPosX = _captionTextLeft;
                 this.Invalidate();
             }
+
+            LeftButtonClicked?.Invoke(this, EventArgs.Empty);
+            // Notify outside forms
+            OnImageChanged();
         }
 
         public void rightButton_Click(object sender, EventArgs e)
@@ -119,6 +158,10 @@ namespace EMR_Win
                 _captionPosX = _captionTextLeft;
                 this.Invalidate();
             }
+
+            RightButtonClicked?.Invoke(this, EventArgs.Empty);
+            // Notify outside forms
+            OnImageChanged();
         }
 
         void _timer_Tick(object sender, EventArgs e)
@@ -172,39 +215,40 @@ namespace EMR_Win
         public void AddImage(string path)
         {
             Image img = Image.FromFile(path);
-            _AddImage(img, "", this.CaptionBackgrounColor);
+            _AddImage(img, 0, "", this.CaptionBackgrounColor);
         }
 
-        public void AddImage(string path, String caption)
+        public void AddImage(string path,  int docTypeID, String caption)
         {
             Image img = Image.FromFile(path);
-            _AddImage(img, caption, this.CaptionBackgrounColor);
+            _AddImage(img, docTypeID, caption, this.CaptionBackgrounColor);
         }
 
-        public void AddImage(string path, String caption, Color captionBackgroundColor)
+        public void AddImage(string path, int docTypeID, String caption, Color captionBackgroundColor)
         {
             Image img = Image.FromFile(path);
-            _AddImage(img, caption, captionBackgroundColor);
+            _AddImage(img, docTypeID, caption, captionBackgroundColor);
         }
 
         public void AddImage(Image img)
         {
-            _AddImage(img, "", this.CaptionBackgrounColor);
+            _AddImage(img, 0, "", this.CaptionBackgrounColor);
         }
 
-        public void AddImage(Image img, String caption)
+        public void AddImage(Image img, int docTypeID, String caption)
         {
-            _AddImage(img, caption, this.CaptionBackgrounColor);
+            _AddImage(img, docTypeID, caption, this.CaptionBackgrounColor);
         }
 
-        public void AddImage(Image img, String caption, Color captionBackgroundColor)
+        public void AddImage(Image img, int docTypeID, String caption, Color captionBackgroundColor)
         {
-            _AddImage(img, caption, captionBackgroundColor);
+            _AddImage(img, docTypeID, caption, captionBackgroundColor);
         }
 
-        protected void _AddImage(Image img, String caption, Color captionBackgroundColor)
+        protected void _AddImage(Image img, int docTypeID, String caption, Color captionBackgroundColor)
         {
             _imageList.Add(img);
+            _docTypeIDList.Add(docTypeID);
             _captionList.Add(caption);
             _captionBgColor.Add(captionBackgroundColor);
         }

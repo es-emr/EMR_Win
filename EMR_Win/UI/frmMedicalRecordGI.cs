@@ -610,6 +610,11 @@ namespace EMR_Win.UI
                     frmSetting10.ShowDialog();
                     break;
 
+                case "ICD Code":
+                    Form frmSettingicd = new EMR_Win.UI.Setting.Setting_ICD_Code();
+                    frmSettingicd.ShowDialog();
+                    break;
+
                 case "Lab Test Code":
                     Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
                     frmSetting11.ShowDialog();

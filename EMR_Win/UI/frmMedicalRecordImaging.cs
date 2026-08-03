@@ -80,7 +80,7 @@ namespace EMR_Win.UI
             dgvVisitConsult.DataSource = bsVisit;
 
             imageSliderPhoto.CaptionOpacity = 200;
-            imageSliderPhoto.AddImage(Application.StartupPath + "\\Images\\Button\\New.jpg", "Default", Color.Maroon);
+            imageSliderPhoto.AddImage(Application.StartupPath + "\\Images\\Button\\New.jpg", 0, "Default", Color.Maroon);
             //txtInterval.Text = "10000";
 
             if (this.txtSearchPatient.Text != "")
@@ -614,7 +614,7 @@ namespace EMR_Win.UI
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            Form frmHome = new EMR_Win.UI.frmHomeImaging();
+            Form frmHome = new EMR_Win.UI.frmHome();
             frmHome.ShowDialog();
             this.Close();
         }
@@ -798,6 +798,11 @@ namespace EMR_Win.UI
                 case "Infection":
                     Form frmSetting10 = new EMR_Win.UI.Setting.Setting_Infection();
                     frmSetting10.ShowDialog();
+                    break;
+
+                case "ICD Code":
+                    Form frmSettingicd = new EMR_Win.UI.Setting.Setting_ICD_Code();
+                    frmSettingicd.ShowDialog();
                     break;
 
                 case "Lab Test Code":

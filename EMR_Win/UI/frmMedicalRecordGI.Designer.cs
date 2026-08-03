@@ -150,6 +150,7 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
+            this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.tabCtrlDoc.SuspendLayout();
@@ -1154,6 +1155,7 @@ namespace EMR_Win.UI
             this.tspMenuDisease,
             this.tspMenuAllergy,
             this.tspMenuInfection,
+            this.iCDCodeToolStripMenuItem,
             this.toolStripSeparator4,
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode,
@@ -1172,7 +1174,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 604);
+            this.settingMenuStrip.Size = new System.Drawing.Size(228, 656);
             this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
             // 
             // tspMenuSystem
@@ -1339,6 +1341,12 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
             this.tspMenuNation.Text = "Nation";
             // 
+            // iCDCodeToolStripMenuItem
+            // 
+            this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(227, 24);
+            this.iCDCodeToolStripMenuItem.Text = "ICD Code";
+            // 
             // frmMedicalRecordGI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1494,6 +1502,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuCity;
         private System.Windows.Forms.ToolStripMenuItem tspMenuState;
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
+        private System.Windows.Forms.ToolStripMenuItem iCDCodeToolStripMenuItem;
     }
 }
 

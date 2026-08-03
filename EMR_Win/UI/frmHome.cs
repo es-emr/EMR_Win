@@ -3,74 +3,43 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Text;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace EMR_Win
+namespace EMR_Win.UI
 {
     public partial class frmHome : Form
     {
-        frmMain _parent;
-        public static int _year, _month;
+        BindingSource bsDocument;
+        DataTable dtDocument;
+        BindingSource bsBooking;
+        DataTable dtBooking;
+
         public frmHome()
         {
             InitializeComponent();
-        }
-
-        public frmHome(frmMain parent)
-        {
-            InitializeComponent();
-            _parent = parent;
         }
 
         public void Customize_Theme()
         {
             try
             {
-                //PrivateFontCollection pfcBold = new PrivateFontCollection();
-                //pfcBold.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_BOLD.ttf");
+                // panelTop
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
 
-                //PrivateFontCollection pfc = new PrivateFontCollection();
-                //pfc.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_REGULAR.ttf");
+                // panelBody
+                panelBody.Color1 = Color.Azure;
+                panelBody.Color2 = Color.CadetBlue;
+                panelBody.Angle = 90f;
 
-                //lbMonth.Font = new Font(pfcBold.Families[0], 14, FontStyle.Bold);
-                lbMonth.BackColor = Color.Transparent;
-                lbMonth.ForeColor = Color.DarkSlateGray;
-
-                //rdoTEntry.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                rdoTEntry.BackColor = Color.Transparent;
-                rdoTEntry.ForeColor = Color.DarkSlateGray;
-
-                //rdoTDisplay.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                rdoTDisplay.BackColor = Color.Transparent;
-                rdoTDisplay.ForeColor = Color.DarkSlateGray;
-
-                //lbSunday.Font = new Font(pfcBold.Families[0], 12, FontStyle.Bold);
-                lbSunday.BackColor = Color.Transparent;
-                lbSunday.ForeColor = Color.Crimson;
-
-                //lbMonday.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                lbMonday.BackColor = Color.Transparent;
-
-                //lbTuesday.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                lbTuesday.BackColor = Color.Transparent;
-
-                //lbWednesday.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                lbWednesday.BackColor = Color.Transparent;
-
-                //lbThursday.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                lbThursday.BackColor = Color.Transparent;
-
-                //lbFriday.Font = new Font(pfc.Families[0], 12, FontStyle.Regular);
-                lbFriday.BackColor = Color.Transparent;
-
-                //lbSaturday.Font = new Font(pfcBold.Families[0], 12, FontStyle.Bold);
-                lbSaturday.BackColor = Color.Transparent;
-                lbSaturday.ForeColor = Color.Crimson;
+                // panelFilter
+                panelFilter.Color1 = Color.Azure;
+                panelFilter.Color2 = Color.CadetBlue;
+                panelFilter.Angle = 90f;
             }
             catch (Exception ex)
             {
@@ -79,115 +48,429 @@ namespace EMR_Win
 
         }
 
-        private void frmHome_Load(object sender, EventArgs e)
+        private void frmHomeImaging_Load(object sender, EventArgs e)
         {
-            _month = DateTime.Today.Month;
-            _year = DateTime.Today.Year;
-
-            this.cboGolfClub.DataSource = UtilitySql.GetDataTable("Select 0 As ClubID, '' As ClubName Union Select ClubID, ClubName From Golf_Club Order By ClubName", 0);
-            this.cboGolfClub.ValueMember = "ClubID";
-            this.cboGolfClub.DisplayMember = "ClubName";
-            //this.cboGolfClub.SelectedValue = UtilitySystem.Sys_DeptID;
-            this.cboGolfClub.SelectedValue = 0;
-
             Customize_Theme();
-
-            showDays(DateTime.Now.Month, DateTime.Now.Year);
+            Default_Load();
         }
 
-        private void btnNext_Click(object sender, EventArgs e)
+        private void Default_Load()
         {
-            _month += 1;
-            if (_month > 12)
+            this.dtpStartDate.Value = DateTime.Today;
+            this.dtpEndDate.Value = DateTime.Today;
+
+            this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
+
+            this.cboFilAge.DataSource = UtilitySql.GetDataTable("Select AgeRangeID, Desp From Age_Range Order By AgeRangeID", 0);
+            this.cboFilAge.ValueMember = "AgeRangeID";
+            this.cboFilAge.DisplayMember = "Desp";
+
+            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select 0 As Person_ID, '' As Person_Name Union All Select Person_ID, Person_Name From Person Where isnull(Is_Endoscopist,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
+            this.cboFilDoctor.ValueMember = "Person_ID";
+            this.cboFilDoctor.DisplayMember = "Person_Name";
+
+            this.dgvDocument.AutoGenerateColumns = false;
+
+            bsDocument = new BindingSource();
+            dtDocument = new DataTable();
+
+            dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+            bsDocument.DataSource = dtDocument;
+            dgvDocument.DataSource = bsDocument;
+
+            this.dgvBooking.AutoGenerateColumns = false;
+
+            bsBooking = new BindingSource();
+            dtBooking = new DataTable();
+
+            dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+            bsBooking.DataSource = dtBooking;
+            dgvBooking.DataSource = bsBooking;
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            this.txtFilPatientName.Text = "";
+            this.txtFilRegNo.Text = "";
+            this.txtFilDocNo.Text = "";
+            this.txtFilDiagnosis.Text = "";
+            this.cboFilAge.Text = "";
+            this.cboFilDoctor.Text = "";
+            this.txtFilICDCode.Text = "";
+            this.rdoAll.Checked = true;
+            this.txtFilFatherName.Text = "";
+            this.txtFilNRC.Text = "";
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            /*
+            string strWhere = "";
+            
+            if (rdoByDocumentDate.Checked)
             {
-                _month = 1;
-                _year += 1;
+                strWhere = " Where DocDate Between '" + dtpStartDate.Value.ToString("dd-MMM-yyyy") + "' And '" + dtpEndDate.Value.ToString("dd-MMM-yyyy") + "'";
             }
-            showDays(_month, _year);
-        }
-
-        private void btnPrev_Click(object sender, EventArgs e)
-        {
-            _month -= 1;
-            if (_month < 1)
+            else
             {
-                _month = 12;
-                _year -= 1;
+                strWhere = " Where Appoint_Date Between '" + dtpStartDate.Value.ToString("dd-MMM-yyyy") + "' And '" + dtpEndDate.Value.ToString("dd-MMM-yyyy") + "'";
             }
-            showDays(_month, _year);
-        }
 
-        private void showDays(int month, int year)
-        {
-            flowLayoutPanel1.Controls.Clear();
-            _year = year;
-            _month = month;
-
-            string monthName = new DateTimeFormatInfo().GetMonthName(month);
-            lbMonth.Text = monthName.ToUpper() + " " + year;
-            DateTime startofTheMonth = new DateTime(year, month, 1);
-            int day = DateTime.DaysInMonth(year, month);
-            int week = Convert.ToInt32(startofTheMonth.DayOfWeek.ToString("d")) + 1;
-
-            for (int i = 1; i < week; i++)
+            if (this.txtFilPatientName.Text != "")
             {
-                ucDay uc = new ucDay(this, "");
-                flowLayoutPanel1.Controls.Add(uc);
-                uc.Invalidate();
-                uc.Refresh();
+                strWhere = strWhere + " And PatientName Like N'" + txtFilPatientName.Text + "'";
             }
-
-            for (int i = 1; i <= day; i++)
+            if (this.txtFilRegNo.Text != "")
             {
-                ucDay uc = new ucDay(this, i.ToString());
-                flowLayoutPanel1.Controls.Add(uc);
-                uc.Invalidate();
-                uc.Refresh();
+                strWhere = strWhere + " And RegNo='" + txtFilRegNo.Text + "'";
             }
-        }
-
-        private void lbMonth_DoubleClick(object sender, EventArgs e)
-        {
-            _month = DateTime.Today.Month;
-            _year = DateTime.Today.Year;
-
-            showDays(_month, _year);
-        }
-
-        public void Load_Tournament(int TID, int RoundID)
-        {
-            try
+            if (this.txtFilPhone.Text != "")
             {
-                
+                strWhere = strWhere + " And Phone Like '" + txtFilPhone.Text + "'";
             }
-            catch (Exception ex)
+            if (this.txtFilDiagnosis.Text != "")
             {
-                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+                strWhere = strWhere + " And Diagnosis Like '" + txtFilDiagnosis.Text + "'";
             }
-        }
+            if (this.cboFilAge.Text != "")
+            {
+                strWhere = strWhere + " And Age_Range = " + cboFilAge.SelectedValue.ToString();
+            }            
+            if (this.cboFilDoctor.Text != "")
+            {
+                strWhere = strWhere + " And EndoscopistID = " + cboFilDoctor.SelectedValue.ToString();
+            }
+            if (this.cboFilProcedure.Text != "")
+            {
+                strWhere = strWhere + " And Procedure_ID = " + cboFilProcedure.SelectedValue.ToString();
+            }
+            */
 
-        private void cboGolfClub_SelectedValueChanged(object sender, EventArgs e)
-        {
-            //showDays(_month, _year);
-        }
+            string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
+            string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
+            string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vDocNo = (this.txtFilDocNo.Text.Trim() != "") ? this.txtFilDocNo.Text.Trim() : "";
+            string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
+            string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
+            string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
+            string vFather = (this.txtFilFatherName.Text.Trim() != "") ? this.txtFilFatherName.Text.Trim() : "";
+            string vNRC = (this.txtFilNRC.Text.Trim() != "") ? this.txtFilNRC.Text.Trim() : "";
+            string vDoctor = (this.cboFilDoctor.Text.Trim() != "") ? this.cboFilDoctor.SelectedValue.ToString() : "-9";
+            string vICDCode = (this.txtFilICDCode.Text.Trim() != "") ? this.txtFilICDCode.Text.ToString() : "-9";            
+            string vDiagnosis = (this.txtFilDiagnosis.Text.Trim() != "") ? this.txtFilDiagnosis.Text.Trim() : "";
+            int vStatus = -9;
 
-        private void btnCloseDisplay_Click(object sender, EventArgs e)
-        {
+            if (rdoDisRecovered.Checked)
+            {
+                vStatus = 1;
+            }
+            else if (rdoDisImproved.Checked)
+            {
+                vStatus = 2;
+            }
+            else if (rdoDisNotImproved.Checked)
+            {
+                vStatus = 3;
+            }
+            else if (rdoExpire.Checked)
+            {
+                vStatus = 4;
+            }
+            else
+            {
+                vStatus = -9;
+            }
+
+            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vFather, vNRC, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+
+            dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+            bsDocument.DataSource = dtDocument;
+            dgvDocument.DataSource = bsDocument;
+            dgvDocument.Invalidate();
+            dgvDocument.Refresh();
             
         }
 
-        private void setFormLocation(Form form, Screen screen)
+        private void btnNew_Click(object sender, EventArgs e)
         {
-            //Screen screen = Screen.AllScreens[1];
-            //form.WindowState = FormWindowState.Normal;
-            //var workingArea = screen.WorkingArea;
-            //form.Left = workingArea.Left + 10;
-            //form.Top = workingArea.Top + 10;
-            //form.Width = workingArea.Width + 10;
-            //form.Height = workingArea.Height + 10;
-            //form.WindowState = FormWindowState.Maximized;
-            Rectangle bounds = screen.Bounds;
-            form.SetBounds(bounds.X, bounds.Y, bounds.Width, bounds.Height);
+            UtilitySystem.ChkSkip = true;
+            Form frmNext = new EMR_Win.UI.frmHomeNext();
+            frmNext.ShowDialog();
+
+            if (!UtilitySystem.ChkSkip)
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument();
+                frmMain.Show();
+                this.Close();
+            }
+        }
+
+        private void dgvDocument_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strConsultID = this.dgvDocument[0, e.RowIndex].Value.ToString();
+            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            UtilitySystem.Sys_ConsultID = iConsultID;
+
+            string strDocID = this.dgvDocument[1, e.RowIndex].Value.ToString();
+            int iDocID = strDocID != "" ? Convert.ToInt32(strDocID) : 0;
+
+            string strDocTypeID = this.dgvDocument[2, e.RowIndex].Value.ToString();
+            int iDocTypeID = strDocTypeID != "" ? Convert.ToInt32(strDocTypeID) : 0;
+
+            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
+
+            if (strDocTypeID == "106")
+            {
+                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", iConsultID, iDocID, UtilitySystem.Sys_UserID);
+            }
+
+            string strPatientID = this.dgvDocument[3, e.RowIndex].Value.ToString();
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+
+            this.Hide();
+            Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument(iPatientID, iConsultID, iDocID, iDocTypeID);
+            frmMain.Show();
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            //Form Main = new EMR_Win.UI.frmHomeImaging();
+            //Main.Show();
+            //this.Close();
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            Form frmMain = new EMR_Win.UI.frmReport();
+            frmMain.ShowDialog();
+        }
+
+        private void btnSetting_Click(object sender, EventArgs e)
+        {
+            //Form frmSetup = new EMR_Win.UI.Setting.Setting_Medicine();
+            //frmSetup.ShowDialog();
+            settingMenuStrip.Show(btnSetting, new Point(0, btnSetting.Height));
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnExit, new Point(0, btnExit.Height));
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Logout":
+                    Form frmLogin = new frmLogin();
+                    frmLogin.Show();
+                    this.Close();
+                    break;
+
+                case "Exit":
+                    Application.Exit();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
+
+        private void chkAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this.chkAll.Checked)
+            {
+                this.dtpStartDate.Value = Convert.ToDateTime("01-Jan-2000");
+                this.dtpEndDate.Value = Convert.ToDateTime("31-Dec-" + DateTime.Today.Year.ToString());
+            }
+            else
+            {
+                this.dtpStartDate.Value = DateTime.Today;
+                this.dtpEndDate.Value = DateTime.Today;
+            }
+        }
+
+        private void btnRegister_Click(object sender, EventArgs e)
+        {
+            // New Patient
+
+            int vNewID = 0;
+
+            Object[] param = { "PatientID", vNewID };
+            UtilitySql.ReturnProcedure("GetLastID", param);
+            UtilitySystem.vTID = Int32.Parse(param[1].ToString());
+            vNewID = Int32.Parse(param[1].ToString());
+
+            UtilitySql.ExecSql("Delete From Patient_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
+
+            UtilitySql.ExecSql("Insert Into Patient_Tmp (PatientID, RegNo, Reg_Date, Reg_Time, User_ID, Deleted) " +
+                            " Values (" + vNewID + ", 'R" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+
+            Form frm = new Registration();
+            frm.ShowDialog();
+        }
+
+        private void settingMenuStrip_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            string selectedText = e.ClickedItem.Text;
+
+            switch (selectedText)
+            {
+                case "System":
+                    Form frmSetting1 = new EMR_Win.UI.Setting.Setting_System();
+                    frmSetting1.ShowDialog();
+                    break;
+
+                case "User":
+                    Form frmSetting2 = new EMR_Win.UI.Setting.Setting_User();
+                    frmSetting2.ShowDialog();
+                    break;
+
+                case "Branch":
+                    Form frmSetting3 = new EMR_Win.UI.Setting.Setting_Branch();
+                    frmSetting3.ShowDialog();
+                    break;
+
+                case "Department":
+                    Form frmSetting4 = new EMR_Win.UI.Setting.Setting_Department();
+                    frmSetting4.ShowDialog();
+                    break;
+
+                case "Person":
+                    Form frmSetting5 = new EMR_Win.UI.Setting.Setting_Person();
+                    frmSetting5.ShowDialog();
+                    break;
+
+                case "Medicine":
+                    Form frmSetting6 = new EMR_Win.UI.Setting.Setting_Medicine();
+                    frmSetting6.ShowDialog();
+                    break;
+
+                case "Chemical":
+                    Form frmSettingChemical = new EMR_Win.UI.Setting.Setting_Chemical();
+                    frmSettingChemical.ShowDialog();
+                    break;
+
+                case "Document Category":
+                    Form frmSetting7 = new EMR_Win.UI.Setting.Setting_Category();
+                    frmSetting7.ShowDialog();
+                    break;
+
+                case "Disease":
+                    Form frmSetting8 = new EMR_Win.UI.Setting.Setting_Disease();
+                    frmSetting8.ShowDialog();
+                    break;
+
+                case "Allergy":
+                    Form frmSetting9 = new EMR_Win.UI.Setting.Setting_Allergy();
+                    frmSetting9.ShowDialog();
+                    break;
+
+                case "Infection":
+                    Form frmSetting10 = new EMR_Win.UI.Setting.Setting_Infection();
+                    frmSetting10.ShowDialog();
+                    break;
+
+                case "ICD Code":
+                    Form frmSettingicd = new EMR_Win.UI.Setting.Setting_ICD_Code();
+                    frmSettingicd.ShowDialog();
+                    break;
+
+                case "Lab Test Code":
+                    Form frmSetting11 = new EMR_Win.UI.Setting.Setting_Lab_Test_Code();
+                    frmSetting11.ShowDialog();
+                    break;
+
+                case "Lab Test Result Code":
+                    Form frmSetting12 = new EMR_Win.UI.Setting.Setting_Lab_Test_Result_Code();
+                    frmSetting12.ShowDialog();
+                    break;
+
+                case "Procedure":
+                    Form frmSetting13 = new EMR_Win.UI.Setting.Setting_Procedures();
+                    frmSetting13.ShowDialog();
+                    break;
+
+                case "Procedure Label":
+                    Form frmSetting14 = new EMR_Win.UI.Setting.Setting_Procedures_Label();
+                    frmSetting14.ShowDialog();
+                    break;
+
+                case "Oesophagus Type":
+                    Form frmSetting15 = new EMR_Win.UI.Setting.Setting_Oesophagus_Type();
+                    frmSetting15.ShowDialog();
+                    break;
+
+                case "Duodenum Type":
+                    Form frmSetting16 = new EMR_Win.UI.Setting.Setting_Duodenum_Type();
+                    frmSetting16.ShowDialog();
+                    break;
+
+                case "Stomach Type":
+                    Form frmSetting17 = new EMR_Win.UI.Setting.Setting_Stomach_Type();
+                    frmSetting17.ShowDialog();
+                    break;
+
+                case "Therapeutic Procedure":
+                    Form frmSetting18 = new EMR_Win.UI.Setting.Setting_Therapeutic_Procedure();
+                    frmSetting18.ShowDialog();
+                    break;
+
+                case "Suggest":
+                    Form frmSetting19 = new EMR_Win.UI.Setting.Setting_Suggest();
+                    frmSetting19.ShowDialog();
+                    break;
+
+                case "Village":
+                    Form frmSetting20 = new EMR_Win.UI.Setting.Setting_Village();
+                    frmSetting20.ShowDialog();
+                    break;
+
+                case "Township":
+                    Form frmSetting21 = new EMR_Win.UI.Setting.Setting_Township();
+                    frmSetting21.ShowDialog();
+                    break;
+
+                case "City":
+                    Form frmSetting22 = new EMR_Win.UI.Setting.Setting_City();
+                    frmSetting22.ShowDialog();
+                    break;
+
+                case "State / Division":
+                    Form frmSetting23 = new EMR_Win.UI.Setting.Setting_State_Division();
+                    frmSetting23.ShowDialog();
+                    break;
+
+                case "Nation":
+                    Form frmSetting24 = new EMR_Win.UI.Setting.Setting_Nation();
+                    frmSetting24.ShowDialog();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
+
+        private void txtFilICDCode_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = "";
+            Form frmPopup = new frmICDCodeFilter();
+            frmPopup.ShowDialog();
+            if (UtilitySystem.Sys_SelectedText != "")
+            {
+                this.txtFilICDCode.Text = UtilitySystem.Sys_SelectedText;
+                //this.txtFilICDCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+                UtilitySystem.Sys_SelectedText = "";
+            }
         }
     }
 }

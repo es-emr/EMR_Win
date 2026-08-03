@@ -54,6 +54,9 @@ namespace EMR_Win.UI
             this.tspMenuDisease = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuAllergy = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuInfection = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuLabTestResultCode = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMenuProcedure = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuPLabel = new System.Windows.Forms.ToolStripMenuItem();
@@ -145,9 +148,7 @@ namespace EMR_Win.UI
             this.btnExit = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuLabTestResultCode = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelBody.SuspendLayout();
@@ -197,6 +198,7 @@ namespace EMR_Win.UI
             this.tspMenuDisease,
             this.tspMenuAllergy,
             this.tspMenuInfection,
+            this.iCDCodeToolStripMenuItem,
             this.toolStripSeparator4,
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode,
@@ -215,7 +217,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 632);
+            this.settingMenuStrip.Size = new System.Drawing.Size(228, 656);
             this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
             // 
             // tspMenuSystem
@@ -282,6 +284,23 @@ namespace EMR_Win.UI
             this.tspMenuInfection.Name = "tspMenuInfection";
             this.tspMenuInfection.Size = new System.Drawing.Size(227, 24);
             this.tspMenuInfection.Text = "Infection";
+            // 
+            // toolStripSeparator4
+            // 
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new System.Drawing.Size(224, 6);
+            // 
+            // tspMenuLabTestCode
+            // 
+            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
+            this.tspMenuLabTestCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestCode.Text = "Lab Test Code";
+            // 
+            // tspMenuLabTestResultCode
+            // 
+            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
+            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
             // 
             // toolStripSeparator1
             // 
@@ -1357,22 +1376,11 @@ namespace EMR_Win.UI
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // tspMenuLabTestCode
+            // iCDCodeToolStripMenuItem
             // 
-            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
-            this.tspMenuLabTestCode.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuLabTestCode.Text = "Lab Test Code";
-            // 
-            // tspMenuLabTestResultCode
-            // 
-            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
-            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
-            // 
-            // toolStripSeparator4
-            // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(224, 6);
+            this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(227, 24);
+            this.iCDCodeToolStripMenuItem.Text = "ICD Code";
             // 
             // frmHomeGI
             // 
@@ -1515,5 +1523,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestCode;
         private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestResultCode;
+        private System.Windows.Forms.ToolStripMenuItem iCDCodeToolStripMenuItem;
     }
 }

@@ -145,16 +145,16 @@ namespace EMR_Win.UI
             this.cboNation.ValueMember = "Nation_ID";
             this.cboNation.DisplayMember = "Nationality";
 
-            this.cboNDiv.DataSource = UtilitySql.GetDataTable("Select 0 As StateDivisionID, '' As Name Union Select StateDivisionID, Name From State_Division Order By Name", 0);
+            this.cboNDiv.DataSource = UtilitySql.GetDataTable("Select 0 As StateDivisionID, '' As Code Union Select StateDivisionID, Code From State_Division Order By Code", 0);
             this.cboNDiv.ValueMember = "StateDivisionID";
-            this.cboNDiv.DisplayMember = "Name";
+            this.cboNDiv.DisplayMember = "Code";
 
-            this.cboNTsp.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union Select TownshipID, Name From Township Order By Name", 0);
+            this.cboNTsp.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Code Union Select TownshipID, Code From Township Order By Code", 0);
             this.cboNTsp.ValueMember = "TownshipID";
-            this.cboNTsp.DisplayMember = "Name";
+            this.cboNTsp.DisplayMember = "Code";
 
-            this.cboNN.DataSource = UtilitySql.GetDataTable("Select '' As Code Union Select Code From Citizen_Type Order By Code", 0);
-            this.cboNN.ValueMember = "Code";
+            this.cboNN.DataSource = UtilitySql.GetDataTable("Select 0 As CitizenType, '' As Code Union Select CitizenType, Code From Citizen_Type Order By Code", 0);
+            this.cboNN.ValueMember = "CitizenType";
             this.cboNN.DisplayMember = "Code";
 
             dtEntryTmp = UtilitySql.GetDataTable("Select * From Patient_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, fillOptions.normal);

@@ -323,6 +323,16 @@ namespace EMR_Win.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap delete_bin_blue {
+            get {
+                object obj = ResourceManager.GetObject("delete_bin_blue", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap DeleteCrossRedRoundCorner {
             get {
                 object obj = ResourceManager.GetObject("DeleteCrossRedRoundCorner", resourceCulture);
@@ -1646,6 +1656,16 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap TrashBinRed {
             get {
                 object obj = ResourceManager.GetObject("TrashBinRed", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TrashBinRedGrid {
+            get {
+                object obj = ResourceManager.GetObject("TrashBinRedGrid", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

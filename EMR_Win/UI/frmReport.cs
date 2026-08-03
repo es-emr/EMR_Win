@@ -22,20 +22,12 @@ namespace EMR_Win.UI
 {
     public partial class frmReport : Form
     {
-        frmMain _parent;
-
         BindingSource bsReport;
         System.Data.DataTable dtReport;
 
         public frmReport()
         {
             InitializeComponent();
-        }
-
-        public frmReport(frmMain parent)
-        {
-            InitializeComponent();
-            _parent = parent;
         }
 
         private void frmReport_Load(object sender, EventArgs e)

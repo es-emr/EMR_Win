@@ -110,6 +110,7 @@ namespace EMR_Win.UI
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             int imageIndex = 0;
+                            int iDocTypeID = 0;
 
                             while (reader.Read())
                             {
@@ -118,13 +119,14 @@ namespace EMR_Win.UI
                                 // Check if the image cell is not null
                                 if (reader["Photo"] != DBNull.Value)
                                 {
+                                    iDocTypeID = Convert.ToInt32(reader["DocTypeID"].ToString());
                                     byte[] imageBytes = (byte[])reader["Photo"];
 
                                     // Convert byte array to Image object
                                     using (MemoryStream ms = new MemoryStream(imageBytes))
                                     {
                                         Image img = Image.FromStream(ms);
-                                        imageSliderPhoto.AddImage(img, name, Color.Maroon);
+                                        imageSliderPhoto.AddImage(img, iDocTypeID, name, Color.Maroon);
                                     }
 
                                     // 3. Add item to ListView referencing the current image index

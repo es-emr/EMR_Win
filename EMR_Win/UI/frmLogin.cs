@@ -171,7 +171,7 @@ namespace EMR_Win
                 }
                 else if (this.cboDepartment.SelectedValue.ToString() == "2")
                 {
-                    Form Main = new EMR_Win.UI.frmHomeImaging();
+                    Form Main = new EMR_Win.UI.frmHome();
                     Main.Show();
                 }
                 else
