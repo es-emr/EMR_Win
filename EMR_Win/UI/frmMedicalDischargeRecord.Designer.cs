@@ -251,7 +251,6 @@ namespace EMR_Win.UI
             this.label53 = new System.Windows.Forms.Label();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.panelFillSlider = new System.Windows.Forms.Panel();
-            this.label34 = new System.Windows.Forms.Label();
             this.btnSaveImage = new System.Windows.Forms.Button();
             this.label55 = new System.Windows.Forms.Label();
             this.txtDescription = new System.Windows.Forms.TextBox();
@@ -2734,7 +2733,6 @@ namespace EMR_Win.UI
             // 
             // panelFillSlider
             // 
-            this.panelFillSlider.Controls.Add(this.label34);
             this.panelFillSlider.Controls.Add(this.btnSaveImage);
             this.panelFillSlider.Controls.Add(this.label55);
             this.panelFillSlider.Controls.Add(this.txtDescription);
@@ -2756,24 +2754,11 @@ namespace EMR_Win.UI
             this.panelFillSlider.Size = new System.Drawing.Size(1114, 655);
             this.panelFillSlider.TabIndex = 87;
             // 
-            // label34
-            // 
-            this.label34.AutoSize = true;
-            this.label34.BackColor = System.Drawing.Color.Transparent;
-            this.label34.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label34.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label34.Location = new System.Drawing.Point(708, 291);
-            this.label34.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(65, 30);
-            this.label34.TabIndex = 100;
-            this.label34.Text = "Update";
-            // 
             // btnSaveImage
             // 
             this.btnSaveImage.BackgroundImage = global::EMR_Win.Properties.Resources.Save_as;
             this.btnSaveImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSaveImage.Location = new System.Drawing.Point(651, 291);
+            this.btnSaveImage.Location = new System.Drawing.Point(1044, 91);
             this.btnSaveImage.Name = "btnSaveImage";
             this.btnSaveImage.Size = new System.Drawing.Size(52, 36);
             this.btnSaveImage.TabIndex = 99;
@@ -2809,6 +2794,7 @@ namespace EMR_Win.UI
             this.lblPage.Size = new System.Drawing.Size(92, 30);
             this.lblPage.TabIndex = 98;
             this.lblPage.Text = "Page Index";
+            this.lblPage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // imageSliderPhoto
             // 
@@ -2850,7 +2836,7 @@ namespace EMR_Win.UI
             this.label13.BackColor = System.Drawing.Color.Transparent;
             this.label13.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.Color.Crimson;
-            this.label13.Location = new System.Drawing.Point(708, 426);
+            this.label13.Location = new System.Drawing.Point(914, 263);
             this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(57, 30);
@@ -2882,7 +2868,7 @@ namespace EMR_Win.UI
             // 
             this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.TrashBinRed;
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(652, 420);
+            this.btnDelete.Location = new System.Drawing.Point(858, 257);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(52, 36);
@@ -2894,7 +2880,7 @@ namespace EMR_Win.UI
             // 
             this.btnBrowse.BackgroundImage = global::EMR_Win.Properties.Resources.JobStatus2;
             this.btnBrowse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnBrowse.Location = new System.Drawing.Point(652, 232);
+            this.btnBrowse.Location = new System.Drawing.Point(858, 176);
             this.btnBrowse.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnBrowse.Name = "btnBrowse";
             this.btnBrowse.Size = new System.Drawing.Size(52, 36);
@@ -2908,7 +2894,7 @@ namespace EMR_Win.UI
             this.label12.BackColor = System.Drawing.Color.Transparent;
             this.label12.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label12.Location = new System.Drawing.Point(708, 364);
+            this.label12.Location = new System.Drawing.Point(708, 263);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(60, 30);
@@ -2921,7 +2907,7 @@ namespace EMR_Win.UI
             this.label8.BackColor = System.Drawing.Color.Transparent;
             this.label8.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label8.Location = new System.Drawing.Point(708, 238);
+            this.label8.Location = new System.Drawing.Point(914, 182);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(113, 30);
@@ -2945,7 +2931,7 @@ namespace EMR_Win.UI
             // 
             this.btnExport.BackgroundImage = global::EMR_Win.Properties.Resources.Exp_Img2;
             this.btnExport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnExport.Location = new System.Drawing.Point(652, 358);
+            this.btnExport.Location = new System.Drawing.Point(652, 257);
             this.btnExport.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnExport.Name = "btnExport";
             this.btnExport.Size = new System.Drawing.Size(52, 36);
@@ -3536,7 +3522,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label txtDocID;
         private System.Windows.Forms.Label lblFileCount;
-        private System.Windows.Forms.Label label34;
         private System.Windows.Forms.Panel panelLeftFill;
         private System.Windows.Forms.ListView lstPhoto;
         private System.Windows.Forms.Panel panelLeftTop;
