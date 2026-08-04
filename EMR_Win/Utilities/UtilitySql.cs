@@ -310,9 +310,26 @@ namespace EMR_Win
         {
             try
             {
-                vCB.DataSource = GetDataTable(vSql, fillOptions.normal);
-                vCB.ValueMember = vValueMember;
+                DataTable dt = GetDataTable(vSql, fillOptions.normal);
+
+                // Convert the ValueMember column to Int32 so it matches the Grid's Data Table
+                if (dt.Columns.Contains(vValueMember) && dt.Columns[vValueMember].DataType != typeof(int))
+                {
+                    DataTable dtCloned = dt.Clone();
+                    dtCloned.Columns[vValueMember].DataType = typeof(int);
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        dtCloned.ImportRow(row);
+                    }
+                    dt = dtCloned;
+                }
+
+                // Set Member properties FIRST
                 vCB.DisplayMember = vDisplayMember;
+                vCB.ValueMember = vValueMember;
+
+                // Set DataSource LAST
+                vCB.DataSource = dt;
             }
             catch (Exception ex)
             {
