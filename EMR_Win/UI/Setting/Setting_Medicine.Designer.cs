@@ -77,7 +77,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvSetup
             // 
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dgvSetup.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.BackgroundColor = System.Drawing.SystemColors.Control;
@@ -109,7 +109,9 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.Size = new System.Drawing.Size(1441, 571);
             this.dgvSetup.TabIndex = 0;
             this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
+            this.dgvSetup.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellContentClick);
             this.dgvSetup.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellEndEdit);
+            this.dgvSetup.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup_DataError);
             // 
             // gPanelTop
             // 
@@ -200,7 +202,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvBrandName
             // 
-            this.dgvBrandName.DataPropertyName = "Brand_Name";
+            this.dgvBrandName.DataPropertyName = "Brand_Id";
             this.dgvBrandName.HeaderText = "BRAND NAME";
             this.dgvBrandName.MinimumWidth = 6;
             this.dgvBrandName.Name = "dgvBrandName";
@@ -209,7 +211,8 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvChemicalName
             // 
-            this.dgvChemicalName.DataPropertyName = "Chemical_Name";
+            this.dgvChemicalName.DataPropertyName = "Chemical_id";
+            this.dgvChemicalName.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
             this.dgvChemicalName.HeaderText = "CHEMICAL NAME";
             this.dgvChemicalName.MinimumWidth = 6;
             this.dgvChemicalName.Name = "dgvChemicalName";
@@ -218,7 +221,7 @@ namespace EMR_Win.UI.Setting
             // 
             // Generic_Name
             // 
-            this.Generic_Name.DataPropertyName = "Generic_Name";
+            this.Generic_Name.DataPropertyName = "Generic_id";
             this.Generic_Name.HeaderText = "GENERIC NAME";
             this.Generic_Name.MinimumWidth = 6;
             this.Generic_Name.Name = "Generic_Name";
@@ -227,7 +230,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvCountry
             // 
-            this.dgvCountry.DataPropertyName = "Country";
+            this.dgvCountry.DataPropertyName = "Country_id";
             this.dgvCountry.HeaderText = "COUNTRY";
             this.dgvCountry.MinimumWidth = 6;
             this.dgvCountry.Name = "dgvCountry";
@@ -286,7 +289,7 @@ namespace EMR_Win.UI.Setting
             // dgvType
             // 
             this.dgvType.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dgvType.DataPropertyName = "Type";
+            this.dgvType.DataPropertyName = "Type_id";
             this.dgvType.HeaderText = "MED : TYPE";
             this.dgvType.MinimumWidth = 6;
             this.dgvType.Name = "dgvType";
@@ -313,6 +316,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvUserID
             // 
+            this.dgvUserID.DataPropertyName = "UserID";
             this.dgvUserID.HeaderText = "UserID";
             this.dgvUserID.MinimumWidth = 6;
             this.dgvUserID.Name = "dgvUserID";

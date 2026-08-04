@@ -43,6 +43,14 @@ namespace EMR_Win.UI.Setting
             this.label1 = new System.Windows.Forms.Label();
             this.panelFill = new System.Windows.Forms.Panel();
             this.dgvSetup = new System.Windows.Forms.DataGridView();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtID = new System.Windows.Forms.TextBox();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
             this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -56,14 +64,6 @@ namespace EMR_Win.UI.Setting
             this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.txtID = new System.Windows.Forms.TextBox();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
             this.panelTop.SuspendLayout();
@@ -102,7 +102,7 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -140,125 +140,6 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellClick);
             this.dgvSetup.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup_DataError);
             this.dgvSetup.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvSetup_EditingControlShowing);
-            // 
-            // dgvTxtID
-            // 
-            this.dgvTxtID.DataPropertyName = "Procedure_ID";
-            this.dgvTxtID.HeaderText = "Procedure_ID";
-            this.dgvTxtID.MinimumWidth = 6;
-            this.dgvTxtID.Name = "dgvTxtID";
-            this.dgvTxtID.ReadOnly = true;
-            this.dgvTxtID.Visible = false;
-            // 
-            // dgvTxtName
-            // 
-            this.dgvTxtName.DataPropertyName = "Procedure_Name";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvTxtName.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvTxtName.HeaderText = "Description";
-            this.dgvTxtName.MinimumWidth = 6;
-            this.dgvTxtName.Name = "dgvTxtName";
-            this.dgvTxtName.ReadOnly = true;
-            // 
-            // dgvTxtCode
-            // 
-            this.dgvTxtCode.DataPropertyName = "Code_No";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvTxtCode.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvTxtCode.HeaderText = "Short Code";
-            this.dgvTxtCode.MinimumWidth = 6;
-            this.dgvTxtCode.Name = "dgvTxtCode";
-            // 
-            // dgvTxtSun
-            // 
-            this.dgvTxtSun.DataPropertyName = "Sun_PCount";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle4.NullValue = null;
-            this.dgvTxtSun.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dgvTxtSun.HeaderText = "Sun";
-            this.dgvTxtSun.MinimumWidth = 6;
-            this.dgvTxtSun.Name = "dgvTxtSun";
-            // 
-            // dgvTxtMon
-            // 
-            this.dgvTxtMon.DataPropertyName = "Mon_PCount";
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtMon.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dgvTxtMon.HeaderText = "Mon";
-            this.dgvTxtMon.MinimumWidth = 6;
-            this.dgvTxtMon.Name = "dgvTxtMon";
-            // 
-            // dgvTxtTue
-            // 
-            this.dgvTxtTue.DataPropertyName = "Tue_PCount";
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtTue.DefaultCellStyle = dataGridViewCellStyle6;
-            this.dgvTxtTue.HeaderText = "Tue";
-            this.dgvTxtTue.MinimumWidth = 6;
-            this.dgvTxtTue.Name = "dgvTxtTue";
-            // 
-            // dgvTxtWed
-            // 
-            this.dgvTxtWed.DataPropertyName = "Wed_PCount";
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtWed.DefaultCellStyle = dataGridViewCellStyle7;
-            this.dgvTxtWed.HeaderText = "Wed";
-            this.dgvTxtWed.MinimumWidth = 6;
-            this.dgvTxtWed.Name = "dgvTxtWed";
-            // 
-            // dgvTxtThu
-            // 
-            this.dgvTxtThu.DataPropertyName = "Thu_PCount";
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtThu.DefaultCellStyle = dataGridViewCellStyle8;
-            this.dgvTxtThu.HeaderText = "Thu";
-            this.dgvTxtThu.MinimumWidth = 6;
-            this.dgvTxtThu.Name = "dgvTxtThu";
-            // 
-            // dgvTxtFri
-            // 
-            this.dgvTxtFri.DataPropertyName = "Fri_PCount";
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtFri.DefaultCellStyle = dataGridViewCellStyle9;
-            this.dgvTxtFri.HeaderText = "Fri";
-            this.dgvTxtFri.MinimumWidth = 6;
-            this.dgvTxtFri.Name = "dgvTxtFri";
-            // 
-            // dgvTxtSat
-            // 
-            this.dgvTxtSat.DataPropertyName = "Sat_PCount";
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvTxtSat.DefaultCellStyle = dataGridViewCellStyle10;
-            this.dgvTxtSat.HeaderText = "Sat";
-            this.dgvTxtSat.MinimumWidth = 6;
-            this.dgvTxtSat.Name = "dgvTxtSat";
-            // 
-            // dgvChkActive
-            // 
-            this.dgvChkActive.DataPropertyName = "IS_ACTIVE";
-            this.dgvChkActive.HeaderText = "Active";
-            this.dgvChkActive.MinimumWidth = 6;
-            this.dgvChkActive.Name = "dgvChkActive";
-            // 
-            // dgvChkUpdated
-            // 
-            this.dgvChkUpdated.DataPropertyName = "UPDATED";
-            this.dgvChkUpdated.HeaderText = "Updated";
-            this.dgvChkUpdated.MinimumWidth = 6;
-            this.dgvChkUpdated.Name = "dgvChkUpdated";
-            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgvChkUpdated.Visible = false;
-            // 
-            // dgvTxtUserID
-            // 
-            this.dgvTxtUserID.DataPropertyName = "USER_ID";
-            this.dgvTxtUserID.HeaderText = "User_ID";
-            this.dgvTxtUserID.MinimumWidth = 6;
-            this.dgvTxtUserID.Name = "dgvTxtUserID";
-            this.dgvTxtUserID.ReadOnly = true;
-            this.dgvTxtUserID.Visible = false;
             // 
             // chkUpdated
             // 
@@ -372,6 +253,124 @@ namespace EMR_Win.UI.Setting
             this.btnSave.TabIndex = 31;
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // dgvTxtID
+            // 
+            this.dgvTxtID.DataPropertyName = "Procedure_ID";
+            this.dgvTxtID.HeaderText = "Procedure_ID";
+            this.dgvTxtID.MinimumWidth = 6;
+            this.dgvTxtID.Name = "dgvTxtID";
+            this.dgvTxtID.ReadOnly = true;
+            this.dgvTxtID.Visible = false;
+            // 
+            // dgvTxtName
+            // 
+            this.dgvTxtName.DataPropertyName = "Procedure_Name";
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtName.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvTxtName.HeaderText = "Description";
+            this.dgvTxtName.MinimumWidth = 6;
+            this.dgvTxtName.Name = "dgvTxtName";
+            // 
+            // dgvTxtCode
+            // 
+            this.dgvTxtCode.DataPropertyName = "Code_No";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvTxtCode.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvTxtCode.HeaderText = "Short Code";
+            this.dgvTxtCode.MinimumWidth = 6;
+            this.dgvTxtCode.Name = "dgvTxtCode";
+            // 
+            // dgvTxtSun
+            // 
+            this.dgvTxtSun.DataPropertyName = "Sun_PCount";
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle4.NullValue = null;
+            this.dgvTxtSun.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvTxtSun.HeaderText = "Sun";
+            this.dgvTxtSun.MinimumWidth = 6;
+            this.dgvTxtSun.Name = "dgvTxtSun";
+            // 
+            // dgvTxtMon
+            // 
+            this.dgvTxtMon.DataPropertyName = "Mon_PCount";
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtMon.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvTxtMon.HeaderText = "Mon";
+            this.dgvTxtMon.MinimumWidth = 6;
+            this.dgvTxtMon.Name = "dgvTxtMon";
+            // 
+            // dgvTxtTue
+            // 
+            this.dgvTxtTue.DataPropertyName = "Tue_PCount";
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtTue.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvTxtTue.HeaderText = "Tue";
+            this.dgvTxtTue.MinimumWidth = 6;
+            this.dgvTxtTue.Name = "dgvTxtTue";
+            // 
+            // dgvTxtWed
+            // 
+            this.dgvTxtWed.DataPropertyName = "Wed_PCount";
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtWed.DefaultCellStyle = dataGridViewCellStyle7;
+            this.dgvTxtWed.HeaderText = "Wed";
+            this.dgvTxtWed.MinimumWidth = 6;
+            this.dgvTxtWed.Name = "dgvTxtWed";
+            // 
+            // dgvTxtThu
+            // 
+            this.dgvTxtThu.DataPropertyName = "Thu_PCount";
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtThu.DefaultCellStyle = dataGridViewCellStyle8;
+            this.dgvTxtThu.HeaderText = "Thu";
+            this.dgvTxtThu.MinimumWidth = 6;
+            this.dgvTxtThu.Name = "dgvTxtThu";
+            // 
+            // dgvTxtFri
+            // 
+            this.dgvTxtFri.DataPropertyName = "Fri_PCount";
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtFri.DefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvTxtFri.HeaderText = "Fri";
+            this.dgvTxtFri.MinimumWidth = 6;
+            this.dgvTxtFri.Name = "dgvTxtFri";
+            // 
+            // dgvTxtSat
+            // 
+            this.dgvTxtSat.DataPropertyName = "Sat_PCount";
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvTxtSat.DefaultCellStyle = dataGridViewCellStyle10;
+            this.dgvTxtSat.HeaderText = "Sat";
+            this.dgvTxtSat.MinimumWidth = 6;
+            this.dgvTxtSat.Name = "dgvTxtSat";
+            // 
+            // dgvChkActive
+            // 
+            this.dgvChkActive.DataPropertyName = "IS_ACTIVE";
+            this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.MinimumWidth = 6;
+            this.dgvChkActive.Name = "dgvChkActive";
+            // 
+            // dgvChkUpdated
+            // 
+            this.dgvChkUpdated.DataPropertyName = "UPDATED";
+            this.dgvChkUpdated.HeaderText = "Updated";
+            this.dgvChkUpdated.MinimumWidth = 6;
+            this.dgvChkUpdated.Name = "dgvChkUpdated";
+            this.dgvChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvChkUpdated.Visible = false;
+            // 
+            // dgvTxtUserID
+            // 
+            this.dgvTxtUserID.DataPropertyName = "USER_ID";
+            this.dgvTxtUserID.HeaderText = "User_ID";
+            this.dgvTxtUserID.MinimumWidth = 6;
+            this.dgvTxtUserID.Name = "dgvTxtUserID";
+            this.dgvTxtUserID.ReadOnly = true;
+            this.dgvTxtUserID.Visible = false;
             // 
             // Setting_Procedures
             // 
