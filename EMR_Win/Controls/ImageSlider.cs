@@ -71,16 +71,16 @@ namespace EMR_Win
             //leftButton.Visible = false;
             leftButton.Visible = true;
             leftButton.Text = "<";
-            leftButton.BackColor = Color.Gray;
-            leftButton.ForeColor = Color.DarkBlue;
+            leftButton.BackColor = Color.Gainsboro;
+            leftButton.ForeColor = Color.DarkSlateGray;
             leftButton.Click += new EventHandler(leftButton_Click);
 
             rightButton = new xButton();
             //rightButton.Visible = false;
             rightButton.Visible = true;
             rightButton.Text = ">";
-            rightButton.BackColor = Color.Gray;
-            rightButton.ForeColor = Color.DarkBlue;
+            rightButton.BackColor = Color.Gainsboro;
+            rightButton.ForeColor = Color.DarkSlateGray;
             rightButton.Click += new EventHandler(rightButton_Click);
 
             this.Resize += ImageSlider_Resize;
@@ -95,7 +95,7 @@ namespace EMR_Win
         {
             leftButton.Location = new Point(0, (this.Height / 2) - (leftButton.Height / 2));
             //rightButton.Location = new Point(this.Width - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
-            rightButton.Location = new Point((this.Width + 200) - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
+            rightButton.Location = new Point((this.Width) - rightButton.Width, (this.Height / 2) - (rightButton.Height / 2));
         }
 
         public void leftButton_Click(object sender, EventArgs e)
@@ -253,10 +253,53 @@ namespace EMR_Win
             _captionBgColor.Add(captionBackgroundColor);
         }
 
+        public void ClearImages()
+        {
+            _imageList.Clear();
+            _docTypeIDList.Clear();
+            _captionList.Clear();
+            _captionBgColor.Clear();
+
+            _pageIndex = 0;
+
+            Invalidate();
+        }
+
+        public void ShowImage(int index)
+        {
+            if (index < 0 || index >= _imageList.Count)
+                return;
+
+            _pageIndex = index;
+            _captionPosX = _captionTextLeft;
+
+            Invalidate();
+
+            OnImageChanged();
+        }
+
         public int PhotoIndex
         {
-            set;
-            get;
+            get
+            {
+                return _pageIndex;
+            }
+            set
+            {
+                if (value >= 0 && value < _imageList.Count)
+                {
+                    _pageIndex = value;
+                    _captionPosX = _captionTextLeft;
+                    Invalidate();
+
+                    OnImageChanged();
+                }
+            }
+        }
+
+        public int CurrentIndex
+        {
+            get { return _pageIndex; }
         }
 
         public Image CurrentImage

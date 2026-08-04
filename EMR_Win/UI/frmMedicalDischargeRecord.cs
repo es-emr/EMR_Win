@@ -16,6 +16,12 @@ namespace EMR_Win.UI
 {
     public partial class frmMedicalDischargeRecord : Form
     {
+        // Declare the gradient panel programmatically
+        private EMR_Win.Controls.GradientPanel gradientPanelTab1;
+
+        private bool _imagesLoaded = false;
+        private bool _syncing = false;
+
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
 
@@ -23,9 +29,58 @@ namespace EMR_Win.UI
         BindingSource bsEntryDetTmp;
 
         private frmMedicalRecordDocument frmMedicalRecordDocument;
+
+        private void SetupTab1Gradient()
+        {
+            // Create the gradient panel in memory (completely safe from VS Designer Toolbox bugs)
+            if (gradientPanelTab1 == null)
+            {
+                gradientPanelTab1 = new EMR_Win.Controls.GradientPanel();
+                gradientPanelTab1.Name = "gradientPanelTab1";
+                gradientPanelTab1.Dock = DockStyle.Fill;
+                gradientPanelTab1.Color1 = Color.Azure;
+                gradientPanelTab1.Color2 = Color.CadetBlue;
+                gradientPanelTab1.Angle = 90f;
+
+                // Move existing child panels inside the gradient panel
+                tabPage1.Controls.Remove(panelFillSlider);
+                tabPage1.Controls.Remove(panelLeft);
+                tabPage1.Controls.Remove(panelFillList);
+
+                gradientPanelTab1.Controls.Add(panelFillSlider);
+                gradientPanelTab1.Controls.Add(panelLeft);
+                gradientPanelTab1.Controls.Add(panelFillList);
+
+                // Add the gradient panel to tabPage1
+                tabPage1.Controls.Add(gradientPanelTab1);
+                gradientPanelTab1.SendToBack();
+            }
+        }
+
         public frmMedicalDischargeRecord()
         {
             InitializeComponent();
+
+            Default_Load();
+
+            // Enable double buffering on the MDI Client area
+            MdiClient mdiClient = Controls.OfType<MdiClient>().FirstOrDefault();
+            if (mdiClient != null)
+            {
+                var property = typeof(Control).GetProperty("DoubleBuffered",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                property?.SetValue(mdiClient, true, null);
+            }
+        }
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                return cp;
+            }
         }
 
         public frmMedicalDischargeRecord(frmMedicalRecordDocument frmMedicalRecordDocument)
@@ -37,22 +92,28 @@ namespace EMR_Win.UI
         {
             try
             {
-                // panelTop
-                gradientPanelTop.Color1 = Color.CadetBlue; //Color.FromArgb(75, 178, 249);   // #4BB2F9
-                gradientPanelTop.Color2 = Color.Azure; //Color.FromArgb(255, 255, 255);  // #82DCD4
+                // Top Panel
+                gradientPanelTop.Color1 = Color.CadetBlue;
+                gradientPanelTop.Color2 = Color.Azure;
                 gradientPanelTop.Angle = 260f;
 
-                // panelBody
+                // Main Body Fill Panel
                 gPanelFill.Color1 = Color.Azure;
                 gPanelFill.Color2 = Color.CadetBlue;
                 gPanelFill.Angle = 90f;
 
+                // Fix TabPage 1 background gradient
+                //if (gradientPanelTab1 != null)
+                //{
+                //    gradientPanelTab1.Color1 = Color.Azure;
+                //    gradientPanelTab1.Color2 = Color.CadetBlue;
+                //    gradientPanelTab1.Angle = 90f;
+                //}
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
-
         }
 
         private void tabPage2_Click(object sender, EventArgs e)
@@ -62,24 +123,77 @@ namespace EMR_Win.UI
 
         private void lstPhoto_MouseClick(object sender, MouseEventArgs e)
         {
-            if (lstPhoto.SelectedIndices.Count > 0)
-            {
-                int iPhotoIndex = lstPhoto.SelectedIndices[0];
-                int iDocID = this.txtDocID.Text != "" ? Convert.ToInt32(this.txtDocID.Text) : 0;
-                int iDocTypeID = 106;
-                Form frmPopup = new frmPhoto(iDocID, iDocTypeID, iPhotoIndex);
-                frmPopup.ShowDialog();
-            }
+            //if (_syncing)
+            //    return;
+
+            //if (lstPhoto.SelectedIndices.Count == 0)
+            //    return;
+
+            //imageSliderPhoto.ShowImage(lstPhoto.SelectedIndices[0]);
+
+            //if (_syncing)
+            //    return;
+
+            //ListViewHitTestInfo hit = lstPhoto.HitTest(e.Location);
+            //if (hit.Item != null)
+            //{
+            //    int index = hit.Item.Index;
+            //    imageSliderPhoto.ShowImage(index);
+            //}
         }
 
         private void frmMedicalDischargeRecord_Load(object sender, EventArgs e)
         {
+            // Setup background gradient programmatically
+            SetupTab1Gradient();
+
+            gPanelFill.SuspendLayout();
+            gradientPanelTop.SuspendLayout();
+
             this.WindowState = FormWindowState.Maximized;
             Customize_Theme();
+
+            EnableTransparentControls(this);
 
             Default_Load();
             Bind_Data();
             Reload_Data();
+
+            gPanelFill.ResumeLayout();
+            gradientPanelTop.ResumeLayout();
+        }
+
+        private void MakeTabPagesTransparent(TabControl tabControl)
+        {
+            foreach (TabPage page in tabControl.TabPages)
+            {
+                page.UseVisualStyleBackColor = false; // Disable standard white tab fill
+                page.BackColor = Color.Transparent;  // Set backcolor to transparent
+
+                // Ensure transparent background for child text controls
+                EnableTransparentControls(page);
+            }
+        }
+
+        private void EnableTransparentControls(Control parent)
+        {
+            foreach (Control c in parent.Controls)
+            {
+                if (c is Label || c is CheckBox || c is RadioButton)
+                {
+                    c.BackColor = Color.Transparent;
+                }
+                else if (c is Panel && !(c is EMR_Win.Controls.GradientPanel))
+                {
+                    // Set standard panels (like panelFillSlider, panelLeftTop) to transparent
+                    c.BackColor = Color.Transparent;
+                }
+
+                if (c.HasChildren)
+                {
+                    EnableTransparentControls(c);
+                }
+            }
         }
 
         private void Default_Load()
@@ -302,82 +416,68 @@ namespace EMR_Win.UI
             {
                 gPanelFill.Enabled = true;
             }
-        }        
+        }
 
         private void LoadImagesFromDatabase()
         {
-            lstPhoto.Items.Clear();
+            lstPhoto.Items.Clear(); 
+            lstPhoto.BeginUpdate(); // Prevent redrawing for every item added
 
-            // 1. Initialize components
-            ImageList myImageList = new ImageList();
-            myImageList.ImageSize = new Size(64, 64); // Customize size
-            myImageList.ColorDepth = ColorDepth.Depth32Bit;
+            ImageList myImageList = new ImageList(); 
+            myImageList.ImageSize = new Size(64, 64); 
+            myImageList.ColorDepth = ColorDepth.Depth32Bit; 
+            lstPhoto.LargeImageList = myImageList; 
 
-            lstPhoto.LargeImageList = myImageList;
-            lstPhoto.View = View.LargeIcon;
+            string connectionString = UtilitySql.Sql_CnnStr; 
+            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp WHERE DocID=" + txtDocID.Text + " AND UserID=" + UtilitySystem.Sys_UserID; 
 
-            // 2. Fetch from Database
-            string connectionString = UtilitySql.Sql_CnnStr;
-            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(connectionString)) 
+            using (SqlCommand command = new SqlCommand(query, connection)) 
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
+                try
                 {
-                    try
+                    connection.Open(); 
+                    using (SqlDataReader reader = command.ExecuteReader()) 
                     {
-                        connection.Open();
-                        using (SqlDataReader reader = command.ExecuteReader())
+                        int imageIndex = 0; 
+                        while (reader.Read()) 
                         {
-                            int imageIndex = 0;
+                            string name = reader["Description"].ToString(); 
 
-                            while (reader.Read())
+                            if (reader["Photo"] != DBNull.Value) 
                             {
-                                string name = reader["Description"].ToString();
+                                byte[] imageBytes = (byte[])reader["Photo"]; 
 
-                                if (imageIndex == 0)
+                                using (MemoryStream ms = new MemoryStream(imageBytes)) 
+                                using (Image fullImg = Image.FromStream(ms)) 
                                 {
-                                    this.txtDescription.Text = name;
-                                    this.cboDocType.SelectedValue = reader["DocTypeID"].ToString();
+                                    // Create a lightweight thumbnail for the list view
+                                    Image thumb = fullImg.GetThumbnailImage(64, 64, () => false, IntPtr.Zero);
+                                    myImageList.Images.Add(thumb);
                                 }
 
-                                // Check if the image cell is not null
-                                if (reader["Photo"] != DBNull.Value)
-                                {
-                                    byte[] imageBytes = (byte[])reader["Photo"];
-
-                                    // Convert byte array to Image object
-                                    using (MemoryStream ms = new MemoryStream(imageBytes))
-                                    {
-                                        Image img = Image.FromStream(ms);
-                                        myImageList.Images.Add(img);
-                                    }
-
-                                    // 3. Add item to ListView referencing the current image index
-                                    ListViewItem item = new ListViewItem(name, imageIndex);
-                                    lstPhoto.Items.Add(item);
-
-                                    imageIndex++; // Increment index for the next photo
-                                }
+                                ListViewItem item = new ListViewItem(name, imageIndex); 
+                                lstPhoto.Items.Add(item); 
+                                imageIndex++; 
                             }
                         }
-
-                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                        this.lblFileCount.Text = strFCount;
-                        this.lbFileCountDesp.Text = " file(s) selected.";
-
-                        Check_Noti();
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error loading images: " + ex.Message);
-                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading images: " + ex.Message); 
+                }
+                finally
+                {
+                    lstPhoto.EndUpdate(); // Resume redraw once
                 }
             }
         }
 
         private void LoadImagesFromDatabase_ImageSlider()
         {
+            imageSliderPhoto.ClearImages();
+
             // 1. Initialize components
             //ImageList myImageList = new ImageList();
             //myImageList.ImageSize = new Size(64, 64); // Customize size
@@ -436,9 +536,16 @@ namespace EMR_Win.UI
                         imageSliderPhoto.Refresh();
                         Check_Noti();
 
-                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                        this.lblFileCount.Text = strFCount;
-                        this.lbFileCountDesp.Text = " file(s) selected.";
+                        int iFCount = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+                        this.lblFileCount.Text = iFCount.ToString();
+                        if (iFCount > 1)
+                        {
+                            this.lbFileCountDesp.Text = " files uploaded.";
+                        }
+                        else
+                        {
+                            this.lbFileCountDesp.Text = " file uploaded.";
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -1278,9 +1385,23 @@ namespace EMR_Win.UI
 
         private void imageSliderPhoto_ImageChanged(object sender, ImageChangedEventArgs e)
         {
+            _syncing = true;
+
             lblPage.Text = (e.PageIndex + 1).ToString();
             this.cboDocType.SelectedValue = e.DocTypeID;
             this.txtDescription.Text = e.Caption;
+
+            // Synchronize ListView selection
+            if (e.PageIndex >= 0 && e.PageIndex < lstPhoto.Items.Count)
+            {
+                lstPhoto.SelectedItems.Clear();
+
+                lstPhoto.Items[e.PageIndex].Selected = true;
+                lstPhoto.Items[e.PageIndex].Focused = true;
+                lstPhoto.EnsureVisible(e.PageIndex);
+            }
+
+            _syncing = false;
         }
 
         private void txtPrinciple_DoubleClick(object sender, EventArgs e)
@@ -1294,6 +1415,32 @@ namespace EMR_Win.UI
                 this.txtPrinciple.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
                 UtilitySystem.Sys_SelectedText = "";
             }
+        }
+
+        private void tabControlBody_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Check if the Image Documents tab is selected (e.g., index 6 or by name)
+            if (tabControlBody.SelectedTab == tabPage1 && !_imagesLoaded)
+            {
+                if (!string.IsNullOrEmpty(txtDocID.Text))
+                {
+                    LoadImagesFromDatabase();
+                    LoadImagesFromDatabase_ImageSlider();
+                    _imagesLoaded = true;
+                }
+            }
+        }
+
+        private void lstPhoto_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_syncing)
+                return;
+
+            if (lstPhoto.SelectedIndices.Count == 0)
+                return;
+
+            int selectedIndex = lstPhoto.SelectedIndices[0];
+            imageSliderPhoto.ShowImage(selectedIndex);
         }
     }
 

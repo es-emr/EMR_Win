@@ -39,6 +39,8 @@ namespace EMR_Win.UI
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbInfo = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.btnCollapse = new System.Windows.Forms.Button();
+            this.btnExpand = new System.Windows.Forms.Button();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -96,7 +98,6 @@ namespace EMR_Win.UI
             this.lbName = new System.Windows.Forms.Label();
             this.lbPatient = new System.Windows.Forms.Label();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
-            this.btnCollapse = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.btnReport = new System.Windows.Forms.Button();
             this.lbHome = new System.Windows.Forms.Label();
@@ -109,7 +110,6 @@ namespace EMR_Win.UI
             this.btnRegister = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnExpand = new System.Windows.Forms.Button();
             this.statusStrip.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
@@ -155,6 +155,41 @@ namespace EMR_Win.UI
             this.tslbInfo.Name = "tslbInfo";
             this.tslbInfo.Size = new System.Drawing.Size(102, 20);
             this.tslbInfo.Text = "© 2026 - EMR";
+            // 
+            // btnCollapse
+            // 
+            this.btnCollapse.BackgroundImage = global::EMR_Win.Properties.Resources.left_arrow_2;
+            this.btnCollapse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnCollapse.FlatAppearance.BorderSize = 0;
+            this.btnCollapse.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCollapse.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnCollapse.Location = new System.Drawing.Point(492, 28);
+            this.btnCollapse.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnCollapse.Name = "btnCollapse";
+            this.btnCollapse.Size = new System.Drawing.Size(30, 29);
+            this.btnCollapse.TabIndex = 53;
+            this.btnCollapse.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.toolTip.SetToolTip(this.btnCollapse, "Collapse");
+            this.btnCollapse.UseVisualStyleBackColor = true;
+            this.btnCollapse.Click += new System.EventHandler(this.btnCollapse_Click);
+            // 
+            // btnExpand
+            // 
+            this.btnExpand.BackgroundImage = global::EMR_Win.Properties.Resources.right_arrow_2;
+            this.btnExpand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExpand.FlatAppearance.BorderSize = 0;
+            this.btnExpand.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExpand.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnExpand.Location = new System.Drawing.Point(492, 29);
+            this.btnExpand.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnExpand.Name = "btnExpand";
+            this.btnExpand.Size = new System.Drawing.Size(30, 29);
+            this.btnExpand.TabIndex = 54;
+            this.btnExpand.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.toolTip.SetToolTip(this.btnExpand, "Expand");
+            this.btnExpand.UseVisualStyleBackColor = true;
+            this.btnExpand.Visible = false;
+            this.btnExpand.Click += new System.EventHandler(this.btnExpand_Click);
             // 
             // ctxMenuOptions
             // 
@@ -678,24 +713,6 @@ namespace EMR_Win.UI
             this.panelTop.Size = new System.Drawing.Size(1664, 76);
             this.panelTop.TabIndex = 4;
             // 
-            // btnCollapse
-            // 
-            this.btnCollapse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnCollapse.FlatAppearance.BorderSize = 0;
-            this.btnCollapse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCollapse.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCollapse.ForeColor = System.Drawing.SystemColors.HotTrack;
-            this.btnCollapse.Location = new System.Drawing.Point(484, 24);
-            this.btnCollapse.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
-            this.btnCollapse.Name = "btnCollapse";
-            this.btnCollapse.Size = new System.Drawing.Size(44, 37);
-            this.btnCollapse.TabIndex = 53;
-            this.btnCollapse.Text = "<<";
-            this.btnCollapse.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.toolTip.SetToolTip(this.btnCollapse, "Collapse");
-            this.btnCollapse.UseVisualStyleBackColor = true;
-            this.btnCollapse.Click += new System.EventHandler(this.btnCollapse_Click);
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -859,25 +876,6 @@ namespace EMR_Win.UI
             this.pictureBox1.Size = new System.Drawing.Size(71, 59);
             this.pictureBox1.TabIndex = 27;
             this.pictureBox1.TabStop = false;
-            // 
-            // btnExpand
-            // 
-            this.btnExpand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnExpand.FlatAppearance.BorderSize = 0;
-            this.btnExpand.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnExpand.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExpand.ForeColor = System.Drawing.SystemColors.HotTrack;
-            this.btnExpand.Location = new System.Drawing.Point(484, 25);
-            this.btnExpand.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
-            this.btnExpand.Name = "btnExpand";
-            this.btnExpand.Size = new System.Drawing.Size(44, 37);
-            this.btnExpand.TabIndex = 54;
-            this.btnExpand.Text = ">>";
-            this.btnExpand.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.toolTip.SetToolTip(this.btnExpand, "Expand");
-            this.btnExpand.UseVisualStyleBackColor = true;
-            this.btnExpand.Visible = false;
-            this.btnExpand.Click += new System.EventHandler(this.btnExpand_Click);
             // 
             // frmMedicalRecordDocument
             // 
