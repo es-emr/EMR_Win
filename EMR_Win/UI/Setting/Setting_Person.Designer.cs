@@ -58,30 +58,30 @@ namespace EMR_Win.UI.Setting
             this.checkBox3 = new System.Windows.Forms.CheckBox();
             this.checkBox4 = new System.Windows.Forms.CheckBox();
             this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.label20 = new System.Windows.Forms.Label();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.label19 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.label17 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.cboChemical = new System.Windows.Forms.ComboBox();
+            this.lblSama = new System.Windows.Forms.Label();
+            this.cboPCount = new System.Windows.Forms.ComboBox();
+            this.cboDept = new System.Windows.Forms.ComboBox();
+            this.lblAddress = new System.Windows.Forms.Label();
+            this.lblPhone = new System.Windows.Forms.Label();
+            this.txtPh = new System.Windows.Forms.TextBox();
+            this.lblEmail = new System.Windows.Forms.Label();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.lblDept = new System.Windows.Forms.Label();
+            this.lblGender = new System.Windows.Forms.Label();
+            this.lblInitial = new System.Windows.Forms.Label();
+            this.lblSpecial = new System.Windows.Forms.Label();
+            this.cboGender = new System.Windows.Forms.ComboBox();
             this.cboType = new System.Windows.Forms.ComboBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblDailyPCount = new System.Windows.Forms.Label();
+            this.lblType = new System.Windows.Forms.Label();
+            this.txtSama = new System.Windows.Forms.TextBox();
+            this.lblPersonName = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblCode = new System.Windows.Forms.Label();
             this.txtCode = new System.Windows.Forms.TextBox();
+            this.txtAddress = new System.Windows.Forms.TextBox();
+            this.cboSpecial = new System.Windows.Forms.ComboBox();
+            this.cboInitial = new System.Windows.Forms.ComboBox();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -108,7 +108,6 @@ namespace EMR_Win.UI.Setting
             this.gPanelTop.Name = "gPanelTop";
             this.gPanelTop.Size = new System.Drawing.Size(1101, 75);
             this.gPanelTop.TabIndex = 0;
-            this.gPanelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.gPanelTop_Paint);
             // 
             // btnClose
             // 
@@ -173,7 +172,6 @@ namespace EMR_Win.UI.Setting
             this.btnAdd.Size = new System.Drawing.Size(42, 33);
             this.btnAdd.TabIndex = 27;
             this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // chkActive
             // 
@@ -235,7 +233,6 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.RowHeadersWidth = 51;
             this.dgvLeft.Size = new System.Drawing.Size(430, 674);
             this.dgvLeft.TabIndex = 0;
-            this.dgvLeft.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLeft_CellContentClick);
             // 
             // dgvTxtID
             // 
@@ -309,29 +306,29 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.Color1 = System.Drawing.Color.White;
             this.gPanelFill.Color2 = System.Drawing.Color.White;
             this.gPanelFill.Controls.Add(this.panel1);
-            this.gPanelFill.Controls.Add(this.label4);
-            this.gPanelFill.Controls.Add(this.comboBox2);
-            this.gPanelFill.Controls.Add(this.comboBox1);
-            this.gPanelFill.Controls.Add(this.label20);
-            this.gPanelFill.Controls.Add(this.textBox7);
-            this.gPanelFill.Controls.Add(this.label19);
-            this.gPanelFill.Controls.Add(this.textBox6);
-            this.gPanelFill.Controls.Add(this.label18);
-            this.gPanelFill.Controls.Add(this.textBox5);
-            this.gPanelFill.Controls.Add(this.label17);
-            this.gPanelFill.Controls.Add(this.label16);
-            this.gPanelFill.Controls.Add(this.label15);
-            this.gPanelFill.Controls.Add(this.textBox2);
-            this.gPanelFill.Controls.Add(this.label14);
-            this.gPanelFill.Controls.Add(this.textBox1);
-            this.gPanelFill.Controls.Add(this.cboChemical);
+            this.gPanelFill.Controls.Add(this.lblSama);
+            this.gPanelFill.Controls.Add(this.cboPCount);
+            this.gPanelFill.Controls.Add(this.cboDept);
+            this.gPanelFill.Controls.Add(this.lblAddress);
+            this.gPanelFill.Controls.Add(this.lblPhone);
+            this.gPanelFill.Controls.Add(this.txtPh);
+            this.gPanelFill.Controls.Add(this.lblEmail);
+            this.gPanelFill.Controls.Add(this.txtAddress);
+            this.gPanelFill.Controls.Add(this.txtEmail);
+            this.gPanelFill.Controls.Add(this.lblDept);
+            this.gPanelFill.Controls.Add(this.lblGender);
+            this.gPanelFill.Controls.Add(this.lblInitial);
+            this.gPanelFill.Controls.Add(this.lblSpecial);
+            this.gPanelFill.Controls.Add(this.cboInitial);
+            this.gPanelFill.Controls.Add(this.cboSpecial);
+            this.gPanelFill.Controls.Add(this.cboGender);
             this.gPanelFill.Controls.Add(this.cboType);
-            this.gPanelFill.Controls.Add(this.label12);
-            this.gPanelFill.Controls.Add(this.label13);
-            this.gPanelFill.Controls.Add(this.textBox3);
-            this.gPanelFill.Controls.Add(this.label3);
+            this.gPanelFill.Controls.Add(this.lblDailyPCount);
+            this.gPanelFill.Controls.Add(this.lblType);
+            this.gPanelFill.Controls.Add(this.txtSama);
+            this.gPanelFill.Controls.Add(this.lblPersonName);
             this.gPanelFill.Controls.Add(this.txtName);
-            this.gPanelFill.Controls.Add(this.label2);
+            this.gPanelFill.Controls.Add(this.lblCode);
             this.gPanelFill.Controls.Add(this.txtCode);
             this.gPanelFill.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gPanelFill.Location = new System.Drawing.Point(430, 75);
@@ -339,7 +336,6 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.Name = "gPanelFill";
             this.gPanelFill.Size = new System.Drawing.Size(671, 674);
             this.gPanelFill.TabIndex = 2;
-            this.gPanelFill.Paint += new System.Windows.Forms.PaintEventHandler(this.gPanelFill_Paint);
             // 
             // panel1
             // 
@@ -394,7 +390,6 @@ namespace EMR_Win.UI.Setting
             this.checkBox6.TabIndex = 5;
             this.checkBox6.Text = "Is_Technician";
             this.checkBox6.UseVisualStyleBackColor = true;
-            this.checkBox6.CheckedChanged += new System.EventHandler(this.checkBox6_CheckedChanged);
             // 
             // checkBox3
             // 
@@ -426,157 +421,123 @@ namespace EMR_Win.UI.Setting
             this.checkBox5.Text = "Is_MOfficer";
             this.checkBox5.UseVisualStyleBackColor = true;
             // 
-            // label4
+            // lblSama
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Location = new System.Drawing.Point(80, 359);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(48, 26);
-            this.label4.TabIndex = 46;
-            this.label4.Text = "Sama";
-            this.label4.Click += new System.EventHandler(this.label4_Click_1);
+            this.lblSama.AutoSize = true;
+            this.lblSama.BackColor = System.Drawing.Color.Transparent;
+            this.lblSama.Location = new System.Drawing.Point(80, 359);
+            this.lblSama.Name = "lblSama";
+            this.lblSama.Size = new System.Drawing.Size(48, 26);
+            this.lblSama.TabIndex = 46;
+            this.lblSama.Text = "Sama";
             // 
-            // comboBox2
+            // cboPCount
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(139, 305);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(209, 34);
-            this.comboBox2.TabIndex = 45;
+            this.cboPCount.FormattingEnabled = true;
+            this.cboPCount.Location = new System.Drawing.Point(139, 305);
+            this.cboPCount.Name = "cboPCount";
+            this.cboPCount.Size = new System.Drawing.Size(209, 34);
+            this.cboPCount.TabIndex = 45;
             // 
-            // comboBox1
+            // cboDept
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(455, 132);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(172, 34);
-            this.comboBox1.TabIndex = 44;
-            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            this.cboDept.FormattingEnabled = true;
+            this.cboDept.Location = new System.Drawing.Point(455, 132);
+            this.cboDept.Name = "cboDept";
+            this.cboDept.Size = new System.Drawing.Size(172, 34);
+            this.cboDept.TabIndex = 44;
             // 
-            // label20
+            // lblAddress
             // 
-            this.label20.AutoSize = true;
-            this.label20.BackColor = System.Drawing.Color.Transparent;
-            this.label20.Location = new System.Drawing.Point(69, 256);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(60, 26);
-            this.label20.TabIndex = 43;
-            this.label20.Text = "Address";
-            this.label20.Click += new System.EventHandler(this.label20_Click);
+            this.lblAddress.AutoSize = true;
+            this.lblAddress.BackColor = System.Drawing.Color.Transparent;
+            this.lblAddress.Location = new System.Drawing.Point(69, 256);
+            this.lblAddress.Name = "lblAddress";
+            this.lblAddress.Size = new System.Drawing.Size(60, 26);
+            this.lblAddress.TabIndex = 43;
+            this.lblAddress.Text = "Address";
             // 
-            // textBox7
+            // lblPhone
             // 
-            this.textBox7.BackColor = System.Drawing.SystemColors.ScrollBar;
-            this.textBox7.Location = new System.Drawing.Point(139, 249);
-            this.textBox7.Multiline = true;
-            this.textBox7.Name = "textBox7";
-            this.textBox7.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBox7.Size = new System.Drawing.Size(209, 28);
-            this.textBox7.TabIndex = 42;
+            this.lblPhone.AutoSize = true;
+            this.lblPhone.BackColor = System.Drawing.Color.Transparent;
+            this.lblPhone.Location = new System.Drawing.Point(384, 191);
+            this.lblPhone.Name = "lblPhone";
+            this.lblPhone.Size = new System.Drawing.Size(52, 26);
+            this.lblPhone.TabIndex = 41;
+            this.lblPhone.Text = "Phone";
             // 
-            // label19
+            // txtPh
             // 
-            this.label19.AutoSize = true;
-            this.label19.BackColor = System.Drawing.Color.Transparent;
-            this.label19.Location = new System.Drawing.Point(384, 191);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(52, 26);
-            this.label19.TabIndex = 41;
-            this.label19.Text = "Phone";
+            this.txtPh.Location = new System.Drawing.Point(453, 184);
+            this.txtPh.Name = "txtPh";
+            this.txtPh.Size = new System.Drawing.Size(172, 33);
+            this.txtPh.TabIndex = 40;
             // 
-            // textBox6
+            // lblEmail
             // 
-            this.textBox6.Location = new System.Drawing.Point(453, 184);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(172, 33);
-            this.textBox6.TabIndex = 40;
+            this.lblEmail.AutoSize = true;
+            this.lblEmail.BackColor = System.Drawing.Color.Transparent;
+            this.lblEmail.Location = new System.Drawing.Point(82, 198);
+            this.lblEmail.Name = "lblEmail";
+            this.lblEmail.Size = new System.Drawing.Size(48, 26);
+            this.lblEmail.TabIndex = 39;
+            this.lblEmail.Text = "Email";
             // 
-            // label18
+            // txtEmail
             // 
-            this.label18.AutoSize = true;
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.Location = new System.Drawing.Point(82, 198);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(48, 26);
-            this.label18.TabIndex = 39;
-            this.label18.Text = "Email";
-            this.label18.Click += new System.EventHandler(this.label18_Click);
+            this.txtEmail.Location = new System.Drawing.Point(139, 191);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(209, 33);
+            this.txtEmail.TabIndex = 38;
             // 
-            // textBox5
+            // lblDept
             // 
-            this.textBox5.Location = new System.Drawing.Point(139, 191);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(209, 33);
-            this.textBox5.TabIndex = 38;
-            this.textBox5.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
+            this.lblDept.AutoSize = true;
+            this.lblDept.BackColor = System.Drawing.Color.Transparent;
+            this.lblDept.Location = new System.Drawing.Point(384, 140);
+            this.lblDept.Name = "lblDept";
+            this.lblDept.Size = new System.Drawing.Size(41, 26);
+            this.lblDept.TabIndex = 37;
+            this.lblDept.Text = "Dept";
             // 
-            // label17
+            // lblGender
             // 
-            this.label17.AutoSize = true;
-            this.label17.BackColor = System.Drawing.Color.Transparent;
-            this.label17.Location = new System.Drawing.Point(384, 140);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(58, 26);
-            this.label17.TabIndex = 37;
-            this.label17.Text = "Dept ID";
+            this.lblGender.AutoSize = true;
+            this.lblGender.BackColor = System.Drawing.Color.Transparent;
+            this.lblGender.Location = new System.Drawing.Point(58, 145);
+            this.lblGender.Name = "lblGender";
+            this.lblGender.Size = new System.Drawing.Size(56, 26);
+            this.lblGender.TabIndex = 35;
+            this.lblGender.Text = "Gender";
             // 
-            // label16
+            // lblInitial
             // 
-            this.label16.AutoSize = true;
-            this.label16.BackColor = System.Drawing.Color.Transparent;
-            this.label16.Location = new System.Drawing.Point(58, 145);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(73, 26);
-            this.label16.TabIndex = 35;
-            this.label16.Text = "Gender ID";
-            this.label16.Click += new System.EventHandler(this.label16_Click);
+            this.lblInitial.AutoSize = true;
+            this.lblInitial.BackColor = System.Drawing.Color.Transparent;
+            this.lblInitial.Location = new System.Drawing.Point(379, 88);
+            this.lblInitial.Name = "lblInitial";
+            this.lblInitial.Size = new System.Drawing.Size(49, 26);
+            this.lblInitial.TabIndex = 33;
+            this.lblInitial.Text = "Initial";
             // 
-            // label15
+            // lblSpecial
             // 
-            this.label15.AutoSize = true;
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Location = new System.Drawing.Point(379, 88);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(62, 26);
-            this.label15.TabIndex = 33;
-            this.label15.Text = "Intial ID";
-            this.label15.Click += new System.EventHandler(this.label15_Click);
+            this.lblSpecial.AutoSize = true;
+            this.lblSpecial.BackColor = System.Drawing.Color.Transparent;
+            this.lblSpecial.Location = new System.Drawing.Point(58, 92);
+            this.lblSpecial.Name = "lblSpecial";
+            this.lblSpecial.Size = new System.Drawing.Size(62, 26);
+            this.lblSpecial.TabIndex = 31;
+            this.lblSpecial.Text = " Special";
             // 
-            // textBox2
+            // cboGender
             // 
-            this.textBox2.Location = new System.Drawing.Point(455, 85);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(170, 33);
-            this.textBox2.TabIndex = 32;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.Location = new System.Drawing.Point(58, 92);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(79, 26);
-            this.label14.TabIndex = 31;
-            this.label14.Text = " Special ID";
-            this.label14.Click += new System.EventHandler(this.label14_Click);
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(139, 85);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(209, 33);
-            this.textBox1.TabIndex = 30;
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
-            // cboChemical
-            // 
-            this.cboChemical.FormattingEnabled = true;
-            this.cboChemical.Location = new System.Drawing.Point(139, 137);
-            this.cboChemical.Name = "cboChemical";
-            this.cboChemical.Size = new System.Drawing.Size(209, 34);
-            this.cboChemical.TabIndex = 26;
-            this.cboChemical.SelectedIndexChanged += new System.EventHandler(this.cboChemical_SelectedIndexChanged);
+            this.cboGender.FormattingEnabled = true;
+            this.cboGender.Location = new System.Drawing.Point(139, 137);
+            this.cboGender.Name = "cboGender";
+            this.cboGender.Size = new System.Drawing.Size(209, 34);
+            this.cboGender.TabIndex = 26;
             // 
             // cboType
             // 
@@ -586,46 +547,42 @@ namespace EMR_Win.UI.Setting
             this.cboType.Size = new System.Drawing.Size(209, 34);
             this.cboType.TabIndex = 25;
             // 
-            // label12
+            // lblDailyPCount
             // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.Location = new System.Drawing.Point(43, 313);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(95, 26);
-            this.label12.TabIndex = 24;
-            this.label12.Text = "Daily PCount";
-            this.label12.Click += new System.EventHandler(this.label12_Click);
+            this.lblDailyPCount.AutoSize = true;
+            this.lblDailyPCount.BackColor = System.Drawing.Color.Transparent;
+            this.lblDailyPCount.Location = new System.Drawing.Point(43, 313);
+            this.lblDailyPCount.Name = "lblDailyPCount";
+            this.lblDailyPCount.Size = new System.Drawing.Size(95, 26);
+            this.lblDailyPCount.TabIndex = 24;
+            this.lblDailyPCount.Text = "Daily PCount";
             // 
-            // label13
+            // lblType
             // 
-            this.label13.AutoSize = true;
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Location = new System.Drawing.Point(83, 407);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(42, 26);
-            this.label13.TabIndex = 22;
-            this.label13.Text = "Type";
-            this.label13.Click += new System.EventHandler(this.label13_Click);
+            this.lblType.AutoSize = true;
+            this.lblType.BackColor = System.Drawing.Color.Transparent;
+            this.lblType.Location = new System.Drawing.Point(83, 407);
+            this.lblType.Name = "lblType";
+            this.lblType.Size = new System.Drawing.Size(42, 26);
+            this.lblType.TabIndex = 22;
+            this.lblType.Text = "Type";
             // 
-            // textBox3
+            // txtSama
             // 
-            this.textBox3.Location = new System.Drawing.Point(139, 359);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(209, 33);
-            this.textBox3.TabIndex = 2;
-            this.textBox3.TextChanged += new System.EventHandler(this.txtName_TextChanged);
+            this.txtSama.Location = new System.Drawing.Point(139, 359);
+            this.txtSama.Name = "txtSama";
+            this.txtSama.Size = new System.Drawing.Size(209, 33);
+            this.txtSama.TabIndex = 2;
             // 
-            // label3
+            // lblPersonName
             // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Location = new System.Drawing.Point(41, 47);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(96, 26);
-            this.label3.TabIndex = 3;
-            this.label3.Text = "Person Name";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+            this.lblPersonName.AutoSize = true;
+            this.lblPersonName.BackColor = System.Drawing.Color.Transparent;
+            this.lblPersonName.Location = new System.Drawing.Point(41, 47);
+            this.lblPersonName.Name = "lblPersonName";
+            this.lblPersonName.Size = new System.Drawing.Size(96, 26);
+            this.lblPersonName.TabIndex = 3;
+            this.lblPersonName.Text = "Person Name";
             // 
             // txtName
             // 
@@ -633,17 +590,16 @@ namespace EMR_Win.UI.Setting
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(209, 33);
             this.txtName.TabIndex = 2;
-            this.txtName.TextChanged += new System.EventHandler(this.txtName_TextChanged);
             // 
-            // label2
+            // lblCode
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Location = new System.Drawing.Point(391, 43);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(44, 26);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Code";
+            this.lblCode.AutoSize = true;
+            this.lblCode.BackColor = System.Drawing.Color.Transparent;
+            this.lblCode.Location = new System.Drawing.Point(391, 43);
+            this.lblCode.Name = "lblCode";
+            this.lblCode.Size = new System.Drawing.Size(44, 26);
+            this.lblCode.TabIndex = 1;
+            this.lblCode.Text = "Code";
             // 
             // txtCode
             // 
@@ -651,6 +607,29 @@ namespace EMR_Win.UI.Setting
             this.txtCode.Name = "txtCode";
             this.txtCode.Size = new System.Drawing.Size(172, 33);
             this.txtCode.TabIndex = 0;
+            // 
+            // txtAddress
+            // 
+            this.txtAddress.Location = new System.Drawing.Point(139, 249);
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.Size = new System.Drawing.Size(209, 33);
+            this.txtAddress.TabIndex = 38;
+            // 
+            // cboSpecial
+            // 
+            this.cboSpecial.FormattingEnabled = true;
+            this.cboSpecial.Location = new System.Drawing.Point(139, 89);
+            this.cboSpecial.Name = "cboSpecial";
+            this.cboSpecial.Size = new System.Drawing.Size(209, 34);
+            this.cboSpecial.TabIndex = 26;
+            // 
+            // cboInitial
+            // 
+            this.cboInitial.FormattingEnabled = true;
+            this.cboInitial.Location = new System.Drawing.Point(455, 89);
+            this.cboInitial.Name = "cboInitial";
+            this.cboInitial.Size = new System.Drawing.Size(172, 34);
+            this.cboInitial.TabIndex = 26;
             // 
             // Setting_Person
             // 
@@ -691,38 +670,35 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
         private Controls.GradientPanel gPanelFill;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblPersonName;
         private System.Windows.Forms.TextBox txtName;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblCode;
         private System.Windows.Forms.TextBox txtCode;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.CheckBox chkActive;
         private System.Windows.Forms.TextBox txtID;
         private System.Windows.Forms.ComboBox cboType;
-        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label lblDailyPCount;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.ComboBox cboChemical;
+        private System.Windows.Forms.ComboBox cboGender;
         private System.Windows.Forms.CheckBox chkUpdated;
         private System.Windows.Forms.TextBox txtUserID;
-        private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lblSpecial;
+        private System.Windows.Forms.Label lblInitial;
+        private System.Windows.Forms.Label lblDept;
+        private System.Windows.Forms.Label lblGender;
+        private System.Windows.Forms.Label lblPhone;
+        private System.Windows.Forms.TextBox txtPh;
+        private System.Windows.Forms.Label lblEmail;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.Label lblAddress;
+        private System.Windows.Forms.Label lblType;
+        private System.Windows.Forms.ComboBox cboPCount;
+        private System.Windows.Forms.ComboBox cboDept;
+        private System.Windows.Forms.TextBox txtSama;
+        private System.Windows.Forms.Label lblSama;
         private System.Windows.Forms.CheckBox checkBox6;
         private System.Windows.Forms.CheckBox checkBox5;
         private System.Windows.Forms.CheckBox checkBox4;
@@ -732,5 +708,8 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.CheckBox checkBox7;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.TextBox txtAddress;
+        private System.Windows.Forms.ComboBox cboInitial;
+        private System.Windows.Forms.ComboBox cboSpecial;
     }
 }

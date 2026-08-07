@@ -118,7 +118,7 @@ namespace EMR_Win.UI.Setting
 
         private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
-            dgvSetup[6, e.RowIndex].Value = 1;
+            dgvSetup[13, e.RowIndex].Value = 1;
         }
 
         private void btnSave_Click(object sender, EventArgs e)

@@ -86,13 +86,14 @@ namespace EMR_Win.UI.Setting
         {
             //if (this.txtID.Text == "" || this.txtID.Text == "0") { return; }
 
-            if (dgvSetup[0, e.RowIndex].Value.ToString() == "")
+            if (dgvSetup[0, e.RowIndex].Value == null || string.IsNullOrEmpty(dgvSetup[0, e.RowIndex].Value.ToString()) || dgvSetup[0, e.RowIndex].Value.ToString() == "0")
             {
-                int vNewID = 0;
-
-                Object[] param = { "Procedure_ID", vNewID };
+                Object[] param = { "Procedure_ID", 0 };
                 UtilitySql.ReturnProcedure("GetLastID", param);
-                
+
+                // Read the updated output value back from the parameter array
+                int vNewID = Convert.ToInt32(param[1]);
+
                 dgvSetup[0, e.RowIndex].Value = vNewID;
                 this.txtID.Text = vNewID.ToString();
             }
@@ -108,15 +109,16 @@ namespace EMR_Win.UI.Setting
         {
             //this.Validate();
 
-            bsSetup.EndEdit();
+            this.Validate();
+            dgvSetup.EndEdit(); // Commit current cell edit to DataGridView
+            bsSetup.EndEdit();  // Commit DataGridView changes to DataTable
+
             UtilitySql.SaveData("SELECT * FROM Procedures_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, dtSetup);
-
             UtilitySql.AppendProcedure("Procedures_Confirm", UtilitySystem.Sys_UserID);
-
-            this.Invalidate();
 
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            Reload_Data(); // Refresh grid from DB after confirm
             Btn_Reset(true, false);
             Set_Enable(true);
 
@@ -170,6 +172,11 @@ namespace EMR_Win.UI.Setting
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            dgvSetup[11, e.RowIndex].Value = true;
         }
     }
 }

@@ -24,6 +24,8 @@ namespace EMR_Win.UI.Setting
 
         private void Setting_Procedures_Label_Load(object sender, EventArgs e)
         {
+            UtilitySql.FillDgvCombo(this.dgvCboProcedure, "Procedure_ID", "Procedure_Name", "Select Procedure_ID, Procedure_Name From Procedures Order By Procedure_Name");
+            
             dgvSetup.AutoGenerateColumns = false;
 
             //Btn_Reset(true, false, false);
@@ -86,28 +88,33 @@ namespace EMR_Win.UI.Setting
         {
             //if (this.txtID.Text == "" || this.txtID.Text == "0") { return; }
 
-            if (dgvSetup[0, e.RowIndex].Value.ToString() == "")
-            {
-                int vNewID = 0;
+            var cellValue = dgvSetup[0, e.RowIndex].Value;
 
-                Object[] param = { "Label_ID", vNewID };
+            if (cellValue == null || string.IsNullOrWhiteSpace(cellValue.ToString()) || cellValue.ToString() == "0")
+            {
+                Object[] param = { "Label_ID", 0 };
                 UtilitySql.ReturnProcedure("GetLastID", param);
-                
+
+                // Read the updated output value back from the param array
+                int vNewID = Convert.ToInt32(param[1]);
+                if (vNewID == 0) vNewID = 1; // Fallback if table is empty
+
                 dgvSetup[0, e.RowIndex].Value = vNewID;
                 this.txtID.Text = vNewID.ToString();
             }
 
-            dgvSetup[3, e.RowIndex].Value = true;
-            dgvSetup[4, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+            // Ensure UPDATED and USER_ID are set for the current row
+            dgvSetup.Rows[e.RowIndex].Cells["dgvChkUpdated"].Value = true;
+            dgvSetup.Rows[e.RowIndex].Cells["dgvTxtUserID"].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            //this.Validate();
-
-            bsSetup.EndEdit();
+            this.Validate();
+            dgvSetup.EndEdit(); // Commit grid cell edit
+            bsSetup.EndEdit();  // Commit BindingSource to DataTable
             UtilitySql.SaveData("SELECT * FROM Procedures_Label_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, dtSetup);
 
             UtilitySql.AppendProcedure("Procedures_Label_Confirm", UtilitySystem.Sys_UserID);
@@ -169,6 +176,11 @@ namespace EMR_Win.UI.Setting
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            dgvSetup[3, e.RowIndex].Value = true;
         }
     }
 }
