@@ -29,7 +29,7 @@ namespace EMR_Win.UI.Setting
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelLeft = new EMR_Win.Controls.GradientPanel();
             this.dgvSetup = new System.Windows.Forms.DataGridView();
             this.gPanelTop = new EMR_Win.Controls.GradientPanel();
@@ -77,8 +77,8 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvSetup
             // 
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.dgvSetup.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.dgvSetup.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -164,6 +164,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.Size = new System.Drawing.Size(42, 33);
             this.btnDelete.TabIndex = 28;
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // label1
             // 
@@ -324,6 +325,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvUpdated
             // 
+            this.dgvUpdated.DataPropertyName = "Updated";
             this.dgvUpdated.HeaderText = "Update";
             this.dgvUpdated.MinimumWidth = 6;
             this.dgvUpdated.Name = "dgvUpdated";

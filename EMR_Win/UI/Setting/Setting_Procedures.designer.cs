@@ -138,6 +138,7 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.TabIndex = 14;
             this.dgvSetup.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetup_CellBeginEdit);
             this.dgvSetup.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellClick);
+            this.dgvSetup.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetup_CellEndEdit);
             this.dgvSetup.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvSetup_DataError);
             this.dgvSetup.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvSetup_EditingControlShowing);
             // 
@@ -348,7 +349,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvChkActive
             // 
-            this.dgvChkActive.DataPropertyName = "IS_ACTIVE";
+            this.dgvChkActive.DataPropertyName = "Active";
             this.dgvChkActive.HeaderText = "Active";
             this.dgvChkActive.MinimumWidth = 6;
             this.dgvChkActive.Name = "dgvChkActive";
