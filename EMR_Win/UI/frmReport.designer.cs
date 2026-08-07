@@ -29,8 +29,8 @@ namespace EMR_Win.UI
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelBody = new EMR_Win.Controls.GradientPanel();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -41,48 +41,52 @@ namespace EMR_Win.UI
             this.materialLabel5 = new System.Windows.Forms.Label();
             this.txtID = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
+            this.lbProcedure = new System.Windows.Forms.Label();
+            this.cboProcedure = new System.Windows.Forms.ComboBox();
+            this.groupBoxByDate = new System.Windows.Forms.GroupBox();
+            this.rdoByDischargeDate = new System.Windows.Forms.RadioButton();
+            this.rdoByAdmissionDate = new System.Windows.Forms.RadioButton();
+            this.rdoByDocumentDate = new System.Windows.Forms.RadioButton();
+            this.lbState = new System.Windows.Forms.Label();
             this.cboStateDivision = new System.Windows.Forms.ComboBox();
-            this.label19 = new System.Windows.Forms.Label();
+            this.lbTownship = new System.Windows.Forms.Label();
             this.cboTownship = new System.Windows.Forms.ComboBox();
             this.txtNRC = new System.Windows.Forms.TextBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
+            this.lbNRC = new System.Windows.Forms.Label();
+            this.lbDischargeStatus = new System.Windows.Forms.Label();
             this.cboDischargeStatus = new System.Windows.Forms.ComboBox();
             this.txtICDCode = new System.Windows.Forms.TextBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
+            this.lbICDCode = new System.Windows.Forms.Label();
+            this.lbFather = new System.Windows.Forms.Label();
             this.txtFatherName = new System.Windows.Forms.TextBox();
             this.txtPhone = new System.Windows.Forms.TextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.lbPhone = new System.Windows.Forms.Label();
+            this.lbGender = new System.Windows.Forms.Label();
             this.cboGender = new System.Windows.Forms.ComboBox();
-            this.label8 = new System.Windows.Forms.Label();
+            this.lbAge = new System.Windows.Forms.Label();
             this.cboAge = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.cboCategory = new System.Windows.Forms.ComboBox();
             this.txtPatientName = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
+            this.lbName = new System.Windows.Forms.Label();
             this.lbDateFrom = new System.Windows.Forms.Label();
             this.lbDate = new System.Windows.Forms.Label();
-            this.materialLabel4 = new System.Windows.Forms.Label();
+            this.lbBranch = new System.Windows.Forms.Label();
             this.cboDepartment = new System.Windows.Forms.ComboBox();
             this.cboBranch = new System.Windows.Forms.ComboBox();
-            this.materialLabel1 = new System.Windows.Forms.Label();
+            this.lbDepartment = new System.Windows.Forms.Label();
             this.cboDate = new System.Windows.Forms.ComboBox();
-            this.materialLabel2 = new System.Windows.Forms.Label();
+            this.lbDoctor = new System.Windows.Forms.Label();
             this.dtpFrom = new System.Windows.Forms.DateTimePicker();
             this.cboDoctor = new System.Windows.Forms.ComboBox();
             this.dtpTo = new System.Windows.Forms.DateTimePicker();
             this.txtRegNo = new System.Windows.Forms.TextBox();
-            this.materialLabel3 = new System.Windows.Forms.Label();
+            this.lbRegNo = new System.Windows.Forms.Label();
             this.lbDateTo = new System.Windows.Forms.Label();
             this.txtVisitNo = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.txtDiagnosis = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.cboProcedure = new System.Windows.Forms.ComboBox();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnExcel = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -104,6 +108,7 @@ namespace EMR_Win.UI
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
             this.panel1.SuspendLayout();
+            this.groupBoxByDate.SuspendLayout();
             this.gPanelTop.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -136,42 +141,46 @@ namespace EMR_Win.UI
             // 
             // splitContainer1.Panel2
             // 
-            this.splitContainer1.Panel2.Controls.Add(this.label20);
+            this.splitContainer1.Panel2.Controls.Add(this.lbProcedure);
+            this.splitContainer1.Panel2.Controls.Add(this.cboProcedure);
+            this.splitContainer1.Panel2.Controls.Add(this.groupBoxByDate);
+            this.splitContainer1.Panel2.Controls.Add(this.lbState);
             this.splitContainer1.Panel2.Controls.Add(this.cboStateDivision);
-            this.splitContainer1.Panel2.Controls.Add(this.label19);
+            this.splitContainer1.Panel2.Controls.Add(this.lbTownship);
             this.splitContainer1.Panel2.Controls.Add(this.cboTownship);
             this.splitContainer1.Panel2.Controls.Add(this.txtNRC);
-            this.splitContainer1.Panel2.Controls.Add(this.label18);
-            this.splitContainer1.Panel2.Controls.Add(this.label17);
+            this.splitContainer1.Panel2.Controls.Add(this.lbNRC);
+            this.splitContainer1.Panel2.Controls.Add(this.lbDischargeStatus);
             this.splitContainer1.Panel2.Controls.Add(this.cboDischargeStatus);
             this.splitContainer1.Panel2.Controls.Add(this.txtICDCode);
-            this.splitContainer1.Panel2.Controls.Add(this.label16);
-            this.splitContainer1.Panel2.Controls.Add(this.label14);
+            this.splitContainer1.Panel2.Controls.Add(this.lbICDCode);
+            this.splitContainer1.Panel2.Controls.Add(this.lbFather);
             this.splitContainer1.Panel2.Controls.Add(this.txtFatherName);
             this.splitContainer1.Panel2.Controls.Add(this.txtPhone);
-            this.splitContainer1.Panel2.Controls.Add(this.label9);
-            this.splitContainer1.Panel2.Controls.Add(this.label7);
+            this.splitContainer1.Panel2.Controls.Add(this.lbPhone);
+            this.splitContainer1.Panel2.Controls.Add(this.lbGender);
             this.splitContainer1.Panel2.Controls.Add(this.cboGender);
-            this.splitContainer1.Panel2.Controls.Add(this.label8);
+            this.splitContainer1.Panel2.Controls.Add(this.lbAge);
             this.splitContainer1.Panel2.Controls.Add(this.cboAge);
             this.splitContainer1.Panel2.Controls.Add(this.label6);
             this.splitContainer1.Panel2.Controls.Add(this.cboCategory);
             this.splitContainer1.Panel2.Controls.Add(this.txtPatientName);
-            this.splitContainer1.Panel2.Controls.Add(this.label4);
+            this.splitContainer1.Panel2.Controls.Add(this.lbName);
             this.splitContainer1.Panel2.Controls.Add(this.lbDateFrom);
             this.splitContainer1.Panel2.Controls.Add(this.lbDate);
-            this.splitContainer1.Panel2.Controls.Add(this.materialLabel4);
+            this.splitContainer1.Panel2.Controls.Add(this.lbBranch);
             this.splitContainer1.Panel2.Controls.Add(this.cboDepartment);
             this.splitContainer1.Panel2.Controls.Add(this.cboBranch);
-            this.splitContainer1.Panel2.Controls.Add(this.materialLabel1);
+            this.splitContainer1.Panel2.Controls.Add(this.lbDepartment);
             this.splitContainer1.Panel2.Controls.Add(this.cboDate);
-            this.splitContainer1.Panel2.Controls.Add(this.materialLabel2);
+            this.splitContainer1.Panel2.Controls.Add(this.lbDoctor);
             this.splitContainer1.Panel2.Controls.Add(this.dtpFrom);
             this.splitContainer1.Panel2.Controls.Add(this.cboDoctor);
             this.splitContainer1.Panel2.Controls.Add(this.dtpTo);
             this.splitContainer1.Panel2.Controls.Add(this.txtRegNo);
-            this.splitContainer1.Panel2.Controls.Add(this.materialLabel3);
+            this.splitContainer1.Panel2.Controls.Add(this.lbRegNo);
             this.splitContainer1.Panel2.Controls.Add(this.lbDateTo);
+            this.splitContainer1.Panel2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.splitContainer1.Size = new System.Drawing.Size(1245, 686);
             this.splitContainer1.SplitterDistance = 471;
             this.splitContainer1.TabIndex = 120;
@@ -190,9 +199,9 @@ namespace EMR_Win.UI
             // 
             this.dgvReport.AllowUserToAddRows = false;
             this.dgvReport.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.AliceBlue;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle29.BackColor = System.Drawing.Color.AliceBlue;
+            dataGridViewCellStyle29.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle29;
             this.dgvReport.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvReport.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -227,8 +236,8 @@ namespace EMR_Win.UI
             // ReportName
             // 
             this.ReportName.DataPropertyName = "Rpt_Name";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ReportName.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle30.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ReportName.DefaultCellStyle = dataGridViewCellStyle30;
             this.ReportName.HeaderText = "Available Report";
             this.ReportName.MinimumWidth = 6;
             this.ReportName.Name = "ReportName";
@@ -279,15 +288,93 @@ namespace EMR_Win.UI
             this.label15.TabIndex = 118;
             this.label15.Text = "#";
             // 
-            // label20
+            // lbProcedure
             // 
-            this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label20.Location = new System.Drawing.Point(142, 399);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(106, 18);
-            this.label20.TabIndex = 56;
-            this.label20.Text = "State / Division";
+            this.lbProcedure.AutoSize = true;
+            this.lbProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbProcedure.Location = new System.Drawing.Point(450, 265);
+            this.lbProcedure.Name = "lbProcedure";
+            this.lbProcedure.Size = new System.Drawing.Size(86, 30);
+            this.lbProcedure.TabIndex = 59;
+            this.lbProcedure.Text = "Procedure";
+            this.lbProcedure.DoubleClick += new System.EventHandler(this.lbProcedure_DoubleClick);
+            // 
+            // cboProcedure
+            // 
+            this.cboProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.cboProcedure.DropDownHeight = 174;
+            this.cboProcedure.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboProcedure.DropDownWidth = 121;
+            this.cboProcedure.Enabled = false;
+            this.cboProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboProcedure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.cboProcedure.FormattingEnabled = true;
+            this.cboProcedure.IntegralHeight = false;
+            this.cboProcedure.ItemHeight = 30;
+            this.cboProcedure.Location = new System.Drawing.Point(453, 296);
+            this.cboProcedure.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.cboProcedure.MaxDropDownItems = 4;
+            this.cboProcedure.Name = "cboProcedure";
+            this.cboProcedure.Size = new System.Drawing.Size(250, 38);
+            this.cboProcedure.TabIndex = 60;
+            // 
+            // groupBoxByDate
+            // 
+            this.groupBoxByDate.Controls.Add(this.rdoByDischargeDate);
+            this.groupBoxByDate.Controls.Add(this.rdoByAdmissionDate);
+            this.groupBoxByDate.Controls.Add(this.rdoByDocumentDate);
+            this.groupBoxByDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBoxByDate.Location = new System.Drawing.Point(454, 3);
+            this.groupBoxByDate.Name = "groupBoxByDate";
+            this.groupBoxByDate.Size = new System.Drawing.Size(255, 104);
+            this.groupBoxByDate.TabIndex = 58;
+            this.groupBoxByDate.TabStop = false;
+            // 
+            // rdoByDischargeDate
+            // 
+            this.rdoByDischargeDate.AutoSize = true;
+            this.rdoByDischargeDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoByDischargeDate.Location = new System.Drawing.Point(58, 70);
+            this.rdoByDischargeDate.Name = "rdoByDischargeDate";
+            this.rdoByDischargeDate.Size = new System.Drawing.Size(142, 34);
+            this.rdoByDischargeDate.TabIndex = 2;
+            this.rdoByDischargeDate.Text = "Discharge Date";
+            this.rdoByDischargeDate.UseVisualStyleBackColor = true;
+            // 
+            // rdoByAdmissionDate
+            // 
+            this.rdoByAdmissionDate.AutoSize = true;
+            this.rdoByAdmissionDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoByAdmissionDate.Location = new System.Drawing.Point(58, 45);
+            this.rdoByAdmissionDate.Name = "rdoByAdmissionDate";
+            this.rdoByAdmissionDate.Size = new System.Drawing.Size(144, 34);
+            this.rdoByAdmissionDate.TabIndex = 1;
+            this.rdoByAdmissionDate.Text = "Admission Date";
+            this.rdoByAdmissionDate.UseVisualStyleBackColor = true;
+            // 
+            // rdoByDocumentDate
+            // 
+            this.rdoByDocumentDate.AutoSize = true;
+            this.rdoByDocumentDate.Checked = true;
+            this.rdoByDocumentDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoByDocumentDate.Location = new System.Drawing.Point(58, 19);
+            this.rdoByDocumentDate.Name = "rdoByDocumentDate";
+            this.rdoByDocumentDate.Size = new System.Drawing.Size(145, 34);
+            this.rdoByDocumentDate.TabIndex = 0;
+            this.rdoByDocumentDate.TabStop = true;
+            this.rdoByDocumentDate.Text = "Document Date";
+            this.rdoByDocumentDate.UseVisualStyleBackColor = true;
+            // 
+            // lbState
+            // 
+            this.lbState.AutoSize = true;
+            this.lbState.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbState.Location = new System.Drawing.Point(142, 344);
+            this.lbState.Name = "lbState";
+            this.lbState.Size = new System.Drawing.Size(122, 30);
+            this.lbState.TabIndex = 56;
+            this.lbState.Text = "State / Division";
+            this.lbState.DoubleClick += new System.EventHandler(this.lbState_DoubleClick);
             // 
             // cboStateDivision
             // 
@@ -296,28 +383,29 @@ namespace EMR_Win.UI
             this.cboStateDivision.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboStateDivision.DropDownWidth = 121;
             this.cboStateDivision.Enabled = false;
-            this.cboStateDivision.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboStateDivision.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboStateDivision.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboStateDivision.FormattingEnabled = true;
             this.cboStateDivision.IntegralHeight = false;
-            this.cboStateDivision.ItemHeight = 35;
-            this.cboStateDivision.Location = new System.Drawing.Point(148, 433);
+            this.cboStateDivision.ItemHeight = 30;
+            this.cboStateDivision.Location = new System.Drawing.Point(148, 375);
             this.cboStateDivision.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboStateDivision.MaxDropDownItems = 4;
             this.cboStateDivision.Name = "cboStateDivision";
-            this.cboStateDivision.Size = new System.Drawing.Size(250, 43);
+            this.cboStateDivision.Size = new System.Drawing.Size(250, 38);
             this.cboStateDivision.TabIndex = 57;
             this.cboStateDivision.SelectedValueChanged += new System.EventHandler(this.cboStateDivision_SelectedValueChanged);
             // 
-            // label19
+            // lbTownship
             // 
-            this.label19.AutoSize = true;
-            this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label19.Location = new System.Drawing.Point(454, 400);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(72, 18);
-            this.label19.TabIndex = 54;
-            this.label19.Text = "Township";
+            this.lbTownship.AutoSize = true;
+            this.lbTownship.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbTownship.Location = new System.Drawing.Point(452, 345);
+            this.lbTownship.Name = "lbTownship";
+            this.lbTownship.Size = new System.Drawing.Size(81, 30);
+            this.lbTownship.TabIndex = 54;
+            this.lbTownship.Text = "Township";
+            this.lbTownship.DoubleClick += new System.EventHandler(this.lbTownship_DoubleClick);
             // 
             // cboTownship
             // 
@@ -326,52 +414,54 @@ namespace EMR_Win.UI
             this.cboTownship.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTownship.DropDownWidth = 121;
             this.cboTownship.Enabled = false;
-            this.cboTownship.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboTownship.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboTownship.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboTownship.FormattingEnabled = true;
             this.cboTownship.IntegralHeight = false;
-            this.cboTownship.ItemHeight = 35;
-            this.cboTownship.Location = new System.Drawing.Point(460, 433);
+            this.cboTownship.ItemHeight = 30;
+            this.cboTownship.Location = new System.Drawing.Point(454, 375);
             this.cboTownship.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboTownship.MaxDropDownItems = 4;
             this.cboTownship.Name = "cboTownship";
-            this.cboTownship.Size = new System.Drawing.Size(250, 43);
+            this.cboTownship.Size = new System.Drawing.Size(250, 38);
             this.cboTownship.TabIndex = 55;
             // 
             // txtNRC
             // 
             this.txtNRC.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtNRC.Enabled = false;
-            this.txtNRC.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNRC.Location = new System.Drawing.Point(457, 249);
+            this.txtNRC.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNRC.Location = new System.Drawing.Point(149, 610);
             this.txtNRC.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtNRC.MaxLength = 50;
             this.txtNRC.Name = "txtNRC";
-            this.txtNRC.Size = new System.Drawing.Size(250, 42);
+            this.txtNRC.Size = new System.Drawing.Size(250, 37);
             this.txtNRC.TabIndex = 53;
             // 
-            // label18
+            // lbNRC
             // 
-            this.label18.AutoSize = true;
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label18.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(452, 219);
-            this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(40, 26);
-            this.label18.TabIndex = 52;
-            this.label18.Text = "NRC";
+            this.lbNRC.AutoSize = true;
+            this.lbNRC.BackColor = System.Drawing.Color.Transparent;
+            this.lbNRC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbNRC.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbNRC.Location = new System.Drawing.Point(144, 583);
+            this.lbNRC.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lbNRC.Name = "lbNRC";
+            this.lbNRC.Size = new System.Drawing.Size(44, 30);
+            this.lbNRC.TabIndex = 52;
+            this.lbNRC.Text = "NRC";
+            this.lbNRC.DoubleClick += new System.EventHandler(this.lbNRC_DoubleClick);
             // 
-            // label17
+            // lbDischargeStatus
             // 
-            this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label17.Location = new System.Drawing.Point(454, 311);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(121, 18);
-            this.label17.TabIndex = 49;
-            this.label17.Text = "Discharge Status";
+            this.lbDischargeStatus.AutoSize = true;
+            this.lbDischargeStatus.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbDischargeStatus.Location = new System.Drawing.Point(451, 187);
+            this.lbDischargeStatus.Name = "lbDischargeStatus";
+            this.lbDischargeStatus.Size = new System.Drawing.Size(134, 30);
+            this.lbDischargeStatus.TabIndex = 49;
+            this.lbDischargeStatus.Text = "Discharge Status";
+            this.lbDischargeStatus.DoubleClick += new System.EventHandler(this.lbDischargeStatus_DoubleClick);
             // 
             // cboDischargeStatus
             // 
@@ -380,93 +470,98 @@ namespace EMR_Win.UI
             this.cboDischargeStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboDischargeStatus.DropDownWidth = 121;
             this.cboDischargeStatus.Enabled = false;
-            this.cboDischargeStatus.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboDischargeStatus.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDischargeStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboDischargeStatus.FormattingEnabled = true;
             this.cboDischargeStatus.IntegralHeight = false;
-            this.cboDischargeStatus.ItemHeight = 35;
-            this.cboDischargeStatus.Location = new System.Drawing.Point(457, 345);
+            this.cboDischargeStatus.ItemHeight = 30;
+            this.cboDischargeStatus.Location = new System.Drawing.Point(454, 218);
             this.cboDischargeStatus.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboDischargeStatus.MaxDropDownItems = 4;
             this.cboDischargeStatus.Name = "cboDischargeStatus";
-            this.cboDischargeStatus.Size = new System.Drawing.Size(250, 43);
+            this.cboDischargeStatus.Size = new System.Drawing.Size(250, 38);
             this.cboDischargeStatus.TabIndex = 50;
             // 
             // txtICDCode
             // 
             this.txtICDCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtICDCode.Enabled = false;
-            this.txtICDCode.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtICDCode.Location = new System.Drawing.Point(148, 346);
+            this.txtICDCode.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtICDCode.Location = new System.Drawing.Point(147, 297);
             this.txtICDCode.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtICDCode.MaxLength = 50;
             this.txtICDCode.Name = "txtICDCode";
-            this.txtICDCode.Size = new System.Drawing.Size(250, 42);
+            this.txtICDCode.Size = new System.Drawing.Size(250, 37);
             this.txtICDCode.TabIndex = 48;
+            this.txtICDCode.DoubleClick += new System.EventHandler(this.txtICDCode_DoubleClick);
             // 
-            // label16
+            // lbICDCode
             // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label16.Location = new System.Drawing.Point(142, 308);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(73, 18);
-            this.label16.TabIndex = 47;
-            this.label16.Text = "ICD Code";
+            this.lbICDCode.AutoSize = true;
+            this.lbICDCode.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbICDCode.Location = new System.Drawing.Point(141, 262);
+            this.lbICDCode.Name = "lbICDCode";
+            this.lbICDCode.Size = new System.Drawing.Size(78, 30);
+            this.lbICDCode.TabIndex = 47;
+            this.lbICDCode.Text = "ICD Code";
+            this.lbICDCode.DoubleClick += new System.EventHandler(this.lbICDCode_DoubleClick);
             // 
-            // label14
+            // lbFather
             // 
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label14.Location = new System.Drawing.Point(454, 591);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(94, 18);
-            this.label14.TabIndex = 46;
-            this.label14.Text = "Father Name";
+            this.lbFather.AutoSize = true;
+            this.lbFather.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbFather.Location = new System.Drawing.Point(457, 502);
+            this.lbFather.Name = "lbFather";
+            this.lbFather.Size = new System.Drawing.Size(106, 30);
+            this.lbFather.TabIndex = 46;
+            this.lbFather.Text = "Father Name";
+            this.lbFather.DoubleClick += new System.EventHandler(this.lbFather_DoubleClick);
             // 
             // txtFatherName
             // 
             this.txtFatherName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFatherName.Enabled = false;
-            this.txtFatherName.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFatherName.Location = new System.Drawing.Point(454, 629);
+            this.txtFatherName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFatherName.Location = new System.Drawing.Point(457, 535);
             this.txtFatherName.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtFatherName.MaxLength = 50;
             this.txtFatherName.Name = "txtFatherName";
-            this.txtFatherName.Size = new System.Drawing.Size(253, 42);
+            this.txtFatherName.Size = new System.Drawing.Size(253, 37);
             this.txtFatherName.TabIndex = 45;
             // 
             // txtPhone
             // 
             this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPhone.Enabled = false;
-            this.txtPhone.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhone.Location = new System.Drawing.Point(457, 533);
+            this.txtPhone.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPhone.Location = new System.Drawing.Point(453, 455);
             this.txtPhone.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtPhone.MaxLength = 50;
             this.txtPhone.Name = "txtPhone";
-            this.txtPhone.Size = new System.Drawing.Size(250, 42);
+            this.txtPhone.Size = new System.Drawing.Size(250, 37);
             this.txtPhone.TabIndex = 44;
             // 
-            // label9
+            // lbPhone
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label9.Location = new System.Drawing.Point(457, 495);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(51, 18);
-            this.label9.TabIndex = 43;
-            this.label9.Text = "Phone";
+            this.lbPhone.AutoSize = true;
+            this.lbPhone.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbPhone.Location = new System.Drawing.Point(453, 425);
+            this.lbPhone.Name = "lbPhone";
+            this.lbPhone.Size = new System.Drawing.Size(58, 30);
+            this.lbPhone.TabIndex = 43;
+            this.lbPhone.Text = "Phone";
+            this.lbPhone.DoubleClick += new System.EventHandler(this.lbPhone_DoubleClick);
             // 
-            // label7
+            // lbGender
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label7.Location = new System.Drawing.Point(454, 25);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(57, 18);
-            this.label7.TabIndex = 41;
-            this.label7.Text = "Gender";
+            this.lbGender.AutoSize = true;
+            this.lbGender.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbGender.Location = new System.Drawing.Point(453, 579);
+            this.lbGender.Name = "lbGender";
+            this.lbGender.Size = new System.Drawing.Size(63, 30);
+            this.lbGender.TabIndex = 41;
+            this.lbGender.Text = "Gender";
+            this.lbGender.DoubleClick += new System.EventHandler(this.lbGender_DoubleClick);
             // 
             // cboGender
             // 
@@ -475,27 +570,28 @@ namespace EMR_Win.UI
             this.cboGender.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboGender.DropDownWidth = 121;
             this.cboGender.Enabled = false;
-            this.cboGender.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboGender.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboGender.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboGender.FormattingEnabled = true;
             this.cboGender.IntegralHeight = false;
-            this.cboGender.ItemHeight = 35;
-            this.cboGender.Location = new System.Drawing.Point(460, 59);
+            this.cboGender.ItemHeight = 30;
+            this.cboGender.Location = new System.Drawing.Point(459, 610);
             this.cboGender.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboGender.MaxDropDownItems = 4;
             this.cboGender.Name = "cboGender";
-            this.cboGender.Size = new System.Drawing.Size(117, 43);
+            this.cboGender.Size = new System.Drawing.Size(117, 38);
             this.cboGender.TabIndex = 42;
             // 
-            // label8
+            // lbAge
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label8.Location = new System.Drawing.Point(594, 22);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(80, 18);
-            this.label8.TabIndex = 39;
-            this.label8.Text = "Age Range";
+            this.lbAge.AutoSize = true;
+            this.lbAge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbAge.Location = new System.Drawing.Point(594, 575);
+            this.lbAge.Name = "lbAge";
+            this.lbAge.Size = new System.Drawing.Size(89, 30);
+            this.lbAge.TabIndex = 39;
+            this.lbAge.Text = "Age Range";
+            this.lbAge.DoubleClick += new System.EventHandler(this.lbAge_DoubleClick);
             // 
             // cboAge
             // 
@@ -504,25 +600,25 @@ namespace EMR_Win.UI
             this.cboAge.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboAge.DropDownWidth = 121;
             this.cboAge.Enabled = false;
-            this.cboAge.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboAge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboAge.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboAge.FormattingEnabled = true;
             this.cboAge.IntegralHeight = false;
-            this.cboAge.ItemHeight = 35;
-            this.cboAge.Location = new System.Drawing.Point(597, 59);
+            this.cboAge.ItemHeight = 30;
+            this.cboAge.Location = new System.Drawing.Point(597, 609);
             this.cboAge.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboAge.MaxDropDownItems = 4;
             this.cboAge.Name = "cboAge";
-            this.cboAge.Size = new System.Drawing.Size(113, 43);
+            this.cboAge.Size = new System.Drawing.Size(113, 38);
             this.cboAge.TabIndex = 40;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label6.Location = new System.Drawing.Point(25, 170);
+            this.label6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(43, 29);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(68, 18);
+            this.label6.Size = new System.Drawing.Size(69, 26);
             this.label6.TabIndex = 35;
             this.label6.Text = "Category";
             this.label6.Visible = false;
@@ -534,16 +630,16 @@ namespace EMR_Win.UI
             this.cboCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCategory.DropDownWidth = 121;
             this.cboCategory.Enabled = false;
-            this.cboCategory.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboCategory.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboCategory.FormattingEnabled = true;
             this.cboCategory.IntegralHeight = false;
-            this.cboCategory.ItemHeight = 35;
-            this.cboCategory.Location = new System.Drawing.Point(28, 204);
+            this.cboCategory.ItemHeight = 26;
+            this.cboCategory.Location = new System.Drawing.Point(46, 63);
             this.cboCategory.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboCategory.MaxDropDownItems = 4;
             this.cboCategory.Name = "cboCategory";
-            this.cboCategory.Size = new System.Drawing.Size(54, 43);
+            this.cboCategory.Size = new System.Drawing.Size(54, 34);
             this.cboCategory.TabIndex = 36;
             this.cboCategory.Visible = false;
             // 
@@ -551,31 +647,32 @@ namespace EMR_Win.UI
             // 
             this.txtPatientName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPatientName.Enabled = false;
-            this.txtPatientName.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPatientName.Location = new System.Drawing.Point(143, 629);
+            this.txtPatientName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPatientName.Location = new System.Drawing.Point(146, 535);
             this.txtPatientName.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtPatientName.MaxLength = 50;
             this.txtPatientName.Name = "txtPatientName";
-            this.txtPatientName.Size = new System.Drawing.Size(253, 42);
+            this.txtPatientName.Size = new System.Drawing.Size(253, 37);
             this.txtPatientName.TabIndex = 34;
             // 
-            // label4
+            // lbName
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label4.Location = new System.Drawing.Point(137, 591);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(97, 18);
-            this.label4.TabIndex = 33;
-            this.label4.Text = "Patient Name";
+            this.lbName.AutoSize = true;
+            this.lbName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbName.Location = new System.Drawing.Point(140, 502);
+            this.lbName.Name = "lbName";
+            this.lbName.Size = new System.Drawing.Size(112, 30);
+            this.lbName.TabIndex = 33;
+            this.lbName.Text = "Patient Name";
+            this.lbName.DoubleClick += new System.EventHandler(this.lbName_DoubleClick);
             // 
             // lbDateFrom
             // 
             this.lbDateFrom.AutoSize = true;
-            this.lbDateFrom.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lbDateFrom.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbDateFrom.Location = new System.Drawing.Point(221, 22);
             this.lbDateFrom.Name = "lbDateFrom";
-            this.lbDateFrom.Size = new System.Drawing.Size(44, 18);
+            this.lbDateFrom.Size = new System.Drawing.Size(50, 30);
             this.lbDateFrom.TabIndex = 25;
             this.lbDateFrom.Text = "From";
             this.lbDateFrom.Visible = false;
@@ -584,23 +681,24 @@ namespace EMR_Win.UI
             // lbDate
             // 
             this.lbDate.AutoSize = true;
-            this.lbDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lbDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbDate.Location = new System.Drawing.Point(143, 22);
             this.lbDate.Name = "lbDate";
-            this.lbDate.Size = new System.Drawing.Size(39, 18);
+            this.lbDate.Size = new System.Drawing.Size(46, 30);
             this.lbDate.TabIndex = 15;
             this.lbDate.Text = "Date";
             this.lbDate.Click += new System.EventHandler(this.lbDate_DoubleClick);
             // 
-            // materialLabel4
+            // lbBranch
             // 
-            this.materialLabel4.AutoSize = true;
-            this.materialLabel4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel4.Location = new System.Drawing.Point(143, 123);
-            this.materialLabel4.Name = "materialLabel4";
-            this.materialLabel4.Size = new System.Drawing.Size(55, 18);
-            this.materialLabel4.TabIndex = 22;
-            this.materialLabel4.Text = "Branch";
+            this.lbBranch.AutoSize = true;
+            this.lbBranch.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbBranch.Location = new System.Drawing.Point(143, 112);
+            this.lbBranch.Name = "lbBranch";
+            this.lbBranch.Size = new System.Drawing.Size(64, 30);
+            this.lbBranch.TabIndex = 22;
+            this.lbBranch.Text = "Branch";
+            this.lbBranch.DoubleClick += new System.EventHandler(this.lbBranch_DoubleClick);
             // 
             // cboDepartment
             // 
@@ -609,16 +707,16 @@ namespace EMR_Win.UI
             this.cboDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboDepartment.DropDownWidth = 121;
             this.cboDepartment.Enabled = false;
-            this.cboDepartment.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboDepartment.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDepartment.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboDepartment.FormattingEnabled = true;
             this.cboDepartment.IntegralHeight = false;
-            this.cboDepartment.ItemHeight = 35;
-            this.cboDepartment.Location = new System.Drawing.Point(457, 158);
+            this.cboDepartment.ItemHeight = 30;
+            this.cboDepartment.Location = new System.Drawing.Point(457, 142);
             this.cboDepartment.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboDepartment.MaxDropDownItems = 4;
             this.cboDepartment.Name = "cboDepartment";
-            this.cboDepartment.Size = new System.Drawing.Size(250, 43);
+            this.cboDepartment.Size = new System.Drawing.Size(250, 38);
             this.cboDepartment.TabIndex = 20;
             // 
             // cboBranch
@@ -628,27 +726,28 @@ namespace EMR_Win.UI
             this.cboBranch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboBranch.DropDownWidth = 121;
             this.cboBranch.Enabled = false;
-            this.cboBranch.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboBranch.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboBranch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboBranch.FormattingEnabled = true;
             this.cboBranch.IntegralHeight = false;
-            this.cboBranch.ItemHeight = 35;
-            this.cboBranch.Location = new System.Drawing.Point(146, 158);
+            this.cboBranch.ItemHeight = 30;
+            this.cboBranch.Location = new System.Drawing.Point(146, 142);
             this.cboBranch.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboBranch.MaxDropDownItems = 4;
             this.cboBranch.Name = "cboBranch";
-            this.cboBranch.Size = new System.Drawing.Size(250, 43);
+            this.cboBranch.Size = new System.Drawing.Size(250, 38);
             this.cboBranch.TabIndex = 23;
             // 
-            // materialLabel1
+            // lbDepartment
             // 
-            this.materialLabel1.AutoSize = true;
-            this.materialLabel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel1.Location = new System.Drawing.Point(457, 123);
-            this.materialLabel1.Name = "materialLabel1";
-            this.materialLabel1.Size = new System.Drawing.Size(85, 18);
-            this.materialLabel1.TabIndex = 17;
-            this.materialLabel1.Text = "Department";
+            this.lbDepartment.AutoSize = true;
+            this.lbDepartment.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbDepartment.Location = new System.Drawing.Point(457, 112);
+            this.lbDepartment.Name = "lbDepartment";
+            this.lbDepartment.Size = new System.Drawing.Size(98, 30);
+            this.lbDepartment.TabIndex = 17;
+            this.lbDepartment.Text = "Department";
+            this.lbDepartment.DoubleClick += new System.EventHandler(this.lbDepartment_DoubleClick);
             // 
             // cboDate
             // 
@@ -656,34 +755,36 @@ namespace EMR_Win.UI
             this.cboDate.DropDownHeight = 862;
             this.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboDate.DropDownWidth = 121;
-            this.cboDate.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboDate.FormattingEnabled = true;
             this.cboDate.IntegralHeight = false;
-            this.cboDate.ItemHeight = 35;
-            this.cboDate.Location = new System.Drawing.Point(146, 60);
+            this.cboDate.ItemHeight = 30;
+            this.cboDate.Location = new System.Drawing.Point(146, 53);
             this.cboDate.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboDate.MaxDropDownItems = 20;
             this.cboDate.Name = "cboDate";
-            this.cboDate.Size = new System.Drawing.Size(250, 43);
+            this.cboDate.Size = new System.Drawing.Size(250, 38);
             this.cboDate.TabIndex = 14;
             this.cboDate.SelectedIndexChanged += new System.EventHandler(this.cboDate_SelectedIndexChanged);
             // 
-            // materialLabel2
+            // lbDoctor
             // 
-            this.materialLabel2.AutoSize = true;
-            this.materialLabel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel2.Location = new System.Drawing.Point(140, 215);
-            this.materialLabel2.Name = "materialLabel2";
-            this.materialLabel2.Size = new System.Drawing.Size(54, 18);
-            this.materialLabel2.TabIndex = 18;
-            this.materialLabel2.Text = "Doctor";
+            this.lbDoctor.AutoSize = true;
+            this.lbDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbDoctor.Location = new System.Drawing.Point(140, 187);
+            this.lbDoctor.Name = "lbDoctor";
+            this.lbDoctor.Size = new System.Drawing.Size(61, 30);
+            this.lbDoctor.TabIndex = 18;
+            this.lbDoctor.Text = "Doctor";
+            this.lbDoctor.DoubleClick += new System.EventHandler(this.lbDoctor_DoubleClick);
             // 
             // dtpFrom
             // 
             this.dtpFrom.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpFrom.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFrom.Location = new System.Drawing.Point(146, 59);
+            this.dtpFrom.Location = new System.Drawing.Point(146, 53);
             this.dtpFrom.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dtpFrom.MinimumSize = new System.Drawing.Size(4, 49);
             this.dtpFrom.Name = "dtpFrom";
@@ -698,23 +799,24 @@ namespace EMR_Win.UI
             this.cboDoctor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboDoctor.DropDownWidth = 121;
             this.cboDoctor.Enabled = false;
-            this.cboDoctor.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.cboDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDoctor.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.cboDoctor.FormattingEnabled = true;
             this.cboDoctor.IntegralHeight = false;
-            this.cboDoctor.ItemHeight = 35;
-            this.cboDoctor.Location = new System.Drawing.Point(146, 249);
+            this.cboDoctor.ItemHeight = 30;
+            this.cboDoctor.Location = new System.Drawing.Point(146, 218);
             this.cboDoctor.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cboDoctor.MaxDropDownItems = 4;
             this.cboDoctor.Name = "cboDoctor";
-            this.cboDoctor.Size = new System.Drawing.Size(250, 43);
+            this.cboDoctor.Size = new System.Drawing.Size(250, 38);
             this.cboDoctor.TabIndex = 21;
             // 
             // dtpTo
             // 
             this.dtpTo.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpTo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpTo.Location = new System.Drawing.Point(274, 59);
+            this.dtpTo.Location = new System.Drawing.Point(276, 53);
             this.dtpTo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dtpTo.MinimumSize = new System.Drawing.Size(4, 49);
             this.dtpTo.Name = "dtpTo";
@@ -726,31 +828,32 @@ namespace EMR_Win.UI
             // 
             this.txtRegNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtRegNo.Enabled = false;
-            this.txtRegNo.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRegNo.Location = new System.Drawing.Point(146, 533);
+            this.txtRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRegNo.Location = new System.Drawing.Point(148, 455);
             this.txtRegNo.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtRegNo.MaxLength = 50;
             this.txtRegNo.Name = "txtRegNo";
-            this.txtRegNo.Size = new System.Drawing.Size(250, 42);
+            this.txtRegNo.Size = new System.Drawing.Size(250, 37);
             this.txtRegNo.TabIndex = 22;
             // 
-            // materialLabel3
+            // lbRegNo
             // 
-            this.materialLabel3.AutoSize = true;
-            this.materialLabel3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel3.Location = new System.Drawing.Point(140, 495);
-            this.materialLabel3.Name = "materialLabel3";
-            this.materialLabel3.Size = new System.Drawing.Size(63, 18);
-            this.materialLabel3.TabIndex = 19;
-            this.materialLabel3.Text = "Reg No.";
+            this.lbRegNo.AutoSize = true;
+            this.lbRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRegNo.Location = new System.Drawing.Point(142, 425);
+            this.lbRegNo.Name = "lbRegNo";
+            this.lbRegNo.Size = new System.Drawing.Size(69, 30);
+            this.lbRegNo.TabIndex = 19;
+            this.lbRegNo.Text = "Reg No.";
+            this.lbRegNo.DoubleClick += new System.EventHandler(this.lbRegNo_DoubleClick);
             // 
             // lbDateTo
             // 
             this.lbDateTo.AutoSize = true;
-            this.lbDateTo.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lbDateTo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbDateTo.Location = new System.Drawing.Point(367, 22);
             this.lbDateTo.Name = "lbDateTo";
-            this.lbDateTo.Size = new System.Drawing.Size(26, 18);
+            this.lbDateTo.Size = new System.Drawing.Size(31, 30);
             this.lbDateTo.TabIndex = 16;
             this.lbDateTo.Text = "To";
             this.lbDateTo.Visible = false;
@@ -803,37 +906,6 @@ namespace EMR_Win.UI
             this.label11.TabIndex = 47;
             this.label11.Text = "Diagnosis";
             this.label11.Visible = false;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.label5.Location = new System.Drawing.Point(684, 3);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(77, 18);
-            this.label5.TabIndex = 37;
-            this.label5.Text = "Procedure";
-            this.label5.Visible = false;
-            // 
-            // cboProcedure
-            // 
-            this.cboProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.cboProcedure.DropDownHeight = 174;
-            this.cboProcedure.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboProcedure.DropDownWidth = 121;
-            this.cboProcedure.Enabled = false;
-            this.cboProcedure.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.cboProcedure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.cboProcedure.FormattingEnabled = true;
-            this.cboProcedure.IntegralHeight = false;
-            this.cboProcedure.ItemHeight = 35;
-            this.cboProcedure.Location = new System.Drawing.Point(684, 20);
-            this.cboProcedure.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.cboProcedure.MaxDropDownItems = 4;
-            this.cboProcedure.Name = "cboProcedure";
-            this.cboProcedure.Size = new System.Drawing.Size(77, 43);
-            this.cboProcedure.TabIndex = 38;
-            this.cboProcedure.Visible = false;
             // 
             // btnPrint
             // 
@@ -990,9 +1062,7 @@ namespace EMR_Win.UI
             this.gPanelTop.Controls.Add(this.label10);
             this.gPanelTop.Controls.Add(this.btnExcel);
             this.gPanelTop.Controls.Add(this.btnClear);
-            this.gPanelTop.Controls.Add(this.label5);
             this.gPanelTop.Controls.Add(this.label1);
-            this.gPanelTop.Controls.Add(this.cboProcedure);
             this.gPanelTop.Controls.Add(this.cboEndoscopist);
             this.gPanelTop.Controls.Add(this.label3);
             this.gPanelTop.Controls.Add(this.cboAssistant);
@@ -1069,6 +1139,8 @@ namespace EMR_Win.UI
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.groupBoxByDate.ResumeLayout(false);
+            this.groupBoxByDate.PerformLayout();
             this.gPanelTop.ResumeLayout(false);
             this.gPanelTop.PerformLayout();
             this.ResumeLayout(false);
@@ -1087,10 +1159,10 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtRegNo;
         private System.Windows.Forms.ComboBox cboDoctor;
         private System.Windows.Forms.ComboBox cboDepartment;
-        private System.Windows.Forms.Label materialLabel3;
-        private System.Windows.Forms.Label materialLabel2;
-        private System.Windows.Forms.Label materialLabel1;
-        private System.Windows.Forms.Label materialLabel4;
+        private System.Windows.Forms.Label lbRegNo;
+        private System.Windows.Forms.Label lbDoctor;
+        private System.Windows.Forms.Label lbDepartment;
+        private System.Windows.Forms.Label lbBranch;
         private System.Windows.Forms.ComboBox cboBranch;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtID;
@@ -1100,12 +1172,10 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lbDateFrom;
         private System.Windows.Forms.Button btnClear;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.ComboBox cboProcedure;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox cboCategory;
         private System.Windows.Forms.TextBox txtPatientName;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lbName;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cboMO;
         private System.Windows.Forms.Label label3;
@@ -1113,10 +1183,10 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cboEndoscopist;
         private System.Windows.Forms.TextBox txtPhone;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label lbPhone;
+        private System.Windows.Forms.Label lbGender;
         private System.Windows.Forms.ComboBox cboGender;
-        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label lbAge;
         private System.Windows.Forms.ComboBox cboAge;
         private Controls.GradientPanel gPanelTop;
         private System.Windows.Forms.Label label12;
@@ -1130,16 +1200,22 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtVisitNo;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox txtICDCode;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label lbICDCode;
+        private System.Windows.Forms.Label lbFather;
         private System.Windows.Forms.TextBox txtFatherName;
-        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label lbDischargeStatus;
         private System.Windows.Forms.ComboBox cboDischargeStatus;
         private System.Windows.Forms.TextBox txtNRC;
-        private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label lbNRC;
+        private System.Windows.Forms.Label lbTownship;
         private System.Windows.Forms.ComboBox cboTownship;
-        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label lbState;
         private System.Windows.Forms.ComboBox cboStateDivision;
+        private System.Windows.Forms.Label lbProcedure;
+        private System.Windows.Forms.ComboBox cboProcedure;
+        private System.Windows.Forms.GroupBox groupBoxByDate;
+        private System.Windows.Forms.RadioButton rdoByDischargeDate;
+        private System.Windows.Forms.RadioButton rdoByAdmissionDate;
+        private System.Windows.Forms.RadioButton rdoByDocumentDate;
     }
 }

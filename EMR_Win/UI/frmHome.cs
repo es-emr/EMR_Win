@@ -502,5 +502,60 @@ namespace EMR_Win.UI
                 this.cboFilTownship.DisplayMember = "Name";
             }
         }
+
+        private void lblRegNo_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilRegNo.Text = "";
+        }
+
+        private void lbName_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilPatientName.Text = "";
+        }
+
+        private void lbAge_DoubleClick(object sender, EventArgs e)
+        {
+            this.cboFilAge.Text = "";
+        }
+
+        private void lbPhone_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilPhone.Text = "";
+        }
+
+        private void lbDoctor_DoubleClick(object sender, EventArgs e)
+        {
+            this.cboFilDoctor.Text = "";
+        }
+
+        private void lbICDCode_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilICDCode.Text = "";
+        }
+
+        private void lbDocNo_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilDocNo.Text = "";
+        }
+
+        private void lbNRC_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilNRC.Text = "";
+        }
+
+        private void lbFather_DoubleClick(object sender, EventArgs e)
+        {
+            this.txtFilFatherName.Text = "";
+        }
+
+        private void lbState_DoubleClick(object sender, EventArgs e)
+        {
+            this.cboFilStateDivision.Text = "";
+        }
+
+        private void lbTownship_DoubleClick(object sender, EventArgs e)
+        {
+            this.cboFilTownship.Text = "";
+        }
     }
 }
