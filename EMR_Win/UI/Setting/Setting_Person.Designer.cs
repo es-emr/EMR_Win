@@ -41,23 +41,18 @@ namespace EMR_Win.UI.Setting
             this.label1 = new System.Windows.Forms.Label();
             this.gPanelLeft = new EMR_Win.Controls.GradientPanel();
             this.dgvLeft = new System.Windows.Forms.DataGridView();
-            this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.txtID = new System.Windows.Forms.TextBox();
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtUserID = new System.Windows.Forms.TextBox();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.checkBox7 = new System.Windows.Forms.CheckBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
-            this.checkBox6 = new System.Windows.Forms.CheckBox();
-            this.checkBox3 = new System.Windows.Forms.CheckBox();
-            this.checkBox4 = new System.Windows.Forms.CheckBox();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
+            this.chkIsDoctor = new System.Windows.Forms.CheckBox();
+            this.chkIsUser = new System.Windows.Forms.CheckBox();
+            this.chkIsEndo = new System.Windows.Forms.CheckBox();
+            this.chkIsTechnician = new System.Windows.Forms.CheckBox();
+            this.chkIsAnesthetist = new System.Windows.Forms.CheckBox();
+            this.chkIsAssistant = new System.Windows.Forms.CheckBox();
+            this.chkIsMOfficer = new System.Windows.Forms.CheckBox();
             this.lblSama = new System.Windows.Forms.Label();
             this.cboPCount = new System.Windows.Forms.ComboBox();
             this.cboDept = new System.Windows.Forms.ComboBox();
@@ -65,11 +60,14 @@ namespace EMR_Win.UI.Setting
             this.lblPhone = new System.Windows.Forms.Label();
             this.txtPh = new System.Windows.Forms.TextBox();
             this.lblEmail = new System.Windows.Forms.Label();
+            this.txtAddress = new System.Windows.Forms.TextBox();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblDept = new System.Windows.Forms.Label();
             this.lblGender = new System.Windows.Forms.Label();
             this.lblInitial = new System.Windows.Forms.Label();
             this.lblSpecial = new System.Windows.Forms.Label();
+            this.cboInitial = new System.Windows.Forms.ComboBox();
+            this.cboSpecial = new System.Windows.Forms.ComboBox();
             this.cboGender = new System.Windows.Forms.ComboBox();
             this.cboType = new System.Windows.Forms.ComboBox();
             this.lblDailyPCount = new System.Windows.Forms.Label();
@@ -79,9 +77,11 @@ namespace EMR_Win.UI.Setting
             this.txtName = new System.Windows.Forms.TextBox();
             this.lblCode = new System.Windows.Forms.Label();
             this.txtCode = new System.Windows.Forms.TextBox();
-            this.txtAddress = new System.Windows.Forms.TextBox();
-            this.cboSpecial = new System.Windows.Forms.ComboBox();
-            this.cboInitial = new System.Windows.Forms.ComboBox();
+            this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -148,6 +148,7 @@ namespace EMR_Win.UI.Setting
             this.btnSave.Size = new System.Drawing.Size(42, 33);
             this.btnSave.TabIndex = 29;
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnDelete
             // 
@@ -160,6 +161,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.Size = new System.Drawing.Size(42, 33);
             this.btnDelete.TabIndex = 28;
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnAdd
             // 
@@ -172,6 +174,7 @@ namespace EMR_Win.UI.Setting
             this.btnAdd.Size = new System.Drawing.Size(42, 33);
             this.btnAdd.TabIndex = 27;
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // chkActive
             // 
@@ -233,47 +236,6 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.RowHeadersWidth = 51;
             this.dgvLeft.Size = new System.Drawing.Size(430, 674);
             this.dgvLeft.TabIndex = 0;
-            // 
-            // dgvTxtID
-            // 
-            this.dgvTxtID.DataPropertyName = "Medicine_ID";
-            this.dgvTxtID.HeaderText = "ID";
-            this.dgvTxtID.MinimumWidth = 6;
-            this.dgvTxtID.Name = "dgvTxtID";
-            this.dgvTxtID.ReadOnly = true;
-            this.dgvTxtID.Visible = false;
-            // 
-            // dgvTxtCode
-            // 
-            this.dgvTxtCode.DataPropertyName = "Code";
-            this.dgvTxtCode.HeaderText = "Code";
-            this.dgvTxtCode.MinimumWidth = 6;
-            this.dgvTxtCode.Name = "dgvTxtCode";
-            this.dgvTxtCode.ReadOnly = true;
-            // 
-            // dgvTxtName
-            // 
-            this.dgvTxtName.DataPropertyName = "Medicine_Name";
-            this.dgvTxtName.HeaderText = "Name";
-            this.dgvTxtName.MinimumWidth = 6;
-            this.dgvTxtName.Name = "dgvTxtName";
-            this.dgvTxtName.ReadOnly = true;
-            // 
-            // dgvCboType
-            // 
-            this.dgvCboType.DataPropertyName = "Type";
-            this.dgvCboType.HeaderText = "Type";
-            this.dgvCboType.MinimumWidth = 6;
-            this.dgvCboType.Name = "dgvCboType";
-            this.dgvCboType.ReadOnly = true;
-            // 
-            // dgvChkActive
-            // 
-            this.dgvChkActive.DataPropertyName = "Active";
-            this.dgvChkActive.HeaderText = "Active";
-            this.dgvChkActive.MinimumWidth = 6;
-            this.dgvChkActive.Name = "dgvChkActive";
-            this.dgvChkActive.ReadOnly = true;
             // 
             // txtID
             // 
@@ -339,87 +301,87 @@ namespace EMR_Win.UI.Setting
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.checkBox1);
-            this.panel1.Controls.Add(this.checkBox7);
-            this.panel1.Controls.Add(this.checkBox2);
-            this.panel1.Controls.Add(this.checkBox6);
-            this.panel1.Controls.Add(this.checkBox3);
-            this.panel1.Controls.Add(this.checkBox4);
-            this.panel1.Controls.Add(this.checkBox5);
+            this.panel1.Controls.Add(this.chkIsDoctor);
+            this.panel1.Controls.Add(this.chkIsUser);
+            this.panel1.Controls.Add(this.chkIsEndo);
+            this.panel1.Controls.Add(this.chkIsTechnician);
+            this.panel1.Controls.Add(this.chkIsAnesthetist);
+            this.panel1.Controls.Add(this.chkIsAssistant);
+            this.panel1.Controls.Add(this.chkIsMOfficer);
             this.panel1.Location = new System.Drawing.Point(456, 231);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(170, 229);
             this.panel1.TabIndex = 47;
             // 
-            // checkBox1
+            // chkIsDoctor
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(43, 9);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(94, 30);
-            this.checkBox1.TabIndex = 0;
-            this.checkBox1.Text = "Is_Doctor";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.chkIsDoctor.AutoSize = true;
+            this.chkIsDoctor.Location = new System.Drawing.Point(43, 9);
+            this.chkIsDoctor.Name = "chkIsDoctor";
+            this.chkIsDoctor.Size = new System.Drawing.Size(94, 30);
+            this.chkIsDoctor.TabIndex = 0;
+            this.chkIsDoctor.Text = "Is_Doctor";
+            this.chkIsDoctor.UseVisualStyleBackColor = true;
             // 
-            // checkBox7
+            // chkIsUser
             // 
-            this.checkBox7.AutoSize = true;
-            this.checkBox7.Location = new System.Drawing.Point(43, 195);
-            this.checkBox7.Name = "checkBox7";
-            this.checkBox7.Size = new System.Drawing.Size(80, 30);
-            this.checkBox7.TabIndex = 6;
-            this.checkBox7.Text = "Is_User";
-            this.checkBox7.UseVisualStyleBackColor = true;
+            this.chkIsUser.AutoSize = true;
+            this.chkIsUser.Location = new System.Drawing.Point(43, 195);
+            this.chkIsUser.Name = "chkIsUser";
+            this.chkIsUser.Size = new System.Drawing.Size(80, 30);
+            this.chkIsUser.TabIndex = 6;
+            this.chkIsUser.Text = "Is_User";
+            this.chkIsUser.UseVisualStyleBackColor = true;
             // 
-            // checkBox2
+            // chkIsEndo
             // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(43, 40);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(128, 30);
-            this.checkBox2.TabIndex = 1;
-            this.checkBox2.Text = "Is_Endoscopist";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.chkIsEndo.AutoSize = true;
+            this.chkIsEndo.Location = new System.Drawing.Point(43, 40);
+            this.chkIsEndo.Name = "chkIsEndo";
+            this.chkIsEndo.Size = new System.Drawing.Size(128, 30);
+            this.chkIsEndo.TabIndex = 1;
+            this.chkIsEndo.Text = "Is_Endoscopist";
+            this.chkIsEndo.UseVisualStyleBackColor = true;
             // 
-            // checkBox6
+            // chkIsTechnician
             // 
-            this.checkBox6.AutoSize = true;
-            this.checkBox6.Location = new System.Drawing.Point(43, 164);
-            this.checkBox6.Name = "checkBox6";
-            this.checkBox6.Size = new System.Drawing.Size(121, 30);
-            this.checkBox6.TabIndex = 5;
-            this.checkBox6.Text = "Is_Technician";
-            this.checkBox6.UseVisualStyleBackColor = true;
+            this.chkIsTechnician.AutoSize = true;
+            this.chkIsTechnician.Location = new System.Drawing.Point(43, 164);
+            this.chkIsTechnician.Name = "chkIsTechnician";
+            this.chkIsTechnician.Size = new System.Drawing.Size(121, 30);
+            this.chkIsTechnician.TabIndex = 5;
+            this.chkIsTechnician.Text = "Is_Technician";
+            this.chkIsTechnician.UseVisualStyleBackColor = true;
             // 
-            // checkBox3
+            // chkIsAnesthetist
             // 
-            this.checkBox3.AutoSize = true;
-            this.checkBox3.Location = new System.Drawing.Point(43, 71);
-            this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(121, 30);
-            this.checkBox3.TabIndex = 2;
-            this.checkBox3.Text = "Is_Anesthetist";
-            this.checkBox3.UseVisualStyleBackColor = true;
+            this.chkIsAnesthetist.AutoSize = true;
+            this.chkIsAnesthetist.Location = new System.Drawing.Point(43, 71);
+            this.chkIsAnesthetist.Name = "chkIsAnesthetist";
+            this.chkIsAnesthetist.Size = new System.Drawing.Size(121, 30);
+            this.chkIsAnesthetist.TabIndex = 2;
+            this.chkIsAnesthetist.Text = "Is_Anesthetist";
+            this.chkIsAnesthetist.UseVisualStyleBackColor = true;
             // 
-            // checkBox4
+            // chkIsAssistant
             // 
-            this.checkBox4.AutoSize = true;
-            this.checkBox4.Location = new System.Drawing.Point(43, 102);
-            this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(108, 30);
-            this.checkBox4.TabIndex = 3;
-            this.checkBox4.Text = "Is_Assistant";
-            this.checkBox4.UseVisualStyleBackColor = true;
+            this.chkIsAssistant.AutoSize = true;
+            this.chkIsAssistant.Location = new System.Drawing.Point(43, 102);
+            this.chkIsAssistant.Name = "chkIsAssistant";
+            this.chkIsAssistant.Size = new System.Drawing.Size(108, 30);
+            this.chkIsAssistant.TabIndex = 3;
+            this.chkIsAssistant.Text = "Is_Assistant";
+            this.chkIsAssistant.UseVisualStyleBackColor = true;
             // 
-            // checkBox5
+            // chkIsMOfficer
             // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Location = new System.Drawing.Point(43, 133);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(104, 30);
-            this.checkBox5.TabIndex = 4;
-            this.checkBox5.Text = "Is_MOfficer";
-            this.checkBox5.UseVisualStyleBackColor = true;
+            this.chkIsMOfficer.AutoSize = true;
+            this.chkIsMOfficer.Location = new System.Drawing.Point(43, 133);
+            this.chkIsMOfficer.Name = "chkIsMOfficer";
+            this.chkIsMOfficer.Size = new System.Drawing.Size(104, 30);
+            this.chkIsMOfficer.TabIndex = 4;
+            this.chkIsMOfficer.Text = "Is_MOfficer";
+            this.chkIsMOfficer.UseVisualStyleBackColor = true;
             // 
             // lblSama
             // 
@@ -484,6 +446,13 @@ namespace EMR_Win.UI.Setting
             this.lblEmail.TabIndex = 39;
             this.lblEmail.Text = "Email";
             // 
+            // txtAddress
+            // 
+            this.txtAddress.Location = new System.Drawing.Point(139, 249);
+            this.txtAddress.Name = "txtAddress";
+            this.txtAddress.Size = new System.Drawing.Size(209, 33);
+            this.txtAddress.TabIndex = 38;
+            // 
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(139, 191);
@@ -530,6 +499,22 @@ namespace EMR_Win.UI.Setting
             this.lblSpecial.Size = new System.Drawing.Size(62, 26);
             this.lblSpecial.TabIndex = 31;
             this.lblSpecial.Text = " Special";
+            // 
+            // cboInitial
+            // 
+            this.cboInitial.FormattingEnabled = true;
+            this.cboInitial.Location = new System.Drawing.Point(455, 89);
+            this.cboInitial.Name = "cboInitial";
+            this.cboInitial.Size = new System.Drawing.Size(172, 34);
+            this.cboInitial.TabIndex = 26;
+            // 
+            // cboSpecial
+            // 
+            this.cboSpecial.FormattingEnabled = true;
+            this.cboSpecial.Location = new System.Drawing.Point(139, 89);
+            this.cboSpecial.Name = "cboSpecial";
+            this.cboSpecial.Size = new System.Drawing.Size(209, 34);
+            this.cboSpecial.TabIndex = 26;
             // 
             // cboGender
             // 
@@ -608,28 +593,47 @@ namespace EMR_Win.UI.Setting
             this.txtCode.Size = new System.Drawing.Size(172, 33);
             this.txtCode.TabIndex = 0;
             // 
-            // txtAddress
+            // dgvTxtID
             // 
-            this.txtAddress.Location = new System.Drawing.Point(139, 249);
-            this.txtAddress.Name = "txtAddress";
-            this.txtAddress.Size = new System.Drawing.Size(209, 33);
-            this.txtAddress.TabIndex = 38;
+            this.dgvTxtID.DataPropertyName = "Person_ID";
+            this.dgvTxtID.HeaderText = "ID";
+            this.dgvTxtID.MinimumWidth = 6;
+            this.dgvTxtID.Name = "dgvTxtID";
+            this.dgvTxtID.ReadOnly = true;
+            this.dgvTxtID.Visible = false;
             // 
-            // cboSpecial
+            // dgvTxtCode
             // 
-            this.cboSpecial.FormattingEnabled = true;
-            this.cboSpecial.Location = new System.Drawing.Point(139, 89);
-            this.cboSpecial.Name = "cboSpecial";
-            this.cboSpecial.Size = new System.Drawing.Size(209, 34);
-            this.cboSpecial.TabIndex = 26;
+            this.dgvTxtCode.DataPropertyName = "Code_No";
+            this.dgvTxtCode.HeaderText = "Code";
+            this.dgvTxtCode.MinimumWidth = 6;
+            this.dgvTxtCode.Name = "dgvTxtCode";
+            this.dgvTxtCode.ReadOnly = true;
             // 
-            // cboInitial
+            // dgvTxtName
             // 
-            this.cboInitial.FormattingEnabled = true;
-            this.cboInitial.Location = new System.Drawing.Point(455, 89);
-            this.cboInitial.Name = "cboInitial";
-            this.cboInitial.Size = new System.Drawing.Size(172, 34);
-            this.cboInitial.TabIndex = 26;
+            this.dgvTxtName.DataPropertyName = "Person_Name";
+            this.dgvTxtName.HeaderText = "Name";
+            this.dgvTxtName.MinimumWidth = 6;
+            this.dgvTxtName.Name = "dgvTxtName";
+            this.dgvTxtName.ReadOnly = true;
+            // 
+            // dgvCboType
+            // 
+            this.dgvCboType.DataPropertyName = "Type";
+            this.dgvCboType.HeaderText = "Type";
+            this.dgvCboType.MinimumWidth = 6;
+            this.dgvCboType.Name = "dgvCboType";
+            this.dgvCboType.ReadOnly = true;
+            this.dgvCboType.Visible = false;
+            // 
+            // dgvChkActive
+            // 
+            this.dgvChkActive.DataPropertyName = "Active";
+            this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.MinimumWidth = 6;
+            this.dgvChkActive.Name = "dgvChkActive";
+            this.dgvChkActive.ReadOnly = true;
             // 
             // Setting_Person
             // 
@@ -643,6 +647,7 @@ namespace EMR_Win.UI.Setting
             this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.Name = "Setting_Person";
             this.Text = "Person";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Person_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Person_Load);
             this.gPanelTop.ResumeLayout(false);
             this.gPanelTop.PerformLayout();
@@ -664,11 +669,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Label label1;
         private Controls.GradientPanel gPanelLeft;
         private System.Windows.Forms.DataGridView dgvLeft;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
         private Controls.GradientPanel gPanelFill;
         private System.Windows.Forms.Label lblPersonName;
         private System.Windows.Forms.TextBox txtName;
@@ -699,17 +699,22 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.ComboBox cboDept;
         private System.Windows.Forms.TextBox txtSama;
         private System.Windows.Forms.Label lblSama;
-        private System.Windows.Forms.CheckBox checkBox6;
-        private System.Windows.Forms.CheckBox checkBox5;
-        private System.Windows.Forms.CheckBox checkBox4;
-        private System.Windows.Forms.CheckBox checkBox3;
-        private System.Windows.Forms.CheckBox checkBox2;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.CheckBox checkBox7;
+        private System.Windows.Forms.CheckBox chkIsTechnician;
+        private System.Windows.Forms.CheckBox chkIsMOfficer;
+        private System.Windows.Forms.CheckBox chkIsAssistant;
+        private System.Windows.Forms.CheckBox chkIsAnesthetist;
+        private System.Windows.Forms.CheckBox chkIsEndo;
+        private System.Windows.Forms.CheckBox chkIsDoctor;
+        private System.Windows.Forms.CheckBox chkIsUser;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.TextBox txtAddress;
         private System.Windows.Forms.ComboBox cboInitial;
         private System.Windows.Forms.ComboBox cboSpecial;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
     }
 }

@@ -47,7 +47,7 @@ namespace EMR_Win.UI.Setting
             this.txtDescription.DataBindings.Add("Text", bsSetup, "Description", true);
             this.txtSortNo.DataBindings.Add("Text", bsSetup, "SortNo", true);
             this.chkActive.DataBindings.Add("Checked", bsSetup, "Active", true);
-            this.chkUpdated.DataBindings.Add("Checked", bsSetup, "Active", true);
+            this.chkUpdated.DataBindings.Add("Checked", bsSetup, "Updated", true);
             this.txtUserID.DataBindings.Add("Text", bsSetup, "UserID", true);
         }
 

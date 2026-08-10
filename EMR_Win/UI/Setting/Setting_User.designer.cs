@@ -38,13 +38,6 @@ namespace EMR_Win.UI.Setting
             this.label1 = new System.Windows.Forms.Label();
             this.panelFill = new System.Windows.Forms.Panel();
             this.dgvUser = new System.Windows.Forms.DataGridView();
-            this.dgvUserTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUserCboUserLevelID = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.dgvUserTxtUserCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUserTxtUserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUserTxtUserPwd = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUserChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvUserTxtEditUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.label15 = new System.Windows.Forms.Label();
             this.txtID = new System.Windows.Forms.TextBox();
@@ -55,6 +48,13 @@ namespace EMR_Win.UI.Setting
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.dgvUserTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvUserCboUserLevelID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvUserTxtUserCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvUserTxtUserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvUserTxtUserPwd = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvUserChkUpdated = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvUserTxtEditUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
             this.panelTop.SuspendLayout();
@@ -93,7 +93,7 @@ namespace EMR_Win.UI.Setting
             this.dgvUser.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -126,75 +126,6 @@ namespace EMR_Win.UI.Setting
             this.dgvUser.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvUser_CellFormatting);
             this.dgvUser.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvUser_DataError);
             this.dgvUser.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.dgvUser_EditingControlShowing);
-            // 
-            // dgvUserTxtUserID
-            // 
-            this.dgvUserTxtUserID.DataPropertyName = "UserID";
-            this.dgvUserTxtUserID.HeaderText = "UserID";
-            this.dgvUserTxtUserID.MinimumWidth = 6;
-            this.dgvUserTxtUserID.Name = "dgvUserTxtUserID";
-            this.dgvUserTxtUserID.ReadOnly = true;
-            this.dgvUserTxtUserID.Visible = false;
-            // 
-            // dgvUserCboUserLevelID
-            // 
-            this.dgvUserCboUserLevelID.DataPropertyName = "UserGroupID";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserCboUserLevelID.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvUserCboUserLevelID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.dgvUserCboUserLevelID.HeaderText = "User Level";
-            this.dgvUserCboUserLevelID.MinimumWidth = 6;
-            this.dgvUserCboUserLevelID.Name = "dgvUserCboUserLevelID";
-            // 
-            // dgvUserTxtUserCode
-            // 
-            this.dgvUserTxtUserCode.DataPropertyName = "Usershort";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserTxtUserCode.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvUserTxtUserCode.HeaderText = "User Code";
-            this.dgvUserTxtUserCode.MinimumWidth = 6;
-            this.dgvUserTxtUserCode.Name = "dgvUserTxtUserCode";
-            // 
-            // dgvUserTxtUserName
-            // 
-            this.dgvUserTxtUserName.DataPropertyName = "Username";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            this.dgvUserTxtUserName.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dgvUserTxtUserName.HeaderText = "User Name";
-            this.dgvUserTxtUserName.MinimumWidth = 6;
-            this.dgvUserTxtUserName.Name = "dgvUserTxtUserName";
-            this.dgvUserTxtUserName.ReadOnly = true;
-            // 
-            // dgvUserTxtUserPwd
-            // 
-            this.dgvUserTxtUserPwd.DataPropertyName = "Password";
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle5.Format = "********";
-            dataGridViewCellStyle5.NullValue = null;
-            this.dgvUserTxtUserPwd.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dgvUserTxtUserPwd.HeaderText = "User Password";
-            this.dgvUserTxtUserPwd.MinimumWidth = 6;
-            this.dgvUserTxtUserPwd.Name = "dgvUserTxtUserPwd";
-            // 
-            // dgvUserChkUpdated
-            // 
-            this.dgvUserChkUpdated.DataPropertyName = "Updated";
-            this.dgvUserChkUpdated.HeaderText = "Updated";
-            this.dgvUserChkUpdated.MinimumWidth = 6;
-            this.dgvUserChkUpdated.Name = "dgvUserChkUpdated";
-            this.dgvUserChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvUserChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dgvUserChkUpdated.Visible = false;
-            // 
-            // dgvUserTxtEditUserID
-            // 
-            this.dgvUserTxtEditUserID.DataPropertyName = "EditUserID";
-            this.dgvUserTxtEditUserID.HeaderText = "EditUserID";
-            this.dgvUserTxtEditUserID.MinimumWidth = 6;
-            this.dgvUserTxtEditUserID.Name = "dgvUserTxtEditUserID";
-            this.dgvUserTxtEditUserID.ReadOnly = true;
-            this.dgvUserTxtEditUserID.Visible = false;
             // 
             // chkUpdated
             // 
@@ -332,6 +263,74 @@ namespace EMR_Win.UI.Setting
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
+            // dgvUserTxtUserID
+            // 
+            this.dgvUserTxtUserID.DataPropertyName = "UserID";
+            this.dgvUserTxtUserID.HeaderText = "UserID";
+            this.dgvUserTxtUserID.MinimumWidth = 6;
+            this.dgvUserTxtUserID.Name = "dgvUserTxtUserID";
+            this.dgvUserTxtUserID.ReadOnly = true;
+            this.dgvUserTxtUserID.Visible = false;
+            // 
+            // dgvUserCboUserLevelID
+            // 
+            this.dgvUserCboUserLevelID.DataPropertyName = "UserGroupID";
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserCboUserLevelID.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvUserCboUserLevelID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvUserCboUserLevelID.HeaderText = "User Level";
+            this.dgvUserCboUserLevelID.MinimumWidth = 6;
+            this.dgvUserCboUserLevelID.Name = "dgvUserCboUserLevelID";
+            // 
+            // dgvUserTxtUserCode
+            // 
+            this.dgvUserTxtUserCode.DataPropertyName = "Usershort";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserTxtUserCode.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvUserTxtUserCode.HeaderText = "User Code";
+            this.dgvUserTxtUserCode.MinimumWidth = 6;
+            this.dgvUserTxtUserCode.Name = "dgvUserTxtUserCode";
+            // 
+            // dgvUserTxtUserName
+            // 
+            this.dgvUserTxtUserName.DataPropertyName = "Username";
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            this.dgvUserTxtUserName.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvUserTxtUserName.HeaderText = "User Name";
+            this.dgvUserTxtUserName.MinimumWidth = 6;
+            this.dgvUserTxtUserName.Name = "dgvUserTxtUserName";
+            // 
+            // dgvUserTxtUserPwd
+            // 
+            this.dgvUserTxtUserPwd.DataPropertyName = "Password";
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle5.Format = "********";
+            dataGridViewCellStyle5.NullValue = null;
+            this.dgvUserTxtUserPwd.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvUserTxtUserPwd.HeaderText = "User Password";
+            this.dgvUserTxtUserPwd.MinimumWidth = 6;
+            this.dgvUserTxtUserPwd.Name = "dgvUserTxtUserPwd";
+            // 
+            // dgvUserChkUpdated
+            // 
+            this.dgvUserChkUpdated.DataPropertyName = "Updated";
+            this.dgvUserChkUpdated.HeaderText = "Updated";
+            this.dgvUserChkUpdated.MinimumWidth = 6;
+            this.dgvUserChkUpdated.Name = "dgvUserChkUpdated";
+            this.dgvUserChkUpdated.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvUserChkUpdated.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvUserChkUpdated.Visible = false;
+            // 
+            // dgvUserTxtEditUserID
+            // 
+            this.dgvUserTxtEditUserID.DataPropertyName = "EditUserID";
+            this.dgvUserTxtEditUserID.HeaderText = "EditUserID";
+            this.dgvUserTxtEditUserID.MinimumWidth = 6;
+            this.dgvUserTxtEditUserID.Name = "dgvUserTxtEditUserID";
+            this.dgvUserTxtEditUserID.ReadOnly = true;
+            this.dgvUserTxtEditUserID.Visible = false;
+            // 
             // Setting_User
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
@@ -371,6 +370,8 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.CheckBox chkUpdated;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Button btnFill;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserID;
         private System.Windows.Forms.DataGridViewComboBoxColumn dgvUserCboUserLevelID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserCode;
@@ -378,7 +379,5 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtUserPwd;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvUserChkUpdated;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvUserTxtEditUserID;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Button btnFill;
     }
 }

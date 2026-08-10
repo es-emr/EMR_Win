@@ -70,37 +70,41 @@ namespace EMR_Win.UI.Setting
 
         private void dgvUser_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvUser[0, e.RowIndex].Value.ToString() != "")
-            {
-                this.txtID.Text = dgvUser[0, e.RowIndex].Value.ToString();
+            if (e.RowIndex < 0) return; // Ignore column header clicks
 
+            string userId = Convert.ToString(dgvUser[0, e.RowIndex].Value);
+            if (!string.IsNullOrEmpty(userId))
+            {
+                this.txtID.Text = userId;
                 Btn_Reset(true, true);
             }
             else
             {
                 this.txtID.Text = "";
-
                 Btn_Reset(true, false);
             }
         }
 
         private void dgvUser_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
         {
-            //if (this.txtID.Text == "" || this.txtID.Text == "0") { return; }
+            if (e.RowIndex < 0) return;
 
-            if (dgvUser[0, e.RowIndex].Value.ToString() == "")
+            string cellValue = Convert.ToString(dgvUser[0, e.RowIndex].Value);
+            if (string.IsNullOrEmpty(cellValue) || cellValue == "0")
             {
-                int vNewID = 0;
-
-                Object[] param = { "UserID", vNewID };
+                Object[] param = { "UserID", 0 };
                 UtilitySql.ReturnProcedure("GetLastID", param);
-                
+
+                // Read the updated output parameter returned by GetLastID
+                int vNewID = Convert.ToInt32(param[1]);
+                if (vNewID == 0) vNewID = 1; // Fallback if table is empty
+
                 dgvUser[0, e.RowIndex].Value = vNewID;
                 this.txtID.Text = vNewID.ToString();
             }
 
-            dgvUser[5, e.RowIndex].Value = true;
-            dgvUser[6, e.RowIndex].Value = UtilitySystem.Sys_UserID;
+            dgvUser["dgvUserChkUpdated", e.RowIndex].Value = true;
+            dgvUser["dgvUserTxtEditUserID", e.RowIndex].Value = UtilitySystem.Sys_UserID;
 
             this.chkUpdated.Checked = true;
         }
@@ -109,15 +113,17 @@ namespace EMR_Win.UI.Setting
         {
             //this.Validate();
 
-            bsUser.EndEdit();
+            this.Validate();
+            dgvUser.EndEdit(); // Commit active cell typing
+            bsUser.EndEdit();  // Commit BindingSource changes to DataTable
+
             UtilitySql.SaveData("SELECT * FROM Users_Tmp WHERE EditUserID = " + UtilitySystem.Sys_UserID, dtUser);
 
             UtilitySql.AppendProcedure("Users_Confirm", UtilitySystem.Sys_UserID);
 
-            this.Invalidate();
-
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            Reload_Data(); // Refresh UI from DB
             Btn_Reset(true, false);
             Set_Enable(true);
 
@@ -163,10 +169,12 @@ namespace EMR_Win.UI.Setting
 
         private void dgvUser_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
         {
-            if (dgvUser.CurrentRow.Tag != null)
+            if (dgvUser.CurrentCell.ColumnIndex == dgvUser.Columns["dgvUserTxtUserPwd"].Index)
             {
-                e.Control.Text = dgvUser.CurrentRow.Tag.ToString();
-                e.Control.Text = new String('*', e.Control.Text.ToString().Length);
+                if (e.Control is TextBox txt)
+                {
+                    txt.UseSystemPasswordChar = true;
+                }
             }
         }
 
