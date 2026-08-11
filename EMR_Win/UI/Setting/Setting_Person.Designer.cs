@@ -41,6 +41,11 @@ namespace EMR_Win.UI.Setting
             this.label1 = new System.Windows.Forms.Label();
             this.gPanelLeft = new EMR_Win.Controls.GradientPanel();
             this.dgvLeft = new System.Windows.Forms.DataGridView();
+            this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.txtID = new System.Windows.Forms.TextBox();
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtUserID = new System.Windows.Forms.TextBox();
@@ -54,7 +59,6 @@ namespace EMR_Win.UI.Setting
             this.chkIsAssistant = new System.Windows.Forms.CheckBox();
             this.chkIsMOfficer = new System.Windows.Forms.CheckBox();
             this.lblSama = new System.Windows.Forms.Label();
-            this.cboPCount = new System.Windows.Forms.ComboBox();
             this.cboDept = new System.Windows.Forms.ComboBox();
             this.lblAddress = new System.Windows.Forms.Label();
             this.lblPhone = new System.Windows.Forms.Label();
@@ -69,19 +73,13 @@ namespace EMR_Win.UI.Setting
             this.cboInitial = new System.Windows.Forms.ComboBox();
             this.cboSpecial = new System.Windows.Forms.ComboBox();
             this.cboGender = new System.Windows.Forms.ComboBox();
-            this.cboType = new System.Windows.Forms.ComboBox();
             this.lblDailyPCount = new System.Windows.Forms.Label();
-            this.lblType = new System.Windows.Forms.Label();
             this.txtSama = new System.Windows.Forms.TextBox();
             this.lblPersonName = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.lblCode = new System.Windows.Forms.Label();
             this.txtCode = new System.Windows.Forms.TextBox();
-            this.dgvTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.txtPcount = new System.Windows.Forms.TextBox();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -237,6 +235,48 @@ namespace EMR_Win.UI.Setting
             this.dgvLeft.Size = new System.Drawing.Size(430, 674);
             this.dgvLeft.TabIndex = 0;
             // 
+            // dgvTxtID
+            // 
+            this.dgvTxtID.DataPropertyName = "Person_ID";
+            this.dgvTxtID.HeaderText = "ID";
+            this.dgvTxtID.MinimumWidth = 6;
+            this.dgvTxtID.Name = "dgvTxtID";
+            this.dgvTxtID.ReadOnly = true;
+            this.dgvTxtID.Visible = false;
+            // 
+            // dgvTxtCode
+            // 
+            this.dgvTxtCode.DataPropertyName = "Code_No";
+            this.dgvTxtCode.HeaderText = "Code";
+            this.dgvTxtCode.MinimumWidth = 6;
+            this.dgvTxtCode.Name = "dgvTxtCode";
+            this.dgvTxtCode.ReadOnly = true;
+            // 
+            // dgvTxtName
+            // 
+            this.dgvTxtName.DataPropertyName = "Person_Name";
+            this.dgvTxtName.HeaderText = "Name";
+            this.dgvTxtName.MinimumWidth = 6;
+            this.dgvTxtName.Name = "dgvTxtName";
+            this.dgvTxtName.ReadOnly = true;
+            // 
+            // dgvCboType
+            // 
+            this.dgvCboType.DataPropertyName = "Type";
+            this.dgvCboType.HeaderText = "Type";
+            this.dgvCboType.MinimumWidth = 6;
+            this.dgvCboType.Name = "dgvCboType";
+            this.dgvCboType.ReadOnly = true;
+            this.dgvCboType.Visible = false;
+            // 
+            // dgvChkActive
+            // 
+            this.dgvChkActive.DataPropertyName = "Active";
+            this.dgvChkActive.HeaderText = "Active";
+            this.dgvChkActive.MinimumWidth = 6;
+            this.dgvChkActive.Name = "dgvChkActive";
+            this.dgvChkActive.ReadOnly = true;
+            // 
             // txtID
             // 
             this.txtID.Location = new System.Drawing.Point(233, 116);
@@ -269,12 +309,12 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.Color2 = System.Drawing.Color.White;
             this.gPanelFill.Controls.Add(this.panel1);
             this.gPanelFill.Controls.Add(this.lblSama);
-            this.gPanelFill.Controls.Add(this.cboPCount);
             this.gPanelFill.Controls.Add(this.cboDept);
             this.gPanelFill.Controls.Add(this.lblAddress);
             this.gPanelFill.Controls.Add(this.lblPhone);
             this.gPanelFill.Controls.Add(this.txtPh);
             this.gPanelFill.Controls.Add(this.lblEmail);
+            this.gPanelFill.Controls.Add(this.txtPcount);
             this.gPanelFill.Controls.Add(this.txtAddress);
             this.gPanelFill.Controls.Add(this.txtEmail);
             this.gPanelFill.Controls.Add(this.lblDept);
@@ -284,9 +324,7 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.Controls.Add(this.cboInitial);
             this.gPanelFill.Controls.Add(this.cboSpecial);
             this.gPanelFill.Controls.Add(this.cboGender);
-            this.gPanelFill.Controls.Add(this.cboType);
             this.gPanelFill.Controls.Add(this.lblDailyPCount);
-            this.gPanelFill.Controls.Add(this.lblType);
             this.gPanelFill.Controls.Add(this.txtSama);
             this.gPanelFill.Controls.Add(this.lblPersonName);
             this.gPanelFill.Controls.Add(this.txtName);
@@ -392,14 +430,6 @@ namespace EMR_Win.UI.Setting
             this.lblSama.Size = new System.Drawing.Size(48, 26);
             this.lblSama.TabIndex = 46;
             this.lblSama.Text = "Sama";
-            // 
-            // cboPCount
-            // 
-            this.cboPCount.FormattingEnabled = true;
-            this.cboPCount.Location = new System.Drawing.Point(139, 305);
-            this.cboPCount.Name = "cboPCount";
-            this.cboPCount.Size = new System.Drawing.Size(209, 34);
-            this.cboPCount.TabIndex = 45;
             // 
             // cboDept
             // 
@@ -524,14 +554,6 @@ namespace EMR_Win.UI.Setting
             this.cboGender.Size = new System.Drawing.Size(209, 34);
             this.cboGender.TabIndex = 26;
             // 
-            // cboType
-            // 
-            this.cboType.FormattingEnabled = true;
-            this.cboType.Location = new System.Drawing.Point(139, 407);
-            this.cboType.Name = "cboType";
-            this.cboType.Size = new System.Drawing.Size(209, 34);
-            this.cboType.TabIndex = 25;
-            // 
             // lblDailyPCount
             // 
             this.lblDailyPCount.AutoSize = true;
@@ -541,16 +563,6 @@ namespace EMR_Win.UI.Setting
             this.lblDailyPCount.Size = new System.Drawing.Size(95, 26);
             this.lblDailyPCount.TabIndex = 24;
             this.lblDailyPCount.Text = "Daily PCount";
-            // 
-            // lblType
-            // 
-            this.lblType.AutoSize = true;
-            this.lblType.BackColor = System.Drawing.Color.Transparent;
-            this.lblType.Location = new System.Drawing.Point(83, 407);
-            this.lblType.Name = "lblType";
-            this.lblType.Size = new System.Drawing.Size(42, 26);
-            this.lblType.TabIndex = 22;
-            this.lblType.Text = "Type";
             // 
             // txtSama
             // 
@@ -593,47 +605,12 @@ namespace EMR_Win.UI.Setting
             this.txtCode.Size = new System.Drawing.Size(172, 33);
             this.txtCode.TabIndex = 0;
             // 
-            // dgvTxtID
+            // txtPcount
             // 
-            this.dgvTxtID.DataPropertyName = "Person_ID";
-            this.dgvTxtID.HeaderText = "ID";
-            this.dgvTxtID.MinimumWidth = 6;
-            this.dgvTxtID.Name = "dgvTxtID";
-            this.dgvTxtID.ReadOnly = true;
-            this.dgvTxtID.Visible = false;
-            // 
-            // dgvTxtCode
-            // 
-            this.dgvTxtCode.DataPropertyName = "Code_No";
-            this.dgvTxtCode.HeaderText = "Code";
-            this.dgvTxtCode.MinimumWidth = 6;
-            this.dgvTxtCode.Name = "dgvTxtCode";
-            this.dgvTxtCode.ReadOnly = true;
-            // 
-            // dgvTxtName
-            // 
-            this.dgvTxtName.DataPropertyName = "Person_Name";
-            this.dgvTxtName.HeaderText = "Name";
-            this.dgvTxtName.MinimumWidth = 6;
-            this.dgvTxtName.Name = "dgvTxtName";
-            this.dgvTxtName.ReadOnly = true;
-            // 
-            // dgvCboType
-            // 
-            this.dgvCboType.DataPropertyName = "Type";
-            this.dgvCboType.HeaderText = "Type";
-            this.dgvCboType.MinimumWidth = 6;
-            this.dgvCboType.Name = "dgvCboType";
-            this.dgvCboType.ReadOnly = true;
-            this.dgvCboType.Visible = false;
-            // 
-            // dgvChkActive
-            // 
-            this.dgvChkActive.DataPropertyName = "Active";
-            this.dgvChkActive.HeaderText = "Active";
-            this.dgvChkActive.MinimumWidth = 6;
-            this.dgvChkActive.Name = "dgvChkActive";
-            this.dgvChkActive.ReadOnly = true;
+            this.txtPcount.Location = new System.Drawing.Point(139, 306);
+            this.txtPcount.Name = "txtPcount";
+            this.txtPcount.Size = new System.Drawing.Size(209, 33);
+            this.txtPcount.TabIndex = 38;
             // 
             // Setting_Person
             // 
@@ -678,7 +655,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.CheckBox chkActive;
         private System.Windows.Forms.TextBox txtID;
-        private System.Windows.Forms.ComboBox cboType;
         private System.Windows.Forms.Label lblDailyPCount;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnSave;
@@ -694,8 +670,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Label lblEmail;
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label lblAddress;
-        private System.Windows.Forms.Label lblType;
-        private System.Windows.Forms.ComboBox cboPCount;
         private System.Windows.Forms.ComboBox cboDept;
         private System.Windows.Forms.TextBox txtSama;
         private System.Windows.Forms.Label lblSama;
@@ -716,5 +690,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewComboBoxColumn dgvCboType;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
+        private System.Windows.Forms.TextBox txtPcount;
     }
 }

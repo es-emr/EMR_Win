@@ -436,6 +436,12 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Generics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Generics.Designer.cs">
+      <DependentUpon>Setting_Generics.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_ICD_Code.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -496,6 +502,12 @@
     <Compile Include="UI\Setting\Setting_Infection.designer.cs">
       <DependentUpon>Setting_Infection.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Initial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Initial.Designer.cs">
+      <DependentUpon>Setting_Initial.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Medicine.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -508,11 +520,23 @@
     <Compile Include="UI\Setting\Setting_Medicine_Brand.designer.cs">
       <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Type.Designer.cs">
+      <DependentUpon>Setting_Medicine_Type.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Nation.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Setting\Setting_Nation.designer.cs">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Special.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Special.Designer.cs">
+      <DependentUpon>Setting_Special.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_State_Division.cs">
       <SubType>Form</SubType>
@@ -621,7 +645,6 @@
     <None Include="Resources\Save-as.png" />
     <None Include="Resources\left-arrow-2.png" />
     <None Include="Resources\right-arrow-2.png" />
-
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -830,6 +853,9 @@
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Generics.resx">
+      <DependentUpon>Setting_Generics.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_ICD_Code.resx">
       <DependentUpon>Setting_ICD_Code.cs</DependentUpon>
     </EmbeddedResource>
@@ -860,14 +886,23 @@
     <EmbeddedResource Include="UI\Setting\Setting_Infection.resx">
       <DependentUpon>Setting_Infection.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Initial.resx">
+      <DependentUpon>Setting_Initial.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Medicine.resx">
       <DependentUpon>Setting_Medicine.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Medicine_Brand.resx">
       <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine_Type.resx">
+      <DependentUpon>Setting_Medicine_Type.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Nation.resx">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Special.resx">
+      <DependentUpon>Setting_Special.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_State_Division.resx">
       <DependentUpon>Setting_State_Division.cs</DependentUpon>

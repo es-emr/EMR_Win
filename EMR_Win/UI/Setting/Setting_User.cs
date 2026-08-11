@@ -26,12 +26,14 @@ namespace EMR_Win.UI.Setting
         {
             dgvUser.AutoGenerateColumns = false;
 
-            //Btn_Reset(true, false, false);
-            //Set_Enable(false);
-
             UtilitySql.AppendProcedure("Users_EditInsert", UtilitySystem.Sys_UserID);
 
-            UtilitySql.FillDgvCombo(dgvUserCboUserLevelID, "UserGroupID", "Name", "Select UserGroupID, Name From User_Group Order By UserGroupID");
+            UtilitySql.FillDgvCombo(
+         dgvUserCboUserLevelID,
+         "UserGroupID",
+         "Name",
+         "SELECT UserGroupID, Name FROM User_Group ORDER BY UserGroupID"
+     );
 
             bsUser = new BindingSource();
 

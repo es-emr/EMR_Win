@@ -278,6 +278,7 @@ namespace EMR_Win.UI.Setting
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.dgvUserCboUserLevelID.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvUserCboUserLevelID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.dgvUserCboUserLevelID.DisplayStyleForCurrentCellOnly = true;
             this.dgvUserCboUserLevelID.HeaderText = "User Level";
             this.dgvUserCboUserLevelID.MinimumWidth = 6;
             this.dgvUserCboUserLevelID.Name = "dgvUserCboUserLevelID";

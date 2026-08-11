@@ -47,10 +47,12 @@ namespace EMR_Win.UI.Setting
             Customize_Theme();
             dgvLeft.AutoGenerateColumns = false;
 
-            // Load existing data into temp table for current user
-            UtilitySql.AppendProcedure("Person_Confirm", UtilitySystem.Sys_UserID);
+            // Load master data into temp table for editing (EditInsert procedure)
+            UtilitySql.AppendProcedure("Person_EditInsert", UtilitySystem.Sys_UserID);
 
             bsSetup = new BindingSource();
+
+            Load_ComboBoxes();
             Bind_Data();
             Reload_Data();
 
@@ -61,10 +63,7 @@ namespace EMR_Win.UI.Setting
         private void Btn_Reset(bool vSave, bool vDelete)
         {
             this.btnSave.Enabled = vSave;
-            //if (this.btnSave.Enabled == true) { this.btnSave.ForeColor = Color.White; } else { this.btnSave.ForeColor = Color.Gray; }
-
             this.btnDelete.Enabled = vDelete;
-            //if (this.btnDelete.Enabled == true) { this.btnDelete.ForeColor = Color.White; } else { this.btnDelete.ForeColor = Color.Gray; }
         }
 
         private void Set_Enable(bool vEnable)
@@ -73,11 +72,9 @@ namespace EMR_Win.UI.Setting
             this.cboSpecial.Enabled = vEnable;
             this.cboGender.Enabled = vEnable;
             this.txtEmail.Enabled = vEnable;
-            this.txtName.Enabled = vEnable;
             this.txtAddress.Enabled = vEnable;
-            this.cboPCount.Enabled = vEnable;
+            this.txtPcount.Enabled = vEnable;
             this.txtSama.Enabled = vEnable;
-            this.cboType.Enabled = vEnable;
             this.txtCode.Enabled = vEnable;
             this.cboInitial.Enabled = vEnable;
             this.cboDept.Enabled = vEnable;
@@ -99,6 +96,27 @@ namespace EMR_Win.UI.Setting
 
             bsSetup.DataSource = dtSetup;
             dgvLeft.DataSource = bsSetup;
+
+            
+
+        }
+        private void Load_ComboBoxes()
+        {
+            this.cboInitial.DataSource = UtilitySql.GetDataTable("Select CAST(Doctor_initial_id AS INT) AS Doctor_initial_id, Doctor_initial_name From Doctor_Initial Order By Doctor_initial_name", fillOptions.normal);
+            this.cboInitial.ValueMember = "Doctor_initial_id";
+            this.cboInitial.DisplayMember = "Doctor_initial_name";
+
+            this.cboSpecial.DataSource = UtilitySql.GetDataTable("Select CAST(Doctor_Special_ID AS INT) AS Doctor_Special_ID, Doctor_Special_Name From Doctor_Special Order By Doctor_Special_Name", fillOptions.normal);
+            this.cboSpecial.ValueMember = "Doctor_Special_ID";
+            this.cboSpecial.DisplayMember = "Doctor_Special_Name";
+
+            this.cboGender.DataSource = UtilitySql.GetDataTable("Select GenderID, GenderName From Gender Order By GenderName", fillOptions.normal);
+            this.cboGender.ValueMember = "GenderID";
+            this.cboGender.DisplayMember = "GenderName";
+
+            this.cboDept.DataSource = UtilitySql.GetDataTable("Select DeptID, Name From Department Order By Name", fillOptions.normal);
+            this.cboDept.ValueMember = "DeptID";
+            this.cboDept.DisplayMember = "Name";
         }
 
         private void Bind_Data()
@@ -118,7 +136,7 @@ namespace EMR_Win.UI.Setting
             this.txtEmail.DataBindings.Clear();
             this.txtAddress.DataBindings.Clear();
             this.txtSama.DataBindings.Clear();
-            this.cboPCount.DataBindings.Clear();
+            this.txtPcount.DataBindings.Clear();
             this.chkIsDoctor.DataBindings.Clear();
             this.chkIsEndo.DataBindings.Clear();
             this.chkIsAnesthetist.DataBindings.Clear();
@@ -132,16 +150,16 @@ namespace EMR_Win.UI.Setting
 
             this.txtID.DataBindings.Add("Text", bsSetup, "Person_ID", true);
             this.txtName.DataBindings.Add("Text", bsSetup, "Person_Name", true);
-            this.cboSpecial.DataBindings.Add("Text", bsSetup, "Doctor_Special_ID", true);
-            this.cboGender.DataBindings.Add("Text", bsSetup, "Gender_ID", true);
+            this.cboSpecial.DataBindings.Add("SelectedValue", bsSetup, "Doctor_Special_ID", true);
+            this.cboGender.DataBindings.Add("SelectedValue", bsSetup, "Gender_ID", true);
             this.txtCode.DataBindings.Add("Text", bsSetup, "Code_No", true);
-            this.cboInitial.DataBindings.Add("Text", bsSetup, "Doctor_initial_id", true);
-            this.cboDept.DataBindings.Add("Text", bsSetup, "Dept_ID", true);
+            this.cboInitial.DataBindings.Add("SelectedValue", bsSetup, "Doctor_initial_id", true);
+            this.cboDept.DataBindings.Add("SelectedValue", bsSetup, "Dept_ID", true);
             this.txtPh.DataBindings.Add("Text", bsSetup, "Phone", true);
             this.txtEmail.DataBindings.Add("Text", bsSetup, "Email", true);
             this.txtAddress.DataBindings.Add("Text", bsSetup, "Address", true);
             this.txtSama.DataBindings.Add("Text", bsSetup, "Sama", true);
-            this.cboPCount.DataBindings.Add("Text", bsSetup, "Daily_PCount", true);
+            this.txtPcount.DataBindings.Add("Text", bsSetup, "Daily_PCount", true);
 
             this.chkIsDoctor.DataBindings.Add("Checked", bsSetup, "Is_Doctor", true);
             this.chkIsEndo.DataBindings.Add("Checked", bsSetup, "Is_Endoscopist", true);
@@ -184,10 +202,7 @@ namespace EMR_Win.UI.Setting
             this.Validate();
             bsSetup.EndEdit();
 
-            // Save to temp table
             UtilitySql.SaveData("SELECT * FROM Person_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, dtSetup);
-
-            // Execute confirm procedure (Passes only User_ID)
             UtilitySql.AppendProcedure("Person_Confirm", UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -233,13 +248,11 @@ namespace EMR_Win.UI.Setting
                 }
             }
 
-            // Retrieve next sequence ID
             Object[] param = { "Person_ID", 0 };
             UtilitySql.ReturnProcedure("GetLastID", param);
             int vNewID = Convert.ToInt32(param[1]);
             if (vNewID == 0) vNewID = 1;
 
-            // Add new row to BindingSource
             DataRowView drv = (DataRowView)bsSetup.AddNew();
             drv["Person_ID"] = vNewID;
             drv["User_ID"] = UtilitySystem.Sys_UserID;
