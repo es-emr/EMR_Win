@@ -28,12 +28,22 @@ namespace EMR_Win.UI.Setting
 
             UtilitySql.AppendProcedure("Users_EditInsert", UtilitySystem.Sys_UserID);
 
-            UtilitySql.FillDgvCombo(
-         dgvUserCboUserLevelID,
-         "UserGroupID",
-         "Name",
-         "SELECT UserGroupID, Name FROM User_Group ORDER BY UserGroupID"
-     );
+            //       UtilitySql.FillDgvCombo(
+            //    dgvUserCboUserLevelID,
+            //    "UserGroupID",
+            //    "Name",
+            //    "SELECT CAST(UserGroupID AS INT) AS UserGroupID, Name FROM User_Group ORDER BY UserGroupID"
+            //);
+
+            DataTable dtUserGroup = UtilitySql.GetDataTable(
+                                    "SELECT CAST(UserGroupID AS INT) AS UserGroupID, Name FROM User_Group ORDER BY Name",
+                                    fillOptions.normal
+                                     );
+
+            dgvUserCboUserLevelID.ValueMember = "UserGroupID";
+            dgvUserCboUserLevelID.DisplayMember = "Name";
+            dgvUserCboUserLevelID.DataPropertyName = "UserGroupID";
+            dgvUserCboUserLevelID.DataSource = dtUserGroup;
 
             bsUser = new BindingSource();
 
@@ -58,7 +68,17 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtUser = UtilitySql.GetDataTable("Select * From Users_Tmp Where EditUserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            //dtUser = UtilitySql.GetDataTable("Select * From Users_Tmp Where EditUserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            //bsUser.DataSource = dtUser;
+            //dgvUser.DataSource = bsUser;
+
+            //this.txtID.Text = "";
+            string sql = @"SELECT AutoID, ChkEdit, ChkEntry, ChkSetup, CurrentTime, DeptID, Password, 
+                          CAST(UserGroupID AS INT) AS UserGroupID, Userid, Username, Usershort, 
+                          ChkMobile, Active, GenderID, EditUserID, Updated 
+                   FROM Users_Tmp WHERE EditUserID = " + UtilitySystem.Sys_UserID;
+
+            dtUser = UtilitySql.GetDataTable(sql, fillOptions.normal);
             bsUser.DataSource = dtUser;
             dgvUser.DataSource = bsUser;
 
