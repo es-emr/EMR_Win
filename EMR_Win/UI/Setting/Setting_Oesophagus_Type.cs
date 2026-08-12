@@ -85,7 +85,7 @@ namespace EMR_Win.UI.Setting
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
 
-            this.txtID.Text = "0";
+            //this.txtID.Text = "0";
         }
 
         private void Fill_Tree()
@@ -133,7 +133,12 @@ namespace EMR_Win.UI.Setting
 
         private void dgvDetail_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvDetail[0, e.RowIndex].Value.ToString() != "")
+            //if (dgvDetail[0, e.RowIndex].Value.ToString() != "")
+            //{
+            //    this.txtID.Text = dgvDetail[0, e.RowIndex].Value.ToString();
+            //}
+
+            if (e.RowIndex >= 0 && dgvDetail[0, e.RowIndex].Value != null)
             {
                 this.txtID.Text = dgvDetail[0, e.RowIndex].Value.ToString();
             }
@@ -294,7 +299,7 @@ namespace EMR_Win.UI.Setting
                 {
                     if (MessageBox.Show("Are you sure to delete this Oesophagus Type's sub?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                     {
-                        UtilitySql.ExecSql("Delete From Oesophagus_Type_Det_Tmp Where OesophagusTypeDetID=" + dgvDetail[1, e.Row.Index].Value.ToString() + " And UserID=" + UtilitySystem.Sys_UserID);
+                        UtilitySql.ExecSql("Delete From Oesophagus_Type_Det_Tmp Where OesophagusTypeDetID=" + this.txtID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
                     }
                     else
                     {
