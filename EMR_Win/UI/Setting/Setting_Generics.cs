@@ -33,7 +33,7 @@ namespace EMR_Win.UI.Setting
             UtilitySql.ExecSql("Insert Into Generic_Tmp(Generic_id,Generic_name,User_ID,Updated) " +
                             " Select Generic_id,Generic_name," + UtilitySystem.Sys_UserID + ",0 From Generic");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Generic Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Generic_name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Generic_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Generic_name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -66,7 +66,7 @@ namespace EMR_Win.UI.Setting
             {
                 if (MessageBox.Show("Are you sure to delete this generic?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
-                    UtilitySql.ExecSql("Delete From Generic Where Generic_name=" + vID);
+                    UtilitySql.ExecSql("Delete From Generic Where Generic_id=" + vID);
                     bsSetup.RemoveCurrent();
                     //Reload_Data();
                     return true;

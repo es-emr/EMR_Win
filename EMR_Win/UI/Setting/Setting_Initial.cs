@@ -83,7 +83,7 @@ namespace EMR_Win.UI.Setting
             bsSetup.EndEdit();
             UtilitySql.SaveData("Select * From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
 
-            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
                 {

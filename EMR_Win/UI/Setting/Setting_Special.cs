@@ -117,7 +117,7 @@ namespace EMR_Win.UI.Setting
             bsSetup.EndEdit();
             UtilitySql.SaveData("Select * From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
 
-            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
                 {
@@ -137,7 +137,7 @@ namespace EMR_Win.UI.Setting
             UtilitySql.SaveData("Select * From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
             this.Invalidate();
 
-            UtilitySql.ExecSql("Delete Doctor_Special From Doctor_Special s Join Doctor_Special_Tmp st ON s.Doctor_Special_ID=st.Doctor_Special_ID Where it.User_ID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete Doctor_Special From Doctor_Special s Join Doctor_Special_Tmp st ON s.Doctor_Special_ID=st.Doctor_Special_ID Where st.User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Doctor_Special(Doctor_Special_ID,Doctor_Special_Name) " +
                             " Select Doctor_Special_ID,Doctor_Special_Name From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
 

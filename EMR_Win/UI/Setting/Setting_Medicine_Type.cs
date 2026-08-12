@@ -51,7 +51,7 @@ namespace EMR_Win.UI.Setting
             UtilitySql.ExecSql("Insert Into Medicine_Type_Tmp(Type_id,Type_Name,User_ID,Updated) " +
                             " Select Type_id,Type_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Type");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
