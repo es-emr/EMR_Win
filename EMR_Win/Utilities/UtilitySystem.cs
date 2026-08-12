@@ -315,6 +315,227 @@ namespace EMR_Win
 
         #endregion
 
+        #region Available_Setting
+
+        public static bool _Setting_System;
+        public static bool Setting_System
+        {
+            get { return _Setting_System; }
+            set { _Setting_System = value; }
+        }
+
+        public static bool _Setting_User;
+        public static bool Setting_User
+        {
+            get { return _Setting_User; }
+            set { _Setting_User = value; }
+        }
+
+        public static bool _Setting_Branch;
+        public static bool Setting_Branch
+        {
+            get { return _Setting_Branch; }
+            set { _Setting_Branch = value; }
+        }
+
+        public static bool _Setting_Department;
+        public static bool Setting_Department
+        {
+            get { return _Setting_Department; }
+            set { _Setting_Department = value; }
+        }
+
+        public static bool _Setting_Person;
+        public static bool Setting_Person
+        {
+            get { return _Setting_Person; }
+            set { _Setting_Person = value; }
+        }
+
+        public static bool _Setting_Medicine;
+        public static bool Setting_Medicine
+        {
+            get { return _Setting_Medicine; }
+            set { _Setting_Medicine = value; }
+        }
+
+        public static bool _Setting_Chemical;
+        public static bool Setting_Chemical
+        {
+            get { return _Setting_Chemical; }
+            set { _Setting_Chemical = value; }
+        }
+
+        public static bool _Setting_Document_Category;
+        public static bool Setting_Document_Category
+        {
+            get { return _Setting_Document_Category; }
+            set { _Setting_Document_Category = value; }
+        }
+
+        public static bool _Setting_Disease;
+        public static bool Setting_Disease
+        {
+            get { return _Setting_Disease; }
+            set { _Setting_Disease = value; }
+        }
+
+        public static bool _Setting_Allergy;
+        public static bool Setting_Allergy
+        {
+            get { return _Setting_Allergy; }
+            set { _Setting_Allergy = value; }
+        }
+
+        public static bool _Setting_Infection;
+        public static bool Setting_Infection
+        {
+            get { return _Setting_Infection; }
+            set { _Setting_Infection = value; }
+        }
+
+        public static bool _Setting_ICD_Code;
+        public static bool Setting_ICD_Code
+        {
+            get { return _Setting_ICD_Code; }
+            set { _Setting_ICD_Code = value; }
+        }
+
+        public static bool _Setting_Lab_Test_Code;
+        public static bool Setting_Lab_Test_Code
+        {
+            get { return _Setting_Lab_Test_Code; }
+            set { _Setting_Lab_Test_Code = value; }
+        }
+
+        public static bool _Setting_Lab_Test_Result_Code;
+        public static bool Setting_Lab_Test_Result_Code
+        {
+            get { return _Setting_Lab_Test_Result_Code; }
+            set { _Setting_Lab_Test_Result_Code = value; }
+        }
+
+        public static bool _Setting_Procedure;
+        public static bool Setting_Procedure
+        {
+            get { return _Setting_Procedure; }
+            set { _Setting_Procedure = value; }
+        }
+
+        public static bool _Setting_Procedure_Label;
+        public static bool Setting_Procedure_Label
+        {
+            get { return _Setting_Procedure_Label; }
+            set { _Setting_Procedure_Label = value; }
+        }
+
+        public static bool _Setting_Oesophagus_Type;
+        public static bool Setting_Oesophagus_Type
+        {
+            get { return _Setting_Oesophagus_Type; }
+            set { _Setting_Oesophagus_Type = value; }
+        }
+
+        public static bool _Setting_Duodenum_Type;
+        public static bool Setting_Duodenum_Type
+        {
+            get { return _Setting_Duodenum_Type; }
+            set { _Setting_Duodenum_Type = value; }
+        }
+
+        public static bool _Setting_Stomach_Type;
+        public static bool Setting_Stomach_Type
+        {
+            get { return _Setting_Stomach_Type; }
+            set { _Setting_Stomach_Type = value; }
+        }
+
+        public static bool _Setting_Therapeutic_Procedure;
+        public static bool Setting_Therapeutic_Procedure
+        {
+            get { return _Setting_Therapeutic_Procedure; }
+            set { _Setting_Therapeutic_Procedure = value; }
+        }
+
+        public static bool _Setting_Suggest;
+        public static bool Setting_Suggest
+        {
+            get { return _Setting_Suggest; }
+            set { _Setting_Suggest = value; }
+        }
+
+        public static bool _Setting_Village;
+        public static bool Setting_Village
+        {
+            get { return _Setting_Village; }
+            set { _Setting_Village = value; }
+        }
+
+        public static bool _Setting_Township;
+        public static bool Setting_Township
+        {
+            get { return _Setting_Township; }
+            set { _Setting_Township = value; }
+        }
+
+        public static bool _Setting_City;
+        public static bool Setting_City
+        {
+            get { return _Setting_City; }
+            set { _Setting_City = value; }
+        }
+
+        public static bool _Setting_State_Division;
+        public static bool Setting_State_Division
+        {
+            get { return _Setting_State_Division; }
+            set { _Setting_State_Division = value; }
+        }
+
+        public static bool _Setting_Nation;
+        public static bool Setting_Nation
+        {
+            get { return _Setting_Nation; }
+            set { _Setting_Nation = value; }
+        }
+
+        public static bool _Setting_Brand;
+        public static bool Setting_Brand
+        {
+            get { return _Setting_Brand; }
+            set { _Setting_Brand = value; }
+        }
+
+        public static bool _Setting_Generic;
+        public static bool Setting_Generic
+        {
+            get { return _Setting_Generic; }
+            set { _Setting_Generic = value; }
+        }
+
+        public static bool _Setting_Medicine_Type;
+        public static bool Setting_Medicine_Type
+        {
+            get { return _Setting_Medicine_Type; }
+            set { _Setting_Medicine_Type = value; }
+        }
+
+        public static bool _Setting_Doctor_Initial;
+        public static bool Setting_Doctor_Initial
+        {
+            get { return _Setting_Doctor_Initial; }
+            set { _Setting_Doctor_Initial = value; }
+        }
+
+        public static bool _Setting_Doctor_Special;
+        public static bool Setting_Doctor_Special
+        {
+            get { return _Setting_Doctor_Special; }
+            set { _Setting_Doctor_Special = value; }
+        }
+
+        #endregion
+
         public static bool StartUp()
         {
             bool vResult = false;

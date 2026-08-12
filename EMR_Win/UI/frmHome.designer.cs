@@ -31,50 +31,59 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
             this.settingMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.tspMSystem = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSystem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuUser = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMenuBranch = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuDepartment = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMPerson = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuPerson = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuUser = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDoctorInitial = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDoctorSpecial = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMMedicine = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuMedicine = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuChemical = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuGeneric = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuMedicineType = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMDiagnosis = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuDocCategory = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuDisease = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuAllergy = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuInfection = new System.Windows.Forms.ToolStripMenuItem();
             this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuLabTestResultCode = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.tspMenuProcedure = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMLocation = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.tspMenuPLabel = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuOType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuDType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMenuVillage = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuTownship = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.txtFilICDCode = new System.Windows.Forms.TextBox();
+            this.tspMenuProcedure = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
             this.dgvTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -131,6 +140,7 @@ namespace EMR_Win.UI
             this.txtFilNRC = new System.Windows.Forms.TextBox();
             this.lbFather = new System.Windows.Forms.Label();
             this.txtFilFatherName = new System.Windows.Forms.TextBox();
+            this.txtFilICDCode = new System.Windows.Forms.TextBox();
             this.groupBoxStatus = new System.Windows.Forms.GroupBox();
             this.rdoDisNotImproved = new System.Windows.Forms.RadioButton();
             this.rdoDisImproved = new System.Windows.Forms.RadioButton();
@@ -211,226 +221,290 @@ namespace EMR_Win.UI
             // 
             this.settingMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.settingMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuSystem,
-            this.tspMenuUser,
+            this.tspMSystem,
+            this.tspMPerson,
             this.toolStripSeparator3,
+            this.tspMMedicine,
+            this.tspMDiagnosis,
+            this.toolStripSeparator4,
+            this.tspMLab,
+            this.toolStripSeparator1,
+            this.tspMLocation});
+            this.settingMenuStrip.Name = "ctxMenuOptions";
+            this.settingMenuStrip.Size = new System.Drawing.Size(211, 194);
+            // 
+            // tspMSystem
+            // 
+            this.tspMSystem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuSystem,
             this.tspMenuBranch,
-            this.tspMenuDepartment,
+            this.tspMenuDepartment});
+            this.tspMSystem.Name = "tspMSystem";
+            this.tspMSystem.Size = new System.Drawing.Size(210, 24);
+            this.tspMSystem.Text = "System Setting";
+            // 
+            // tspMenuSystem
+            // 
+            this.tspMenuSystem.Name = "tspMenuSystem";
+            this.tspMenuSystem.Size = new System.Drawing.Size(172, 26);
+            this.tspMenuSystem.Text = "System";
+            // 
+            // tspMenuBranch
+            // 
+            this.tspMenuBranch.Name = "tspMenuBranch";
+            this.tspMenuBranch.Size = new System.Drawing.Size(172, 26);
+            this.tspMenuBranch.Text = "Branch";
+            // 
+            // tspMenuDepartment
+            // 
+            this.tspMenuDepartment.Name = "tspMenuDepartment";
+            this.tspMenuDepartment.Size = new System.Drawing.Size(172, 26);
+            this.tspMenuDepartment.Text = "Department";
+            // 
+            // tspMPerson
+            // 
+            this.tspMPerson.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tspMenuPerson,
+            this.tspMenuUser,
+            this.tspMenuDoctorInitial,
+            this.tspMenuDoctorSpecial});
+            this.tspMPerson.Name = "tspMPerson";
+            this.tspMPerson.Size = new System.Drawing.Size(210, 24);
+            this.tspMPerson.Text = "Person Setting";
+            // 
+            // tspMenuPerson
+            // 
+            this.tspMenuPerson.Name = "tspMenuPerson";
+            this.tspMenuPerson.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuPerson.Text = "Person";
+            // 
+            // tspMenuUser
+            // 
+            this.tspMenuUser.Name = "tspMenuUser";
+            this.tspMenuUser.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuUser.Text = "User";
+            // 
+            // tspMenuDoctorInitial
+            // 
+            this.tspMenuDoctorInitial.Name = "tspMenuDoctorInitial";
+            this.tspMenuDoctorInitial.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuDoctorInitial.Text = "Doctor Initial";
+            // 
+            // tspMenuDoctorSpecial
+            // 
+            this.tspMenuDoctorSpecial.Name = "tspMenuDoctorSpecial";
+            this.tspMenuDoctorSpecial.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuDoctorSpecial.Text = "Doctor Special";
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(207, 6);
+            // 
+            // tspMMedicine
+            // 
+            this.tspMMedicine.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tspMenuMedicine,
             this.tspMenuChemical,
+            this.tspMenuGeneric,
+            this.tspMenuMedicineType});
+            this.tspMMedicine.Name = "tspMMedicine";
+            this.tspMMedicine.Size = new System.Drawing.Size(210, 24);
+            this.tspMMedicine.Text = "Medicine Setting";
+            // 
+            // tspMenuMedicine
+            // 
+            this.tspMenuMedicine.Name = "tspMenuMedicine";
+            this.tspMenuMedicine.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicine.Text = "Medicine";
+            // 
+            // tspMenuChemical
+            // 
+            this.tspMenuChemical.Name = "tspMenuChemical";
+            this.tspMenuChemical.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuChemical.Text = "Chemical";
+            // 
+            // tspMenuGeneric
+            // 
+            this.tspMenuGeneric.Name = "tspMenuGeneric";
+            this.tspMenuGeneric.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuGeneric.Text = "Generic";
+            // 
+            // tspMenuMedicineType
+            // 
+            this.tspMenuMedicineType.Name = "tspMenuMedicineType";
+            this.tspMenuMedicineType.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicineType.Text = "Medicine Type";
+            // 
+            // tspMDiagnosis
+            // 
+            this.tspMDiagnosis.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tspMenuDocCategory,
             this.tspMenuDisease,
             this.tspMenuAllergy,
             this.tspMenuInfection,
             this.iCDCodeToolStripMenuItem,
-            this.toolStripSeparator4,
-            this.tspMenuLabTestCode,
-            this.tspMenuLabTestResultCode,
-            this.toolStripSeparator1,
+            this.toolStripSeparator5,
             this.tspMenuProcedure,
             this.tspMenuPLabel,
             this.tspMenuOType,
             this.tspMenuDType,
             this.tspMenuSType,
             this.tspMenuTProcedure,
-            this.tspMenuSuggest,
-            this.toolStripSeparator2,
-            this.tspMenuVillage,
-            this.tspMenuTownship,
-            this.tspMenuCity,
-            this.tspMenuState,
-            this.tspMenuNation});
-            this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(228, 652);
-            this.settingMenuStrip.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.settingMenuStrip_ItemClicked);
-            // 
-            // tspMenuSystem
-            // 
-            this.tspMenuSystem.Name = "tspMenuSystem";
-            this.tspMenuSystem.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuSystem.Text = "System";
-            // 
-            // tspMenuUser
-            // 
-            this.tspMenuUser.Name = "tspMenuUser";
-            this.tspMenuUser.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuUser.Text = "User";
-            // 
-            // toolStripSeparator3
-            // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(224, 6);
-            // 
-            // tspMenuBranch
-            // 
-            this.tspMenuBranch.Name = "tspMenuBranch";
-            this.tspMenuBranch.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuBranch.Text = "Branch";
-            // 
-            // tspMenuDepartment
-            // 
-            this.tspMenuDepartment.Name = "tspMenuDepartment";
-            this.tspMenuDepartment.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuDepartment.Text = "Department";
-            // 
-            // tspMenuPerson
-            // 
-            this.tspMenuPerson.Name = "tspMenuPerson";
-            this.tspMenuPerson.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuPerson.Text = "Person";
-            // 
-            // tspMenuMedicine
-            // 
-            this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuMedicine.Text = "Medicine";
-            // 
-            // tspMenuChemical
-            // 
-            this.tspMenuChemical.Name = "tspMenuChemical";
-            this.tspMenuChemical.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuChemical.Text = "Chemical";
+            this.tspMenuSuggest});
+            this.tspMDiagnosis.Name = "tspMDiagnosis";
+            this.tspMDiagnosis.Size = new System.Drawing.Size(210, 24);
+            this.tspMDiagnosis.Text = "Diagnosis Setting";
             // 
             // tspMenuDocCategory
             // 
             this.tspMenuDocCategory.Name = "tspMenuDocCategory";
-            this.tspMenuDocCategory.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDocCategory.Size = new System.Drawing.Size(241, 26);
             this.tspMenuDocCategory.Text = "Document Category";
             // 
             // tspMenuDisease
             // 
             this.tspMenuDisease.Name = "tspMenuDisease";
-            this.tspMenuDisease.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDisease.Size = new System.Drawing.Size(241, 26);
             this.tspMenuDisease.Text = "Disease";
             // 
             // tspMenuAllergy
             // 
             this.tspMenuAllergy.Name = "tspMenuAllergy";
-            this.tspMenuAllergy.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuAllergy.Size = new System.Drawing.Size(241, 26);
             this.tspMenuAllergy.Text = "Allergy";
             // 
             // tspMenuInfection
             // 
             this.tspMenuInfection.Name = "tspMenuInfection";
-            this.tspMenuInfection.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuInfection.Size = new System.Drawing.Size(241, 26);
             this.tspMenuInfection.Text = "Infection";
             // 
             // iCDCodeToolStripMenuItem
             // 
             this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
-            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(227, 24);
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(241, 26);
             this.iCDCodeToolStripMenuItem.Text = "ICD Code";
             // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(224, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(207, 6);
+            // 
+            // tspMLab
+            // 
+            this.tspMLab.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuLabTestCode,
+            this.tspMenuLabTestResultCode});
+            this.tspMLab.Name = "tspMLab";
+            this.tspMLab.Size = new System.Drawing.Size(210, 24);
+            this.tspMLab.Text = "Lab Setting";
             // 
             // tspMenuLabTestCode
             // 
             this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
-            this.tspMenuLabTestCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestCode.Size = new System.Drawing.Size(229, 26);
             this.tspMenuLabTestCode.Text = "Lab Test Code";
             // 
             // tspMenuLabTestResultCode
             // 
             this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
-            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(229, 26);
             this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(224, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(207, 6);
             // 
-            // tspMenuProcedure
+            // tspMLocation
             // 
-            this.tspMenuProcedure.Name = "tspMenuProcedure";
-            this.tspMenuProcedure.Size = new System.Drawing.Size(227, 24);
-            this.tspMenuProcedure.Text = "Procedure";
+            this.tspMLocation.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuVillage,
+            this.tspMenuTownship,
+            this.tspMenuCity,
+            this.tspMenuState,
+            this.tspMenuNation});
+            this.tspMLocation.Name = "tspMLocation";
+            this.tspMLocation.Size = new System.Drawing.Size(210, 24);
+            this.tspMLocation.Text = "Location Setting";
             // 
             // tspMenuPLabel
             // 
             this.tspMenuPLabel.Name = "tspMenuPLabel";
-            this.tspMenuPLabel.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuPLabel.Size = new System.Drawing.Size(241, 26);
             this.tspMenuPLabel.Text = "Procedure Label";
             // 
             // tspMenuOType
             // 
             this.tspMenuOType.Name = "tspMenuOType";
-            this.tspMenuOType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuOType.Size = new System.Drawing.Size(241, 26);
             this.tspMenuOType.Text = "Oesophagus Type";
             // 
             // tspMenuDType
             // 
             this.tspMenuDType.Name = "tspMenuDType";
-            this.tspMenuDType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuDType.Size = new System.Drawing.Size(241, 26);
             this.tspMenuDType.Text = "Duodenum Type";
             // 
             // tspMenuSType
             // 
             this.tspMenuSType.Name = "tspMenuSType";
-            this.tspMenuSType.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuSType.Size = new System.Drawing.Size(241, 26);
             this.tspMenuSType.Text = "Stomach Type";
             // 
             // tspMenuTProcedure
             // 
             this.tspMenuTProcedure.Name = "tspMenuTProcedure";
-            this.tspMenuTProcedure.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuTProcedure.Size = new System.Drawing.Size(241, 26);
             this.tspMenuTProcedure.Text = "Therapeutic Procedure";
             // 
             // tspMenuSuggest
             // 
             this.tspMenuSuggest.Name = "tspMenuSuggest";
-            this.tspMenuSuggest.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuSuggest.Size = new System.Drawing.Size(241, 26);
             this.tspMenuSuggest.Text = "Suggest";
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(224, 6);
             // 
             // tspMenuVillage
             // 
             this.tspMenuVillage.Name = "tspMenuVillage";
-            this.tspMenuVillage.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuVillage.Size = new System.Drawing.Size(193, 26);
             this.tspMenuVillage.Text = "Village";
             // 
             // tspMenuTownship
             // 
             this.tspMenuTownship.Name = "tspMenuTownship";
-            this.tspMenuTownship.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuTownship.Size = new System.Drawing.Size(193, 26);
             this.tspMenuTownship.Text = "Township";
             // 
             // tspMenuCity
             // 
             this.tspMenuCity.Name = "tspMenuCity";
-            this.tspMenuCity.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuCity.Size = new System.Drawing.Size(193, 26);
             this.tspMenuCity.Text = "City";
             // 
             // tspMenuState
             // 
             this.tspMenuState.Name = "tspMenuState";
-            this.tspMenuState.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuState.Size = new System.Drawing.Size(193, 26);
             this.tspMenuState.Text = "State / Division";
             // 
             // tspMenuNation
             // 
             this.tspMenuNation.Name = "tspMenuNation";
-            this.tspMenuNation.Size = new System.Drawing.Size(227, 24);
+            this.tspMenuNation.Size = new System.Drawing.Size(193, 26);
             this.tspMenuNation.Text = "Nation";
             // 
-            // txtFilICDCode
+            // tspMenuProcedure
             // 
-            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
-            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtFilICDCode.Name = "txtFilICDCode";
-            this.txtFilICDCode.Size = new System.Drawing.Size(143, 33);
-            this.txtFilICDCode.TabIndex = 28;
-            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
-            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
+            this.tspMenuProcedure.Name = "tspMenuProcedure";
+            this.tspMenuProcedure.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuProcedure.Text = "Procedure";
+            // 
+            // toolStripSeparator5
+            // 
+            this.toolStripSeparator5.Name = "toolStripSeparator5";
+            this.toolStripSeparator5.Size = new System.Drawing.Size(238, 6);
             // 
             // panelBody
             // 
@@ -444,23 +518,23 @@ namespace EMR_Win.UI
             this.panelBody.Location = new System.Drawing.Point(0, 77);
             this.panelBody.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1569, 721);
+            this.panelBody.Size = new System.Drawing.Size(1569, 709);
             this.panelBody.TabIndex = 1;
             // 
             // dgvDocument
             // 
             this.dgvDocument.AllowUserToAddRows = false;
-            dataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle25.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle25;
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle26.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle26.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle26.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDocument.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle26;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDocument.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDocument.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvDocument.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDocument.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtConsultID,
@@ -492,24 +566,24 @@ namespace EMR_Win.UI
             this.dgvTxtCOD2Code,
             this.dgvDTxtPhotoCount,
             this.dgvDTxtDiagnosis});
-            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle27.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle27.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle27.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle27.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle27.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvDocument.DefaultCellStyle = dataGridViewCellStyle27;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvDocument.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvDocument.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDocument.Location = new System.Drawing.Point(0, 179);
             this.dgvDocument.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvDocument.Name = "dgvDocument";
             this.dgvDocument.ReadOnly = true;
             this.dgvDocument.RowHeadersWidth = 51;
-            dataGridViewCellStyle28.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle28;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
-            this.dgvDocument.Size = new System.Drawing.Size(1569, 542);
+            this.dgvDocument.Size = new System.Drawing.Size(1569, 530);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
             // 
@@ -784,17 +858,17 @@ namespace EMR_Win.UI
             // dgvBooking
             // 
             this.dgvBooking.AllowUserToAddRows = false;
-            dataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle29.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle29;
-            dataGridViewCellStyle30.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle30.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle30.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle30.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle30.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle30.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle30.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvBooking.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle30;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvBooking.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBooking.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dgvBooking.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBooking.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvBTxtBookID,
@@ -812,24 +886,24 @@ namespace EMR_Win.UI
             this.dgvBTxtProcedure,
             this.dgvBTxtDiagnosis,
             this.dgvBBtnAction});
-            dataGridViewCellStyle31.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle31.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle31.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle31.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle31.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle31.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle31.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvBooking.DefaultCellStyle = dataGridViewCellStyle31;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvBooking.DefaultCellStyle = dataGridViewCellStyle7;
             this.dgvBooking.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvBooking.Location = new System.Drawing.Point(0, 179);
             this.dgvBooking.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvBooking.Name = "dgvBooking";
             this.dgvBooking.ReadOnly = true;
             this.dgvBooking.RowHeadersWidth = 51;
-            dataGridViewCellStyle32.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle32;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvBooking.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvBooking.RowTemplate.Height = 24;
-            this.dgvBooking.Size = new System.Drawing.Size(1569, 542);
+            this.dgvBooking.Size = new System.Drawing.Size(1569, 530);
             this.dgvBooking.TabIndex = 2;
             this.dgvBooking.Visible = false;
             // 
@@ -1112,6 +1186,17 @@ namespace EMR_Win.UI
             this.txtFilFatherName.Name = "txtFilFatherName";
             this.txtFilFatherName.Size = new System.Drawing.Size(207, 33);
             this.txtFilFatherName.TabIndex = 29;
+            // 
+            // txtFilICDCode
+            // 
+            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
+            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtFilICDCode.Name = "txtFilICDCode";
+            this.txtFilICDCode.Size = new System.Drawing.Size(143, 33);
+            this.txtFilICDCode.TabIndex = 28;
+            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
+            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
             // 
             // groupBoxStatus
             // 
@@ -1658,7 +1743,7 @@ namespace EMR_Win.UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1569, 798);
+            this.ClientSize = new System.Drawing.Size(1569, 786);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -1744,36 +1829,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem toolStripExit;
         private System.Windows.Forms.CheckBox chkAll;
         private System.Windows.Forms.ContextMenuStrip settingMenuStrip;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuSystem;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuUser;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuBranch;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuDepartment;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuPerson;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuMedicine;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuDocCategory;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuDisease;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuAllergy;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuInfection;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestCode;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestResultCode;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuProcedure;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuPLabel;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuOType;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuDType;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuSType;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuTProcedure;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuSuggest;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuVillage;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuTownship;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuCity;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuState;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
-        private System.Windows.Forms.ToolStripMenuItem tspMenuChemical;
-        private System.Windows.Forms.ToolStripMenuItem iCDCodeToolStripMenuItem;
         private System.Windows.Forms.GroupBox groupBoxStatus;
         private System.Windows.Forms.RadioButton rdoAll;
         private System.Windows.Forms.RadioButton rdoExpire;
@@ -1819,5 +1877,42 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ComboBox cboFilTownship;
         private System.Windows.Forms.Label lbState;
         private System.Windows.Forms.ComboBox cboFilStateDivision;
+        private System.Windows.Forms.ToolStripMenuItem tspMSystem;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuSystem;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuBranch;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDepartment;
+        private System.Windows.Forms.ToolStripMenuItem tspMPerson;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuPerson;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuUser;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDoctorInitial;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDoctorSpecial;
+        private System.Windows.Forms.ToolStripMenuItem tspMMedicine;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuMedicine;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuChemical;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuGeneric;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuMedicineType;
+        private System.Windows.Forms.ToolStripMenuItem tspMDiagnosis;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDocCategory;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDisease;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuAllergy;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuInfection;
+        private System.Windows.Forms.ToolStripMenuItem iCDCodeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tspMLab;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestCode;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuLabTestResultCode;
+        private System.Windows.Forms.ToolStripMenuItem tspMLocation;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuPLabel;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuOType;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuDType;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuSType;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuTProcedure;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuSuggest;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuVillage;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuTownship;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuCity;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuState;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuProcedure;
     }
 }

@@ -137,6 +137,38 @@ namespace EMR_Win
                 UtilitySystem.Sys_UserGroup = Convert.ToInt32(UtilitySql.fExecSql("select UserGroupID from Users Where UserID = " + UtilitySystem.Sys_UserID));                
                 UtilitySystem.Sys_Short = UtilitySql.fExecSql("select OrgShort from System_Setting");
 
+                UtilitySystem.Setting_System = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='System'"));
+                UtilitySystem.Setting_User = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='User'"));
+                UtilitySystem.Setting_Branch = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Branch'"));
+                UtilitySystem.Setting_Department = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Department'"));
+                UtilitySystem.Setting_Person = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Person'"));
+                UtilitySystem.Setting_Medicine = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Medicine'"));
+                UtilitySystem.Setting_Chemical = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Chemical'"));
+                UtilitySystem.Setting_Document_Category = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Document Category'"));
+                UtilitySystem.Setting_Disease = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Disease'"));
+                UtilitySystem.Setting_Allergy = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Allergy'"));
+                UtilitySystem.Setting_Infection = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Infection'"));
+                UtilitySystem.Setting_ICD_Code = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='ICD Code'"));
+                UtilitySystem.Setting_Lab_Test_Code = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Lab Test Code'"));
+                UtilitySystem.Setting_Lab_Test_Result_Code = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Lab Test Result Code'"));
+                UtilitySystem.Setting_Procedure = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Procedure'"));
+                UtilitySystem.Setting_Procedure_Label = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Procedure Label'"));
+                UtilitySystem.Setting_Oesophagus_Type = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Oesophagus Type'"));
+                UtilitySystem.Setting_Duodenum_Type = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Duodenum Type'"));
+                UtilitySystem.Setting_Stomach_Type = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Stomach Type'"));
+                UtilitySystem.Setting_Therapeutic_Procedure = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Therapeutic Procedure'"));
+                UtilitySystem.Setting_Suggest = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Suggest'"));
+                UtilitySystem.Setting_Village = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Village'"));
+                UtilitySystem.Setting_Township = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Township'"));
+                UtilitySystem.Setting_City = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='City'"));
+                UtilitySystem.Setting_State_Division = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='State / Division'"));
+                UtilitySystem.Setting_Nation = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Nation'"));
+                UtilitySystem.Setting_Brand = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Brand'"));
+                UtilitySystem.Setting_Generic = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Generic'"));
+                UtilitySystem.Setting_Medicine_Type = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Medicine Type'"));
+                UtilitySystem.Setting_Doctor_Initial = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Doctor Initial'"));
+                UtilitySystem.Setting_Doctor_Special = Convert.ToBoolean(UtilitySql.fExecSql("Select isnull(Active,0) From Menus Where MenuType=2 And MenuName='Doctor Special'"));
+
                 //if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID)) > 0)
                 //{
                 //    UtilitySystem.Sys_UseDarkMode = Convert.ToInt32(UtilitySql.fExecSql("Select isnull(UseDarkMode,0) From User_Theme Where UserID=" + UtilitySystem.Sys_UserID));
