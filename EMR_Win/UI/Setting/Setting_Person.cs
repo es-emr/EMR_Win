@@ -45,7 +45,12 @@ namespace EMR_Win.UI.Setting
         private void Setting_Person_Load(object sender, EventArgs e)
         {
             Customize_Theme();
+
             dgvLeft.AutoGenerateColumns = false;
+            dgvLeft.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvLeft.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvLeft.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvLeft.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             // Load master data into temp table for editing (EditInsert procedure)
             UtilitySql.AppendProcedure("Person_EditInsert", UtilitySystem.Sys_UserID);
@@ -91,9 +96,13 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvLeft.AutoGenerateColumns = false;
+            dgvLeft.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvLeft.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvLeft.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvLeft.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             dtSetup = UtilitySql.GetDataTable("Select * From Person_Tmp Where Person_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Person_Name", fillOptions.normal);
             bsSetup = new BindingSource();
-
             bsSetup.DataSource = dtSetup;
             dgvLeft.DataSource = bsSetup;
 
@@ -177,11 +186,10 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-
-
-            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE Person_ID>0 And User_ID = " + UtilitySystem.Sys_UserID + " ORDER BY Person_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE Person_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " ORDER BY Person_Name", fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvLeft.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
        

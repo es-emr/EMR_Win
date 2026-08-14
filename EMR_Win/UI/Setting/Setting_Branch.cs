@@ -51,6 +51,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Branch_Tmp Where BranchID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By BranchName", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
        

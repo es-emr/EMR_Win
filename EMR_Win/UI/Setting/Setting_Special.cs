@@ -57,11 +57,16 @@ namespace EMR_Win.UI.Setting
         private void Setting_Special_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
 
         private void Default_Load()
         {
             dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Doctor_Special_Tmp(Doctor_Special_ID,Doctor_Special_Name,User_ID,Updated) " +
@@ -77,6 +82,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Special_Tmp Where Doctor_Special_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_Special_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
@@ -142,6 +148,11 @@ namespace EMR_Win.UI.Setting
                             " Select Doctor_Special_ID,Doctor_Special_Name From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

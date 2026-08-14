@@ -23,6 +23,7 @@ namespace EMR_Win.UI.Setting
         private void Setting_Chemical_Load_1(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
 
         private void Default_Load()
@@ -47,6 +48,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where Chemical_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
        

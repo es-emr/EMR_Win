@@ -114,6 +114,7 @@ namespace EMR_Win.UI.Setting
             //}
 
             Left_Tree.ExpandAll();
+            this.lbRows.Text = dtTreeParent.Rows.Count.ToString() + " Row(s).";
         }
 
         private void btnSave_Click(object sender, EventArgs e)

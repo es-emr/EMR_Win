@@ -29,7 +29,7 @@ namespace EMR_Win.UI.Setting
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelTop = new System.Windows.Forms.Panel();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSaveGenerics = new System.Windows.Forms.Button();
@@ -43,10 +43,12 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelBottom = new System.Windows.Forms.Panel();
+            this.lbRows = new System.Windows.Forms.Label();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.panelBottom.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelTop
@@ -119,7 +121,7 @@ namespace EMR_Win.UI.Setting
             this.lblGenerics.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblGenerics.Location = new System.Drawing.Point(98, 26);
             this.lblGenerics.Name = "lblGenerics";
-            this.lblGenerics.Size = new System.Drawing.Size(97, 38);
+            this.lblGenerics.Size = new System.Drawing.Size(79, 31);
             this.lblGenerics.TabIndex = 0;
             this.lblGenerics.Text = "Generics";
             // 
@@ -134,9 +136,9 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvSetup
             // 
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvSetup.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvSetup.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvSetup.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -190,15 +192,26 @@ namespace EMR_Win.UI.Setting
             // panelBottom
             // 
             this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Controls.Add(this.lbRows);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Location = new System.Drawing.Point(0, 514);
             this.panelBottom.Name = "panelBottom";
             this.panelBottom.Size = new System.Drawing.Size(522, 38);
             this.panelBottom.TabIndex = 8;
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(18, 7);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 3;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_Generics
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(522, 552);
             this.Controls.Add(this.panelFill);
@@ -207,6 +220,7 @@ namespace EMR_Win.UI.Setting
             this.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.Name = "Setting_Generics";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Generic Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Generics_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Generics_Load);
@@ -215,6 +229,8 @@ namespace EMR_Win.UI.Setting
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.panelFill.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.panelBottom.ResumeLayout(false);
+            this.panelBottom.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -234,5 +250,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUpdated;
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Label lbRows;
     }
 }

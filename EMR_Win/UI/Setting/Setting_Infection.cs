@@ -23,6 +23,7 @@ namespace EMR_Win.UI.Setting
         private void Setting_Infection_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
 
         private void Default_Load()
@@ -48,6 +49,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Infection_Tmp Where InfectionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
        

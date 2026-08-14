@@ -84,8 +84,6 @@ namespace EMR_Win.UI.Setting
             dtSetupDet = UtilitySql.GetDataTable("Select * From Stomach_Type_Det_Tmp Where StomachTypeDetID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
-
-            this.txtID.Text = "0";
         }
 
         private void Fill_Tree()
@@ -124,6 +122,7 @@ namespace EMR_Win.UI.Setting
             //}
 
             Left_Tree.ExpandAll();
+            this.lbRows.Text = dtTreeParent.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvDetail_DataError(object sender, DataGridViewDataErrorEventArgs e)

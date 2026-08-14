@@ -22,6 +22,7 @@ namespace EMR_Win.UI.Setting
         private void Setting_Medicine_Brand_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
 
 
@@ -35,21 +36,22 @@ namespace EMR_Win.UI.Setting
             dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Insert Into Medicine_Brand_Tmp(Brand_ID,Brand_Name,User_ID,Updated) " +
-                                " Select Brand_ID,Brand_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Brand");
+            UtilitySql.ExecSql("Insert Into Medicine_Brand_Tmp(Brand_ID,Brand_Name,User_ID,Updated) " +
+                            " Select Brand_ID,Brand_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Brand");
 
-                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
-                bsSetup = new BindingSource();
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
+            bsSetup = new BindingSource();
 
-                bsSetup.DataSource = dtSetup;
-                dgvSetup.DataSource = bsSetup;
-            }
+            bsSetup.DataSource = dtSetup;
+            dgvSetup.DataSource = bsSetup;
+        }
 
-            private void Reload_Data()
-            {
-                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
-                dgvSetup.DataSource = bsSetup;
-            }
+        private void Reload_Data()
+        {
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
+            dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
+        }
 
             private void btnSave_Click(object sender, EventArgs e)
             {

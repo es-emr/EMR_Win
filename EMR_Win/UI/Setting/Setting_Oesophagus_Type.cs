@@ -28,6 +28,10 @@ namespace EMR_Win.UI.Setting
         private void Setting_Oesophagus_Type_Load(object sender, EventArgs e)
         {
             dgvDetail.AutoGenerateColumns = false;
+            dgvDetail.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvDetail.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvDetail.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvDetail.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
@@ -84,8 +88,6 @@ namespace EMR_Win.UI.Setting
             dtSetupDet = UtilitySql.GetDataTable("Select * From Oesophagus_Type_Det_Tmp Where OesophagusTypeDetID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
-
-            //this.txtID.Text = "0";
         }
 
         private void Fill_Tree()
@@ -124,6 +126,7 @@ namespace EMR_Win.UI.Setting
             //}
 
             Left_Tree.ExpandAll();
+            this.lbRows.Text = dtTreeParent.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvDetail_DataError(object sender, DataGridViewDataErrorEventArgs e)

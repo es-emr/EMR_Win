@@ -24,6 +24,7 @@ namespace EMR_Win.UI.Setting
         private void Setting_ICD_Code_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
        
 
@@ -49,11 +50,12 @@ namespace EMR_Win.UI.Setting
                 dgvSetup.DataSource = bsSetup;
             }
 
-            private void Reload_Data()
-            {
-                dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where CodeNo<>'' And UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
-                dgvSetup.DataSource = bsSetup;
-            }
+        private void Reload_Data()
+        {
+            dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where CodeNo<>'' And UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
+            dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
+        }
 
            
 

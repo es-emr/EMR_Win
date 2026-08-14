@@ -44,6 +44,8 @@ namespace EMR_Win.UI.Setting
             this.btnDelete = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.lbRows = new System.Windows.Forms.Label();
+            this.panelBottom.SuspendLayout();
             this.gPannelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetUp)).BeginInit();
             this.gPannelTop.SuspendLayout();
@@ -53,10 +55,12 @@ namespace EMR_Win.UI.Setting
             // panelBottom
             // 
             this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Controls.Add(this.lbRows);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(0, 516);
+            this.panelBottom.Location = new System.Drawing.Point(0, 419);
+            this.panelBottom.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(1084, 38);
+            this.panelBottom.Size = new System.Drawing.Size(813, 31);
             this.panelBottom.TabIndex = 36;
             // 
             // gPannelFill
@@ -66,10 +70,9 @@ namespace EMR_Win.UI.Setting
             this.gPannelFill.Color2 = System.Drawing.Color.White;
             this.gPannelFill.Controls.Add(this.dgvSetUp);
             this.gPannelFill.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gPannelFill.Location = new System.Drawing.Point(0, 81);
-            this.gPannelFill.Margin = new System.Windows.Forms.Padding(4);
+            this.gPannelFill.Location = new System.Drawing.Point(0, 66);
             this.gPannelFill.Name = "gPannelFill";
-            this.gPannelFill.Size = new System.Drawing.Size(1084, 435);
+            this.gPannelFill.Size = new System.Drawing.Size(813, 353);
             this.gPannelFill.TabIndex = 1;
             // 
             // dgvSetUp
@@ -86,11 +89,10 @@ namespace EMR_Win.UI.Setting
             this.dgvChkUpdated});
             this.dgvSetUp.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvSetUp.Location = new System.Drawing.Point(0, 0);
-            this.dgvSetUp.Margin = new System.Windows.Forms.Padding(4);
             this.dgvSetUp.Name = "dgvSetUp";
             this.dgvSetUp.RowHeadersVisible = false;
             this.dgvSetUp.RowHeadersWidth = 51;
-            this.dgvSetUp.Size = new System.Drawing.Size(1084, 435);
+            this.dgvSetUp.Size = new System.Drawing.Size(813, 353);
             this.dgvSetUp.TabIndex = 0;
             this.dgvSetUp.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvSetUp_CellBeginEdit);
             this.dgvSetUp.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSetUp_CellEndEdit);
@@ -139,9 +141,8 @@ namespace EMR_Win.UI.Setting
             this.gPannelTop.Controls.Add(this.pictureBox1);
             this.gPannelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.gPannelTop.Location = new System.Drawing.Point(0, 0);
-            this.gPannelTop.Margin = new System.Windows.Forms.Padding(4);
             this.gPannelTop.Name = "gPannelTop";
-            this.gPannelTop.Size = new System.Drawing.Size(1084, 81);
+            this.gPannelTop.Size = new System.Drawing.Size(813, 66);
             this.gPannelTop.TabIndex = 0;
             this.gPannelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.gPannelTop_Paint);
             // 
@@ -151,9 +152,10 @@ namespace EMR_Win.UI.Setting
             this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnClose.FlatAppearance.BorderSize = 0;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Location = new System.Drawing.Point(987, 24);
+            this.btnClose.Location = new System.Drawing.Point(740, 20);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(56, 41);
+            this.btnClose.Size = new System.Drawing.Size(42, 33);
             this.btnClose.TabIndex = 35;
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -164,10 +166,9 @@ namespace EMR_Win.UI.Setting
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Location = new System.Drawing.Point(788, 24);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(4);
+            this.btnSave.Location = new System.Drawing.Point(591, 20);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(56, 41);
+            this.btnSave.Size = new System.Drawing.Size(42, 33);
             this.btnSave.TabIndex = 34;
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -179,10 +180,9 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDelete.FlatAppearance.BorderSize = 0;
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Location = new System.Drawing.Point(890, 24);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDelete.Location = new System.Drawing.Point(668, 20);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(56, 41);
+            this.btnDelete.Size = new System.Drawing.Size(42, 33);
             this.btnDelete.TabIndex = 33;
             this.btnDelete.UseVisualStyleBackColor = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -192,10 +192,9 @@ namespace EMR_Win.UI.Setting
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(84, 25);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(63, 20);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(57, 41);
+            this.label1.Size = new System.Drawing.Size(46, 33);
             this.label1.TabIndex = 32;
             this.label1.Text = "City";
             // 
@@ -203,26 +202,37 @@ namespace EMR_Win.UI.Setting
             // 
             this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.City;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pictureBox1.Location = new System.Drawing.Point(16, 15);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBox1.Location = new System.Drawing.Point(12, 12);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(60, 50);
+            this.pictureBox1.Size = new System.Drawing.Size(45, 41);
             this.pictureBox1.TabIndex = 31;
             this.pictureBox1.TabStop = false;
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(8, 3);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 1;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_City
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1084, 554);
+            this.ClientSize = new System.Drawing.Size(813, 450);
             this.Controls.Add(this.gPannelFill);
             this.Controls.Add(this.gPannelTop);
             this.Controls.Add(this.panelBottom);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Setting_City";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "City Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.setting_City_FormClosing);
             this.Load += new System.EventHandler(this.setting_City_Load);
+            this.panelBottom.ResumeLayout(false);
+            this.panelBottom.PerformLayout();
             this.gPannelFill.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetUp)).EndInit();
             this.gPannelTop.ResumeLayout(false);
@@ -247,5 +257,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvCityName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkUpdated;
+        private System.Windows.Forms.Label lbRows;
     }
 }

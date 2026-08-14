@@ -25,6 +25,10 @@ namespace EMR_Win.UI.Setting
         private void Setting_User_Load(object sender, EventArgs e)
         {
             dgvUser.AutoGenerateColumns = false;
+            dgvUser.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvUser.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvUser.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvUser.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.AppendProcedure("Users_EditInsert", UtilitySystem.Sys_UserID);
 
@@ -82,7 +86,7 @@ namespace EMR_Win.UI.Setting
             bsUser.DataSource = dtUser;
             dgvUser.DataSource = bsUser;
 
-            this.txtID.Text = "";
+            this.lbRows.Text = dtUser.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvUser_DataError(object sender, DataGridViewDataErrorEventArgs e)

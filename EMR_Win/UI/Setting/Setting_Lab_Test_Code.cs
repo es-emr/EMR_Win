@@ -25,6 +25,10 @@ namespace EMR_Win.UI.Setting
         private void Setting_Lab_Test_Code_Load(object sender, EventArgs e)
         {
             dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
@@ -62,7 +66,7 @@ namespace EMR_Win.UI.Setting
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
 
-            this.txtID.Text = "";
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvSetup_DataError(object sender, DataGridViewDataErrorEventArgs e)
