@@ -65,8 +65,9 @@ namespace EMR_Win.UI.Setting
 
         private void Setting_Nation_Load(object sender, EventArgs e)
         {
-            Default_Load();
             Customize_Theme();
+            Default_Load();
+            Reload_Data();
         }
         private void Default_Load()
         {
@@ -89,6 +90,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * from Nation_Tmp Where NATION_ID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By NATION_ID", fillOptions.normal);
             dgvSetUp.DataSource = dtSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
         private bool Delete_Action()
         {

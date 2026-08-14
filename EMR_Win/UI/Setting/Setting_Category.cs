@@ -42,9 +42,9 @@ namespace EMR_Win.UI.Setting
         }
         private void Setting_Category_Load(object sender, EventArgs e)
         {
-            Default_Load();
             Customize_Theme();
-
+            Default_Load();
+            Reload_Data();
         }
         private void Default_Load()
         {
@@ -72,6 +72,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * from Category_Tmp Where Category_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Category_ID", fillOptions.normal);
             dgvSetUp.DataSource = dtSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
 

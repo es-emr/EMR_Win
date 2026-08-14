@@ -58,6 +58,8 @@ namespace EMR_Win.UI.Setting
             this.btnDelete = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.lbRows = new System.Windows.Forms.Label();
+            this.panelBottom.SuspendLayout();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
             this.panelTop.SuspendLayout();
@@ -67,6 +69,7 @@ namespace EMR_Win.UI.Setting
             // panelBottom
             // 
             this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Controls.Add(this.lbRows);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Location = new System.Drawing.Point(0, 612);
             this.panelBottom.Name = "panelBottom";
@@ -318,7 +321,7 @@ namespace EMR_Win.UI.Setting
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Location = new System.Drawing.Point(1249, 21);
+            this.btnSave.Location = new System.Drawing.Point(1154, 21);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(56, 41);
             this.btnSave.TabIndex = 31;
@@ -331,7 +334,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDelete.FlatAppearance.BorderSize = 0;
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Location = new System.Drawing.Point(1142, 21);
+            this.btnDelete.Location = new System.Drawing.Point(1255, 21);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(56, 41);
             this.btnDelete.TabIndex = 32;
@@ -355,13 +358,23 @@ namespace EMR_Win.UI.Setting
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(115, 21);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(108, 41);
+            this.label1.Size = new System.Drawing.Size(87, 33);
             this.label1.TabIndex = 0;
             this.label1.Text = "Medicine";
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(36, 7);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 5;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_Medicine
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1441, 650);
             this.Controls.Add(this.panelFill);
@@ -370,9 +383,12 @@ namespace EMR_Win.UI.Setting
             this.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.Name = "Setting_Medicine";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Medicine Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Medicine_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Medicine_Load);
+            this.panelBottom.ResumeLayout(false);
+            this.panelBottom.PerformLayout();
             this.panelFill.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
             this.panelTop.ResumeLayout(false);
@@ -412,5 +428,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Panel panelBottom;
+        private System.Windows.Forms.Label lbRows;
     }
 }

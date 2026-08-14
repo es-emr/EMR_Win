@@ -60,12 +60,9 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvSetup.AutoGenerateColumns = false;
-
             dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
             dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
-
             dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-
             dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.FillDgvCombo(this.dgvBrandName, "Brand_Id", "Brand_Name", "Select CAST(Brand_Id AS INT) AS Brand_Id, Brand_Name From Medicine_Brand Order By Brand_Name");
@@ -93,6 +90,7 @@ namespace EMR_Win.UI.Setting
             bsSetup = new BindingSource ();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
 

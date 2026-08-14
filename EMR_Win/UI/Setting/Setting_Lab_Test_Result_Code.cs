@@ -30,6 +30,16 @@ namespace EMR_Win.UI.Setting
             dgvSetup.AutoGenerateColumns = false;
             dgvSetup2.AutoGenerateColumns = false;
 
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
+            dgvSetup2.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup2.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup2.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup2.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
 
@@ -73,8 +83,8 @@ namespace EMR_Win.UI.Setting
             bsSetup2.DataSource = dtSetup2;
             dgvSetup2.DataSource = bsSetup2;
 
-            this.txtID.Text = "0";
-            this.txtLabTestCode.Text = "0";
+            //this.txtID.Text = "0";
+            //this.txtLabTestCode.Text = "0";
         }
 
         private void Fill_Tree()
@@ -111,6 +121,8 @@ namespace EMR_Win.UI.Setting
             //}
 
             Left_Tree.ExpandAll();
+
+            this.lbRows.Text = dtTree.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvSetup_DataError(object sender, DataGridViewDataErrorEventArgs e)

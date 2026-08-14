@@ -31,6 +31,7 @@ namespace EMR_Win.UI.Setting
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelTop = new System.Windows.Forms.Panel();
+            this.btnClose = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -43,12 +44,13 @@ namespace EMR_Win.UI.Setting
             this.dgvChkActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnClose = new System.Windows.Forms.Button();
             this.panelBottom = new System.Windows.Forms.Panel();
+            this.lbRows = new System.Windows.Forms.Label();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.panelBottom.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelTop
@@ -66,6 +68,19 @@ namespace EMR_Win.UI.Setting
             this.panelTop.Size = new System.Drawing.Size(1084, 73);
             this.panelTop.TabIndex = 0;
             this.panelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Location = new System.Drawing.Point(988, 21);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(56, 41);
+            this.btnClose.TabIndex = 8;
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // pictureBox1
             // 
@@ -111,7 +126,7 @@ namespace EMR_Win.UI.Setting
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(108, 23);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(87, 38);
+            this.label1.Size = new System.Drawing.Size(72, 31);
             this.label1.TabIndex = 0;
             this.label1.Text = "Disease";
             // 
@@ -194,31 +209,29 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtUpdated.Name = "dgvTxtUpdated";
             this.dgvTxtUpdated.Visible = false;
             // 
-            // btnClose
-            // 
-            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
-            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnClose.FlatAppearance.BorderSize = 0;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Location = new System.Drawing.Point(988, 21);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(56, 41);
-            this.btnClose.TabIndex = 8;
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
             // panelBottom
             // 
             this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Controls.Add(this.lbRows);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Location = new System.Drawing.Point(0, 512);
             this.panelBottom.Name = "panelBottom";
             this.panelBottom.Size = new System.Drawing.Size(1084, 38);
             this.panelBottom.TabIndex = 9;
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(12, 7);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 2;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_Disease
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1084, 550);
             this.Controls.Add(this.panelFill);
@@ -235,6 +248,8 @@ namespace EMR_Win.UI.Setting
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panelFill.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.panelBottom.ResumeLayout(false);
+            this.panelBottom.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -256,5 +271,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Panel panelBottom;
+        private System.Windows.Forms.Label lbRows;
     }
 }

@@ -43,10 +43,12 @@ namespace EMR_Win.UI.Setting
             this.dgvTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelBottom = new System.Windows.Forms.Panel();
+            this.lbRows = new System.Windows.Forms.Label();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).BeginInit();
+            this.panelBottom.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelTop
@@ -117,7 +119,7 @@ namespace EMR_Win.UI.Setting
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(103, 17);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(89, 46);
+            this.label1.Size = new System.Drawing.Size(68, 36);
             this.label1.TabIndex = 0;
             this.label1.Text = "Brand";
             // 
@@ -187,15 +189,26 @@ namespace EMR_Win.UI.Setting
             // panelBottom
             // 
             this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Controls.Add(this.lbRows);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottom.Location = new System.Drawing.Point(0, 516);
             this.panelBottom.Name = "panelBottom";
             this.panelBottom.Size = new System.Drawing.Size(552, 38);
             this.panelBottom.TabIndex = 11;
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(25, 7);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 6;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_Medicine_Brand
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(552, 554);
             this.Controls.Add(this.panelFill);
@@ -213,6 +226,8 @@ namespace EMR_Win.UI.Setting
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panelFill.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetup)).EndInit();
+            this.panelBottom.ResumeLayout(false);
+            this.panelBottom.PerformLayout();
             this.ResumeLayout(false);
 
             }
@@ -231,5 +246,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUpdated;
+        private System.Windows.Forms.Label lbRows;
     }
     }

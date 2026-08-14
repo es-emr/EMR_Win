@@ -69,6 +69,7 @@ namespace EMR_Win.UI.Setting
             this.panelBottomTop = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.panelBottomX = new System.Windows.Forms.Panel();
+            this.lbRows = new System.Windows.Forms.Label();
             this.panelFill.SuspendLayout();
             this.panelFillBody.SuspendLayout();
             this.panelFillTop.SuspendLayout();
@@ -79,6 +80,7 @@ namespace EMR_Win.UI.Setting
             this.panelBottomBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetail)).BeginInit();
             this.panelBottomTop.SuspendLayout();
+            this.panelBottomX.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -88,9 +90,9 @@ namespace EMR_Win.UI.Setting
             this.label1.Location = new System.Drawing.Point(76, 23);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(252, 41);
+            this.label1.Size = new System.Drawing.Size(147, 33);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Duodenum Type Setup";
+            this.label1.Text = "Duodenum Type";
             // 
             // panelFill
             // 
@@ -126,7 +128,7 @@ namespace EMR_Win.UI.Setting
             this.chkActive.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkActive.Location = new System.Drawing.Point(631, 105);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(78, 34);
+            this.chkActive.Size = new System.Drawing.Size(65, 28);
             this.chkActive.TabIndex = 4;
             this.chkActive.Text = "Active";
             this.chkActive.UseVisualStyleBackColor = true;
@@ -138,24 +140,24 @@ namespace EMR_Win.UI.Setting
             this.label4.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(69, 112);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(72, 30);
+            this.label4.Size = new System.Drawing.Size(59, 24);
             this.label4.TabIndex = 3;
             this.label4.Text = "Sort No.";
             // 
             // txtSortNo
             // 
-            this.txtSortNo.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSortNo.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSortNo.Location = new System.Drawing.Point(204, 105);
             this.txtSortNo.Name = "txtSortNo";
-            this.txtSortNo.Size = new System.Drawing.Size(157, 36);
+            this.txtSortNo.Size = new System.Drawing.Size(157, 30);
             this.txtSortNo.TabIndex = 2;
             // 
             // txtName
             // 
-            this.txtName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtName.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtName.Location = new System.Drawing.Point(204, 37);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(505, 36);
+            this.txtName.Size = new System.Drawing.Size(505, 30);
             this.txtName.TabIndex = 1;
             // 
             // label2
@@ -164,7 +166,7 @@ namespace EMR_Win.UI.Setting
             this.label2.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(69, 44);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(55, 30);
+            this.label2.Size = new System.Drawing.Size(45, 24);
             this.label2.TabIndex = 0;
             this.label2.Text = "Name";
             // 
@@ -183,7 +185,7 @@ namespace EMR_Win.UI.Setting
             this.label5.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.Location = new System.Drawing.Point(23, 4);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(99, 35);
+            this.label5.Size = new System.Drawing.Size(80, 27);
             this.label5.TabIndex = 2;
             this.label5.Text = "Type Info:";
             // 
@@ -193,7 +195,7 @@ namespace EMR_Win.UI.Setting
             this.chkUpdated.Location = new System.Drawing.Point(729, 159);
             this.chkUpdated.Margin = new System.Windows.Forms.Padding(0);
             this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(110, 39);
+            this.chkUpdated.Size = new System.Drawing.Size(89, 31);
             this.chkUpdated.TabIndex = 32;
             this.chkUpdated.Text = "Updated";
             this.chkUpdated.UseVisualStyleBackColor = true;
@@ -205,7 +207,7 @@ namespace EMR_Win.UI.Setting
             this.label15.Location = new System.Drawing.Point(857, 162);
             this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(25, 35);
+            this.label15.Size = new System.Drawing.Size(20, 27);
             this.label15.TabIndex = 29;
             this.label15.Text = "#";
             // 
@@ -218,7 +220,7 @@ namespace EMR_Win.UI.Setting
             this.txtID.Location = new System.Drawing.Point(639, 137);
             this.txtID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtID.Name = "txtID";
-            this.txtID.Size = new System.Drawing.Size(41, 35);
+            this.txtID.Size = new System.Drawing.Size(41, 28);
             this.txtID.TabIndex = 28;
             // 
             // txtUserID
@@ -230,7 +232,7 @@ namespace EMR_Win.UI.Setting
             this.txtUserID.Location = new System.Drawing.Point(169, 101);
             this.txtUserID.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.txtUserID.Name = "txtUserID";
-            this.txtUserID.Size = new System.Drawing.Size(41, 35);
+            this.txtUserID.Size = new System.Drawing.Size(41, 28);
             this.txtUserID.TabIndex = 36;
             // 
             // panelTop
@@ -339,15 +341,16 @@ namespace EMR_Win.UI.Setting
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelLeft.Location = new System.Drawing.Point(3, 79);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(318, 284);
+            this.panelLeft.Size = new System.Drawing.Size(318, 529);
             this.panelLeft.TabIndex = 21;
             // 
             // Left_Tree
             // 
             this.Left_Tree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Left_Tree.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Left_Tree.Location = new System.Drawing.Point(0, 0);
             this.Left_Tree.Name = "Left_Tree";
-            this.Left_Tree.Size = new System.Drawing.Size(318, 284);
+            this.Left_Tree.Size = new System.Drawing.Size(318, 529);
             this.Left_Tree.TabIndex = 0;
             this.Left_Tree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.Left_Tree_AfterSelect);
             // 
@@ -356,9 +359,9 @@ namespace EMR_Win.UI.Setting
             this.panelBottom.Controls.Add(this.panelBottomBody);
             this.panelBottom.Controls.Add(this.panelBottomTop);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(3, 363);
+            this.panelBottom.Location = new System.Drawing.Point(321, 363);
             this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(1189, 245);
+            this.panelBottom.Size = new System.Drawing.Size(871, 245);
             this.panelBottom.TabIndex = 22;
             // 
             // panelBottomBody
@@ -367,7 +370,7 @@ namespace EMR_Win.UI.Setting
             this.panelBottomBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBottomBody.Location = new System.Drawing.Point(0, 41);
             this.panelBottomBody.Name = "panelBottomBody";
-            this.panelBottomBody.Size = new System.Drawing.Size(1189, 204);
+            this.panelBottomBody.Size = new System.Drawing.Size(871, 204);
             this.panelBottomBody.TabIndex = 35;
             // 
             // dgvDetail
@@ -407,7 +410,7 @@ namespace EMR_Win.UI.Setting
             this.dgvDetail.RowTemplate.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkSlateGray;
             this.dgvDetail.RowTemplate.Height = 30;
             this.dgvDetail.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.dgvDetail.Size = new System.Drawing.Size(1189, 204);
+            this.dgvDetail.Size = new System.Drawing.Size(871, 204);
             this.dgvDetail.TabIndex = 15;
             this.dgvDetail.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvDetail_CellBeginEdit);
             this.dgvDetail.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDetail_DataError);
@@ -482,7 +485,7 @@ namespace EMR_Win.UI.Setting
             this.panelBottomTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelBottomTop.Location = new System.Drawing.Point(0, 0);
             this.panelBottomTop.Name = "panelBottomTop";
-            this.panelBottomTop.Size = new System.Drawing.Size(1189, 41);
+            this.panelBottomTop.Size = new System.Drawing.Size(871, 41);
             this.panelBottomTop.TabIndex = 34;
             // 
             // label3
@@ -491,28 +494,39 @@ namespace EMR_Win.UI.Setting
             this.label3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(29, 6);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 35);
+            this.label3.Size = new System.Drawing.Size(74, 27);
             this.label3.TabIndex = 1;
             this.label3.Text = "Sub Info:";
             // 
             // panelBottomX
             // 
             this.panelBottomX.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottomX.Controls.Add(this.lbRows);
             this.panelBottomX.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelBottomX.Location = new System.Drawing.Point(3, 608);
             this.panelBottomX.Name = "panelBottomX";
             this.panelBottomX.Size = new System.Drawing.Size(1189, 38);
             this.panelBottomX.TabIndex = 36;
             // 
+            // lbRows
+            // 
+            this.lbRows.AutoSize = true;
+            this.lbRows.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRows.Location = new System.Drawing.Point(16, 3);
+            this.lbRows.Name = "lbRows";
+            this.lbRows.Size = new System.Drawing.Size(62, 22);
+            this.lbRows.TabIndex = 2;
+            this.lbRows.Text = "- Row(s).";
+            // 
             // Setting_Duodenum_Type
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1195, 650);
             this.Controls.Add(this.panelFill);
+            this.Controls.Add(this.panelBottom);
             this.Controls.Add(this.panelLeft);
             this.Controls.Add(this.panelTop);
-            this.Controls.Add(this.panelBottom);
             this.Controls.Add(this.panelBottomX);
             this.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
@@ -521,7 +535,7 @@ namespace EMR_Win.UI.Setting
             this.Name = "Setting_Duodenum_Type";
             this.Padding = new System.Windows.Forms.Padding(3, 0, 3, 4);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Duodenum Type Setup";
+            this.Text = "Duodenum Type Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Duodenum_Type_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Duodenum_Type_Load);
             this.panelFill.ResumeLayout(false);
@@ -540,6 +554,8 @@ namespace EMR_Win.UI.Setting
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetail)).EndInit();
             this.panelBottomTop.ResumeLayout(false);
             this.panelBottomTop.PerformLayout();
+            this.panelBottomX.ResumeLayout(false);
+            this.panelBottomX.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -581,5 +597,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Panel panelBottomX;
+        private System.Windows.Forms.Label lbRows;
     }
 }

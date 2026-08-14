@@ -50,6 +50,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Department_Tmp Where DeptID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
 

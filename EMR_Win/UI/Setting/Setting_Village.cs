@@ -29,6 +29,10 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Village_Tmp(VillageID,VillageName,UserID,Updated) " +
@@ -43,6 +47,7 @@ namespace EMR_Win.UI.Setting
             dtSetup = UtilitySql.GetDataTable("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By VillageName", fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
            
@@ -151,6 +156,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

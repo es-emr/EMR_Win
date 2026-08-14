@@ -23,6 +23,7 @@ namespace EMR_Win.UI.Setting
         private void Setting_Generics_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
 
         private void Default_Load()
@@ -47,6 +48,7 @@ namespace EMR_Win.UI.Setting
         {
             dtSetup = UtilitySql.GetDataTable("Select * From Generic_Tmp Where Generic_id>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Generic_name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
         }
 
         private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)

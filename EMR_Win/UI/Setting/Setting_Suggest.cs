@@ -74,8 +74,6 @@ namespace EMR_Win.UI.Setting
 
             dtSetup = UtilitySql.GetDataTable("Select * From Suggest_Tmp Where SuggestID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
-
-            this.txtID.Text = "0";
         }
 
         private void Fill_Tree()
@@ -114,6 +112,7 @@ namespace EMR_Win.UI.Setting
             //}
 
             Left_Tree.ExpandAll();
+            this.lbRows.Text = dtTreeParent.Rows.Count.ToString() + " Row(s).";
         }
 
         private void btnSave_Click(object sender, EventArgs e)

@@ -24,27 +24,33 @@ namespace EMR_Win.UI.Setting
         private void Setting_StateDivision_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Reload_Data();
         }
        
 
-            private void Default_Load()
-            {
-                dgvSetup.AutoGenerateColumns = false;
+        private void Default_Load()
+        {
+            dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
-                UtilitySql.ExecSql("Delete From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("INSERT INTO State_Division_Tmp (Code,StateDivisionID, Name, UserID, Updated) " +
-                                     "SELECT Code,StateDivisionID, Name, " + UtilitySystem.Sys_UserID + ", 0 FROM State_Division");
-                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
-                bsSetup = new BindingSource();
-                bsSetup.DataSource = dtSetup;
-                dgvSetup.DataSource = bsSetup;
-            }
+            UtilitySql.ExecSql("Delete From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("INSERT INTO State_Division_Tmp (Code,StateDivisionID, Name, UserID, Updated) " +
+                                    "SELECT Code,StateDivisionID, Name, " + UtilitySystem.Sys_UserID + ", 0 FROM State_Division");
+            dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
+            bsSetup = new BindingSource();
+            bsSetup.DataSource = dtSetup;
+            dgvSetup.DataSource = bsSetup;
+        }
 
-            private void Reload_Data()
-            {
-                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
-                dgvSetup.DataSource = bsSetup;
-            }
+        private void Reload_Data()
+        {
+            dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
+            dgvSetup.DataSource = bsSetup;
+            this.lbRows.Text = dtSetup.Rows.Count.ToString() + " Row(s).";
+        }
 
            
  
@@ -134,6 +140,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 
