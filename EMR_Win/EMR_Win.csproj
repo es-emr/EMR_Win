@@ -127,6 +127,30 @@
       <DependentUpon>CR_Rpt_DC_Summary.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports\CR_Rpt_COD_Detail.cs">
+      <DependentUpon>CR_Rpt_COD_Detail.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Discharge_Detail.cs">
+      <DependentUpon>CR_Rpt_Discharge_Detail.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_COD_Detail_Main.cs">
+      <DependentUpon>CR_Rpt_COD_Detail_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Discharge_Detail_Main.cs">
+      <DependentUpon>CR_Rpt_Discharge_Detail_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\CR_Rpt_Visit_History.cs">
       <DependentUpon>CR_Rpt_Visit_History.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -634,6 +658,8 @@
     <Content Include="Images\Button\delete-bin-blue.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Button\delete-bin-red-small.png" />
+    <Content Include="Images\Button\delete-bin-red.png" />
     <Content Include="Images\Button\left-arrow-2.png" />
     <Content Include="Images\Button\right-arrow-2.png" />
     <Content Include="Images\Button\TrashBinRedGrid.png">
@@ -645,6 +671,10 @@
     <None Include="Resources\Save-as.png" />
     <None Include="Resources\left-arrow-2.png" />
     <None Include="Resources\right-arrow-2.png" />
+    <None Include="Resources\delete-bin-red-small.png" />
+    <None Include="Resources\delete-bin-red.png" />
+    <Content Include="Resources\down-arrow-2.png" />
+    <Content Include="Resources\up-arrow-2.png" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -684,6 +714,22 @@
     <EmbeddedResource Include="Reports\CR_Rpt_DC_Summary.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>CR_Rpt_DC_Summary.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_COD_Detail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_COD_Detail.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Discharge_Detail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Discharge_Detail.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_COD_Detail_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_COD_Detail_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Discharge_Detail_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Discharge_Detail_Main.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\CR_Rpt_Visit_History.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

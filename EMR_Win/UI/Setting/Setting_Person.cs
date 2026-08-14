@@ -91,7 +91,7 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvLeft.AutoGenerateColumns = false;
-            dtSetup = UtilitySql.GetDataTable("Select * From Person_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Person_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Person_Tmp Where Person_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Person_Name", fillOptions.normal);
             bsSetup = new BindingSource();
 
             bsSetup.DataSource = dtSetup;
@@ -121,7 +121,7 @@ namespace EMR_Win.UI.Setting
 
         private void Bind_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE Person_ID>0 And User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvLeft.DataSource = bsSetup;
 
@@ -179,7 +179,7 @@ namespace EMR_Win.UI.Setting
         {
 
 
-            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE User_ID = " + UtilitySystem.Sys_UserID + " ORDER BY Person_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("SELECT * FROM Person_Tmp WHERE Person_ID>0 And User_ID = " + UtilitySystem.Sys_UserID + " ORDER BY Person_Name", fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvLeft.DataSource = bsSetup;
         }

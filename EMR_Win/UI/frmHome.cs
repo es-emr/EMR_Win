@@ -115,6 +115,7 @@ namespace EMR_Win.UI
             this.tspMenuLabTestCode.Enabled = UtilitySystem.Setting_Lab_Test_Code;
             this.tspMenuLabTestResultCode.Enabled = UtilitySystem.Setting_Lab_Test_Result_Code;
             this.tspMenuMedicine.Enabled = UtilitySystem.Setting_Medicine;
+            this.tspMenuBrand.Enabled = UtilitySystem.Setting_Brand;
             this.tspMenuMedicineType.Enabled = UtilitySystem.Setting_Medicine_Type;
             this.tspMenuNation.Enabled = UtilitySystem.Setting_Nation;
             this.tspMenuOType.Enabled = UtilitySystem.Setting_Oesophagus_Type;
@@ -206,7 +207,7 @@ namespace EMR_Win.UI
                     frmSetting2.ShowDialog();
                     break;
 
-                case "Branch":
+                case "Hospital (Branch)":
                     Form frmSetting3 = new EMR_Win.UI.Setting.Setting_Branch();
                     frmSetting3.ShowDialog();
                     break;
@@ -344,6 +345,11 @@ namespace EMR_Win.UI
                 case "Doctor Special":
                     Form frmSetting28 = new EMR_Win.UI.Setting.Setting_Special();
                     frmSetting28.ShowDialog();
+                    break;
+
+                case "Brand":
+                    Form frmSetting29 = new EMR_Win.UI.Setting.Setting_Medicine_Brand();
+                    frmSetting29.ShowDialog();
                     break;
 
                 default:

@@ -29,6 +29,7 @@ namespace EMR_Win.UI.Setting
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
             this.dgvSetUp = new System.Windows.Forms.DataGridView();
             this.dgvzTxtID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -42,6 +43,8 @@ namespace EMR_Win.UI.Setting
             this.btnDelete = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panelBottom = new System.Windows.Forms.Panel();
+            this.btnClose = new System.Windows.Forms.Button();
             this.gPanelFill.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSetUp)).BeginInit();
             this.gPanelTop.SuspendLayout();
@@ -55,14 +58,17 @@ namespace EMR_Win.UI.Setting
             this.gPanelFill.Color2 = System.Drawing.Color.White;
             this.gPanelFill.Controls.Add(this.dgvSetUp);
             this.gPanelFill.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gPanelFill.Location = new System.Drawing.Point(0, 101);
+            this.gPanelFill.Location = new System.Drawing.Point(0, 64);
             this.gPanelFill.Margin = new System.Windows.Forms.Padding(4);
             this.gPanelFill.Name = "gPanelFill";
-            this.gPanelFill.Size = new System.Drawing.Size(789, 429);
+            this.gPanelFill.Size = new System.Drawing.Size(789, 428);
             this.gPanelFill.TabIndex = 1;
             // 
             // dgvSetUp
             // 
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvSetUp.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvSetUp.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSetUp.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSetUp.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -76,8 +82,9 @@ namespace EMR_Win.UI.Setting
             this.dgvSetUp.Location = new System.Drawing.Point(0, 0);
             this.dgvSetUp.Margin = new System.Windows.Forms.Padding(4);
             this.dgvSetUp.Name = "dgvSetUp";
+            this.dgvSetUp.RowHeadersVisible = false;
             this.dgvSetUp.RowHeadersWidth = 51;
-            this.dgvSetUp.Size = new System.Drawing.Size(789, 429);
+            this.dgvSetUp.Size = new System.Drawing.Size(789, 428);
             this.dgvSetUp.TabIndex = 0;
             this.dgvSetUp.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dataGridView1_CellBeginEdit);
             this.dgvSetUp.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
@@ -134,8 +141,10 @@ namespace EMR_Win.UI.Setting
             // gPanelTop
             // 
             this.gPanelTop.Angle = 90F;
+            this.gPanelTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.gPanelTop.Color1 = System.Drawing.Color.White;
             this.gPanelTop.Color2 = System.Drawing.Color.White;
+            this.gPanelTop.Controls.Add(this.btnClose);
             this.gPanelTop.Controls.Add(this.btnSave);
             this.gPanelTop.Controls.Add(this.btnDelete);
             this.gPanelTop.Controls.Add(this.label1);
@@ -144,7 +153,7 @@ namespace EMR_Win.UI.Setting
             this.gPanelTop.Location = new System.Drawing.Point(0, 0);
             this.gPanelTop.Margin = new System.Windows.Forms.Padding(4);
             this.gPanelTop.Name = "gPanelTop";
-            this.gPanelTop.Size = new System.Drawing.Size(789, 101);
+            this.gPanelTop.Size = new System.Drawing.Size(789, 64);
             this.gPanelTop.TabIndex = 0;
             // 
             // btnSave
@@ -153,7 +162,7 @@ namespace EMR_Win.UI.Setting
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Location = new System.Drawing.Point(702, 37);
+            this.btnSave.Location = new System.Drawing.Point(591, 13);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(56, 41);
@@ -167,7 +176,7 @@ namespace EMR_Win.UI.Setting
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDelete.FlatAppearance.BorderSize = 0;
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Location = new System.Drawing.Point(601, 37);
+            this.btnDelete.Location = new System.Drawing.Point(490, 13);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(56, 41);
@@ -180,7 +189,7 @@ namespace EMR_Win.UI.Setting
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(128, 37);
+            this.label1.Location = new System.Drawing.Point(91, 12);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(115, 41);
@@ -191,12 +200,34 @@ namespace EMR_Win.UI.Setting
             // 
             this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.Category;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pictureBox1.Location = new System.Drawing.Point(41, 26);
+            this.pictureBox1.Location = new System.Drawing.Point(27, 13);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(79, 63);
+            this.pictureBox1.Size = new System.Drawing.Size(56, 41);
             this.pictureBox1.TabIndex = 31;
             this.pictureBox1.TabStop = false;
+            // 
+            // panelBottom
+            // 
+            this.panelBottom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelBottom.Location = new System.Drawing.Point(0, 492);
+            this.panelBottom.Name = "panelBottom";
+            this.panelBottom.Size = new System.Drawing.Size(789, 38);
+            this.panelBottom.TabIndex = 37;
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Location = new System.Drawing.Point(695, 13);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(56, 41);
+            this.btnClose.TabIndex = 37;
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // Setting_Category
             // 
@@ -205,9 +236,10 @@ namespace EMR_Win.UI.Setting
             this.ClientSize = new System.Drawing.Size(789, 530);
             this.Controls.Add(this.gPanelFill);
             this.Controls.Add(this.gPanelTop);
+            this.Controls.Add(this.panelBottom);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Setting_Category";
-            this.Text = "DocumentCategory";
+            this.Text = "Document Category Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Setting_Category_FormClosing);
             this.Load += new System.EventHandler(this.Setting_Category_Load);
             this.gPanelFill.ResumeLayout(false);
@@ -234,5 +266,7 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkUserDefine;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvChkActive;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUserID;
+        private System.Windows.Forms.Panel panelBottom;
+        private System.Windows.Forms.Button btnClose;
     }
 }

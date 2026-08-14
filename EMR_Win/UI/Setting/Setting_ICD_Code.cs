@@ -28,16 +28,21 @@ namespace EMR_Win.UI.Setting
        
 
 
-            private void Default_Load()
-            {
+        private void Default_Load()
+        {
 
-                dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.AutoGenerateColumns = false;
+
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From ICD_Code_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                 UtilitySql.ExecSql("Insert Into ICD_Code_Tmp(CodeNo,Description,GroupCode,GroupDescription,UserID,Updated) " +
                                 " Select CodeNo,Description,GroupCode,GroupDescription," + UtilitySystem.Sys_UserID + ",0 From ICD_Code");
 
-                dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where CodeNo<>'' And UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
                 bsSetup = new BindingSource();
 
                 bsSetup.DataSource = dtSetup;
@@ -46,7 +51,7 @@ namespace EMR_Win.UI.Setting
 
             private void Reload_Data()
             {
-                dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From ICD_Code_Tmp Where CodeNo<>'' And UserID=" + UtilitySystem.Sys_UserID + " Order By CodeNo", fillOptions.normal);
                 dgvSetup.DataSource = bsSetup;
             }
 
@@ -145,6 +150,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
     }

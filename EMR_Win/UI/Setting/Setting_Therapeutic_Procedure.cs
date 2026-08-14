@@ -27,7 +27,7 @@ namespace EMR_Win.UI.Setting
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
 
-            UtilitySql.ExecSql("Delete From Therapeutic_Procedure_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From Therapeutic_Procedure_Tmp Where TpID>0 And UserID=" + UtilitySystem.Sys_UserID);
 
             bsSetup = new BindingSource();
 
@@ -72,7 +72,7 @@ namespace EMR_Win.UI.Setting
         {
             Fill_Tree();
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Therapeutic_Procedure_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Therapeutic_Procedure_Tmp Where TpID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
             this.txtID.Text = "0";

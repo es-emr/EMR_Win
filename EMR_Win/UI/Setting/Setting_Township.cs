@@ -39,7 +39,7 @@ namespace EMR_Win.UI.Setting
                 UtilitySql.ExecSql("Insert Into Township_Tmp(TownshipID,Code,Name,StateDivisionID,UserID,Updated) " +
                                 " Select TownshipID,Code,Name,StateDivisionID," + UtilitySystem.Sys_UserID + ",0 From Township");
 
-                dtSetup = UtilitySql.GetDataTable("Select * From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From Township_Tmp Where TownshipID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
                 bsSetup = new BindingSource();
 
                 bsSetup.DataSource = dtSetup;
@@ -48,7 +48,7 @@ namespace EMR_Win.UI.Setting
 
             private void Reload_Data()
             {
-                dtSetup = UtilitySql.GetDataTable("Select * From Township_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From Township_Tmp Where TownshipID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
                 dgvSetup.DataSource = bsSetup;
             }
 

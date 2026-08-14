@@ -12,18 +12,13 @@ namespace EMR_Win.UI.Setting
 {
     public partial class Setting_Village : Form
     {
+        DataTable dtSetup;
+        BindingSource bsSetup;
+
         public Setting_Village()
         {
             InitializeComponent();
         }
-
-       
-
-     
-      
-            DataTable dtSetup;
-            BindingSource bsSetup;
-
 
         private void Setting_Village_Load(object sender, EventArgs e)
         {
@@ -32,76 +27,76 @@ namespace EMR_Win.UI.Setting
         }
 
         private void Default_Load()
-            {
-                dgvSetup.AutoGenerateColumns = false;
+        {
+            dgvSetup.AutoGenerateColumns = false;
 
-                UtilitySql.ExecSql("Delete From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Insert Into Village_Tmp(VillageID,VillageName,UserID,Updated) " +
-                                " Select VillageID,VillageName," + UtilitySystem.Sys_UserID + ",0 From Village");
+            UtilitySql.ExecSql("Delete From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Insert Into Village_Tmp(VillageID,VillageName,UserID,Updated) " +
+                            " Select VillageID,VillageName," + UtilitySystem.Sys_UserID + ",0 From Village");
 
-                dtSetup = new DataTable();
-                bsSetup = new BindingSource();
-            }
+            dtSetup = new DataTable();
+            bsSetup = new BindingSource();
+        }
 
-            private void Reload_Data()
-            {
-                dtSetup = UtilitySql.GetDataTable("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By VillageName", fillOptions.normal);
-                bsSetup.DataSource = dtSetup;
-                dgvSetup.DataSource = bsSetup;
-            }
+        private void Reload_Data()
+        {
+            dtSetup = UtilitySql.GetDataTable("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By VillageName", fillOptions.normal);
+            bsSetup.DataSource = dtSetup;
+            dgvSetup.DataSource = bsSetup;
+        }
 
            
 
-            private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
+        private void dgvSetup_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
+        {
+            if (!Delete_Action())
             {
-                if (!Delete_Action())
-                {
-                    e.Cancel = true;
-                }
+                e.Cancel = true;
             }
+        }
 
-            private bool Delete_Action()
+        private bool Delete_Action()
+        {
+            int rIndex = dgvSetup.CurrentRow.Index;
+            int vID = dgvSetup[0, rIndex].Value.ToString() != "" ? Convert.ToInt32(dgvSetup[0, rIndex].Value) : 0;
+            if (vID == 0)
             {
-                int rIndex = dgvSetup.CurrentRow.Index;
-                int vID = dgvSetup[0, rIndex].Value.ToString() != "" ? Convert.ToInt32(dgvSetup[0, rIndex].Value) : 0;
-                if (vID == 0)
+                MessageBox.Show("Pls, select village first!", UtilitySystem.Msg_Title);
+                return false;
+            }
+            else
+            {
+                if (MessageBox.Show("Are you sure to delete this village?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
-                    MessageBox.Show("Pls, select village first!", UtilitySystem.Msg_Title);
-                    return false;
+                    UtilitySql.ExecSql("Delete From Village Where VillageID=" + vID);
+                    bsSetup.RemoveCurrent();
+                    //Reload_Data();
+                    return true;
                 }
                 else
                 {
-                    if (MessageBox.Show("Are you sure to delete this village?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                    {
-                        UtilitySql.ExecSql("Delete From Village Where VillageID=" + vID);
-                        bsSetup.RemoveCurrent();
-                        //Reload_Data();
-                        return true;
-                    }
-                    else
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
+        }
 
-            private void Setting_Village_FormClosing(object sender, FormClosingEventArgs e)
+        private void Setting_Village_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (dtSetup.Rows.Count == 0) { return; }
+            bsSetup.EndEdit();
+            UtilitySql.SaveData("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
             {
-                if (dtSetup.Rows.Count == 0) { return; }
-                bsSetup.EndEdit();
-                UtilitySql.SaveData("Select * From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
-
-                if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Village_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
                 {
-                    if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
-                    {
-                        btnSave_Click(null, null);
-                    }
+                    btnSave_Click(null, null);
                 }
             }
+        }
 
-            private void dgvSetup_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
-            {
+        private void dgvSetup_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
+        {
             if (dgvSetup[0, e.RowIndex].Value.ToString() == "") {
                 int newID = 0;
                 Object[] param = { "VillageID", newID };
@@ -130,15 +125,15 @@ namespace EMR_Win.UI.Setting
             //}
         }
 
-            private void dgvSetup_DataError(object sender, DataGridViewDataErrorEventArgs e)
-            {
+        private void dgvSetup_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
 
-            }
+        }
 
-            private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-            {
-                dgvSetup[3, e.RowIndex].Value = 1;
-            }
+        private void dgvSetup_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            dgvSetup[3, e.RowIndex].Value = 1;
+        }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -158,4 +153,4 @@ namespace EMR_Win.UI.Setting
             Delete_Action();
         }
     }
-    }
+}

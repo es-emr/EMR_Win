@@ -28,12 +28,16 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Medicine_Chemical_Tmp(Chemical_ID,Chemical_Name,User_ID,Updated) " +
                             " Select Chemical_ID,Chemical_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Chemical");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where Chemical_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -41,7 +45,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Chemical_Tmp Where Chemical_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Chemical_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 
@@ -157,6 +161,11 @@ namespace EMR_Win.UI.Setting
                             " Select Chemical_ID,Chemical_Name From Medicine_Chemical_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

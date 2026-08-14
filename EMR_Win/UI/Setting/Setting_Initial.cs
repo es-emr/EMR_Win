@@ -29,11 +29,16 @@ namespace EMR_Win.UI.Setting
         {
             dgvSetup.AutoGenerateColumns = false;
 
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             UtilitySql.ExecSql("Delete From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Doctor_Initial_Tmp(Doctor_initial_id,Doctor_initial_name,User_ID,Updated) " +
                             " Select Doctor_initial_id,Doctor_initial_name," + UtilitySystem.Sys_UserID + ",0 From Doctor_Initial");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_initial_name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Initial_Tmp Where Doctor_initial_id>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_initial_name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -41,7 +46,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_initial_name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Initial_Tmp Where Doctor_initial_id>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_initial_name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 
@@ -142,6 +147,11 @@ namespace EMR_Win.UI.Setting
                             " Select Doctor_initial_id,Doctor_initial_name From Doctor_Initial_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

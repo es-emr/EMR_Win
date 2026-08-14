@@ -28,6 +28,10 @@ namespace EMR_Win.UI.Setting
         private void Setting_Duodenum_Type_Load(object sender, EventArgs e)
         {
             dgvDetail.AutoGenerateColumns = false;
+            dgvDetail.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvDetail.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvDetail.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvDetail.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             //Btn_Reset(true, false, false);
             //Set_Enable(false);
@@ -46,7 +50,7 @@ namespace EMR_Win.UI.Setting
 
         private void Bind_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Duodenum_Type_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Duodenum_Type_Tmp Where DuodenumTypeID>0 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
             this.txtID.DataBindings.Add("Text", bsSetup, "DuodenumTypeID", true);
@@ -55,7 +59,7 @@ namespace EMR_Win.UI.Setting
             this.chkActive.DataBindings.Add("Checked", bsSetup, "Active", true);
             this.txtUserID.DataBindings.Add("Text", bsSetup, "UserID", true);
 
-            dtSetupDet = UtilitySql.GetDataTable("Select * From Duodenum_Type_Det_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetupDet = UtilitySql.GetDataTable("Select * From Duodenum_Type_Det_Tmp Where DuodenumTypeDetID>0 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
         }
@@ -78,10 +82,10 @@ namespace EMR_Win.UI.Setting
         {
             Fill_Tree();
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Duodenum_Type_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Duodenum_Type_Tmp Where DuodenumTypeID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
-            dtSetupDet = UtilitySql.GetDataTable("Select * From Duodenum_Type_Det_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetupDet = UtilitySql.GetDataTable("Select * From Duodenum_Type_Det_Tmp Where DuodenumTypeDetID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
 

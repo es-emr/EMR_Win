@@ -341,13 +341,25 @@ namespace EMR_Win.UI
                         this.btnExcel.Visible = true;
                         break;
 
-                    case "14": // DC Summary
+                    case "14": // Discharge Detail
+                        Report_Filter_Status(true, true, true, true, false, true, true, true, true,
+                                            true, true, true, true, true, true, true, true, true);
+                        this.btnExcel.Visible = false;
+                        break;
+
+                    case "15": // COD
+                        Report_Filter_Status(true, true, true, true, false, true, true, true, true,
+                                            true, true, true, true, true, true, true, true, true);
+                        this.btnExcel.Visible = false;
+                        break;
+
+                    case "16": // DC Summary
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
                                             true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
-                    case "15": // DC Summary COD
+                    case "17": // DC Summary COD
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
                                             true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
@@ -663,7 +675,7 @@ namespace EMR_Win.UI
                 case "13":
                     if (!bXls)
                     {
-                        UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", strFrom, strTo, strConsultNo, strDocNo, -9, UtilitySystem.Sys_UserID);
+                        UtilitySql.AppendProcedure("Insert_Rpt_MedicalDischargeRecord_Print", strFrom, strTo, strConsultNo, strDocNo, UtilitySystem.Sys_UserID);
                         EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
                         rptPrint13.ShowDialog();
                     }
@@ -675,14 +687,28 @@ namespace EMR_Win.UI
                     
                     break;
 
-                case "14":
+                case "14":                    
+                    UtilitySql.AppendProcedure("Insert_Rpt_MDR_Detail", strFrom, strTo, strConsultNo, strDocNo, UtilitySystem.Sys_UserID);
+                    EMR_Win.Reports.Report_Viewer rptPrint14 = new EMR_Win.Reports.Report_Viewer("PD_Discharge_Detail_Print");
+                    rptPrint14.ShowDialog();
+
+                    break;
+
+                case "15":
+                    UtilitySql.AppendProcedure("Insert_Rpt_MDR_Detail", strFrom, strTo, strConsultNo, strDocNo, UtilitySystem.Sys_UserID);
+                    EMR_Win.Reports.Report_Viewer rptPrint15 = new EMR_Win.Reports.Report_Viewer("PD_COD_Print");
+                    rptPrint15.ShowDialog();
+
+                    break;
+
+                case "16":
 
                     UtilitySql.AppendProcedure("Insert_Xls_DC_Summary", strFrom, strTo, strByDate, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
                     if (!bXls)
                     {
-                        EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary");
-                        rptPrint13.ShowDialog();
+                        EMR_Win.Reports.Report_Viewer rptPrint16 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary");
+                        rptPrint16.ShowDialog();
                     }
                     else
                     {
@@ -691,14 +717,14 @@ namespace EMR_Win.UI
 
                     break;
 
-                case "15":
+                case "17":
 
                     UtilitySql.AppendProcedure("Insert_Xls_DC_Summary_COD", strFrom, strTo, strByDate, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
                     if (!bXls)
                     {
-                        EMR_Win.Reports.Report_Viewer rptPrint13 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary_COD");
-                        rptPrint13.ShowDialog();
+                        EMR_Win.Reports.Report_Viewer rptPrint17 = new EMR_Win.Reports.Report_Viewer("PD_DC_Summary_COD");
+                        rptPrint17.ShowDialog();
                     }
                     else
                     {

@@ -34,7 +34,7 @@ namespace EMR_Win.UI.Setting
                 UtilitySql.ExecSql("Delete From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                 UtilitySql.ExecSql("INSERT INTO State_Division_Tmp (Code,StateDivisionID, Name, UserID, Updated) " +
                                      "SELECT Code,StateDivisionID, Name, " + UtilitySystem.Sys_UserID + ", 0 FROM State_Division");
-                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
                 bsSetup = new BindingSource();
                 bsSetup.DataSource = dtSetup;
                 dgvSetup.DataSource = bsSetup;
@@ -42,7 +42,7 @@ namespace EMR_Win.UI.Setting
 
             private void Reload_Data()
             {
-                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From State_Division_Tmp Where StateDivisionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Code", fillOptions.normal);
                 dgvSetup.DataSource = bsSetup;
             }
 

@@ -54,7 +54,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Procedures_Tmp Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Procedures_Tmp Where Procedure_ID>0 And User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
 

@@ -179,6 +179,7 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuBrand = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -1450,19 +1451,19 @@ namespace EMR_Win.UI
             // tspMenuSystem
             // 
             this.tspMenuSystem.Name = "tspMenuSystem";
-            this.tspMenuSystem.Size = new System.Drawing.Size(172, 26);
+            this.tspMenuSystem.Size = new System.Drawing.Size(207, 26);
             this.tspMenuSystem.Text = "System";
             // 
             // tspMenuBranch
             // 
             this.tspMenuBranch.Name = "tspMenuBranch";
-            this.tspMenuBranch.Size = new System.Drawing.Size(172, 26);
-            this.tspMenuBranch.Text = "Branch";
+            this.tspMenuBranch.Size = new System.Drawing.Size(207, 26);
+            this.tspMenuBranch.Text = "Hospital (Branch)";
             // 
             // tspMenuDepartment
             // 
             this.tspMenuDepartment.Name = "tspMenuDepartment";
-            this.tspMenuDepartment.Size = new System.Drawing.Size(172, 26);
+            this.tspMenuDepartment.Size = new System.Drawing.Size(207, 26);
             this.tspMenuDepartment.Text = "Department";
             // 
             // tspMPerson
@@ -1510,6 +1511,7 @@ namespace EMR_Win.UI
             this.tspMMedicine.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tspMenuMedicine,
             this.tspMenuChemical,
+            this.tspMenuBrand,
             this.tspMenuGeneric,
             this.tspMenuMedicineType});
             this.tspMMedicine.Name = "tspMMedicine";
@@ -1519,25 +1521,25 @@ namespace EMR_Win.UI
             // tspMenuMedicine
             // 
             this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicine.Size = new System.Drawing.Size(224, 26);
             this.tspMenuMedicine.Text = "Medicine";
             // 
             // tspMenuChemical
             // 
             this.tspMenuChemical.Name = "tspMenuChemical";
-            this.tspMenuChemical.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuChemical.Size = new System.Drawing.Size(224, 26);
             this.tspMenuChemical.Text = "Chemical";
             // 
             // tspMenuGeneric
             // 
             this.tspMenuGeneric.Name = "tspMenuGeneric";
-            this.tspMenuGeneric.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuGeneric.Size = new System.Drawing.Size(224, 26);
             this.tspMenuGeneric.Text = "Generic";
             // 
             // tspMenuMedicineType
             // 
             this.tspMenuMedicineType.Name = "tspMenuMedicineType";
-            this.tspMenuMedicineType.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicineType.Size = new System.Drawing.Size(224, 26);
             this.tspMenuMedicineType.Text = "Medicine Type";
             // 
             // tspMDiagnosis
@@ -1709,6 +1711,12 @@ namespace EMR_Win.UI
             this.tspMenuNation.Name = "tspMenuNation";
             this.tspMenuNation.Size = new System.Drawing.Size(193, 26);
             this.tspMenuNation.Text = "Nation";
+            // 
+            // tspMenuBrand
+            // 
+            this.tspMenuBrand.Name = "tspMenuBrand";
+            this.tspMenuBrand.Size = new System.Drawing.Size(224, 26);
+            this.tspMenuBrand.Text = "Brand";
             // 
             // frmMedicalRecordImaging
             // 
@@ -1901,5 +1909,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuCity;
         private System.Windows.Forms.ToolStripMenuItem tspMenuState;
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
+        private System.Windows.Forms.ToolStripMenuItem tspMenuBrand;
     }
 }

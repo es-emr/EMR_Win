@@ -65,7 +65,7 @@ namespace EMR_Win.UI.Setting
         {
             Fill_Tree();
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Lab_Test_Result_Code_Tmp Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Lab_Test_Result_Code_Tmp Where RESULT_CODE<>'' And User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
 

@@ -76,7 +76,7 @@ namespace EMR_Win.UI.Setting
             string sql = @"SELECT AutoID, ChkEdit, ChkEntry, ChkSetup, CurrentTime, DeptID, Password, 
                           CAST(UserGroupID AS INT) AS UserGroupID, Userid, Username, Usershort, 
                           ChkMobile, Active, GenderID, EditUserID, Updated 
-                   FROM Users_Tmp WHERE EditUserID = " + UtilitySystem.Sys_UserID;
+                   FROM Users_Tmp WHERE Userid>0 And EditUserID = " + UtilitySystem.Sys_UserID;
 
             dtUser = UtilitySql.GetDataTable(sql, fillOptions.normal);
             bsUser.DataSource = dtUser;

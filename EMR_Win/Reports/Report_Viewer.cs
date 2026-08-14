@@ -290,6 +290,92 @@ namespace EMR_Win.Reports
 
                     break;
 
+                case "PD_Discharge_Detail_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_Discharge_Detail_Main rptDD = new EMR_Win.Reports.CR_Rpt_Discharge_Detail_Main();
+
+                    // 1. Get main report data
+                    dtTmp = UtilitySql.GetDataTable("Select * From Rpt_MDR_Detail Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+                    rptDD.SetDataSource(dtTmp);
+
+                    // 2. Get photo subreport data
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable("Select * From Rpt_PD_Main_Photo_MedicalDischargeRecord Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    foreach (DataRow row in dtDetTmp.Rows)
+                    {
+                        if (row["Photo"] != DBNull.Value)
+                        {
+                            byte[] rawBytes = (byte[])row["Photo"];
+
+                            // Check if it contains an OLE Header (common with older 'image' types)
+                            if (rawBytes.Length > 78 && rawBytes[0] == 0x15 && rawBytes[1] == 0x1C)
+                            {
+                                byte[] strippedBytes = new byte[rawBytes.Length - 78];
+                                Array.Copy(rawBytes, 78, strippedBytes, 0, strippedBytes.Length);
+                                row["Photo"] = strippedBytes;
+                            }
+                        }
+                    }
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    // 3. Bind subreports safely by their exact Design Name instead of index numbers
+                    // (Replace "NameOfYourSubreport" with the actual object names found in properties)
+                    rptDD.Subreports[0].SetDataSource(dtTmp);
+                    rptDD.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptDD;
+                    RptViewer.Refresh();
+
+                    break;
+
+                case "PD_COD_Print":
+                    bsTmp = new BindingSource();
+                    dtTmp = new DataTable();
+                    EMR_Win.Reports.CR_Rpt_COD_Detail_Main rptCOD = new EMR_Win.Reports.CR_Rpt_COD_Detail_Main();
+
+                    // 1. Get main report data
+                    dtTmp = UtilitySql.GetDataTable("Select * From Rpt_MDR_Detail Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsTmp.DataSource = dtTmp;
+                    rptCOD.SetDataSource(dtTmp);
+
+                    // 2. Get photo subreport data
+                    bsDetTmp = new BindingSource();
+                    dtDetTmp = new DataTable();
+                    dtDetTmp = UtilitySql.GetDataTable("Select * From Rpt_PD_Main_Photo_MedicalDischargeRecord Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+
+                    foreach (DataRow row in dtDetTmp.Rows)
+                    {
+                        if (row["Photo"] != DBNull.Value)
+                        {
+                            byte[] rawBytes = (byte[])row["Photo"];
+
+                            // Check if it contains an OLE Header (common with older 'image' types)
+                            if (rawBytes.Length > 78 && rawBytes[0] == 0x15 && rawBytes[1] == 0x1C)
+                            {
+                                byte[] strippedBytes = new byte[rawBytes.Length - 78];
+                                Array.Copy(rawBytes, 78, strippedBytes, 0, strippedBytes.Length);
+                                row["Photo"] = strippedBytes;
+                            }
+                        }
+                    }
+
+                    bsDetTmp.DataSource = dtDetTmp;
+
+                    // 3. Bind subreports safely by their exact Design Name instead of index numbers
+                    // (Replace "NameOfYourSubreport" with the actual object names found in properties)
+                    rptCOD.Subreports[0].SetDataSource(dtTmp);
+                    rptCOD.Subreports[1].SetDataSource(dtDetTmp);
+
+                    RptViewer.ReportSource = rptCOD;
+                    RptViewer.Refresh();
+
+                    break;
+
                 case "PD_DC_Summary":
                     bsTmp = new BindingSource();
                     dtTmp = new DataTable();

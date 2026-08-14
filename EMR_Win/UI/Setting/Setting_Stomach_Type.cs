@@ -46,7 +46,7 @@ namespace EMR_Win.UI.Setting
 
         private void Bind_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Stomach_Type_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Stomach_Type_Tmp Where StomachTypeID>0 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
             this.txtID.DataBindings.Add("Text", bsSetup, "StomachTypeID", true);
@@ -55,7 +55,7 @@ namespace EMR_Win.UI.Setting
             this.chkActive.DataBindings.Add("Checked", bsSetup, "Active", true);
             this.txtUserID.DataBindings.Add("Text", bsSetup, "UserID", true);
 
-            dtSetupDet = UtilitySql.GetDataTable("Select * From Stomach_Type_Det_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetupDet = UtilitySql.GetDataTable("Select * From Stomach_Type_Det_Tmp Where StomachTypeDetID>0 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
         }
@@ -78,10 +78,10 @@ namespace EMR_Win.UI.Setting
         {
             Fill_Tree();
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Stomach_Type_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Stomach_Type_Tmp Where StomachTypeID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
-            dtSetupDet = UtilitySql.GetDataTable("Select * From Stomach_Type_Det_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetupDet = UtilitySql.GetDataTable("Select * From Stomach_Type_Det_Tmp Where StomachTypeDetID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetupDet.DataSource = dtSetupDet;
             dgvDetail.DataSource = bsSetupDet;
 

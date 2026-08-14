@@ -50,10 +50,18 @@ namespace EMR_Win.UI.Setting
         {
             
             dgvSetUp.AutoGenerateColumns = false;
+
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetUp.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+            dgvSetUp.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             UtilitySql.ExecSql("Delete From Category_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Category_Tmp(Category_ID,CategoryDesp,ShortCode,UserDefine,Active,User_ID)" + "Select Category_ID,CategoryDesp,ShortCode,UserDefine,Active," + UtilitySystem.Sys_UserID + "From Category");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Category_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + "Order By Category_ID", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Category_Tmp Where Category_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + "Order By Category_ID", fillOptions.normal);
 
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
@@ -62,7 +70,7 @@ namespace EMR_Win.UI.Setting
         }
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * from Category_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Category_ID", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * from Category_Tmp Where Category_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Category_ID", fillOptions.normal);
             dgvSetUp.DataSource = dtSetup;
         }
 
@@ -162,6 +170,11 @@ namespace EMR_Win.UI.Setting
         private void dgvSetUp_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
            // dgvSetUp[6, e.RowIndex].Value = 1;
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

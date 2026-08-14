@@ -39,7 +39,7 @@ namespace EMR_Win.UI.Setting
 
         private void Bind_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Suggest_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Suggest_Tmp Where SuggestID>0 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
             this.txtID.DataBindings.Add("Text", bsSetup, "SuggestID", true);
@@ -72,7 +72,7 @@ namespace EMR_Win.UI.Setting
         {
             Fill_Tree();
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Suggest_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Suggest_Tmp Where SuggestID>0 And UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsSetup.DataSource = dtSetup;
 
             this.txtID.Text = "0";

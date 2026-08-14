@@ -29,12 +29,16 @@ namespace EMR_Win.UI.Setting
         {
             dgvSetup.AutoGenerateColumns = false;
 
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Infection_Tmp(InfectionID,Name,UserID,Updated) " +
                             " Select InfectionID,Name," + UtilitySystem.Sys_UserID + ",0 From Infection");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Infection_Tmp Where InfectionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -42,7 +46,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Infection_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Infection_Tmp Where InfectionID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 
@@ -157,6 +161,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -31,9 +31,9 @@ namespace EMR_Win.UI.Setting
             try
             {
                 // panelTop
-                gPanelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
-                gPanelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
-                gPanelTop.Angle = 90f;
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
 
                 // panelFill
                 //gPanelFill.Color1 = Color.Azure;
@@ -59,10 +59,14 @@ namespace EMR_Win.UI.Setting
 
         private void Default_Load()
         {
-
-            
-
             dgvSetup.AutoGenerateColumns = false;
+
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.FillDgvCombo(this.dgvBrandName, "Brand_Id", "Brand_Name", "Select CAST(Brand_Id AS INT) AS Brand_Id, Brand_Name From Medicine_Brand Order By Brand_Name");
             UtilitySql.FillDgvCombo(this.dgvChemicalName, "Chemical_id", "Chemical_name", "Select CAST(Chemical_id AS INT) AS Chemical_id, Chemical_name From Medicine_Chemical Order By Chemical_name");
@@ -85,7 +89,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Medicine_ID", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Tmp Where Medicine_ID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By Medicine_ID", fillOptions.normal);
             bsSetup = new BindingSource ();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -250,6 +254,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

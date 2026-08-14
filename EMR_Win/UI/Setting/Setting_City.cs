@@ -72,10 +72,15 @@ namespace EMR_Win.UI.Setting
         {
 
             dgvSetUp.AutoGenerateColumns = false;
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetUp.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetUp.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             UtilitySql.ExecSql("Delete From City_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into City_Tmp(CityId,CityName,UserID)" + "Select CityId,CityName," + UtilitySystem.Sys_UserID + "From City");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From City_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "Order By CityName", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From City_Tmp Where CityId>0 And UserID=" + UtilitySystem.Sys_UserID + "Order By CityName", fillOptions.normal);
 
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
@@ -83,7 +88,7 @@ namespace EMR_Win.UI.Setting
         }
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * from City_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By CityName", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * from City_Tmp Where CityId>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By CityName", fillOptions.normal);
             dgvSetUp.DataSource = dtSetup;
         }
         private bool Delete_Action()
@@ -151,6 +156,11 @@ namespace EMR_Win.UI.Setting
         private void gPannelTop_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -67,7 +67,7 @@ namespace EMR_Win.UI.Setting
             UtilitySql.ExecSql("Insert Into Doctor_Special_Tmp(Doctor_Special_ID,Doctor_Special_Name,User_ID,Updated) " +
                             " Select Doctor_Special_ID,Doctor_Special_Name," + UtilitySystem.Sys_UserID + ",0 From Doctor_Special");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_Special_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Special_Tmp Where Doctor_Special_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_Special_Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -75,7 +75,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Special_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_Special_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Doctor_Special_Tmp Where Doctor_Special_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Doctor_Special_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 

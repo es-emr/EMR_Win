@@ -46,12 +46,16 @@ namespace EMR_Win.UI.Setting
         private void Default_Load()
         {
             dgvSetup.AutoGenerateColumns = false;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
 
             UtilitySql.ExecSql("Delete From Medicine_Type_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Medicine_Type_Tmp(Type_id,Type_Name,User_ID,Updated) " +
                             " Select Type_id,Type_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Type");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type_Tmp Where Type_id>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
             dgvSetup.DataSource = bsSetup;
@@ -59,7 +63,7 @@ namespace EMR_Win.UI.Setting
 
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Type_Tmp Where Type_id>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Type_Name", fillOptions.normal);
             dgvSetup.DataSource = bsSetup;
         }
 
@@ -142,6 +146,11 @@ namespace EMR_Win.UI.Setting
             dgvSetup[0, rIndex].Value = newID;
             dgvSetup[2, rIndex].Value = UtilitySystem.Sys_UserID;
             dgvSetup[3, rIndex].Value = 1;
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

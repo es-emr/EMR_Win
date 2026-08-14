@@ -70,12 +70,16 @@ namespace EMR_Win.UI.Setting
         }
         private void Default_Load()
         {
-
             dgvSetUp.AutoGenerateColumns = false;
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetUp.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetUp.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetUp.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
             UtilitySql.ExecSql("Delete From Nation_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Nation_Tmp(NATION_ID,NATIONALITY,NATION_CODE,ACTIVE,UserID)" + "Select NATION_ID,NATIONALITY,NATION_CODE,ACTIVE," + UtilitySystem.Sys_UserID + "From Nation");
 
-            dtSetup = UtilitySql.GetDataTable("Select * From Nation_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "Order By NATION_ID", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * From Nation_Tmp Where NATION_ID>0 And UserID=" + UtilitySystem.Sys_UserID + "Order By NATION_ID", fillOptions.normal);
 
             bsSetup = new BindingSource();
             bsSetup.DataSource = dtSetup;
@@ -83,7 +87,7 @@ namespace EMR_Win.UI.Setting
         }
         private void Reload_Data()
         {
-            dtSetup = UtilitySql.GetDataTable("Select * from Nation_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By NATION_ID", fillOptions.normal);
+            dtSetup = UtilitySql.GetDataTable("Select * from Nation_Tmp Where NATION_ID>0 And UserID=" + UtilitySystem.Sys_UserID + " Order By NATION_ID", fillOptions.normal);
             dgvSetUp.DataSource = dtSetup;
         }
         private bool Delete_Action()
@@ -151,6 +155,11 @@ namespace EMR_Win.UI.Setting
         private void gPannelTop_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

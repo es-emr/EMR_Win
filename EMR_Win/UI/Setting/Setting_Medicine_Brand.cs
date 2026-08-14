@@ -26,14 +26,19 @@ namespace EMR_Win.UI.Setting
 
 
         private void Default_Load()
-            {
-                dgvSetup.AutoGenerateColumns = false;
+        {
+            dgvSetup.AutoGenerateColumns = false;
 
-                UtilitySql.ExecSql("Delete From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Insert Into Medicine_Brand_Tmp(Brand_ID,Brand_Name,UserID,Updated) " +
+            dgvSetup.ColumnHeadersDefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Regular);
+            dgvSetup.ColumnHeadersDefaultCellStyle.ForeColor = Color.DarkCyan;
+            dgvSetup.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvSetup.DefaultCellStyle.Font = new Font("Pyidaungsu", 10, FontStyle.Bold);
+
+            UtilitySql.ExecSql("Delete From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Insert Into Medicine_Brand_Tmp(Brand_ID,Brand_Name,User_ID,Updated) " +
                                 " Select Brand_ID,Brand_Name," + UtilitySystem.Sys_UserID + ",0 From Medicine_Brand");
 
-                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
                 bsSetup = new BindingSource();
 
                 bsSetup.DataSource = dtSetup;
@@ -42,7 +47,7 @@ namespace EMR_Win.UI.Setting
 
             private void Reload_Data()
             {
-                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
+                dtSetup = UtilitySql.GetDataTable("Select * From Medicine_Brand_Tmp Where Brand_ID>0 And User_ID=" + UtilitySystem.Sys_UserID + " Order By Brand_Name", fillOptions.normal);
                 dgvSetup.DataSource = bsSetup;
             }
 
@@ -88,9 +93,9 @@ namespace EMR_Win.UI.Setting
             private void Setting_Medicine_Brand_FormClosing(object sender, FormClosingEventArgs e)
             {
                 bsSetup.EndEdit();
-                UtilitySql.SaveData("Select * From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+                UtilitySql.SaveData("Select * From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
 
-                if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
+                if (Convert.ToInt32(UtilitySql.fExecSql("Select count(*) From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " And isnull(Updated,0)<>0")) > 0)
                 {
                     if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
                     {
@@ -127,12 +132,12 @@ namespace EMR_Win.UI.Setting
         private void btnSave_Click_1(object sender, EventArgs e)
         {
             bsSetup.EndEdit();
-            UtilitySql.SaveData("Select * From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtSetup);
+            UtilitySql.SaveData("Select * From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID, dtSetup);
             this.Invalidate();
 
-            UtilitySql.ExecSql("Delete Medicine_Brand From Medicine_Brand mb Join Medicine_Brand_Tmp mbt ON mb.Brand_ID=mbt.Brand_ID Where mbt.UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete Medicine_Brand From Medicine_Brand mb Join Medicine_Brand_Tmp mbt ON mb.Brand_ID=mbt.Brand_ID Where mbt.User_ID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Insert Into Medicine_Brand(Brand_ID,Brand_Name) " +
-                            " Select Brand_ID,Brand_Name From Medicine_Brand_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                            " Select Brand_ID,Brand_Name From Medicine_Brand_Tmp Where User_ID=" + UtilitySystem.Sys_UserID);
 
             MessageBox.Show("Save Complete.");
         }
@@ -140,6 +145,11 @@ namespace EMR_Win.UI.Setting
         private void btnDelete_Click(object sender, EventArgs e)
         {
             Delete_Action();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
