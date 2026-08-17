@@ -56,7 +56,7 @@ namespace EMR_Win
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblTitle.Location = new System.Drawing.Point(404, 82);
+            this.lblTitle.Location = new System.Drawing.Point(310, 82);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(78, 52);
@@ -105,7 +105,7 @@ namespace EMR_Win
             this.btnExit.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.btnExit.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.ForeColor = System.Drawing.Color.Black;
-            this.btnExit.Location = new System.Drawing.Point(625, 207);
+            this.btnExit.Location = new System.Drawing.Point(575, 199);
             this.btnExit.Margin = new System.Windows.Forms.Padding(0);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(81, 40);
@@ -120,7 +120,7 @@ namespace EMR_Win
             this.btnLogIn.BackColor = System.Drawing.Color.ForestGreen;
             this.btnLogIn.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogIn.ForeColor = System.Drawing.Color.Gainsboro;
-            this.btnLogIn.Location = new System.Drawing.Point(625, 133);
+            this.btnLogIn.Location = new System.Drawing.Point(575, 133);
             this.btnLogIn.Margin = new System.Windows.Forms.Padding(0);
             this.btnLogIn.Name = "btnLogIn";
             this.btnLogIn.Size = new System.Drawing.Size(81, 40);
@@ -241,7 +241,7 @@ namespace EMR_Win
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::EMR_Win.Properties.Resources.ESLogo;
-            this.pictureBox1.Location = new System.Drawing.Point(295, 74);
+            this.pictureBox1.Location = new System.Drawing.Point(167, 74);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(93, 60);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -254,7 +254,7 @@ namespace EMR_Win
             this.lbVersion.BackColor = System.Drawing.Color.Transparent;
             this.lbVersion.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbVersion.ForeColor = System.Drawing.Color.DimGray;
-            this.lbVersion.Location = new System.Drawing.Point(490, 93);
+            this.lbVersion.Location = new System.Drawing.Point(672, 93);
             this.lbVersion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbVersion.Name = "lbVersion";
             this.lbVersion.Size = new System.Drawing.Size(34, 35);

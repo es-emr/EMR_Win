@@ -119,6 +119,7 @@ namespace EMR_Win.UI
             this.cboTownship.Text = "";
 
             this.txtRegNo.Text = "";
+            this.txtAdmissionNo.Text = "";
             this.txtPatientName.Text = "";
             this.txtPhone.Text = "";
             this.txtDiagnosis.Text = "";
@@ -270,7 +271,7 @@ namespace EMR_Win.UI
         }
 
         private void Report_Filter_Status(bool bByDate, bool bBranch, bool bDept, bool bDoctor, bool bCategory, bool bDisStatus, bool bVisitNo, bool bICDCode, bool bProcedure,
-            bool bDiagnosis, bool bState, bool bTownship, bool bRegNo, bool bPhone, bool bName, bool bFather, bool bGender, bool bAgeRange)
+            bool bDiagnosis, bool bState, bool bTownship, bool bRegNo, bool bAdmissionNo, bool bPhone, bool bName, bool bFather, bool bGender, bool bAgeRange)
         {
             if (!bByDate)
             {
@@ -290,6 +291,7 @@ namespace EMR_Win.UI
             this.cboStateDivision.Enabled = bState;
             this.cboTownship.Enabled = bTownship;
             this.txtRegNo.Enabled = bRegNo;
+            this.txtAdmissionNo.Enabled = bAdmissionNo;
             this.txtPhone.Enabled = bPhone;
             this.txtPatientName.Enabled = bName;
             this.txtFatherName.Enabled = bFather;
@@ -309,59 +311,59 @@ namespace EMR_Win.UI
                 this.btnExcel.Visible = false;
 
                 //bool bByDate, bool bBranch, bool bDept, bool bDoctor, bool bCategory, bool bDisStatus, bool bVisitNo, bool bICDCode, bool bProcedure,
-                //bool bDiagnosis, bool bState, bool bTownship, bool bRegNo, bool bPhone, bool bName, bool bFather, bool bGender, bool bAgeRange
+                //bool bDiagnosis, bool bState, bool bTownship, bool bRegNo, bool bAdmissionNo, bool bPhone, bool bName, bool bFather, bool bGender, bool bAgeRange
 
                 switch (this.txtID.Text)
                 {
                     case "1": // Booking
                         Report_Filter_Status(false, false, false, false, false, false, false, false, false, 
-                                            false, false, false, false, false, false, false, false, false);
+                                            false, false, false, false, false, false, false, false, false, false);
                         break;
 
                     case "2": // Patient List
                         Report_Filter_Status(false, true, true, true, false, true, false, false, false,
-                                            false, true, true, true, true, true, true, true, true);
+                                            false, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
                     case "3": // Patient Info
                         Report_Filter_Status(false, true, true, true, false, false, false, false, false,
-                                            false, true, true, true, true, true, true, true, true);
+                                            false, true, true, true, true, true, true, true, true, true);
                         break;
 
                     case "4": // Visit History
                         Report_Filter_Status(false, true, true, true, false, false, true, false, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
                     case "13": // MedicalDischargeRecord
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
                     case "14": // Discharge Detail
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = false;
                         break;
 
                     case "15": // COD
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = false;
                         break;
 
                     case "16": // DC Summary
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
                     case "17": // DC Summary COD
                         Report_Filter_Status(true, true, true, true, false, true, true, true, true,
-                                            true, true, true, true, true, true, true, true, true);
+                                            true, true, true, true, true, true, true, true, true, true);
                         this.btnExcel.Visible = true;
                         break;
 
@@ -395,7 +397,7 @@ namespace EMR_Win.UI
             }
 
             string strFrom = "", strTo = "", strByDate="1", strBranchID = "-9", strDeptID = "-9", strDoctorID = "-9", strEndoscopistID = "-9", strAssistantID = "-9", strMO = "-9", strTechnician = "-9";
-            string strCategoryID = "-9", strProcedureID = "-9", strAgeRangeID = "-9", strGenderID = "-9", strRegNo = "", strPatientName = "", strPhone = "", strDiagnosis = "", strConsultNo = "", strUserID = "", strDocNo = "";
+            string strCategoryID = "-9", strProcedureID = "-9", strAgeRangeID = "-9", strGenderID = "-9", strRegNo = "", strAdmissionNo = "", strPatientName = "", strPhone = "", strDiagnosis = "", strConsultNo = "", strUserID = "", strDocNo = "";
             string strDischargeStatus = "-9", strStateDivision = "-9", strTownship = "-9", strNRC = "", strFather = "", strICDCode="";
 
             if (this.rdoByAdmissionDate.Checked)
@@ -482,6 +484,11 @@ namespace EMR_Win.UI
                 strRegNo = this.txtRegNo.Text;
             }
 
+            if (this.txtAdmissionNo.Text != "")
+            {
+                strAdmissionNo = this.txtAdmissionNo.Text;
+            }
+
             if (this.txtPatientName.Text != "")
             {
                 strPatientName = this.txtPatientName.Text;
@@ -541,7 +548,7 @@ namespace EMR_Win.UI
                     break;
 
                 case "2":
-                    UtilitySql.AppendProcedure("Insert_Rpt_Patient_List", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Insert_Rpt_Patient_List", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strAdmissionNo, strPatientName, strPhone, UtilitySystem.Sys_UserID);
 
                     if (!bXls)
                     {
@@ -604,7 +611,7 @@ namespace EMR_Win.UI
 
                 case "3":
 
-                    UtilitySql.AppendProcedure("Patient_Info_Print", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, -9, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Patient_Info_Print", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strAdmissionNo, strPatientName, strPhone, -9, UtilitySystem.Sys_UserID);
 
                     EMR_Win.Reports.Report_Viewer rptPrint3 = new EMR_Win.Reports.Report_Viewer("Patient_Info_Print");
                     rptPrint3.ShowDialog();
@@ -612,7 +619,7 @@ namespace EMR_Win.UI
                     break;
 
                 case "4":
-                    UtilitySql.AppendProcedure("Insert_Rpt_Visit_History", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strPatientName, strPhone, strConsultNo, strDiagnosis, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Insert_Rpt_Visit_History", strFrom, strTo, strGenderID, strAgeRangeID, strBranchID, strDeptID, strDoctorID, strProcedureID, strRegNo, strAdmissionNo, strPatientName, strPhone, strConsultNo, strDiagnosis, UtilitySystem.Sys_UserID);
                     if (!bXls)
                     {
                         EMR_Win.Reports.Report_Viewer rptPrint4 = new EMR_Win.Reports.Report_Viewer("Visit_History");
@@ -703,7 +710,7 @@ namespace EMR_Win.UI
 
                 case "16":
 
-                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary", strFrom, strTo, strByDate, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary", strFrom, strTo, strByDate, strDocNo, strRegNo, strAdmissionNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
                     if (!bXls)
                     {
@@ -719,7 +726,7 @@ namespace EMR_Win.UI
 
                 case "17":
 
-                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary_COD", strFrom, strTo, strByDate, strDocNo, strRegNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Insert_Xls_DC_Summary_COD", strFrom, strTo, strByDate, strDocNo, strRegNo, strAdmissionNo, strPatientName, strAgeRangeID, strPhone, strFather, strNRC, strStateDivision, strTownship, strDoctorID, strProcedureID, strICDCode, strDiagnosis, strDischargeStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
                     if (!bXls)
                     {

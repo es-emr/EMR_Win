@@ -29,8 +29,8 @@ namespace EMR_Win.UI
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelBody = new EMR_Win.Controls.GradientPanel();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -100,6 +100,8 @@ namespace EMR_Win.UI
             this.label12 = new System.Windows.Forms.Label();
             this.cboTechnician = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
+            this.txtAdmissionNo = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.gPanelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -141,6 +143,8 @@ namespace EMR_Win.UI
             // 
             // splitContainer1.Panel2
             // 
+            this.splitContainer1.Panel2.Controls.Add(this.txtAdmissionNo);
+            this.splitContainer1.Panel2.Controls.Add(this.label4);
             this.splitContainer1.Panel2.Controls.Add(this.lbProcedure);
             this.splitContainer1.Panel2.Controls.Add(this.cboProcedure);
             this.splitContainer1.Panel2.Controls.Add(this.groupBoxByDate);
@@ -199,9 +203,9 @@ namespace EMR_Win.UI
             // 
             this.dgvReport.AllowUserToAddRows = false;
             this.dgvReport.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle29.BackColor = System.Drawing.Color.AliceBlue;
-            dataGridViewCellStyle29.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle29;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.AliceBlue;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvReport.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvReport.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -236,8 +240,8 @@ namespace EMR_Win.UI
             // ReportName
             // 
             this.ReportName.DataPropertyName = "Rpt_Name";
-            dataGridViewCellStyle30.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ReportName.DefaultCellStyle = dataGridViewCellStyle30;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ReportName.DefaultCellStyle = dataGridViewCellStyle2;
             this.ReportName.HeaderText = "Available Report";
             this.ReportName.MinimumWidth = 6;
             this.ReportName.Name = "ReportName";
@@ -833,7 +837,7 @@ namespace EMR_Win.UI
             this.txtRegNo.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtRegNo.MaxLength = 50;
             this.txtRegNo.Name = "txtRegNo";
-            this.txtRegNo.Size = new System.Drawing.Size(250, 37);
+            this.txtRegNo.Size = new System.Drawing.Size(117, 37);
             this.txtRegNo.TabIndex = 22;
             // 
             // lbRegNo
@@ -1115,6 +1119,28 @@ namespace EMR_Win.UI
             this.label10.Text = "Technician";
             this.label10.Visible = false;
             // 
+            // txtAdmissionNo
+            // 
+            this.txtAdmissionNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAdmissionNo.Enabled = false;
+            this.txtAdmissionNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAdmissionNo.Location = new System.Drawing.Point(279, 455);
+            this.txtAdmissionNo.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.txtAdmissionNo.MaxLength = 50;
+            this.txtAdmissionNo.Name = "txtAdmissionNo";
+            this.txtAdmissionNo.Size = new System.Drawing.Size(117, 37);
+            this.txtAdmissionNo.TabIndex = 62;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(273, 425);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(114, 30);
+            this.label4.TabIndex = 61;
+            this.label4.Text = "Admission No.";
+            // 
             // frmReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
@@ -1217,5 +1243,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.RadioButton rdoByDischargeDate;
         private System.Windows.Forms.RadioButton rdoByAdmissionDate;
         private System.Windows.Forms.RadioButton rdoByDocumentDate;
+        private System.Windows.Forms.TextBox txtAdmissionNo;
+        private System.Windows.Forms.Label label4;
     }
 }

@@ -43,16 +43,16 @@ namespace EMR_Win.UI
                 gradientPanelTab1.Angle = 90f;
 
                 // Move existing child panels inside the gradient panel
-                tabPage1.Controls.Remove(panelFillSlider);
-                tabPage1.Controls.Remove(panelLeft);
-                tabPage1.Controls.Remove(panelFillList);
+                tabImage.Controls.Remove(panelFillSlider);
+                tabImage.Controls.Remove(panelLeft);
+                tabImage.Controls.Remove(panelFillList);
 
                 gradientPanelTab1.Controls.Add(panelFillSlider);
                 gradientPanelTab1.Controls.Add(panelLeft);
                 gradientPanelTab1.Controls.Add(panelFillList);
 
                 // Add the gradient panel to tabPage1
-                tabPage1.Controls.Add(gradientPanelTab1);
+                tabImage.Controls.Add(gradientPanelTab1);
                 gradientPanelTab1.SendToBack();
             }
         }
@@ -221,9 +221,17 @@ namespace EMR_Win.UI
             this.cboState.ValueMember = "StateDivisionID";
             this.cboState.DisplayMember = "Name";
 
+            this.cboMState.DataSource = UtilitySql.GetDataTable("Select StateDivisionID, Name From State_Division Order By Name", 0);
+            this.cboMState.ValueMember = "StateDivisionID";
+            this.cboMState.DisplayMember = "Name";
+
             this.cboTownship.DataSource = UtilitySql.GetDataTable("Select TownshipID, Name From Township Order By Name", 0);
             this.cboTownship.ValueMember = "TownshipID";
             this.cboTownship.DisplayMember = "Name";
+
+            this.cboMTownship.DataSource = UtilitySql.GetDataTable("Select TownshipID, Name From Township Order By Name", 0);
+            this.cboMTownship.ValueMember = "TownshipID";
+            this.cboMTownship.DisplayMember = "Name";
 
             this.cboConsultants.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);
             this.cboConsultants.ValueMember = "Person_ID";
@@ -249,6 +257,38 @@ namespace EMR_Win.UI
         private void Bind_Data()
         {
             this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
+
+            // Main
+            this.txtMName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
+            this.txtMRegNo.DataBindings.Add("Text", bsEntryTmp, "RN", true);
+
+            this.cboMTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true);
+            this.cboMState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true);
+            this.txtMAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true);
+
+            this.rdoMMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true);
+            this.rdoMFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true);
+
+            this.rdoMAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true);
+            this.rdoMAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true);
+            this.rdoMAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true);
+            this.rdoMAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true);
+
+            this.txtMAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true);
+
+            this.dtpMAdmDate.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true);
+            this.dtpMDischargeDate.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true);
+            this.txtMPDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true);
+            this.txtMPDiagnosisCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true);
+            this.txtMPDiagnosisCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true);
+
+            this.txtMCod1a.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
+            this.txtMCod1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
+            this.txtMCod1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
+
+            // ---------------------------------------------------------------------------------------------
+            // Info & Diagnosis
+
             this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true);
             this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
 
@@ -260,7 +300,9 @@ namespace EMR_Win.UI
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
            
             this.txtRN.DataBindings.Add("Text", bsEntryTmp, "RN", true);
+
             this.txtAge.DataBindings.Add("Text", bsEntryTmp, "Age", true);
+
             this.richTextBoxAddress.DataBindings.Add("Text", bsEntryTmp, "Address", true);
             this.txtPhNo.DataBindings.Add("Text", bsEntryTmp, "PhNum", true);
             //this.cboAssistant.DataBindings.Add("SelectedValue", bsEntryTmp, "AssistantID", true);
@@ -361,6 +403,7 @@ namespace EMR_Win.UI
             this.txtC2Code.DataBindings.Add("Text", bsEntryDetTmp, "C2Code", true);
             this.txtC2CodeText.DataBindings.Add("Text", bsEntryDetTmp, "C2CodeText", true);
             this.richTextBoxCauseofInjury.DataBindings.Add("Text", bsEntryDetTmp, "ExternalCauseInjury", true);
+
             this.richTextBoxDiseasetoDeath.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
             this.txtCOD1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
             this.txtCOD1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
@@ -1171,6 +1214,10 @@ namespace EMR_Win.UI
             {
                 this.txtPCode.Text = UtilitySystem.Sys_SelectedText;
                 this.txtPCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+
+                this.txtMPDiagnosisCode.Text = this.txtPCode.Text;
+                this.txtMPDiagnosisCodeText.Text = this.txtPCodeText.Text;
+
                 UtilitySystem.Sys_SelectedText = "";
             }
         }
@@ -1210,6 +1257,10 @@ namespace EMR_Win.UI
             {
                 this.txtCOD1aCode.Text = UtilitySystem.Sys_SelectedText;
                 this.txtCOD1aCodeText.Text = UtilitySystem.Sys_SelectedText + " - " + UtilitySql.fExecSql("Select Description From ICD_Code Where CodeNo='" + UtilitySystem.Sys_SelectedText + "'");
+
+                this.txtMCod1aCode.Text = this.txtCOD1aCode.Text;
+                this.txtMCod1aCodeText.Text = this.txtCOD1aCodeText.Text;
+
                 UtilitySystem.Sys_SelectedText = "";
             }
         }
@@ -1414,7 +1465,7 @@ namespace EMR_Win.UI
         private void tabControlBody_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Check if the Image Documents tab is selected (e.g., index 6 or by name)
-            if (tabControlBody.SelectedTab == tabPage1 && !_imagesLoaded)
+            if (tabControlBody.SelectedTab == tabImage && !_imagesLoaded)
             {
                 if (!string.IsNullOrEmpty(txtDocID.Text))
                 {
@@ -1476,6 +1527,16 @@ namespace EMR_Win.UI
                     MessageBox.Show("Unknown option clicked.");
                     break;
             }
+        }
+
+        private void txtMPDiagnosisCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lblPrincipalDiagnosisCode_DoubleClick(null, null);
+        }
+
+        private void txtMCod1aCodeText_DoubleClick(object sender, EventArgs e)
+        {
+            lbCOD1aCode_DoubleClick(null, null);
         }
     }
 

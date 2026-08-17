@@ -362,6 +362,7 @@ namespace EMR_Win.UI
         {
             this.txtFilPatientName.Text = "";
             this.txtFilRegNo.Text = "";
+            this.txtFilAdmissionNo.Text = "";
             this.txtFilDocNo.Text = "";
             this.txtFilDiagnosis.Text = "";
             this.cboFilAge.Text = "";
@@ -421,6 +422,7 @@ namespace EMR_Win.UI
             string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
             string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
             string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vAdmissionNo = (this.txtFilAdmissionNo.Text.Trim() != "") ? this.txtFilAdmissionNo.Text.Trim() : "";
             string vDocNo = (this.txtFilDocNo.Text.Trim() != "") ? this.txtFilDocNo.Text.Trim() : "";
             string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
             string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
@@ -457,7 +459,7 @@ namespace EMR_Win.UI
                 vStatus = -9;
             }
 
-            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vAdmissionNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
             dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
             bsDocument.DataSource = dtDocument;
