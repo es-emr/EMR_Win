@@ -570,12 +570,14 @@ namespace EMR_Win.UI
             switch (selectedText)
             {
                 case "Logout":
+                    UtilitySql.Unlock_User();
                     Form frmLogin = new frmLogin();
                     frmLogin.Show();
                     this.Close();
                     break;
 
                 case "Exit":
+                    UtilitySql.Unlock_User();
                     Application.Exit();
                     break;
 

@@ -13,6 +13,8 @@ namespace EMR_Win
 {
     public partial class frmLogin : Form
     {
+        public event EventHandler<int> LoginSuccessful;
+
         public frmLogin()
         {
             InitializeComponent();
@@ -101,6 +103,11 @@ namespace EMR_Win
         private void Startup_Load(object sender, EventArgs e)
         {
             Customize_Theme();
+
+            if (UtilitySystem.Sys_UserID != 0)
+            {
+                UtilitySql.Unlock_User();
+            }
 
             this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
             this.cboUser.DataSource = UtilitySql.GetDataTable("Select UserID, UserName From Users Order By UserName", 0);
@@ -194,23 +201,11 @@ namespace EMR_Win
                 strWriter.Write(UtilitySystem.Sys_ThemeColor.ToString());
                 strWriter.Close();
 
-                this.Hide();
+                int departmentID = Convert.ToInt32(
+                    this.cboDepartment.SelectedValue
+                );
 
-                if (this.cboDepartment.SelectedValue.ToString() == "1")
-                {
-                    Form Main = new EMR_Win.UI.frmHomeGI();
-                    Main.Show();
-                }
-                else if (this.cboDepartment.SelectedValue.ToString() == "2")
-                {
-                    Form Main = new EMR_Win.UI.frmHome();
-                    Main.Show();
-                }
-                else
-                {
-                    Form Main = new EMR_Win.UI.frmMedicalRecord();
-                    Main.Show();
-                }                
+                LoginSuccessful?.Invoke(this, departmentID);
             }
         }
 
@@ -246,7 +241,8 @@ namespace EMR_Win
             {
                 try
                 {
-                    string vStr = UtilitySql.fExecSql_CheckTimeOut("Select count(*) From User_Status With (NoLock) Where UserID = " + this.cboUser.SelectedValue);
+                    //string vStr = UtilitySql.fExecSql_CheckTimeOut("Select count(*) From User_Status With (NoLock) Where UserID = " + this.cboUser.SelectedValue);
+                    string vStr = UtilitySql.fExecSql("Select count(*) From User_Status With (NoLock) Where UserID = " + this.cboUser.SelectedValue);
 
                     if (vStr == "1")
                     {
@@ -254,21 +250,23 @@ namespace EMR_Win
 
                         if (vStr != "" && vStr != UtilitySystem.CurrentComputerName)
                         {
-                            MessageBox.Show("This User Is Already Logged In Using Computer Name - " + vStr + "!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            MessageBox.Show("This user is already Logged In using Computer Name - " + vStr + "!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                             return false;
                         }
                         else if (vStr == "" || vStr == UtilitySystem.CurrentComputerName)
                         {
-                            UtilitySql.ExecSql_UnLock("Update User_Status Set Status = 0, Remark = null Where UserID = " + this.cboUser.SelectedValue + " Commit Tran");                            
+                            //UtilitySql.ExecSql_UnLock("Update User_Status Set Status = 0, Remark = null Where UserID = " + this.cboUser.SelectedValue + " Commit Tran");                            
+                            UtilitySql.ExecSql("Update User_Status Set Status = 0, Remark = null Where UserID = " + this.cboUser.SelectedValue);
                         }
                         else
                         {
-                            MessageBox.Show("This User Is Already Logged In! Pls Contact your Administrator!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            MessageBox.Show("This user is already Logged In! Pls contact your Administrator!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                             return false;
                         }
                     }
 
-                    UtilitySql.ExecSql_Lock("Begin Tran Update User_Status Set Status = 1, Remark = '" + UtilitySystem.CurrentComputerName + "' Where UserID = " + this.cboUser.SelectedValue);
+                    //UtilitySql.ExecSql_Lock("Begin Tran Update User_Status Set Status = 1, Remark = '" + UtilitySystem.CurrentComputerName + "' Where UserID = " + this.cboUser.SelectedValue);
+                    UtilitySql.ExecSql("Update User_Status Set Status = 1, Remark = '" + UtilitySystem.CurrentComputerName + "' Where UserID = " + this.cboUser.SelectedValue);
 
                 }
                 catch (Exception ex)

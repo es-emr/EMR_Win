@@ -85,8 +85,39 @@ namespace EMR_Win.UI
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.txtFilICDCode = new System.Windows.Forms.TextBox();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
+            this.dgvTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtUAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtFather = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtNRC = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtConsultant = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvChkRecovered = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkNotImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvChkExpired = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.dgvTxtPCodeText = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtC1Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtC2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1aCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1bCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1cCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD1dCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtCOD2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBooking = new System.Windows.Forms.DataGridView();
             this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -114,7 +145,6 @@ namespace EMR_Win.UI
             this.txtFilNRC = new System.Windows.Forms.TextBox();
             this.lbFather = new System.Windows.Forms.Label();
             this.txtFilFatherName = new System.Windows.Forms.TextBox();
-            this.txtFilICDCode = new System.Windows.Forms.TextBox();
             this.groupBoxStatus = new System.Windows.Forms.GroupBox();
             this.rdoDisNotImproved = new System.Windows.Forms.RadioButton();
             this.rdoDisImproved = new System.Windows.Forms.RadioButton();
@@ -158,36 +188,6 @@ namespace EMR_Win.UI
             this.txtFilDocNo = new System.Windows.Forms.TextBox();
             this.txtFilDiagnosis = new System.Windows.Forms.TextBox();
             this.lbDiagnosis = new System.Windows.Forms.Label();
-            this.dgvTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtUAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtFather = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtNRC = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtConsultant = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvChkRecovered = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkNotImproved = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvChkExpired = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.dgvTxtPCodeText = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtC1Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtC2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1aCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1bCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1cCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD1dCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtCOD2Code = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelBody.SuspendLayout();
@@ -517,6 +517,17 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(193, 26);
             this.tspMenuNation.Text = "Nation";
             // 
+            // txtFilICDCode
+            // 
+            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
+            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtFilICDCode.Name = "txtFilICDCode";
+            this.txtFilICDCode.Size = new System.Drawing.Size(143, 33);
+            this.txtFilICDCode.TabIndex = 28;
+            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
+            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
+            // 
             // panelBody
             // 
             this.panelBody.Angle = 90F;
@@ -598,6 +609,283 @@ namespace EMR_Win.UI
             this.dgvDocument.Size = new System.Drawing.Size(1569, 530);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
+            // 
+            // dgvTxtConsultID
+            // 
+            this.dgvTxtConsultID.DataPropertyName = "ConsultID";
+            this.dgvTxtConsultID.HeaderText = "ConsultID";
+            this.dgvTxtConsultID.MinimumWidth = 6;
+            this.dgvTxtConsultID.Name = "dgvTxtConsultID";
+            this.dgvTxtConsultID.ReadOnly = true;
+            this.dgvTxtConsultID.Visible = false;
+            this.dgvTxtConsultID.Width = 125;
+            // 
+            // dgvDTxtDocID
+            // 
+            this.dgvDTxtDocID.DataPropertyName = "DocID";
+            this.dgvDTxtDocID.HeaderText = "DocID";
+            this.dgvDTxtDocID.MinimumWidth = 6;
+            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
+            this.dgvDTxtDocID.ReadOnly = true;
+            this.dgvDTxtDocID.Visible = false;
+            this.dgvDTxtDocID.Width = 125;
+            // 
+            // dgvDDocTypeID
+            // 
+            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
+            this.dgvDDocTypeID.HeaderText = "DocTypeID";
+            this.dgvDDocTypeID.MinimumWidth = 6;
+            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
+            this.dgvDDocTypeID.ReadOnly = true;
+            this.dgvDDocTypeID.Visible = false;
+            this.dgvDDocTypeID.Width = 125;
+            // 
+            // dgvDTxtPatientID
+            // 
+            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvDTxtPatientID.HeaderText = "Patient ID";
+            this.dgvDTxtPatientID.MinimumWidth = 6;
+            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
+            this.dgvDTxtPatientID.ReadOnly = true;
+            this.dgvDTxtPatientID.Visible = false;
+            this.dgvDTxtPatientID.Width = 125;
+            // 
+            // dgvDTxtDate
+            // 
+            this.dgvDTxtDate.DataPropertyName = "DocDate";
+            this.dgvDTxtDate.HeaderText = "Date";
+            this.dgvDTxtDate.MinimumWidth = 6;
+            this.dgvDTxtDate.Name = "dgvDTxtDate";
+            this.dgvDTxtDate.ReadOnly = true;
+            this.dgvDTxtDate.Width = 125;
+            // 
+            // dgvDTxtDocNo
+            // 
+            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
+            this.dgvDTxtDocNo.HeaderText = "Doc No.";
+            this.dgvDTxtDocNo.MinimumWidth = 6;
+            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
+            this.dgvDTxtDocNo.ReadOnly = true;
+            this.dgvDTxtDocNo.Width = 125;
+            // 
+            // dgvDTxtRegNo
+            // 
+            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
+            this.dgvDTxtRegNo.HeaderText = "Reg No.";
+            this.dgvDTxtRegNo.MinimumWidth = 6;
+            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
+            this.dgvDTxtRegNo.ReadOnly = true;
+            this.dgvDTxtRegNo.Width = 125;
+            // 
+            // dgvTxtUAdmissionID
+            // 
+            this.dgvTxtUAdmissionID.DataPropertyName = "U_ADMISSION_ID";
+            this.dgvTxtUAdmissionID.HeaderText = "Admission No.";
+            this.dgvTxtUAdmissionID.MinimumWidth = 6;
+            this.dgvTxtUAdmissionID.Name = "dgvTxtUAdmissionID";
+            this.dgvTxtUAdmissionID.ReadOnly = true;
+            this.dgvTxtUAdmissionID.Width = 125;
+            // 
+            // dgvDTxtName
+            // 
+            this.dgvDTxtName.DataPropertyName = "PatientName";
+            this.dgvDTxtName.HeaderText = "Patient Name";
+            this.dgvDTxtName.MinimumWidth = 6;
+            this.dgvDTxtName.Name = "dgvDTxtName";
+            this.dgvDTxtName.ReadOnly = true;
+            this.dgvDTxtName.Width = 150;
+            // 
+            // dgvTxtAge
+            // 
+            this.dgvTxtAge.DataPropertyName = "Age";
+            this.dgvTxtAge.HeaderText = "Age";
+            this.dgvTxtAge.MinimumWidth = 6;
+            this.dgvTxtAge.Name = "dgvTxtAge";
+            this.dgvTxtAge.ReadOnly = true;
+            this.dgvTxtAge.Width = 80;
+            // 
+            // dgvTxtFather
+            // 
+            this.dgvTxtFather.DataPropertyName = "FatherName";
+            this.dgvTxtFather.HeaderText = "Father Name";
+            this.dgvTxtFather.MinimumWidth = 6;
+            this.dgvTxtFather.Name = "dgvTxtFather";
+            this.dgvTxtFather.ReadOnly = true;
+            this.dgvTxtFather.Width = 150;
+            // 
+            // dgvTxtNRC
+            // 
+            this.dgvTxtNRC.DataPropertyName = "NRC";
+            this.dgvTxtNRC.HeaderText = "NRC";
+            this.dgvTxtNRC.MinimumWidth = 6;
+            this.dgvTxtNRC.Name = "dgvTxtNRC";
+            this.dgvTxtNRC.ReadOnly = true;
+            this.dgvTxtNRC.Width = 150;
+            // 
+            // dgvTxtPhone
+            // 
+            this.dgvTxtPhone.DataPropertyName = "Phone";
+            this.dgvTxtPhone.HeaderText = "Phone";
+            this.dgvTxtPhone.MinimumWidth = 6;
+            this.dgvTxtPhone.Name = "dgvTxtPhone";
+            this.dgvTxtPhone.ReadOnly = true;
+            this.dgvTxtPhone.Width = 125;
+            // 
+            // dgvTxtEmail
+            // 
+            this.dgvTxtEmail.DataPropertyName = "Email";
+            this.dgvTxtEmail.HeaderText = "Email";
+            this.dgvTxtEmail.MinimumWidth = 6;
+            this.dgvTxtEmail.Name = "dgvTxtEmail";
+            this.dgvTxtEmail.ReadOnly = true;
+            this.dgvTxtEmail.Visible = false;
+            this.dgvTxtEmail.Width = 125;
+            // 
+            // dgvDTxtConsultant
+            // 
+            this.dgvDTxtConsultant.DataPropertyName = "Consultant";
+            this.dgvDTxtConsultant.HeaderText = "Consultant";
+            this.dgvDTxtConsultant.MinimumWidth = 6;
+            this.dgvDTxtConsultant.Name = "dgvDTxtConsultant";
+            this.dgvDTxtConsultant.ReadOnly = true;
+            this.dgvDTxtConsultant.Width = 150;
+            // 
+            // dgvDTxtProcedure
+            // 
+            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
+            this.dgvDTxtProcedure.HeaderText = "Document Type";
+            this.dgvDTxtProcedure.MinimumWidth = 6;
+            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
+            this.dgvDTxtProcedure.ReadOnly = true;
+            this.dgvDTxtProcedure.Visible = false;
+            this.dgvDTxtProcedure.Width = 125;
+            // 
+            // dgvChkRecovered
+            // 
+            this.dgvChkRecovered.DataPropertyName = "DCRecovered";
+            this.dgvChkRecovered.HeaderText = "Recovered";
+            this.dgvChkRecovered.MinimumWidth = 6;
+            this.dgvChkRecovered.Name = "dgvChkRecovered";
+            this.dgvChkRecovered.ReadOnly = true;
+            this.dgvChkRecovered.Width = 80;
+            // 
+            // dgvChkImproved
+            // 
+            this.dgvChkImproved.DataPropertyName = "DCImproved";
+            this.dgvChkImproved.HeaderText = "Improved";
+            this.dgvChkImproved.MinimumWidth = 6;
+            this.dgvChkImproved.Name = "dgvChkImproved";
+            this.dgvChkImproved.ReadOnly = true;
+            this.dgvChkImproved.Width = 80;
+            // 
+            // dgvChkNotImproved
+            // 
+            this.dgvChkNotImproved.DataPropertyName = "DCNotImproved";
+            this.dgvChkNotImproved.HeaderText = "Not Improved";
+            this.dgvChkNotImproved.MinimumWidth = 6;
+            this.dgvChkNotImproved.Name = "dgvChkNotImproved";
+            this.dgvChkNotImproved.ReadOnly = true;
+            this.dgvChkNotImproved.Width = 80;
+            // 
+            // dgvChkExpired
+            // 
+            this.dgvChkExpired.DataPropertyName = "DCDied";
+            this.dgvChkExpired.HeaderText = "Expired";
+            this.dgvChkExpired.MinimumWidth = 6;
+            this.dgvChkExpired.Name = "dgvChkExpired";
+            this.dgvChkExpired.ReadOnly = true;
+            this.dgvChkExpired.Width = 80;
+            // 
+            // dgvTxtPCodeText
+            // 
+            this.dgvTxtPCodeText.DataPropertyName = "PCodeText";
+            this.dgvTxtPCodeText.HeaderText = "Principal Diagnosis";
+            this.dgvTxtPCodeText.MinimumWidth = 6;
+            this.dgvTxtPCodeText.Name = "dgvTxtPCodeText";
+            this.dgvTxtPCodeText.ReadOnly = true;
+            this.dgvTxtPCodeText.Width = 125;
+            // 
+            // dgvTxtC1Code
+            // 
+            this.dgvTxtC1Code.DataPropertyName = "C1CodeText";
+            this.dgvTxtC1Code.HeaderText = "Co-morbidity 1";
+            this.dgvTxtC1Code.MinimumWidth = 6;
+            this.dgvTxtC1Code.Name = "dgvTxtC1Code";
+            this.dgvTxtC1Code.ReadOnly = true;
+            this.dgvTxtC1Code.Width = 125;
+            // 
+            // dgvTxtC2Code
+            // 
+            this.dgvTxtC2Code.DataPropertyName = "C2CodeText";
+            this.dgvTxtC2Code.HeaderText = "Co-morbidity 2";
+            this.dgvTxtC2Code.MinimumWidth = 6;
+            this.dgvTxtC2Code.Name = "dgvTxtC2Code";
+            this.dgvTxtC2Code.ReadOnly = true;
+            this.dgvTxtC2Code.Width = 125;
+            // 
+            // dgvTxtCOD1aCode
+            // 
+            this.dgvTxtCOD1aCode.DataPropertyName = "COD1aCodeText";
+            this.dgvTxtCOD1aCode.HeaderText = "COD I(a)";
+            this.dgvTxtCOD1aCode.MinimumWidth = 6;
+            this.dgvTxtCOD1aCode.Name = "dgvTxtCOD1aCode";
+            this.dgvTxtCOD1aCode.ReadOnly = true;
+            this.dgvTxtCOD1aCode.Width = 125;
+            // 
+            // dgvTxtCOD1bCode
+            // 
+            this.dgvTxtCOD1bCode.DataPropertyName = "COD1bCodeText";
+            this.dgvTxtCOD1bCode.HeaderText = "COD I(b)";
+            this.dgvTxtCOD1bCode.MinimumWidth = 6;
+            this.dgvTxtCOD1bCode.Name = "dgvTxtCOD1bCode";
+            this.dgvTxtCOD1bCode.ReadOnly = true;
+            this.dgvTxtCOD1bCode.Width = 125;
+            // 
+            // dgvTxtCOD1cCode
+            // 
+            this.dgvTxtCOD1cCode.DataPropertyName = "COD1cCodeText";
+            this.dgvTxtCOD1cCode.HeaderText = "COD I(c)";
+            this.dgvTxtCOD1cCode.MinimumWidth = 6;
+            this.dgvTxtCOD1cCode.Name = "dgvTxtCOD1cCode";
+            this.dgvTxtCOD1cCode.ReadOnly = true;
+            this.dgvTxtCOD1cCode.Width = 125;
+            // 
+            // dgvTxtCOD1dCode
+            // 
+            this.dgvTxtCOD1dCode.DataPropertyName = "COD1dCodeText";
+            this.dgvTxtCOD1dCode.HeaderText = "COD I(d)";
+            this.dgvTxtCOD1dCode.MinimumWidth = 6;
+            this.dgvTxtCOD1dCode.Name = "dgvTxtCOD1dCode";
+            this.dgvTxtCOD1dCode.ReadOnly = true;
+            this.dgvTxtCOD1dCode.Width = 125;
+            // 
+            // dgvTxtCOD2Code
+            // 
+            this.dgvTxtCOD2Code.DataPropertyName = "COD2CodeText";
+            this.dgvTxtCOD2Code.HeaderText = "COD II";
+            this.dgvTxtCOD2Code.MinimumWidth = 6;
+            this.dgvTxtCOD2Code.Name = "dgvTxtCOD2Code";
+            this.dgvTxtCOD2Code.ReadOnly = true;
+            this.dgvTxtCOD2Code.Width = 125;
+            // 
+            // dgvDTxtPhotoCount
+            // 
+            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
+            this.dgvDTxtPhotoCount.HeaderText = "Photo";
+            this.dgvDTxtPhotoCount.MinimumWidth = 6;
+            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
+            this.dgvDTxtPhotoCount.ReadOnly = true;
+            this.dgvDTxtPhotoCount.Width = 125;
+            // 
+            // dgvDTxtDiagnosis
+            // 
+            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
+            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
+            this.dgvDTxtDiagnosis.MinimumWidth = 6;
+            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
+            this.dgvDTxtDiagnosis.ReadOnly = true;
+            this.dgvDTxtDiagnosis.Visible = false;
+            this.dgvDTxtDiagnosis.Width = 550;
             // 
             // dgvBooking
             // 
@@ -950,17 +1238,6 @@ namespace EMR_Win.UI
             this.txtFilFatherName.Name = "txtFilFatherName";
             this.txtFilFatherName.Size = new System.Drawing.Size(207, 33);
             this.txtFilFatherName.TabIndex = 29;
-            // 
-            // txtFilICDCode
-            // 
-            this.txtFilICDCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilICDCode.Location = new System.Drawing.Point(291, 119);
-            this.txtFilICDCode.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtFilICDCode.Name = "txtFilICDCode";
-            this.txtFilICDCode.Size = new System.Drawing.Size(143, 33);
-            this.txtFilICDCode.TabIndex = 28;
-            this.toolTip1.SetToolTip(this.txtFilICDCode, "Dbl Click To Show Code Filter");
-            this.txtFilICDCode.DoubleClick += new System.EventHandler(this.txtFilICDCode_DoubleClick);
             // 
             // groupBoxStatus
             // 
@@ -1508,280 +1785,6 @@ namespace EMR_Win.UI
             this.lbDiagnosis.TabIndex = 13;
             this.lbDiagnosis.Text = "Diagnosis";
             this.lbDiagnosis.Visible = false;
-            // 
-            // dgvTxtConsultID
-            // 
-            this.dgvTxtConsultID.DataPropertyName = "ConsultID";
-            this.dgvTxtConsultID.HeaderText = "ConsultID";
-            this.dgvTxtConsultID.MinimumWidth = 6;
-            this.dgvTxtConsultID.Name = "dgvTxtConsultID";
-            this.dgvTxtConsultID.ReadOnly = true;
-            this.dgvTxtConsultID.Visible = false;
-            this.dgvTxtConsultID.Width = 125;
-            // 
-            // dgvDTxtDocID
-            // 
-            this.dgvDTxtDocID.DataPropertyName = "DocID";
-            this.dgvDTxtDocID.HeaderText = "DocID";
-            this.dgvDTxtDocID.MinimumWidth = 6;
-            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
-            this.dgvDTxtDocID.ReadOnly = true;
-            this.dgvDTxtDocID.Visible = false;
-            this.dgvDTxtDocID.Width = 125;
-            // 
-            // dgvDDocTypeID
-            // 
-            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
-            this.dgvDDocTypeID.HeaderText = "DocTypeID";
-            this.dgvDDocTypeID.MinimumWidth = 6;
-            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
-            this.dgvDDocTypeID.ReadOnly = true;
-            this.dgvDDocTypeID.Visible = false;
-            this.dgvDDocTypeID.Width = 125;
-            // 
-            // dgvDTxtPatientID
-            // 
-            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
-            this.dgvDTxtPatientID.HeaderText = "Patient ID";
-            this.dgvDTxtPatientID.MinimumWidth = 6;
-            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
-            this.dgvDTxtPatientID.ReadOnly = true;
-            this.dgvDTxtPatientID.Visible = false;
-            this.dgvDTxtPatientID.Width = 125;
-            // 
-            // dgvDTxtDate
-            // 
-            this.dgvDTxtDate.DataPropertyName = "DocDate";
-            this.dgvDTxtDate.HeaderText = "Date";
-            this.dgvDTxtDate.MinimumWidth = 6;
-            this.dgvDTxtDate.Name = "dgvDTxtDate";
-            this.dgvDTxtDate.ReadOnly = true;
-            this.dgvDTxtDate.Width = 125;
-            // 
-            // dgvDTxtDocNo
-            // 
-            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
-            this.dgvDTxtDocNo.HeaderText = "Doc No.";
-            this.dgvDTxtDocNo.MinimumWidth = 6;
-            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
-            this.dgvDTxtDocNo.ReadOnly = true;
-            // 
-            // dgvDTxtRegNo
-            // 
-            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
-            this.dgvDTxtRegNo.HeaderText = "Reg No.";
-            this.dgvDTxtRegNo.MinimumWidth = 6;
-            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
-            this.dgvDTxtRegNo.ReadOnly = true;
-            // 
-            // dgvTxtUAdmissionID
-            // 
-            this.dgvTxtUAdmissionID.DataPropertyName = "U_ADMISSION_ID";
-            this.dgvTxtUAdmissionID.HeaderText = "Admission No.";
-            this.dgvTxtUAdmissionID.MinimumWidth = 6;
-            this.dgvTxtUAdmissionID.Name = "dgvTxtUAdmissionID";
-            this.dgvTxtUAdmissionID.ReadOnly = true;
-            // 
-            // dgvDTxtName
-            // 
-            this.dgvDTxtName.DataPropertyName = "PatientName";
-            this.dgvDTxtName.HeaderText = "Patient Name";
-            this.dgvDTxtName.MinimumWidth = 6;
-            this.dgvDTxtName.Name = "dgvDTxtName";
-            this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 150;
-            // 
-            // dgvTxtAge
-            // 
-            this.dgvTxtAge.DataPropertyName = "Age";
-            this.dgvTxtAge.HeaderText = "Age";
-            this.dgvTxtAge.MinimumWidth = 6;
-            this.dgvTxtAge.Name = "dgvTxtAge";
-            this.dgvTxtAge.ReadOnly = true;
-            this.dgvTxtAge.Width = 80;
-            // 
-            // dgvTxtFather
-            // 
-            this.dgvTxtFather.DataPropertyName = "FatherName";
-            this.dgvTxtFather.HeaderText = "Father Name";
-            this.dgvTxtFather.MinimumWidth = 6;
-            this.dgvTxtFather.Name = "dgvTxtFather";
-            this.dgvTxtFather.ReadOnly = true;
-            this.dgvTxtFather.Width = 150;
-            // 
-            // dgvTxtNRC
-            // 
-            this.dgvTxtNRC.DataPropertyName = "NRC";
-            this.dgvTxtNRC.HeaderText = "NRC";
-            this.dgvTxtNRC.MinimumWidth = 6;
-            this.dgvTxtNRC.Name = "dgvTxtNRC";
-            this.dgvTxtNRC.ReadOnly = true;
-            this.dgvTxtNRC.Width = 150;
-            // 
-            // dgvTxtPhone
-            // 
-            this.dgvTxtPhone.DataPropertyName = "Phone";
-            this.dgvTxtPhone.HeaderText = "Phone";
-            this.dgvTxtPhone.MinimumWidth = 6;
-            this.dgvTxtPhone.Name = "dgvTxtPhone";
-            this.dgvTxtPhone.ReadOnly = true;
-            this.dgvTxtPhone.Width = 125;
-            // 
-            // dgvTxtEmail
-            // 
-            this.dgvTxtEmail.DataPropertyName = "Email";
-            this.dgvTxtEmail.HeaderText = "Email";
-            this.dgvTxtEmail.MinimumWidth = 6;
-            this.dgvTxtEmail.Name = "dgvTxtEmail";
-            this.dgvTxtEmail.ReadOnly = true;
-            this.dgvTxtEmail.Visible = false;
-            this.dgvTxtEmail.Width = 125;
-            // 
-            // dgvDTxtConsultant
-            // 
-            this.dgvDTxtConsultant.DataPropertyName = "Consultant";
-            this.dgvDTxtConsultant.HeaderText = "Consultant";
-            this.dgvDTxtConsultant.MinimumWidth = 6;
-            this.dgvDTxtConsultant.Name = "dgvDTxtConsultant";
-            this.dgvDTxtConsultant.ReadOnly = true;
-            this.dgvDTxtConsultant.Width = 150;
-            // 
-            // dgvDTxtProcedure
-            // 
-            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
-            this.dgvDTxtProcedure.HeaderText = "Document Type";
-            this.dgvDTxtProcedure.MinimumWidth = 6;
-            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
-            this.dgvDTxtProcedure.ReadOnly = true;
-            this.dgvDTxtProcedure.Visible = false;
-            this.dgvDTxtProcedure.Width = 125;
-            // 
-            // dgvChkRecovered
-            // 
-            this.dgvChkRecovered.DataPropertyName = "DCRecovered";
-            this.dgvChkRecovered.HeaderText = "Recovered";
-            this.dgvChkRecovered.MinimumWidth = 6;
-            this.dgvChkRecovered.Name = "dgvChkRecovered";
-            this.dgvChkRecovered.ReadOnly = true;
-            this.dgvChkRecovered.Width = 80;
-            // 
-            // dgvChkImproved
-            // 
-            this.dgvChkImproved.DataPropertyName = "DCImproved";
-            this.dgvChkImproved.HeaderText = "Improved";
-            this.dgvChkImproved.MinimumWidth = 6;
-            this.dgvChkImproved.Name = "dgvChkImproved";
-            this.dgvChkImproved.ReadOnly = true;
-            this.dgvChkImproved.Width = 80;
-            // 
-            // dgvChkNotImproved
-            // 
-            this.dgvChkNotImproved.DataPropertyName = "DCNotImproved";
-            this.dgvChkNotImproved.HeaderText = "Not Improved";
-            this.dgvChkNotImproved.MinimumWidth = 6;
-            this.dgvChkNotImproved.Name = "dgvChkNotImproved";
-            this.dgvChkNotImproved.ReadOnly = true;
-            this.dgvChkNotImproved.Width = 80;
-            // 
-            // dgvChkExpired
-            // 
-            this.dgvChkExpired.DataPropertyName = "DCDied";
-            this.dgvChkExpired.HeaderText = "Expired";
-            this.dgvChkExpired.MinimumWidth = 6;
-            this.dgvChkExpired.Name = "dgvChkExpired";
-            this.dgvChkExpired.ReadOnly = true;
-            this.dgvChkExpired.Width = 80;
-            // 
-            // dgvTxtPCodeText
-            // 
-            this.dgvTxtPCodeText.DataPropertyName = "PCodeText";
-            this.dgvTxtPCodeText.HeaderText = "Principal Diagnosis";
-            this.dgvTxtPCodeText.MinimumWidth = 6;
-            this.dgvTxtPCodeText.Name = "dgvTxtPCodeText";
-            this.dgvTxtPCodeText.ReadOnly = true;
-            this.dgvTxtPCodeText.Width = 125;
-            // 
-            // dgvTxtC1Code
-            // 
-            this.dgvTxtC1Code.DataPropertyName = "C1CodeText";
-            this.dgvTxtC1Code.HeaderText = "Co-morbidity 1";
-            this.dgvTxtC1Code.MinimumWidth = 6;
-            this.dgvTxtC1Code.Name = "dgvTxtC1Code";
-            this.dgvTxtC1Code.ReadOnly = true;
-            this.dgvTxtC1Code.Width = 125;
-            // 
-            // dgvTxtC2Code
-            // 
-            this.dgvTxtC2Code.DataPropertyName = "C2CodeText";
-            this.dgvTxtC2Code.HeaderText = "Co-morbidity 2";
-            this.dgvTxtC2Code.MinimumWidth = 6;
-            this.dgvTxtC2Code.Name = "dgvTxtC2Code";
-            this.dgvTxtC2Code.ReadOnly = true;
-            this.dgvTxtC2Code.Width = 125;
-            // 
-            // dgvTxtCOD1aCode
-            // 
-            this.dgvTxtCOD1aCode.DataPropertyName = "COD1aCodeText";
-            this.dgvTxtCOD1aCode.HeaderText = "COD I(a)";
-            this.dgvTxtCOD1aCode.MinimumWidth = 6;
-            this.dgvTxtCOD1aCode.Name = "dgvTxtCOD1aCode";
-            this.dgvTxtCOD1aCode.ReadOnly = true;
-            this.dgvTxtCOD1aCode.Width = 125;
-            // 
-            // dgvTxtCOD1bCode
-            // 
-            this.dgvTxtCOD1bCode.DataPropertyName = "COD1bCodeText";
-            this.dgvTxtCOD1bCode.HeaderText = "COD I(b)";
-            this.dgvTxtCOD1bCode.MinimumWidth = 6;
-            this.dgvTxtCOD1bCode.Name = "dgvTxtCOD1bCode";
-            this.dgvTxtCOD1bCode.ReadOnly = true;
-            this.dgvTxtCOD1bCode.Width = 125;
-            // 
-            // dgvTxtCOD1cCode
-            // 
-            this.dgvTxtCOD1cCode.DataPropertyName = "COD1cCodeText";
-            this.dgvTxtCOD1cCode.HeaderText = "COD I(c)";
-            this.dgvTxtCOD1cCode.MinimumWidth = 6;
-            this.dgvTxtCOD1cCode.Name = "dgvTxtCOD1cCode";
-            this.dgvTxtCOD1cCode.ReadOnly = true;
-            this.dgvTxtCOD1cCode.Width = 125;
-            // 
-            // dgvTxtCOD1dCode
-            // 
-            this.dgvTxtCOD1dCode.DataPropertyName = "COD1dCodeText";
-            this.dgvTxtCOD1dCode.HeaderText = "COD I(d)";
-            this.dgvTxtCOD1dCode.MinimumWidth = 6;
-            this.dgvTxtCOD1dCode.Name = "dgvTxtCOD1dCode";
-            this.dgvTxtCOD1dCode.ReadOnly = true;
-            this.dgvTxtCOD1dCode.Width = 125;
-            // 
-            // dgvTxtCOD2Code
-            // 
-            this.dgvTxtCOD2Code.DataPropertyName = "COD2CodeText";
-            this.dgvTxtCOD2Code.HeaderText = "COD II";
-            this.dgvTxtCOD2Code.MinimumWidth = 6;
-            this.dgvTxtCOD2Code.Name = "dgvTxtCOD2Code";
-            this.dgvTxtCOD2Code.ReadOnly = true;
-            this.dgvTxtCOD2Code.Width = 125;
-            // 
-            // dgvDTxtPhotoCount
-            // 
-            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
-            this.dgvDTxtPhotoCount.HeaderText = "Photo";
-            this.dgvDTxtPhotoCount.MinimumWidth = 6;
-            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
-            this.dgvDTxtPhotoCount.ReadOnly = true;
-            this.dgvDTxtPhotoCount.Width = 125;
-            // 
-            // dgvDTxtDiagnosis
-            // 
-            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
-            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
-            this.dgvDTxtDiagnosis.MinimumWidth = 6;
-            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
-            this.dgvDTxtDiagnosis.ReadOnly = true;
-            this.dgvDTxtDiagnosis.Visible = false;
-            this.dgvDTxtDiagnosis.Width = 550;
             // 
             // frmHome
             // 

@@ -133,6 +133,7 @@ namespace EMR_Win.UI
             this.tspMMedicine = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuMedicine = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuChemical = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuBrand = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuGeneric = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuMedicineType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMDiagnosis = new System.Windows.Forms.ToolStripMenuItem();
@@ -160,7 +161,6 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuBrand = new System.Windows.Forms.ToolStripMenuItem();
             this.ctxMenuOptions.SuspendLayout();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocument)).BeginInit();
@@ -1201,7 +1201,7 @@ namespace EMR_Win.UI
             this.toolStripSeparator1,
             this.tspMLocation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(211, 194);
+            this.settingMenuStrip.Size = new System.Drawing.Size(195, 166);
             // 
             // tspMSystem
             // 
@@ -1210,7 +1210,7 @@ namespace EMR_Win.UI
             this.tspMenuBranch,
             this.tspMenuDepartment});
             this.tspMSystem.Name = "tspMSystem";
-            this.tspMSystem.Size = new System.Drawing.Size(210, 24);
+            this.tspMSystem.Size = new System.Drawing.Size(194, 24);
             this.tspMSystem.Text = "System Setting";
             // 
             // tspMenuSystem
@@ -1239,7 +1239,7 @@ namespace EMR_Win.UI
             this.tspMenuDoctorInitial,
             this.tspMenuDoctorSpecial});
             this.tspMPerson.Name = "tspMPerson";
-            this.tspMPerson.Size = new System.Drawing.Size(210, 24);
+            this.tspMPerson.Size = new System.Drawing.Size(194, 24);
             this.tspMPerson.Text = "Person Setting";
             // 
             // tspMenuPerson
@@ -1269,7 +1269,7 @@ namespace EMR_Win.UI
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(207, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(191, 6);
             // 
             // tspMMedicine
             // 
@@ -1280,31 +1280,37 @@ namespace EMR_Win.UI
             this.tspMenuGeneric,
             this.tspMenuMedicineType});
             this.tspMMedicine.Name = "tspMMedicine";
-            this.tspMMedicine.Size = new System.Drawing.Size(210, 24);
+            this.tspMMedicine.Size = new System.Drawing.Size(194, 24);
             this.tspMMedicine.Text = "Medicine Setting";
             // 
             // tspMenuMedicine
             // 
             this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(224, 26);
+            this.tspMenuMedicine.Size = new System.Drawing.Size(188, 26);
             this.tspMenuMedicine.Text = "Medicine";
             // 
             // tspMenuChemical
             // 
             this.tspMenuChemical.Name = "tspMenuChemical";
-            this.tspMenuChemical.Size = new System.Drawing.Size(224, 26);
+            this.tspMenuChemical.Size = new System.Drawing.Size(188, 26);
             this.tspMenuChemical.Text = "Chemical";
+            // 
+            // tspMenuBrand
+            // 
+            this.tspMenuBrand.Name = "tspMenuBrand";
+            this.tspMenuBrand.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuBrand.Text = "Brand";
             // 
             // tspMenuGeneric
             // 
             this.tspMenuGeneric.Name = "tspMenuGeneric";
-            this.tspMenuGeneric.Size = new System.Drawing.Size(224, 26);
+            this.tspMenuGeneric.Size = new System.Drawing.Size(188, 26);
             this.tspMenuGeneric.Text = "Generic";
             // 
             // tspMenuMedicineType
             // 
             this.tspMenuMedicineType.Name = "tspMenuMedicineType";
-            this.tspMenuMedicineType.Size = new System.Drawing.Size(224, 26);
+            this.tspMenuMedicineType.Size = new System.Drawing.Size(188, 26);
             this.tspMenuMedicineType.Text = "Medicine Type";
             // 
             // tspMDiagnosis
@@ -1324,7 +1330,7 @@ namespace EMR_Win.UI
             this.tspMenuTProcedure,
             this.tspMenuSuggest});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
-            this.tspMDiagnosis.Size = new System.Drawing.Size(210, 24);
+            this.tspMDiagnosis.Size = new System.Drawing.Size(194, 24);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
             // 
             // tspMenuDocCategory
@@ -1407,7 +1413,7 @@ namespace EMR_Win.UI
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(207, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(191, 6);
             // 
             // tspMLab
             // 
@@ -1415,7 +1421,7 @@ namespace EMR_Win.UI
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode});
             this.tspMLab.Name = "tspMLab";
-            this.tspMLab.Size = new System.Drawing.Size(210, 24);
+            this.tspMLab.Size = new System.Drawing.Size(194, 24);
             this.tspMLab.Text = "Lab Setting";
             // 
             // tspMenuLabTestCode
@@ -1433,7 +1439,7 @@ namespace EMR_Win.UI
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(207, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(191, 6);
             // 
             // tspMLocation
             // 
@@ -1444,7 +1450,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.tspMLocation.Name = "tspMLocation";
-            this.tspMLocation.Size = new System.Drawing.Size(210, 24);
+            this.tspMLocation.Size = new System.Drawing.Size(194, 24);
             this.tspMLocation.Text = "Location Setting";
             // 
             // tspMenuVillage
@@ -1476,12 +1482,6 @@ namespace EMR_Win.UI
             this.tspMenuNation.Name = "tspMenuNation";
             this.tspMenuNation.Size = new System.Drawing.Size(193, 26);
             this.tspMenuNation.Text = "Nation";
-            // 
-            // tspMenuBrand
-            // 
-            this.tspMenuBrand.Name = "tspMenuBrand";
-            this.tspMenuBrand.Size = new System.Drawing.Size(224, 26);
-            this.tspMenuBrand.Text = "Brand";
             // 
             // frmHomeGI
             // 

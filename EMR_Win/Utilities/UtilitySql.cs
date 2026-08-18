@@ -135,6 +135,12 @@ namespace EMR_Win
             }
         }
 
+        public static void Unlock_User()
+        {
+            //UtilitySql.ExecSql_UnLock("Update User_Status Set Status = 0, Remark = null Where UserID = " + UtilitySystem.Sys_UserID + " Commit Tran");                            
+            UtilitySql.ExecSql("Update User_Status Set Status = 0, Remark = null Where UserID = " + UtilitySystem.Sys_UserID);
+        }
+
         public static string fExecSql_CheckTimeOut(string l_read)
         {
             string l_return = "";
