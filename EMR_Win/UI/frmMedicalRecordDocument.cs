@@ -47,14 +47,14 @@ namespace EMR_Win.UI
             Customize_Theme();
             this.WindowState = FormWindowState.Maximized;
 
-            DataGridViewImageColumn colDelete = new DataGridViewImageColumn();
-            colDelete.Name = "colDelete";
-            colDelete.HeaderText = "";
-            colDelete.Width = 50;
-            colDelete.Image = Properties.Resources.delete_bin_red;   // 16x16 or 24x24 PNG
-            colDelete.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            //DataGridViewImageColumn colDelete = new DataGridViewImageColumn();
+            //colDelete.Name = "colDelete";
+            //colDelete.HeaderText = "";
+            //colDelete.Width = 50;
+            //colDelete.Image = Properties.Resources.delete_bin_red;   // 16x16 or 24x24 PNG
+            //colDelete.ImageLayout = DataGridViewImageCellLayout.Zoom;
 
-            dgvDoc.Columns.Add(colDelete);
+            //dgvDoc.Columns.Add(colDelete);
 
             Default_Load();
         }
@@ -381,7 +381,7 @@ namespace EMR_Win.UI
             string strPatientID = txtPatientID.Text;
             strPatientID = strPatientID != "" ? strPatientID : "0";
             int iPatientID = Convert.ToInt32(strPatientID);
-            Form ChildForm = new frmMedicalDischargeRecord();
+            Form ChildForm = new frmMedicalDischargeRecord(this);
             ChildForm.MdiParent = this;
             ChildForm.Dock = DockStyle.Fill;
             ChildForm.Show();
@@ -500,22 +500,7 @@ namespace EMR_Win.UI
                 //this.lblUCode.Text = UtilitySql.fExecSql("Select UCode From Patient Where PatientID=" + iPatientID);
                 //this.lblAddress.Text = UtilitySql.fExecSql("Select Address From Patient Where PatientID=" + iPatientID);
 
-                this.dgvDoc.AutoGenerateColumns = false;
-                
-                dtDoc = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_List Where PatientID= " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo", fillOptions.normal);
-                bsDoc.DataSource = dtDoc; 
-                dgvDoc.DataSource = bsDoc;
-
-                foreach (DataGridViewColumn col in dgvDoc.Columns)
-                {
-                    if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
-                    {
-                        col.Visible = false;
-                        break;
-                    }
-                }
-                dgvDoc.Invalidate();
-                dgvDoc.Refresh();
+                Load_Patient_Document();
 
                 //Search_Summary();
 
@@ -526,6 +511,23 @@ namespace EMR_Win.UI
                 MessageBox.Show("Text box is empty");
             }
 
+        }
+
+        public void Load_Patient_Document() {
+            dtDoc = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_List Where PatientID= " + UtilitySystem.Sys_PatientID + " Order By DocDate Desc, DocNo", fillOptions.normal);
+            bsDoc.DataSource = dtDoc;
+            dgvDoc.DataSource = bsDoc;
+
+            foreach (DataGridViewColumn col in dgvDoc.Columns)
+            {
+                if (col.DataPropertyName == "ConsultID" || col.HeaderText == "ConsultID" || col.Name == "ConsultID")
+                {
+                    col.Visible = false;
+                    break;
+                }
+            }
+            dgvDoc.Invalidate();
+            dgvDoc.Refresh();
         }
 
         private void btnHome_Click(object sender, EventArgs e)
@@ -631,31 +633,31 @@ namespace EMR_Win.UI
 
             UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
 
-            if (e.RowIndex >= 0 && dgvDoc.Columns[e.ColumnIndex].Name == "colDelete")
-            {
-                if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                {
-                    UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
-                    UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
-                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
-                    UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                    UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            //if (e.RowIndex >= 0 && dgvDoc.Columns[e.ColumnIndex].Name == "colDelete")
+            //{
+            //    if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            //    {
+            //        UtilitySql.ExecSql("Delete From Patient_Documents Where ConsultID=" + this.txtConsultID.Text);
+            //        UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where ConsultID=" + this.txtConsultID.Text);
+            //        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where ConsultID=" + this.txtConsultID.Text);
+            //        UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            //        UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + this.txtConsultID.Text);
 
-                    this.txtDocID.Text = "0";
+            //        this.txtDocID.Text = "0";
 
-                    bsDoc.RemoveCurrent();
-                }
-                else
-                {
-                    Set_Entry_Form();
-                    return;
-                }
-            }
-            else
-            {
+            //        bsDoc.RemoveCurrent();
+            //    }
+            //    else
+            //    {
+            //        Set_Entry_Form();
+            //        return;
+            //    }
+            //}
+            //else
+            //{
                 int iDocID = Convert.ToInt32(dgvDoc[1, e.RowIndex].Value.ToString());
                 Load_Entry(iDocID);
-            }        
+            //}        
         }
 
         private void btnReport_Click(object sender, EventArgs e)
@@ -709,22 +711,6 @@ namespace EMR_Win.UI
                 UtilitySystem.ChkSkip = true;
                 btnPatientSearch_Click(null, null);
             }
-        }
-
-        private void btnCollapse_Click(object sender, EventArgs e)
-        {
-            btnExpand.Visible = true;
-            btnExpand.Focus();
-            btnCollapse.Visible = false;
-            panelLeft.Width = 0;
-        }
-
-        private void btnExpand_Click(object sender, EventArgs e)
-        {
-            btnCollapse.Visible = true;
-            btnCollapse.Focus();
-            btnExpand.Visible = false;
-            panelLeft.Width = 380;
         }
     }
 }

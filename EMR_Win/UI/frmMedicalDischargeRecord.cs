@@ -16,7 +16,8 @@ namespace EMR_Win.UI
 {
     public partial class frmMedicalDischargeRecord : Form
     {
-        // Declare the gradient panel programmatically
+        frmMedicalRecordDocument _parent;
+
         private EMR_Win.Controls.GradientPanel gradientPanelTab1;
 
         private bool _imagesLoaded = false;
@@ -27,8 +28,6 @@ namespace EMR_Win.UI
 
         DataTable dtEntryDetTmp;
         BindingSource bsEntryDetTmp;
-
-        private frmMedicalRecordDocument frmMedicalRecordDocument;
 
         private void SetupTab1Gradient()
         {
@@ -73,6 +72,13 @@ namespace EMR_Win.UI
             }
         }
 
+        public frmMedicalDischargeRecord(frmMedicalRecordDocument parent)
+        {
+            InitializeComponent();
+            Default_Load();
+            _parent = parent;
+        }
+
         protected override CreateParams CreateParams
         {
             get
@@ -81,11 +87,6 @@ namespace EMR_Win.UI
                 cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
                 return cp;
             }
-        }
-
-        public frmMedicalDischargeRecord(frmMedicalRecordDocument frmMedicalRecordDocument)
-        {
-            this.frmMedicalRecordDocument = frmMedicalRecordDocument;
         }
 
         public void Customize_Theme()
@@ -1071,6 +1072,8 @@ namespace EMR_Win.UI
 
                 UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
+                _parent.Load_Patient_Document();
+
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1176,7 +1179,7 @@ namespace EMR_Win.UI
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnDeleteImg_Click(object sender, EventArgs e)
         {
             string PhotoDesp = imageSliderPhoto.CurrentCaption;
             string PhotoID = UtilitySql.fExecSql("Select PhotoID From PD_Photo_MedicalDischargeRecord_Tmp Where Description='" + PhotoDesp + "' And DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
@@ -1537,6 +1540,44 @@ namespace EMR_Win.UI
         private void txtMCod1aCodeText_DoubleClick(object sender, EventArgs e)
         {
             lbCOD1aCode_DoubleClick(null, null);
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure to delete? This will be deleted to all documents and photos with this visit!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                string strDocID = this.txtDocID.Text;
+                string strConsultID = this.txtConsultID.Text;
+
+                UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + strConsultID);
+                UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + strDocID);
+                UtilitySql.ExecSql("Delete From EMR_Img..PD_Photo Where DocID=" + strDocID);
+                UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord Where DocID=" + strDocID);
+                UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                this.txtDocID.Text = "0";
+
+                _parent.Load_Patient_Document();
+
+                Reload_Data();
+            }
+        }
+
+        private void btnCollapse_Click(object sender, EventArgs e)
+        {
+            btnExpand.Visible = true;
+            btnExpand.Focus();
+            btnCollapse.Visible = false;
+            _parent.panelLeft.Width = 0;
+        }
+
+        private void btnExpand_Click(object sender, EventArgs e)
+        {
+            btnCollapse.Visible = true;
+            btnCollapse.Focus();
+            btnExpand.Visible = false;
+            _parent.panelLeft.Width = 380;
         }
     }
 

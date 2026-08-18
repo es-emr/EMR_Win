@@ -300,7 +300,7 @@ namespace EMR_Win.UI
             this.label13 = new System.Windows.Forms.Label();
             this.cboDocType = new System.Windows.Forms.ComboBox();
             this.btnScan = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnDeleteImg = new System.Windows.Forms.Button();
             this.btnBrowse = new System.Windows.Forms.Button();
             this.label12 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -317,6 +317,9 @@ namespace EMR_Win.UI
             this.lbFileCountDesp = new System.Windows.Forms.Label();
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.gradientPanelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnCollapse = new System.Windows.Forms.Button();
+            this.btnExpand = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.txtDocNo = new System.Windows.Forms.TextBox();
             this.txtDocID = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
@@ -3222,7 +3225,7 @@ namespace EMR_Win.UI
             this.panelFillSlider.Controls.Add(this.label13);
             this.panelFillSlider.Controls.Add(this.cboDocType);
             this.panelFillSlider.Controls.Add(this.btnScan);
-            this.panelFillSlider.Controls.Add(this.btnDelete);
+            this.panelFillSlider.Controls.Add(this.btnDeleteImg);
             this.panelFillSlider.Controls.Add(this.btnBrowse);
             this.panelFillSlider.Controls.Add(this.label12);
             this.panelFillSlider.Controls.Add(this.label8);
@@ -3344,17 +3347,17 @@ namespace EMR_Win.UI
             this.btnScan.UseVisualStyleBackColor = true;
             this.btnScan.Click += new System.EventHandler(this.btnScan_Click);
             // 
-            // btnDelete
+            // btnDeleteImg
             // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.TrashBinRed;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(781, 257);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(52, 36);
-            this.btnDelete.TabIndex = 93;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            this.btnDeleteImg.BackgroundImage = global::EMR_Win.Properties.Resources.TrashBinRed;
+            this.btnDeleteImg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDeleteImg.Location = new System.Drawing.Point(781, 257);
+            this.btnDeleteImg.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnDeleteImg.Name = "btnDeleteImg";
+            this.btnDeleteImg.Size = new System.Drawing.Size(52, 36);
+            this.btnDeleteImg.TabIndex = 93;
+            this.btnDeleteImg.UseVisualStyleBackColor = true;
+            this.btnDeleteImg.Click += new System.EventHandler(this.btnDeleteImg_Click);
             // 
             // btnBrowse
             // 
@@ -3529,6 +3532,9 @@ namespace EMR_Win.UI
             this.gradientPanelTop.Angle = 90F;
             this.gradientPanelTop.Color1 = System.Drawing.Color.White;
             this.gradientPanelTop.Color2 = System.Drawing.Color.White;
+            this.gradientPanelTop.Controls.Add(this.btnCollapse);
+            this.gradientPanelTop.Controls.Add(this.btnExpand);
+            this.gradientPanelTop.Controls.Add(this.btnDelete);
             this.gradientPanelTop.Controls.Add(this.txtDocNo);
             this.gradientPanelTop.Controls.Add(this.txtDocID);
             this.gradientPanelTop.Controls.Add(this.label21);
@@ -3546,6 +3552,51 @@ namespace EMR_Win.UI
             this.gradientPanelTop.Name = "gradientPanelTop";
             this.gradientPanelTop.Size = new System.Drawing.Size(1273, 71);
             this.gradientPanelTop.TabIndex = 1;
+            // 
+            // btnCollapse
+            // 
+            this.btnCollapse.BackgroundImage = global::EMR_Win.Properties.Resources.left_arrow_2;
+            this.btnCollapse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnCollapse.FlatAppearance.BorderSize = 0;
+            this.btnCollapse.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCollapse.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnCollapse.Location = new System.Drawing.Point(11, 18);
+            this.btnCollapse.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnCollapse.Name = "btnCollapse";
+            this.btnCollapse.Size = new System.Drawing.Size(30, 29);
+            this.btnCollapse.TabIndex = 92;
+            this.btnCollapse.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnCollapse.UseVisualStyleBackColor = true;
+            this.btnCollapse.Click += new System.EventHandler(this.btnCollapse_Click);
+            // 
+            // btnExpand
+            // 
+            this.btnExpand.BackgroundImage = global::EMR_Win.Properties.Resources.right_arrow_2;
+            this.btnExpand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExpand.FlatAppearance.BorderSize = 0;
+            this.btnExpand.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExpand.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.btnExpand.Location = new System.Drawing.Point(11, 18);
+            this.btnExpand.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnExpand.Name = "btnExpand";
+            this.btnExpand.Size = new System.Drawing.Size(30, 29);
+            this.btnExpand.TabIndex = 93;
+            this.btnExpand.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnExpand.UseVisualStyleBackColor = true;
+            this.btnExpand.Visible = false;
+            this.btnExpand.Click += new System.EventHandler(this.btnExpand_Click);
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(1050, 13);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(52, 44);
+            this.btnDelete.TabIndex = 91;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // txtDocNo
             // 
@@ -3588,7 +3639,7 @@ namespace EMR_Win.UI
             this.lbPatientName.BackColor = System.Drawing.Color.Transparent;
             this.lbPatientName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbPatientName.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.lbPatientName.Location = new System.Drawing.Point(369, 24);
+            this.lbPatientName.Location = new System.Drawing.Point(485, 20);
             this.lbPatientName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbPatientName.Name = "lbPatientName";
             this.lbPatientName.Size = new System.Drawing.Size(55, 30);
@@ -3601,7 +3652,7 @@ namespace EMR_Win.UI
             this.lbRegNo.BackColor = System.Drawing.Color.Transparent;
             this.lbRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbRegNo.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.lbRegNo.Location = new System.Drawing.Point(271, 25);
+            this.lbRegNo.Location = new System.Drawing.Point(387, 21);
             this.lbRegNo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbRegNo.Name = "lbRegNo";
             this.lbRegNo.Size = new System.Drawing.Size(69, 30);
@@ -3612,7 +3663,7 @@ namespace EMR_Win.UI
             // 
             this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSave.Location = new System.Drawing.Point(990, 13);
+            this.btnSave.Location = new System.Drawing.Point(983, 13);
             this.btnSave.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(52, 44);
@@ -3624,7 +3675,7 @@ namespace EMR_Win.UI
             // 
             this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintYellow;
             this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnPrint.Location = new System.Drawing.Point(919, 13);
+            this.btnPrint.Location = new System.Drawing.Point(916, 13);
             this.btnPrint.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnPrint.Name = "btnPrint";
             this.btnPrint.Size = new System.Drawing.Size(52, 44);
@@ -3650,7 +3701,7 @@ namespace EMR_Win.UI
             this.lblDischargeRecord.BackColor = System.Drawing.Color.Transparent;
             this.lblDischargeRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblDischargeRecord.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDischargeRecord.Location = new System.Drawing.Point(12, 22);
+            this.lblDischargeRecord.Location = new System.Drawing.Point(46, 18);
             this.lblDischargeRecord.Name = "lblDischargeRecord";
             this.lblDischargeRecord.Size = new System.Drawing.Size(232, 35);
             this.lblDischargeRecord.TabIndex = 0;
@@ -3919,7 +3970,7 @@ namespace EMR_Win.UI
         private ImageSlider imageSliderPhoto;
         private System.Windows.Forms.Panel panelLeft;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnDeleteImg;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label1;
@@ -4085,5 +4136,8 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label34;
         private System.Windows.Forms.TextBox txtMPDiagnosisCode;
         private System.Windows.Forms.TextBox txtMCod1aCode;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnCollapse;
+        private System.Windows.Forms.Button btnExpand;
     }
 }
