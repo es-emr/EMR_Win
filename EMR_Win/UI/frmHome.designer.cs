@@ -1565,7 +1565,6 @@ namespace EMR_Win.UI
             this.dgvDTxtDocNo.MinimumWidth = 6;
             this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
             this.dgvDTxtDocNo.ReadOnly = true;
-            this.dgvDTxtDocNo.Width = 125;
             // 
             // dgvDTxtRegNo
             // 
@@ -1574,7 +1573,6 @@ namespace EMR_Win.UI
             this.dgvDTxtRegNo.MinimumWidth = 6;
             this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
             this.dgvDTxtRegNo.ReadOnly = true;
-            this.dgvDTxtRegNo.Width = 125;
             // 
             // dgvTxtUAdmissionID
             // 
@@ -1583,7 +1581,6 @@ namespace EMR_Win.UI
             this.dgvTxtUAdmissionID.MinimumWidth = 6;
             this.dgvTxtUAdmissionID.Name = "dgvTxtUAdmissionID";
             this.dgvTxtUAdmissionID.ReadOnly = true;
-            this.dgvTxtUAdmissionID.Width = 125;
             // 
             // dgvDTxtName
             // 
@@ -1592,7 +1589,7 @@ namespace EMR_Win.UI
             this.dgvDTxtName.MinimumWidth = 6;
             this.dgvDTxtName.Name = "dgvDTxtName";
             this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 200;
+            this.dgvDTxtName.Width = 150;
             // 
             // dgvTxtAge
             // 
@@ -1601,7 +1598,7 @@ namespace EMR_Win.UI
             this.dgvTxtAge.MinimumWidth = 6;
             this.dgvTxtAge.Name = "dgvTxtAge";
             this.dgvTxtAge.ReadOnly = true;
-            this.dgvTxtAge.Width = 125;
+            this.dgvTxtAge.Width = 80;
             // 
             // dgvTxtFather
             // 
@@ -1610,7 +1607,7 @@ namespace EMR_Win.UI
             this.dgvTxtFather.MinimumWidth = 6;
             this.dgvTxtFather.Name = "dgvTxtFather";
             this.dgvTxtFather.ReadOnly = true;
-            this.dgvTxtFather.Width = 125;
+            this.dgvTxtFather.Width = 150;
             // 
             // dgvTxtNRC
             // 
@@ -1619,7 +1616,7 @@ namespace EMR_Win.UI
             this.dgvTxtNRC.MinimumWidth = 6;
             this.dgvTxtNRC.Name = "dgvTxtNRC";
             this.dgvTxtNRC.ReadOnly = true;
-            this.dgvTxtNRC.Width = 125;
+            this.dgvTxtNRC.Width = 150;
             // 
             // dgvTxtPhone
             // 
@@ -1647,7 +1644,7 @@ namespace EMR_Win.UI
             this.dgvDTxtConsultant.MinimumWidth = 6;
             this.dgvDTxtConsultant.Name = "dgvDTxtConsultant";
             this.dgvDTxtConsultant.ReadOnly = true;
-            this.dgvDTxtConsultant.Width = 200;
+            this.dgvDTxtConsultant.Width = 150;
             // 
             // dgvDTxtProcedure
             // 
@@ -1657,7 +1654,7 @@ namespace EMR_Win.UI
             this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
             this.dgvDTxtProcedure.ReadOnly = true;
             this.dgvDTxtProcedure.Visible = false;
-            this.dgvDTxtProcedure.Width = 150;
+            this.dgvDTxtProcedure.Width = 125;
             // 
             // dgvChkRecovered
             // 
