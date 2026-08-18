@@ -479,7 +479,8 @@ namespace EMR_Win.UI
             {
                 Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument();
                 frmMain.Show();
-                this.Close();
+                frmMain.Focus();
+                this.Hide();
             }
         }
 
