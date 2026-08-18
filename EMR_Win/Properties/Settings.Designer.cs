@@ -26,8 +26,8 @@ namespace EMR_Win.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Provider=SQLOLEDB;Data Source=PWA;Persist Security Info=True;Password=P@ssw0rd;Us" +
-            "er ID=sa;Initial catalog=EMR_Win")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Provider=SQLOLEDB;Data Source=ES-HP;Persist Security Info=True;Password=P@ssw0rd;" +
+            "User ID=sa;Initial catalog=EMR_Win")]
         public string Oledb_Con {
             get {
                 return ((string)(this["Oledb_Con"]));
@@ -37,8 +37,8 @@ namespace EMR_Win.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=PWA;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;Pas" +
-            "sword=P@ssw0rd")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=ES-HP;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;P" +
+            "assword=P@ssw0rd")]
         public string Sql_Con {
             get {
                 return ((string)(this["Sql_Con"]));

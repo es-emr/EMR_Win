@@ -203,7 +203,7 @@ namespace EMR_Win.UI
             this.txtDocTypeID.Text = "106";
 
             this.lbRegNo.Text = "R/N: " + UtilitySystem.Sys_SelectedRegNo;
-            this.lblPatientName.Text = "Name: " + UtilitySystem.Sys_PatientName;
+            this.lblPatientName.Text = "Name: ";
 
             this.cboDocType.DataSource = UtilitySql.GetDataTable("Select Category_ID, CategoryDesp From Category Where IsNull(Active,0)<>0 Order By CategoryDesp", 0);
             this.cboDocType.ValueMember = "Category_ID";
@@ -316,8 +316,8 @@ namespace EMR_Win.UI
 
             //this.cboConsultants.DataBindings.Add("SelectedValue", bsEntryTmp, "ConsultantID", true);
             this.txtConsultants.DataBindings.Add("Text", bsEntryTmp, "Consultant", true);
-            this.txtDOA.DataBindings.Add("Text", bsEntryTmp, "DOA", true);
-            this.txtDOD.DataBindings.Add("Text", bsEntryTmp, "DOD", true);
+            this.txtDOA.DataBindings.Add("Value", bsEntryTmp, "DOA", true);
+            this.txtDOD.DataBindings.Add("Value", bsEntryTmp, "DOD", true);
             this.chkDC.DataBindings.Add("checked", bsEntryTmp, "TypeDC", true);
             this.chkDR.DataBindings.Add("checked", bsEntryTmp, "TypeDR", true);
             this.chkTransferred.DataBindings.Add("checked", bsEntryTmp, "TypeTransferred", true);
@@ -1050,12 +1050,18 @@ namespace EMR_Win.UI
             this.txtPName.Text = UtilitySystem.Sys_PatientName;
             this.txtRN.Text = UtilitySystem.Sys_SelectedRegNo;
 
+
             this.txtAge.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
             this.txtAge.Text = txtAge.Text != "" ? txtAge.Text : "0";
 
             this.richTextBoxAddress.Text = UtilitySql.fExecSql("Select Address from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
 
             this.txtPhNo.Text = UtilitySql.fExecSql("Select Phone from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.txtMRegNo.Text = UtilitySystem.Sys_SelectedRegNo;
+            this.txtMAgeYear.Text= UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.txtMAgeYear.Text= txtAge.Text != "" ? txtAge.Text : "0";
+            this.cboMTownship.SelectedValue= UtilitySql.fExecSql("Select TSP_ID from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.cboState.SelectedValue = UtilitySql.fExecSql("Select StateDivision_ID from PD_MDR_Detail where PatientID=" + UtilitySystem.Sys_PatientID);
 
         }
 

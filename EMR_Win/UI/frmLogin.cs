@@ -268,6 +268,7 @@ namespace EMR_Win
                         }
                     }
 
+                    MessageBox.Show(this.cboUser.SelectedValue.ToString());
                     UtilitySql.ExecSql_Lock("Begin Tran Update User_Status Set Status = 1, Remark = '" + UtilitySystem.CurrentComputerName + "' Where UserID = " + this.cboUser.SelectedValue);
 
                 }
