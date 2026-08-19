@@ -321,7 +321,6 @@ namespace EMR_Win.UI
             this.btnExpand = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.txtDocNo = new System.Windows.Forms.TextBox();
-            this.txtDocID = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.lbPatientName = new System.Windows.Forms.Label();
             this.lbRegNo = new System.Windows.Forms.Label();
@@ -332,6 +331,7 @@ namespace EMR_Win.UI
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtDocTypeID = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
+            this.txtDocID = new System.Windows.Forms.Label();
             this.ctxMenuPrint = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tspMDRPrint = new System.Windows.Forms.ToolStripMenuItem();
             this.tspDischargeDetailPrint = new System.Windows.Forms.ToolStripMenuItem();
@@ -499,13 +499,13 @@ namespace EMR_Win.UI
             // tabControlBody
             // 
             this.tabControlBody.Controls.Add(this.tabMainContent);
+            this.tabControlBody.Controls.Add(this.tabImage);
             this.tabControlBody.Controls.Add(this.tabInfoDiag);
             this.tabControlBody.Controls.Add(this.tabMediDisc);
             this.tabControlBody.Controls.Add(this.tabAlive);
             this.tabControlBody.Controls.Add(this.tabDischarge);
             this.tabControlBody.Controls.Add(this.tabCOD1);
             this.tabControlBody.Controls.Add(this.tabCOD2);
-            this.tabControlBody.Controls.Add(this.tabImage);
             this.tabControlBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControlBody.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControlBody.Location = new System.Drawing.Point(0, 0);
@@ -2388,16 +2388,16 @@ namespace EMR_Win.UI
             this.groupBoxAge.Controls.Add(this.rdoAge2);
             this.groupBoxAge.Controls.Add(this.rdoAge1);
             this.groupBoxAge.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBoxAge.Location = new System.Drawing.Point(365, 263);
+            this.groupBoxAge.Location = new System.Drawing.Point(365, 251);
             this.groupBoxAge.Name = "groupBoxAge";
-            this.groupBoxAge.Size = new System.Drawing.Size(735, 156);
+            this.groupBoxAge.Size = new System.Drawing.Size(735, 85);
             this.groupBoxAge.TabIndex = 7;
             this.groupBoxAge.TabStop = false;
             // 
             // rdoAge4
             // 
             this.rdoAge4.AutoSize = true;
-            this.rdoAge4.Location = new System.Drawing.Point(16, 121);
+            this.rdoAge4.Location = new System.Drawing.Point(528, 25);
             this.rdoAge4.Name = "rdoAge4";
             this.rdoAge4.Size = new System.Drawing.Size(93, 30);
             this.rdoAge4.TabIndex = 4;
@@ -2408,7 +2408,7 @@ namespace EMR_Win.UI
             // rdoAge3
             // 
             this.rdoAge3.AutoSize = true;
-            this.rdoAge3.Location = new System.Drawing.Point(16, 89);
+            this.rdoAge3.Location = new System.Drawing.Point(394, 23);
             this.rdoAge3.Name = "rdoAge3";
             this.rdoAge3.Size = new System.Drawing.Size(128, 30);
             this.rdoAge3.TabIndex = 3;
@@ -2419,7 +2419,7 @@ namespace EMR_Win.UI
             // rdoAge2
             // 
             this.rdoAge2.AutoSize = true;
-            this.rdoAge2.Location = new System.Drawing.Point(16, 57);
+            this.rdoAge2.Location = new System.Drawing.Point(227, 25);
             this.rdoAge2.Name = "rdoAge2";
             this.rdoAge2.Size = new System.Drawing.Size(161, 30);
             this.rdoAge2.TabIndex = 2;
@@ -2446,7 +2446,7 @@ namespace EMR_Win.UI
             this.groupBoxSex.Controls.Add(this.rdoMale);
             this.groupBoxSex.Location = new System.Drawing.Point(365, 164);
             this.groupBoxSex.Name = "groupBoxSex";
-            this.groupBoxSex.Size = new System.Drawing.Size(735, 105);
+            this.groupBoxSex.Size = new System.Drawing.Size(735, 67);
             this.groupBoxSex.TabIndex = 6;
             this.groupBoxSex.TabStop = false;
             // 
@@ -2454,9 +2454,10 @@ namespace EMR_Win.UI
             // 
             this.rdoFemale.AutoSize = true;
             this.rdoFemale.Checked = true;
-            this.rdoFemale.Location = new System.Drawing.Point(15, 59);
+            this.rdoFemale.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoFemale.Location = new System.Drawing.Point(155, 23);
             this.rdoFemale.Name = "rdoFemale";
-            this.rdoFemale.Size = new System.Drawing.Size(85, 34);
+            this.rdoFemale.Size = new System.Drawing.Size(78, 30);
             this.rdoFemale.TabIndex = 1;
             this.rdoFemale.TabStop = true;
             this.rdoFemale.Text = "Female";
@@ -2466,9 +2467,10 @@ namespace EMR_Win.UI
             // rdoMale
             // 
             this.rdoMale.AutoSize = true;
+            this.rdoMale.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoMale.Location = new System.Drawing.Point(16, 23);
             this.rdoMale.Name = "rdoMale";
-            this.rdoMale.Size = new System.Drawing.Size(67, 34);
+            this.rdoMale.Size = new System.Drawing.Size(63, 30);
             this.rdoMale.TabIndex = 0;
             this.rdoMale.Text = "Male";
             this.rdoMale.UseVisualStyleBackColor = true;
@@ -2477,10 +2479,11 @@ namespace EMR_Win.UI
             // txtAgeYear
             // 
             this.txtAgeYear.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAgeYear.Location = new System.Drawing.Point(365, 441);
+            this.txtAgeYear.Location = new System.Drawing.Point(365, 352);
             this.txtAgeYear.Name = "txtAgeYear";
             this.txtAgeYear.Size = new System.Drawing.Size(735, 33);
             this.txtAgeYear.TabIndex = 5;
+            this.txtAgeYear.TextChanged += new System.EventHandler(this.txtAgeYear_TextChanged);
             // 
             // txtAdmissionNo
             // 
@@ -2525,7 +2528,7 @@ namespace EMR_Win.UI
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(23, 451);
+            this.label14.Location = new System.Drawing.Point(23, 362);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(84, 26);
             this.label14.TabIndex = 1;
@@ -3637,19 +3640,6 @@ namespace EMR_Win.UI
             this.txtDocNo.Size = new System.Drawing.Size(76, 33);
             this.txtDocNo.TabIndex = 80;
             // 
-            // txtDocID
-            // 
-            this.txtDocID.AutoSize = true;
-            this.txtDocID.BackColor = System.Drawing.Color.Transparent;
-            this.txtDocID.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDocID.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.txtDocID.Location = new System.Drawing.Point(1190, 85);
-            this.txtDocID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.txtDocID.Name = "txtDocID";
-            this.txtDocID.Size = new System.Drawing.Size(54, 30);
-            this.txtDocID.TabIndex = 90;
-            this.txtDocID.Text = "DocID";
-            // 
             // label21
             // 
             this.label21.AutoSize = true;
@@ -3771,6 +3761,19 @@ namespace EMR_Win.UI
             this.label11.Size = new System.Drawing.Size(69, 30);
             this.label11.TabIndex = 81;
             this.label11.Text = "Doc No.";
+            // 
+            // txtDocID
+            // 
+            this.txtDocID.AutoSize = true;
+            this.txtDocID.BackColor = System.Drawing.Color.Transparent;
+            this.txtDocID.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDocID.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.txtDocID.Location = new System.Drawing.Point(1190, 85);
+            this.txtDocID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.txtDocID.Name = "txtDocID";
+            this.txtDocID.Size = new System.Drawing.Size(54, 30);
+            this.txtDocID.TabIndex = 90;
+            this.txtDocID.Text = "DocID";
             // 
             // ctxMenuPrint
             // 

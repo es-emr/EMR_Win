@@ -262,44 +262,44 @@ namespace EMR_Win.UI
 
         private void Bind_Data()
         {
-            this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
 
             // =============================================================================================
             // 1. MAIN TAB (Tab 1) CONTROLS
             // =============================================================================================
-            this.txtMName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMRegNo.DataBindings.Add("Text", bsEntryTmp, "RN", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtMName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
+            this.txtMRegNo.DataBindings.Add("Text", bsEntryTmp, "RN", true);
 
-            this.cboMTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.cboMState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.cboMTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true);
+            this.cboMState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true);
+            this.txtMAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true);
 
-            this.rdoMMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoMFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.rdoMMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true);
+            this.rdoMFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true);
 
-            this.rdoMAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoMAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoMAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoMAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.rdoMAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true);
+            this.rdoMAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true);
+            this.rdoMAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true);
+            this.rdoMAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true);
 
-            this.txtMAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtMAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true);
 
-            this.dtpMAdmDate.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.dtpMDischargeDate.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMPDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMPDiagnosisCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMPDiagnosisCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.dtpMAdmDate.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true);
+            this.dtpMDischargeDate.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true);
+            this.txtMPDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true);
+            this.txtMPDiagnosisCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true);
+            this.txtMPDiagnosisCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true);
 
-            this.txtMCod1a.DataBindings.Add("Text", bsEntryDetTmp, "COD", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMCod1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtMCod1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtMCod1a.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
+            this.txtMCod1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
+            this.txtMCod1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
 
             // =============================================================================================
             // 2. INFO & DIAGNOSIS TAB (bsEntryTmp)
             // =============================================================================================
-            this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true);
             // Synced with txtMName
-            this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
 
             this.txtConsultID.DataBindings.Add("Text", bsEntryTmp, "ConsultID", true);
             this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
@@ -309,12 +309,12 @@ namespace EMR_Win.UI
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
 
             // Synced with txtMRegNo
-            this.txtRN.DataBindings.Add("Text", bsEntryTmp, "RN", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtRN.DataBindings.Add("Text", bsEntryTmp, "RN", true);
 
-            this.txtAge.DataBindings.Add("Text", bsEntryTmp, "Age", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtAge.DataBindings.Add("Text", bsEntryTmp, "Age", true);
 
-            this.richTextBoxAddress.DataBindings.Add("Text", bsEntryTmp, "Address", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtPhNo.DataBindings.Add("Text", bsEntryTmp, "PhNum", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.richTextBoxAddress.DataBindings.Add("Text", bsEntryTmp, "Address", true);
+            this.txtPhNo.DataBindings.Add("Text", bsEntryTmp, "PhNum", true);
 
             this.chkGeneralMedical.DataBindings.Add("Checked", bsEntryTmp, "SpecGeneralMedical", true);
             this.chkGeneralSurgical.DataBindings.Add("Checked", bsEntryTmp, "SpecGeneralSurgical", true);
@@ -334,7 +334,7 @@ namespace EMR_Win.UI
             this.chkNotImproved.DataBindings.Add("Checked", bsEntryTmp, "DCNotImproved", true);
             this.chkDied.DataBindings.Add("Checked", bsEntryTmp, "DCDied", true);
 
-            this.txtPrinciple.DataBindings.Add("Text", bsEntryTmp, "PrincipleDiagnosis", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtPrinciple.DataBindings.Add("Text", bsEntryTmp, "PrincipleDiagnosis", true);
             this.chkInvestOther.DataBindings.Add("Checked", bsEntryTmp, "InvestOther", true);
             this.chkInvestSSC.DataBindings.Add("Checked", bsEntryTmp, "InvestSSC", true);
             this.chkImageOther.DataBindings.Add("Checked", bsEntryTmp, "ImageOther", true);
@@ -384,33 +384,33 @@ namespace EMR_Win.UI
             this.cboOrganisationUnit.DataBindings.Add("SelectedValue", bsEntryDetTmp, "OrgUnit", true);
 
             // Synced with cboMTownship & cboMState
-            this.cboTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.cboState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.cboTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true);
+            this.cboState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true);
 
             // Synced with txtMAdmissionNo
-            this.txtAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true);
 
             // Synced with Gender radio buttons
-            this.rdoMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.rdoMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true);
+            this.rdoFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true);
 
             // Synced with Age range radio buttons
-            this.rdoAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.rdoAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.rdoAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true);
+            this.rdoAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true);
+            this.rdoAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true);
+            this.rdoAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true);
 
             // Synced with txtMAgeYear
-            this.txtAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true);
 
             // Synced with dtpMAdmDate & dtpMDischargeDate
-            this.dtpAdmission.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.dtpDischarge.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.dtpAdmission.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true);
+            this.dtpDischarge.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true);
 
             // Synced with txtMPDiagnosis, txtMPDiagnosisCode, txtMPDiagnosisCodeText
-            this.richTextBoxDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtPCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtPCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.richTextBoxDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true);
+            this.txtPCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true);
+            this.txtPCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true);
 
             this.richTextBoxComorbid1.DataBindings.Add("Text", bsEntryDetTmp, "C1Diagnosis", true);
             this.txtC1Code.DataBindings.Add("Text", bsEntryDetTmp, "C1Code", true);
@@ -421,9 +421,9 @@ namespace EMR_Win.UI
             this.richTextBoxCauseofInjury.DataBindings.Add("Text", bsEntryDetTmp, "ExternalCauseInjury", true);
 
             // Synced with txtMCod1a, txtMCod1aCode, txtMCod1aCodeText
-            this.richTextBoxDiseasetoDeath.DataBindings.Add("Text", bsEntryDetTmp, "COD", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtCOD1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true, DataSourceUpdateMode.OnPropertyChanged);
-            this.txtCOD1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.richTextBoxDiseasetoDeath.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
+            this.txtCOD1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
+            this.txtCOD1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
             this.txtCOD1a.DataBindings.Add("Text", bsEntryDetTmp, "COD1aTime", true);
 
             this.richTextBoxCOD1b.DataBindings.Add("Text", bsEntryDetTmp, "COD1bAntecedent", true);
@@ -449,11 +449,23 @@ namespace EMR_Win.UI
 
         private void Reload_Data()
         {
-            dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryTmp.DataSource = dtEntryTmp;
+            _isSyncing = true;
+            try
+            {
+                dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                bsEntryTmp.DataSource = dtEntryTmp;
 
-            dtEntryDetTmp = UtilitySql.GetDataTable("Select * From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryDetTmp.DataSource = dtEntryDetTmp;
+                dtEntryDetTmp = UtilitySql.GetDataTable("Select * From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
+                bsEntryDetTmp.DataSource = dtEntryDetTmp;
+
+                // Force bindings to push new data to UI
+                bsEntryTmp.ResetBindings(false);
+                bsEntryDetTmp.ResetBindings(false);
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
 
             this.lbRegNo.Text = "R/N: " + this.txtRN.Text;
             this.lbPatientName.Text = "Name: " + this.txtPName.Text;
@@ -1052,10 +1064,14 @@ namespace EMR_Win.UI
             UtilitySql.ExecSql("Update PD_MedicalDischargeRecord_Tmp Set RegNo=p.RegNo, PatientName=p.Patient_Name, GenderID=p.Sex, GenderName=Case When p.Sex=1 Then 'Male' Else 'Female' End, " +
                             " Age=p.Age, Address=p.Address, PhNum=p.Phone From PD_MedicalDischargeRecord_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_MDR_Detail_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            UtilitySql.ExecSql("Insert Into PD_MDR_Detail_Tmp (DeptID, BranchID, OrgUnit, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", N'10.01. ရွှေဂုံတိုင်ပုဂ္ဂလိကဆေးရုံ', " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
-            UtilitySql.ExecSql("Update PD_MDR_Detail_Tmp Set RegNo=p.RegNo, Age=p.Age, Sex=p.Sex " +
+            UtilitySql.ExecSql("Update PD_MDR_Detail_Tmp Set RegNo=p.RegNo, Age=p.Age, Sex=p.Sex, Sex_M = Case When p.Sex=1 Then 1 Else 0 End, Sex_F = Case When p.Sex=2 Then 1 Else 0 End, " +
+                            " AgeRangeID=Case When p.Age >=1 Then 1 When isnull(p.Age,0)<1 And isnull(p.Age_Month,0)>0 Then 2 " +
+                            " When isnull(p.Age,0)=0 And isnull(p.Age_Month,0)<=1 Then 3 Else 4 End, " +
+                            " AgeRange1=Case When p.Age >=1 Then 1 Else 0 End, AgeRange2=Case When isnull(p.Age,0)<1 And isnull(p.Age_Month,0)>0 Then 1 Else 0 End, AgeRange3=Case When isnull(p.Age,0)=0 And isnull(p.Age_Month,0)<=1 Then 1 Else 0 End, " +
+                            " AgeRange4=Case When isnull(p.Age,0)=0 And isnull(p.Age_Day,0)=0 And isnull(p.Age_Month,0)=0 Then 1 Else 0 End " +
                             " From PD_MDR_Detail_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
 
             Reload_Data();
@@ -1077,8 +1093,24 @@ namespace EMR_Win.UI
             this.txtMAgeYear.Text= txtAge.Text != "" ? txtAge.Text : "0";
 
             string strTownship = UtilitySql.fExecSql("Select isnull(TSP_ID,0) from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
-            this.cboMTownship.SelectedValue= strTownship;
-            this.cboState.SelectedValue = UtilitySql.fExecSql("Select isnull((Select isnull(StateDivisionID,0) from Township where StateDivisionID=" + strTownship + "), null)");
+            //this.cboMTownship.SelectedValue= strTownship;
+            //this.cboState.SelectedValue = UtilitySql.fExecSql("Select isnull((Select isnull(StateDivisionID,0) from Township where StateDivisionID=" + strTownship + "), null)");
+            if (!string.IsNullOrEmpty(strTownship) && int.TryParse(strTownship, out int tspId) && tspId > 0)
+            {
+                this.cboMTownship.SelectedValue = tspId; // or strTownship depending on ValueMember type
+
+                string strState = UtilitySql.fExecSql("Select isnull(StateDivisionID, 0) from Township where TownshipID=" + tspId);
+
+                if (int.TryParse(strState, out int stateId))
+                {
+                    this.cboState.SelectedValue = stateId;
+                }
+            }
+            else
+            {
+                this.cboMTownship.SelectedIndex = -1;
+                this.cboState.SelectedIndex = -1;
+            }
 
         }
 
@@ -1097,6 +1129,8 @@ namespace EMR_Win.UI
                 _parent.Load_Patient_Document();
 
                 this.Invalidate();
+
+                Reload_Data();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -1226,18 +1260,28 @@ namespace EMR_Win.UI
             if (this.cboState.SelectedIndex < 0 || this.cboState.SelectedValue == null || this.cboState.SelectedValue is DataRowView)
                 return;
 
-            cboMState.SelectedValue = cboState.SelectedValue;
+            if (_isSyncing) return;
 
-            string vStateDivisionID = this.cboState.SelectedValue.ToString();
-            DataTable dtTownship = UtilitySql.GetDataTable("Select TownshipID, Name From Township Where StateDivisionID=" + vStateDivisionID + " Order By Name", 0);
+            _isSyncing = true;
+            try
+            {
+                cboMState.SelectedValue = cboState.SelectedValue;
 
-            this.cboTownship.DataSource = dtTownship;
-            this.cboTownship.ValueMember = "TownshipID";
-            this.cboTownship.DisplayMember = "Name";
+                string vStateDivisionID = this.cboState.SelectedValue.ToString();
+                DataTable dtTownship = UtilitySql.GetDataTable("Select TownshipID, Name From Township Where StateDivisionID=" + vStateDivisionID + " Order By Name", 0);
 
-            this.cboMTownship.DataSource = dtTownship.Copy();
-            this.cboMTownship.ValueMember = "TownshipID";
-            this.cboMTownship.DisplayMember = "Name";
+                this.cboTownship.DataSource = dtTownship;
+                this.cboTownship.ValueMember = "TownshipID";
+                this.cboTownship.DisplayMember = "Name";
+
+                this.cboMTownship.DataSource = dtTownship.Copy();
+                this.cboMTownship.ValueMember = "TownshipID";
+                this.cboMTownship.DisplayMember = "Name";
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void lblPrincipalDiagnosisCode_DoubleClick(object sender, EventArgs e)
@@ -1579,7 +1623,7 @@ namespace EMR_Win.UI
             if (MessageBox.Show("Are you sure to delete? This will be deleted to all content and photos with this document!", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 string strDocID = this.txtDocID.Text;
-                string strConsultID = this.txtConsultID.Text;
+                string strConsultID = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
 
                 UtilitySql.ExecSql("Delete From Consult_His Where ConsultID=" + strConsultID);
                 UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + strDocID);
@@ -1620,167 +1664,484 @@ namespace EMR_Win.UI
             if (this.cboMState.SelectedIndex < 0 || this.cboMState.SelectedValue == null || this.cboMState.SelectedValue is DataRowView)
                 return;
 
-            cboState.SelectedValue = cboMState.SelectedValue;
+            if (_isSyncing) return;
 
-            string vStateDivisionID = this.cboMState.SelectedValue.ToString();
-            DataTable dtTownship = UtilitySql.GetDataTable("Select TownshipID, Name From Township Where StateDivisionID=" + vStateDivisionID + " Order By Name", 0);
+            _isSyncing = true;
+            try
+            {
+                cboState.SelectedValue = cboMState.SelectedValue;
 
-            this.cboMTownship.DataSource = dtTownship;
-            this.cboMTownship.ValueMember = "TownshipID";
-            this.cboMTownship.DisplayMember = "Name";
+                string vStateDivisionID = this.cboMState.SelectedValue.ToString();
+                DataTable dtTownship = UtilitySql.GetDataTable("Select TownshipID, Name From Township Where StateDivisionID=" + vStateDivisionID + " Order By Name", 0);
 
-            this.cboTownship.DataSource = dtTownship.Copy();
-            this.cboTownship.ValueMember = "TownshipID";
-            this.cboTownship.DisplayMember = "Name";
+                this.cboMTownship.DataSource = dtTownship;
+                this.cboMTownship.ValueMember = "TownshipID";
+                this.cboMTownship.DisplayMember = "Name";
+
+                this.cboTownship.DataSource = dtTownship.Copy();
+                this.cboTownship.ValueMember = "TownshipID";
+                this.cboTownship.DisplayMember = "Name";
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void cboMTownship_SelectedValueChanged(object sender, EventArgs e)
         {
             if (this.cboMTownship.SelectedValue == null) { return; }
             else if (this.cboMTownship.SelectedValue.ToString() == "System.Data.DataRowView") { return; }
-            this.cboTownship.SelectedValue = this.cboMTownship.SelectedValue;
+
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.cboTownship.SelectedValue = this.cboMTownship.SelectedValue;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void cboTownship_SelectedValueChanged(object sender, EventArgs e)
         {
             if (this.cboTownship.SelectedValue == null) { return; }
             else if (this.cboTownship.SelectedValue.ToString() == "System.Data.DataRowView") { return; }
-            this.cboMTownship.SelectedValue = this.cboTownship.SelectedValue;
+
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.cboMTownship.SelectedValue = this.cboTownship.SelectedValue;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void dtpMAdmDate_ValueChanged(object sender, EventArgs e)
         {
-            this.txtDOA.Value = this.dtpMAdmDate.Value;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtDOA.Value = this.dtpMAdmDate.Value;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void dtpMDischargeDate_ValueChanged(object sender, EventArgs e)
         {
-            this.txtDOD.Value = this.dtpMDischargeDate.Value;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtDOD.Value = this.dtpMDischargeDate.Value;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtDOA_ValueChanged(object sender, EventArgs e)
         {
-            this.dtpMAdmDate.Value = this.txtDOA.Value;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.dtpMAdmDate.Value = this.txtDOA.Value;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtDOD_ValueChanged(object sender, EventArgs e)
         {
-            this.dtpMDischargeDate.Value = this.txtDOD.Value;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.dtpMDischargeDate.Value = this.txtDOD.Value;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMRegNo_TextChanged(object sender, EventArgs e)
         {
-            this.txtRN.Text = this.txtMRegNo.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtRN.Text = this.txtMRegNo.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtRN_TextChanged(object sender, EventArgs e)
         {
-            this.txtMRegNo.Text = this.txtRN.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMRegNo.Text = this.txtRN.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMName_TextChanged(object sender, EventArgs e)
         {
-            this.txtPName.Text = this.txtMName.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtPName.Text = this.txtMName.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtPName_TextChanged(object sender, EventArgs e)
         {
-            this.txtMName.Text = this.txtPName.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMName.Text = this.txtPName.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMMale_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMale.Checked = this.rdoMMale.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMale.Checked = this.rdoMMale.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMale_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMMale.Checked = this.rdoMale.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMMale.Checked = this.rdoMale.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMFemale_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoFemale.Checked = this.rdoMFemale.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoFemale.Checked = this.rdoMFemale.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoFemale_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMFemale.Checked = this.rdoFemale.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMFemale.Checked = this.rdoFemale.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMAge1_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoAge1.Checked = this.rdoMAge1.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoAge1.Checked = this.rdoMAge1.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoAge1_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMAge1.Checked = this.rdoAge1.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMAge1.Checked = this.rdoAge1.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMAge2_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoAge2.Checked = this.rdoMAge2.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoAge2.Checked = this.rdoMAge2.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoAge2_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMAge2.Checked = this.rdoAge2.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMAge2.Checked = this.rdoAge2.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMAge3_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoAge3.Checked = this.rdoMAge3.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoAge3.Checked = this.rdoMAge3.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoAge3_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMAge3.Checked = this.rdoAge3.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMAge3.Checked = this.rdoAge3.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoMAge4_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoAge4.Checked = this.rdoMAge4.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoAge4.Checked = this.rdoMAge4.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void rdoAge4_CheckedChanged(object sender, EventArgs e)
         {
-            this.rdoMAge4.Checked = this.rdoAge4.Checked;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.rdoMAge4.Checked = this.rdoAge4.Checked;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMAgeYear_TextChanged(object sender, EventArgs e)
         {
-            this.txtAgeYear.Text = this.txtMAgeYear.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtAgeYear.Text = this.txtMAgeYear.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
+        }
+
+        private void txtAgeYear_TextChanged(object sender, EventArgs e)
+        {
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMAgeYear.Text = this.txtAgeYear.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMPDiagnosis_TextChanged(object sender, EventArgs e)
         {
-            this.richTextBoxDiagnosis.Text = this.txtMPDiagnosis.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.richTextBoxDiagnosis.Text = this.txtMPDiagnosis.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void richTextBoxDiagnosis_TextChanged(object sender, EventArgs e)
         {
-            this.txtMPDiagnosis.Text = this.richTextBoxDiagnosis.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMPDiagnosis.Text = this.richTextBoxDiagnosis.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMCod1a_TextChanged(object sender, EventArgs e)
         {
-            this.richTextBoxDiseasetoDeath.Text = this.txtMCod1a.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.richTextBoxDiseasetoDeath.Text = this.txtMCod1a.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void richTextBoxDiseasetoDeath_TextChanged(object sender, EventArgs e)
         {
-            this.txtMCod1a.Text = this.richTextBoxDiseasetoDeath.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMCod1a.Text = this.richTextBoxDiseasetoDeath.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtMAdmissionNo_TextChanged(object sender, EventArgs e)
         {
-            this.txtAdmissionNo.Text = this.txtMAdmissionNo.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtAdmissionNo.Text = this.txtMAdmissionNo.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
 
         private void txtAdmissionNo_TextChanged(object sender, EventArgs e)
         {
-            this.txtMAdmissionNo.Text = this.txtAdmissionNo.Text;
+            if (_isSyncing) return;
+
+            _isSyncing = true;
+            try
+            {
+                this.txtMAdmissionNo.Text = this.txtAdmissionNo.Text;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
         }
     }
 

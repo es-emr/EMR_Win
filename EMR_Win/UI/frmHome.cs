@@ -52,6 +52,7 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             Default_Load();
+            btnSearch_Click(null, null);
         }
 
         private void Default_Load()
