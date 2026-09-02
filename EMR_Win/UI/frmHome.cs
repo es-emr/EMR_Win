@@ -97,6 +97,9 @@ namespace EMR_Win.UI
             dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
             bsBooking.DataSource = dtBooking;
             dgvBooking.DataSource = bsBooking;
+
+            UtilitySql.fExecSql("Delete From PD_MedicalDischargeRecord_Tmp where UserID= " + UtilitySystem.Sys_UserID);
+            UtilitySql.fExecSql("Delete From PD_MDR_Detail_Tmp where UserID= " + UtilitySystem.Sys_UserID);
         }
 
         private void Load_Setting()
