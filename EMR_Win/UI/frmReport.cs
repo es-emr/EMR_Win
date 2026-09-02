@@ -542,6 +542,9 @@ namespace EMR_Win.UI
                 strTownship = ((strTownship == "") || (strTownship == "0")) ? "-9" : strTownship;
             }
 
+            UtilitySql.AppendProcedure("Filter_Common", strFrom, strTo, strBranchID, strDeptID, strDoctorID, strDoctorID, strAssistantID, strMO, 
+                strCategoryID, strProcedureID, strAgeRangeID, strGenderID, strRegNo, strPatientName, strPhone, UtilitySystem.Sys_UserID);
+
             switch (this.txtID.Text)
             {
                 case "1":

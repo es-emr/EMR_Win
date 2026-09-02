@@ -1145,6 +1145,47 @@ namespace EMR_Win.UI
             ctxMenuPrint.Show(btnPrint, new Point(0, btnPrint.Height));
         }
 
+        private void ctxMenuPrint_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) as return1 From PD_MedicalDischargeRecord Where DocID = " + this.txtDocID.Text)) == 0)
+            {
+                MessageBox.Show("You need to fill complete data and save this entry first!", "Need To Confirm", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "Medical Discharge Record Print":
+                    UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+
+                    EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
+                    rptPrint.ShowDialog();
+                    break;
+
+                case "Basic Info && Discharge Detail Print":
+                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+
+                    EMR_Win.Reports.Report_Viewer rptPrint2 = new EMR_Win.Reports.Report_Viewer("PD_Discharge_Detail_Print");
+                    rptPrint2.ShowDialog();
+                    break;
+
+                case "Medical Certificate of Cause of Death Print":
+                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+
+                    EMR_Win.Reports.Report_Viewer rptPrint3 = new EMR_Win.Reports.Report_Viewer("PD_COD_Print");
+                    rptPrint3.ShowDialog();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
+
         private void frmMedicalDischargeRecord_FormClosing(object sender, FormClosingEventArgs e)
         {
             if ((bsEntryTmp.Count > 0) && (this.chkUpdated.Checked))
@@ -1565,47 +1606,6 @@ namespace EMR_Win.UI
 
             int selectedIndex = lstPhoto.SelectedIndices[0];
             imageSliderPhoto.ShowImage(selectedIndex);
-        }
-
-        private void ctxMenuPrint_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-            if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) as return1 From PD_MedicalDischargeRecord Where DocID = " + this.txtDocID.Text)) == 0)
-            {
-                MessageBox.Show("You need to fill complete data and save this entry first!", "Need To Confirm", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
-
-            // Get the exact text of the clicked option
-            string selectedText = e.ClickedItem.Text;
-
-            // Use a switch statement to run different code for each option
-            switch (selectedText)
-            {
-                case "Medical Discharge Record Print":
-                    UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
-
-                    EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
-                    rptPrint.ShowDialog();
-                    break;
-
-                case "Basic Info && Discharge Detail Print":
-                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
-
-                    EMR_Win.Reports.Report_Viewer rptPrint2 = new EMR_Win.Reports.Report_Viewer("PD_Discharge_Detail_Print");
-                    rptPrint2.ShowDialog();
-                    break;
-
-                case "Medical Certificate of Cause of Death Print":
-                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
-
-                    EMR_Win.Reports.Report_Viewer rptPrint3 = new EMR_Win.Reports.Report_Viewer("PD_COD_Print");
-                    rptPrint3.ShowDialog();
-                    break;
-
-                default:
-                    MessageBox.Show("Unknown option clicked.");
-                    break;
-            }
         }
 
         private void txtMPDiagnosisCodeText_DoubleClick(object sender, EventArgs e)
