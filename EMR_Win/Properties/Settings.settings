@@ -5,16 +5,16 @@
     <Setting Name="Oledb_Con" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Provider=SQLOLEDB;Data Source=ES-HP;Persist Security Info=True;Password=P@ssw0rd;User ID=sa;Initial catalog=EMR_Win&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Provider=SQLOLEDB;Data Source=PWA;Persist Security Info=True;Password=P@ssw0rd;User ID=sa;Initial catalog=EMR_Win&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Provider=SQLOLEDB;Data Source=ES-HP;Persist Security Info=True;Password=P@ssw0rd;User ID=sa;Initial catalog=EMR_Win</Value>
+      <Value Profile="(Default)">Provider=SQLOLEDB;Data Source=PWA;Persist Security Info=True;Password=P@ssw0rd;User ID=sa;Initial catalog=EMR_Win</Value>
     </Setting>
     <Setting Name="Sql_Con" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;ConnectionString&gt;Data Source=ES-HP;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;Password=P@ssw0rd&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=PWA;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;Password=P@ssw0rd&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=ES-HP;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;Password=P@ssw0rd</Value>
+      <Value Profile="(Default)">Data Source=PWA;Initial Catalog=EMR_Win;Persist Security Info=True;User ID=sa;Password=P@ssw0rd</Value>
     </Setting>
   </Settings>
 </SettingsFile>

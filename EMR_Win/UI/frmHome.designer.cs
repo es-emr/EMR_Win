@@ -1311,6 +1311,8 @@ namespace EMR_Win.UI
             // 
             this.chkAll.AutoSize = true;
             this.chkAll.BackColor = System.Drawing.Color.Transparent;
+            this.chkAll.Checked = true;
+            this.chkAll.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkAll.Location = new System.Drawing.Point(491, 22);
             this.chkAll.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.chkAll.Name = "chkAll";
@@ -1718,11 +1720,11 @@ namespace EMR_Win.UI
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(130, 22);
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.Location = new System.Drawing.Point(127, 20);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(304, 35);
+            this.lblTitle.Size = new System.Drawing.Size(366, 41);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Electronic Medical Record (Demo)";
             // 
@@ -1743,7 +1745,8 @@ namespace EMR_Win.UI
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.ESLogo;
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.SSC_Logo;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox1.Location = new System.Drawing.Point(39, 8);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);

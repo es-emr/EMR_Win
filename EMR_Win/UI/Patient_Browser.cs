@@ -71,6 +71,7 @@ namespace EMR_Win.UI
             string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
             string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
             string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vAdmNo = (this.txtFilAdmNo.Text.Trim() != "") ? this.txtFilAdmNo.Text.Trim() : "";
             string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
             string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
             string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
@@ -78,7 +79,7 @@ namespace EMR_Win.UI
             string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";
             string vDept = (this.cboFilDepartment.Text.Trim() != "") ? this.cboFilDepartment.Text.Trim() : "-9";
             
-            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, vDept, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, vDept, UtilitySystem.Sys_UserID);
 
             dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
             bsPatient.DataSource = dtPatient;
@@ -90,6 +91,7 @@ namespace EMR_Win.UI
         private void btnClear_Click(object sender, EventArgs e)
         {
             this.txtFilRegNo.Text = "";
+            this.txtFilAdmNo.Text = "";
             this.txtFilPatientName.Text = "";
             this.txtFilPhone.Text = "";
             this.cboFilDepartment.Text = "";

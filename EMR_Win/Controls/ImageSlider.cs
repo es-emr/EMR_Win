@@ -49,6 +49,7 @@ namespace EMR_Win
 
         protected virtual void OnImageChanged()
         {
+            if (_pageIndex <= 0) { return; }
             ImageChanged?.Invoke(this,
                 new ImageChangedEventArgs(
                     _pageIndex,

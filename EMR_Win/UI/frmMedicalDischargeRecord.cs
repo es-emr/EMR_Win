@@ -60,7 +60,7 @@ namespace EMR_Win.UI
         public frmMedicalDischargeRecord()
         {
             InitializeComponent();
-
+            
             // Enable double buffering on the MDI Client area
             MdiClient mdiClient = Controls.OfType<MdiClient>().FirstOrDefault();
             if (mdiClient != null)
@@ -73,7 +73,7 @@ namespace EMR_Win.UI
 
         public frmMedicalDischargeRecord(frmMedicalRecordDocument parent)
         {
-            InitializeComponent();
+            InitializeComponent();            
             _parent = parent;
         }
 
@@ -101,6 +101,16 @@ namespace EMR_Win.UI
                 gPanelFill.Color2 = Color.CadetBlue;
                 gPanelFill.Angle = 90f;
 
+                // Main Body Fill Panel
+                gPanelFillMainContent.Color1 = Color.Azure;
+                gPanelFillMainContent.Color2 = Color.CadetBlue;
+                gPanelFillMainContent.Angle = 90f;
+
+                // Main Body Fill Panel
+                gPanelFill.Color1 = Color.Azure;
+                gPanelFill.Color2 = Color.CadetBlue;
+                gPanelFill.Angle = 90f;
+
                 // Fix TabPage 1 background gradient
                 //if (gradientPanelTab1 != null)
                 //{
@@ -108,6 +118,9 @@ namespace EMR_Win.UI
                 //    gradientPanelTab1.Color2 = Color.CadetBlue;
                 //    gradientPanelTab1.Angle = 90f;
                 //}
+
+                // This forces the TabControl to repaint, which automatically fires the DrawItem event
+                tabControlBody.Invalidate();
             }
             catch (Exception ex)
             {
@@ -143,6 +156,9 @@ namespace EMR_Win.UI
 
         private void frmMedicalDischargeRecord_Load(object sender, EventArgs e)
         {
+            tabControlBody.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabControlBody.DrawItem += tabControlBody_DrawItem;
+
             // 1. Force all tab pages and child controls to initialize handles
             foreach (TabPage tab in tabControlBody.TabPages)
             {
@@ -2141,6 +2157,45 @@ namespace EMR_Win.UI
             finally
             {
                 _isSyncing = false;
+            }
+        }
+
+        private void tabControlBody_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            // Determine if the current tab is selected
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            // Customize your colors
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            // 1. Draw the background
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            // 2. Determine font style based on selection
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            // 3. Draw the text using the new font style
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
             }
         }
     }

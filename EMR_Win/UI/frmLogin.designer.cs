@@ -54,12 +54,12 @@ namespace EMR_Win
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblTitle.Location = new System.Drawing.Point(310, 82);
+            this.lblTitle.Location = new System.Drawing.Point(308, 74);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(78, 52);
+            this.lblTitle.Size = new System.Drawing.Size(98, 65);
             this.lblTitle.TabIndex = 14;
             this.lblTitle.Text = "EMR";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -240,8 +240,8 @@ namespace EMR_Win
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = global::EMR_Win.Properties.Resources.ESLogo;
-            this.pictureBox1.Location = new System.Drawing.Point(167, 74);
+            this.pictureBox1.Image = global::EMR_Win.Properties.Resources.SSC_Logo;
+            this.pictureBox1.Location = new System.Drawing.Point(180, 70);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(93, 60);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;

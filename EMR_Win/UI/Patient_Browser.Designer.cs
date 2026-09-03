@@ -44,7 +44,7 @@ namespace EMR_Win.UI
             this.label8 = new System.Windows.Forms.Label();
             this.cboFilAge = new System.Windows.Forms.ComboBox();
             this.lblRegNo = new System.Windows.Forms.Label();
-            this.txtFilRegNo = new System.Windows.Forms.TextBox();
+            this.txtFilAdmNo = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.txtFilPatientName = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -56,9 +56,13 @@ namespace EMR_Win.UI
             this.btnSelect = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dgvPatient = new System.Windows.Forms.DataGridView();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.txtFilRegNo = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.dgvTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtRegDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtUAdmNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtSex = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -66,7 +70,6 @@ namespace EMR_Win.UI
             this.dgvTxtEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtAddress = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtDoctor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -75,6 +78,8 @@ namespace EMR_Win.UI
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.label7);
+            this.panel1.Controls.Add(this.txtFilRegNo);
             this.panel1.Controls.Add(this.cboFilDepartment);
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.cboFilProcedure);
@@ -89,7 +94,7 @@ namespace EMR_Win.UI
             this.panel1.Controls.Add(this.label8);
             this.panel1.Controls.Add(this.cboFilAge);
             this.panel1.Controls.Add(this.lblRegNo);
-            this.panel1.Controls.Add(this.txtFilRegNo);
+            this.panel1.Controls.Add(this.txtFilAdmNo);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.txtFilPatientName);
             this.panel1.Controls.Add(this.label2);
@@ -267,14 +272,14 @@ namespace EMR_Win.UI
             this.lblRegNo.TabIndex = 34;
             this.lblRegNo.Text = "Reg No.";
             // 
-            // txtFilRegNo
+            // txtFilAdmNo
             // 
-            this.txtFilRegNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilRegNo.Location = new System.Drawing.Point(526, 50);
-            this.txtFilRegNo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtFilRegNo.Name = "txtFilRegNo";
-            this.txtFilRegNo.Size = new System.Drawing.Size(129, 33);
-            this.txtFilRegNo.TabIndex = 33;
+            this.txtFilAdmNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilAdmNo.Location = new System.Drawing.Point(587, 50);
+            this.txtFilAdmNo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtFilAdmNo.Name = "txtFilAdmNo";
+            this.txtFilAdmNo.Size = new System.Drawing.Size(68, 33);
+            this.txtFilAdmNo.TabIndex = 33;
             // 
             // label5
             // 
@@ -397,6 +402,7 @@ namespace EMR_Win.UI
             this.dgvTxtPatientID,
             this.dgvTxtRegDate,
             this.dgvTxtRegNo,
+            this.dgvTxtUAdmNo,
             this.dgvTxtName,
             this.dgvTxtSex,
             this.dgvTxtAge,
@@ -414,6 +420,37 @@ namespace EMR_Win.UI
             this.dgvPatient.TabIndex = 0;
             this.dgvPatient.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPatient_CellClick);
             this.dgvPatient.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPatient_CellDoubleClick);
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPatientID.Location = new System.Drawing.Point(63, 301);
+            this.txtPatientID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(29, 33);
+            this.txtPatientID.TabIndex = 49;
+            // 
+            // txtFilRegNo
+            // 
+            this.txtFilRegNo.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilRegNo.Location = new System.Drawing.Point(527, 50);
+            this.txtFilRegNo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.txtFilRegNo.Name = "txtFilRegNo";
+            this.txtFilRegNo.Size = new System.Drawing.Size(56, 33);
+            this.txtFilRegNo.TabIndex = 49;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.label7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(582, 21);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(66, 26);
+            this.label7.TabIndex = 50;
+            this.label7.Text = "Adm No.";
             // 
             // dgvTxtPatientID
             // 
@@ -437,11 +474,20 @@ namespace EMR_Win.UI
             // dgvTxtRegNo
             // 
             this.dgvTxtRegNo.DataPropertyName = "REGNO";
-            this.dgvTxtRegNo.HeaderText = "Reg No";
+            this.dgvTxtRegNo.HeaderText = "Reg No.";
             this.dgvTxtRegNo.MinimumWidth = 6;
             this.dgvTxtRegNo.Name = "dgvTxtRegNo";
             this.dgvTxtRegNo.ReadOnly = true;
             this.dgvTxtRegNo.Width = 125;
+            // 
+            // dgvTxtUAdmNo
+            // 
+            this.dgvTxtUAdmNo.DataPropertyName = "U_ADMISSION_ID";
+            this.dgvTxtUAdmNo.HeaderText = "Adm No.";
+            this.dgvTxtUAdmNo.MinimumWidth = 6;
+            this.dgvTxtUAdmNo.Name = "dgvTxtUAdmNo";
+            this.dgvTxtUAdmNo.ReadOnly = true;
+            this.dgvTxtUAdmNo.Width = 125;
             // 
             // dgvTxtName
             // 
@@ -506,15 +552,6 @@ namespace EMR_Win.UI
             this.dgvTxtDoctor.ReadOnly = true;
             this.dgvTxtDoctor.Width = 125;
             // 
-            // txtPatientID
-            // 
-            this.txtPatientID.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPatientID.Location = new System.Drawing.Point(63, 301);
-            this.txtPatientID.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(29, 33);
-            this.txtPatientID.TabIndex = 49;
-            // 
             // Patient_Browser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -549,7 +586,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.ComboBox cboFilAge;
         private System.Windows.Forms.Label lblRegNo;
-        private System.Windows.Forms.TextBox txtFilRegNo;
+        private System.Windows.Forms.TextBox txtFilAdmNo;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtFilPatientName;
         private System.Windows.Forms.Label label2;
@@ -566,9 +603,12 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ComboBox cboFilDepartment;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txtPatientID;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.TextBox txtFilRegNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtPatientID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtRegDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtRegNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtUAdmNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtSex;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAge;

@@ -30,10 +30,10 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.tslb1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
@@ -521,9 +521,9 @@ namespace EMR_Win.UI
             // 
             this.dgvDoc.AllowUserToAddRows = false;
             this.dgvDoc.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvDoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvDocTxtConsultID,
@@ -568,8 +568,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocDate
             // 
             this.dgvDocTxtDocDate.DataPropertyName = "DocDate";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvDocTxtDocDate.HeaderText = "Date";
             this.dgvDocTxtDocDate.MinimumWidth = 6;
             this.dgvDocTxtDocDate.Name = "dgvDocTxtDocDate";
@@ -589,8 +589,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocNo
             // 
             this.dgvDocTxtDocNo.DataPropertyName = "DocNo";
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle7;
             this.dgvDocTxtDocNo.HeaderText = "Doc No.";
             this.dgvDocTxtDocNo.MinimumWidth = 6;
             this.dgvDocTxtDocNo.Name = "dgvDocTxtDocNo";
@@ -600,8 +600,8 @@ namespace EMR_Win.UI
             // dgvDocTxtConsultant
             // 
             this.dgvDocTxtConsultant.DataPropertyName = "Consultant";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle8;
             this.dgvDocTxtConsultant.HeaderText = "Consultant";
             this.dgvDocTxtConsultant.MinimumWidth = 6;
             this.dgvDocTxtConsultant.Name = "dgvDocTxtConsultant";
@@ -611,6 +611,7 @@ namespace EMR_Win.UI
             // 
             // panelLeftFillTop
             // 
+            this.panelLeftFillTop.BackColor = System.Drawing.Color.White;
             this.panelLeftFillTop.Controls.Add(this.lblVistConsult);
             this.panelLeftFillTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelLeftFillTop.Location = new System.Drawing.Point(0, 0);
@@ -622,7 +623,7 @@ namespace EMR_Win.UI
             // 
             this.lblVistConsult.BackColor = System.Drawing.Color.Transparent;
             this.lblVistConsult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblVistConsult.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.lblVistConsult.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVistConsult.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblVistConsult.Location = new System.Drawing.Point(24, 15);
             this.lblVistConsult.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
@@ -633,6 +634,8 @@ namespace EMR_Win.UI
             // 
             // panelLeftTop
             // 
+            this.panelLeftTop.BackColor = System.Drawing.Color.White;
+            this.panelLeftTop.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.panelLeftTop.Controls.Add(this.picPatientImg);
             this.panelLeftTop.Controls.Add(this.txtConsultID);
             this.panelLeftTop.Controls.Add(this.txtDocTypeID);
@@ -921,17 +924,18 @@ namespace EMR_Win.UI
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(129, 22);
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.Location = new System.Drawing.Point(129, 19);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(322, 35);
+            this.lblTitle.Size = new System.Drawing.Size(411, 41);
             this.lblTitle.TabIndex = 28;
-            this.lblTitle.Text = "Electronic Medical Record (Imaging)";
+            this.lblTitle.Text = "Electronic Medical Record (Document)";
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.ESLogo;
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.SSC_Logo;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox1.Location = new System.Drawing.Point(39, 8);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
