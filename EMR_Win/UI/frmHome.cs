@@ -70,7 +70,7 @@ namespace EMR_Win.UI
             this.cboFilAge.ValueMember = "AgeRangeID";
             this.cboFilAge.DisplayMember = "Desp";
 
-            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select 0 As Person_ID, '' As Person_Name Union All Select Person_ID, Person_Name From Person Where isnull(Is_Endoscopist,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
+            this.cboFilDoctor.DataSource = UtilitySql.GetDataTable("Select 0 As Person_ID, '' As Person_Name Union All Select Person_ID, Person_Name From Person Where isnull(Is_Doctor,0)<>0 And isnull(Active,0)<>0 Order By Person_Name", 0);
             this.cboFilDoctor.ValueMember = "Person_ID";
             this.cboFilDoctor.DisplayMember = "Person_Name";
 
