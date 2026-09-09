@@ -53,14 +53,13 @@ namespace EMR_Win.UI
             this.label42 = new System.Windows.Forms.Label();
             this.label65 = new System.Windows.Forms.Label();
             this.txtMCod1aCode = new System.Windows.Forms.TextBox();
-            this.label61 = new System.Windows.Forms.Label();
             this.txtMPDiagnosisCode = new System.Windows.Forms.TextBox();
             this.label66 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.rdoMAge4 = new System.Windows.Forms.RadioButton();
             this.rdoMAge3 = new System.Windows.Forms.RadioButton();
             this.rdoMAge2 = new System.Windows.Forms.RadioButton();
             this.rdoMAge1 = new System.Windows.Forms.RadioButton();
-            this.rdoMAge4 = new System.Windows.Forms.RadioButton();
             this.txtMName = new System.Windows.Forms.TextBox();
             this.txtMCod1a = new System.Windows.Forms.RichTextBox();
             this.txtMRegNo = new System.Windows.Forms.TextBox();
@@ -83,6 +82,7 @@ namespace EMR_Win.UI
             this.rdoMMale = new System.Windows.Forms.RadioButton();
             this.txtMAgeYear = new System.Windows.Forms.TextBox();
             this.txtMAdmissionNo = new System.Windows.Forms.TextBox();
+            this.label61 = new System.Windows.Forms.Label();
             this.tabImage = new System.Windows.Forms.TabPage();
             this.panelFillSlider = new System.Windows.Forms.Panel();
             this.btnSaveImage = new System.Windows.Forms.Button();
@@ -112,6 +112,7 @@ namespace EMR_Win.UI
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.tabInfoDiag = new System.Windows.Forms.TabPage();
             this.gradientPanel2 = new EMR_Win.Controls.GradientPanel();
+            this.lblDiagnosis = new System.Windows.Forms.Label();
             this.txtDOD = new System.Windows.Forms.DateTimePicker();
             this.txtDOA = new System.Windows.Forms.DateTimePicker();
             this.lbNotiImaging = new System.Windows.Forms.Label();
@@ -149,7 +150,6 @@ namespace EMR_Win.UI
             this.lblDOOperation = new System.Windows.Forms.Label();
             this.lblTypeOperation = new System.Windows.Forms.Label();
             this.lblInvestigation = new System.Windows.Forms.Label();
-            this.lblDiagnosis = new System.Windows.Forms.Label();
             this.lblImaging = new System.Windows.Forms.Label();
             this.lblPrinciple = new System.Windows.Forms.Label();
             this.lblConsultants = new System.Windows.Forms.Label();
@@ -647,16 +647,6 @@ namespace EMR_Win.UI
             this.txtMCod1aCode.Size = new System.Drawing.Size(15, 33);
             this.txtMCod1aCode.TabIndex = 96;
             // 
-            // label61
-            // 
-            this.label61.AutoSize = true;
-            this.label61.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label61.Location = new System.Drawing.Point(17, 362);
-            this.label61.Name = "label61";
-            this.label61.Size = new System.Drawing.Size(156, 30);
-            this.label61.TabIndex = 83;
-            this.label61.Text = "Principal Diagnosis*";
-            // 
             // txtMPDiagnosisCode
             // 
             this.txtMPDiagnosisCode.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -688,6 +678,19 @@ namespace EMR_Win.UI
             this.groupBox1.Size = new System.Drawing.Size(552, 64);
             this.groupBox1.TabIndex = 58;
             this.groupBox1.TabStop = false;
+            // 
+            // rdoMAge4
+            // 
+            this.rdoMAge4.AutoSize = true;
+            this.rdoMAge4.BackColor = System.Drawing.Color.Transparent;
+            this.rdoMAge4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoMAge4.Location = new System.Drawing.Point(444, 20);
+            this.rdoMAge4.Name = "rdoMAge4";
+            this.rdoMAge4.Size = new System.Drawing.Size(101, 34);
+            this.rdoMAge4.TabIndex = 4;
+            this.rdoMAge4.Text = "Unknown";
+            this.rdoMAge4.UseVisualStyleBackColor = false;
+            this.rdoMAge4.CheckedChanged += new System.EventHandler(this.rdoMAge4_CheckedChanged);
             // 
             // rdoMAge3
             // 
@@ -726,19 +729,6 @@ namespace EMR_Win.UI
             this.rdoMAge1.Text = "Age 1 year and above";
             this.rdoMAge1.UseVisualStyleBackColor = true;
             this.rdoMAge1.CheckedChanged += new System.EventHandler(this.rdoMAge1_CheckedChanged);
-            // 
-            // rdoMAge4
-            // 
-            this.rdoMAge4.AutoSize = true;
-            this.rdoMAge4.BackColor = System.Drawing.Color.Transparent;
-            this.rdoMAge4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoMAge4.Location = new System.Drawing.Point(444, 20);
-            this.rdoMAge4.Name = "rdoMAge4";
-            this.rdoMAge4.Size = new System.Drawing.Size(101, 34);
-            this.rdoMAge4.TabIndex = 4;
-            this.rdoMAge4.Text = "Unknown";
-            this.rdoMAge4.UseVisualStyleBackColor = false;
-            this.rdoMAge4.CheckedChanged += new System.EventHandler(this.rdoMAge4_CheckedChanged);
             // 
             // txtMName
             // 
@@ -964,6 +954,16 @@ namespace EMR_Win.UI
             this.txtMAdmissionNo.Size = new System.Drawing.Size(150, 37);
             this.txtMAdmissionNo.TabIndex = 56;
             this.txtMAdmissionNo.TextChanged += new System.EventHandler(this.txtMAdmissionNo_TextChanged);
+            // 
+            // label61
+            // 
+            this.label61.AutoSize = true;
+            this.label61.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label61.Location = new System.Drawing.Point(17, 362);
+            this.label61.Name = "label61";
+            this.label61.Size = new System.Drawing.Size(156, 30);
+            this.label61.TabIndex = 83;
+            this.label61.Text = "Principal Diagnosis*";
             // 
             // tabImage
             // 
@@ -1389,6 +1389,18 @@ namespace EMR_Win.UI
             this.gradientPanel2.Size = new System.Drawing.Size(1269, 619);
             this.gradientPanel2.TabIndex = 3;
             // 
+            // lblDiagnosis
+            // 
+            this.lblDiagnosis.AutoSize = true;
+            this.lblDiagnosis.BackColor = System.Drawing.Color.Transparent;
+            this.lblDiagnosis.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblDiagnosis.Location = new System.Drawing.Point(17, 303);
+            this.lblDiagnosis.Name = "lblDiagnosis";
+            this.lblDiagnosis.Size = new System.Drawing.Size(80, 29);
+            this.lblDiagnosis.TabIndex = 3;
+            this.lblDiagnosis.Text = "Diagnosis";
+            // 
             // txtDOD
             // 
             this.txtDOD.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1441,7 +1453,7 @@ namespace EMR_Win.UI
             this.dtpDocDT.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpDocDT.Location = new System.Drawing.Point(231, 9);
             this.dtpDocDT.Name = "dtpDocDT";
-            this.dtpDocDT.Size = new System.Drawing.Size(292, 37);
+            this.dtpDocDT.Size = new System.Drawing.Size(415, 37);
             this.dtpDocDT.TabIndex = 38;
             // 
             // dtOperationDate
@@ -1810,18 +1822,6 @@ namespace EMR_Win.UI
             this.lblInvestigation.Size = new System.Drawing.Size(165, 30);
             this.lblInvestigation.TabIndex = 3;
             this.lblInvestigation.Text = "Investigations ( Lab )";
-            // 
-            // lblDiagnosis
-            // 
-            this.lblDiagnosis.AutoSize = true;
-            this.lblDiagnosis.BackColor = System.Drawing.Color.Transparent;
-            this.lblDiagnosis.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblDiagnosis.Location = new System.Drawing.Point(17, 303);
-            this.lblDiagnosis.Name = "lblDiagnosis";
-            this.lblDiagnosis.Size = new System.Drawing.Size(80, 29);
-            this.lblDiagnosis.TabIndex = 3;
-            this.lblDiagnosis.Text = "Diagnosis";
             // 
             // lblImaging
             // 

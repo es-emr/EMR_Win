@@ -532,8 +532,19 @@ namespace EMR_Win.UI
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            Form Main = new EMR_Win.UI.frmHome();
-            Main.Show();
+            // Find the existing frmHome instance that was hidden
+            Form mainForm = Application.OpenForms["frmHome"];
+            if (mainForm != null)
+            {
+                mainForm.Show();
+            }
+            else
+            {
+                // Fallback just in case it was somehow closed
+                Form newHome = new EMR_Win.UI.frmHome();
+                newHome.Show();
+            }
+
             this.Close();
         }
 
@@ -586,9 +597,7 @@ namespace EMR_Win.UI
             {
                 case "Logout":
                     UtilitySql.Unlock_User();
-                    Form frmLogin = new frmLogin();
-                    frmLogin.Show();
-                    this.Close();
+                    Application.Restart();
                     break;
 
                 case "Exit":

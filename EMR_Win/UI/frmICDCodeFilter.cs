@@ -78,5 +78,17 @@ namespace EMR_Win.UI
                 btnSelect_Click(null, null);
             }
         }
+
+        private void linkMore_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            linkMore.LinkVisited = true;
+
+            // Open the browser
+            var processInfo = new System.Diagnostics.ProcessStartInfo("https://www.icd10data.com/ICD10CM/Codes")
+            {
+                UseShellExecute = true
+            };
+            System.Diagnostics.Process.Start(processInfo);
+        }
     }
 }

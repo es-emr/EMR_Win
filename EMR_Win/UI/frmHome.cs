@@ -555,9 +555,7 @@ namespace EMR_Win.UI
             {
                 case "Logout":
                     UtilitySql.Unlock_User();
-                    Form frmLogin = new frmLogin();
-                    frmLogin.Show();
-                    this.Close();
+                    Application.Restart();
                     break;
 
                 case "Exit":

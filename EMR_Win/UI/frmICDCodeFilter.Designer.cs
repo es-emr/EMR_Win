@@ -41,14 +41,15 @@ namespace EMR_Win.UI
             this.txtFilter = new System.Windows.Forms.TextBox();
             this.panelFill = new System.Windows.Forms.Panel();
             this.dgvCode = new System.Windows.Forms.DataGridView();
-            this.txtCodeNo = new System.Windows.Forms.TextBox();
-            this.panelBottom = new System.Windows.Forms.Panel();
-            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.dgvTxtAutoID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtDesp = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtGCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtGDesp = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.txtCodeNo = new System.Windows.Forms.TextBox();
+            this.panelBottom = new System.Windows.Forms.Panel();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.linkMore = new System.Windows.Forms.LinkLabel();
             this.panelTop.SuspendLayout();
             this.gBoxFilter.SuspendLayout();
             this.panelFill.SuspendLayout();
@@ -57,6 +58,7 @@ namespace EMR_Win.UI
             // 
             // panelTop
             // 
+            this.panelTop.Controls.Add(this.linkMore);
             this.panelTop.Controls.Add(this.btnCancel);
             this.panelTop.Controls.Add(this.btnSearch);
             this.panelTop.Controls.Add(this.btnSelect);
@@ -182,22 +184,6 @@ namespace EMR_Win.UI
             this.dgvCode.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCode_CellClick);
             this.dgvCode.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCode_CellDoubleClick);
             // 
-            // txtCodeNo
-            // 
-            this.txtCodeNo.Location = new System.Drawing.Point(509, 171);
-            this.txtCodeNo.Name = "txtCodeNo";
-            this.txtCodeNo.Size = new System.Drawing.Size(60, 37);
-            this.txtCodeNo.TabIndex = 3;
-            // 
-            // panelBottom
-            // 
-            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(0, 733);
-            this.panelBottom.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
-            this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(1066, 25);
-            this.panelBottom.TabIndex = 2;
-            // 
             // dgvTxtAutoID
             // 
             this.dgvTxtAutoID.DataPropertyName = "AutoID";
@@ -245,6 +231,33 @@ namespace EMR_Win.UI
             this.dgvTxtGDesp.ReadOnly = true;
             this.dgvTxtGDesp.Width = 300;
             // 
+            // txtCodeNo
+            // 
+            this.txtCodeNo.Location = new System.Drawing.Point(509, 171);
+            this.txtCodeNo.Name = "txtCodeNo";
+            this.txtCodeNo.Size = new System.Drawing.Size(60, 37);
+            this.txtCodeNo.TabIndex = 3;
+            // 
+            // panelBottom
+            // 
+            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelBottom.Location = new System.Drawing.Point(0, 733);
+            this.panelBottom.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.panelBottom.Name = "panelBottom";
+            this.panelBottom.Size = new System.Drawing.Size(1066, 25);
+            this.panelBottom.TabIndex = 2;
+            // 
+            // linkMore
+            // 
+            this.linkMore.AutoSize = true;
+            this.linkMore.Location = new System.Drawing.Point(673, 26);
+            this.linkMore.Name = "linkMore";
+            this.linkMore.Size = new System.Drawing.Size(69, 30);
+            this.linkMore.TabIndex = 4;
+            this.linkMore.TabStop = true;
+            this.linkMore.Text = ">> More";
+            this.linkMore.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkMore_LinkClicked);
+            // 
             // frmICDCodeFilter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 30F);
@@ -290,5 +303,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtDesp;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtGCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtGDesp;
+        private System.Windows.Forms.LinkLabel linkMore;
     }
 }
