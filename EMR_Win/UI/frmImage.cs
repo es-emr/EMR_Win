@@ -275,5 +275,10 @@ namespace EMR_Win.UI
         {
             this.Close();
         }
+
+        private void btnAddScan_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

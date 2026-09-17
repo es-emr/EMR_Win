@@ -407,6 +407,7 @@ namespace EMR_Win.UI
             this.btnAddScan.Size = new System.Drawing.Size(57, 48);
             this.btnAddScan.TabIndex = 60;
             this.btnAddScan.UseVisualStyleBackColor = true;
+            this.btnAddScan.Click += new System.EventHandler(this.btnAddScan_Click);
             // 
             // imageSliderPhoto
             // 
@@ -416,8 +417,11 @@ namespace EMR_Win.UI
             this.imageSliderPhoto.CaptionHeight = 50;
             this.imageSliderPhoto.CaptionOpacity = 100;
             this.imageSliderPhoto.CaptionTextLeft = 20;
+            this.imageSliderPhoto.CurrentCaption = null;
+            this.imageSliderPhoto.CurrentImage = null;
             this.imageSliderPhoto.Location = new System.Drawing.Point(214, 202);
             this.imageSliderPhoto.Name = "imageSliderPhoto";
+            this.imageSliderPhoto.PhotoIndex = 0;
             this.imageSliderPhoto.Size = new System.Drawing.Size(347, 338);
             this.imageSliderPhoto.TabIndex = 59;
             // 

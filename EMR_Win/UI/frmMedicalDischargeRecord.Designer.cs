@@ -1038,7 +1038,7 @@ namespace EMR_Win.UI
             // imageSliderPhoto
             // 
             this.imageSliderPhoto.Animation = false;
-            this.imageSliderPhoto.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("imageSliderPhoto.BackgroundImage")));
+            this.imageSliderPhoto.BackColor = System.Drawing.Color.Gray;
             this.imageSliderPhoto.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.imageSliderPhoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.imageSliderPhoto.CaptionAnimationSpeed = 0;
@@ -1151,9 +1151,9 @@ namespace EMR_Win.UI
             this.label8.Location = new System.Drawing.Point(837, 182);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(113, 30);
+            this.label8.Size = new System.Drawing.Size(92, 30);
             this.label8.TabIndex = 91;
-            this.label8.Text = "Browse (New)";
+            this.label8.Text = "New Select";
             // 
             // label1
             // 
@@ -1164,9 +1164,9 @@ namespace EMR_Win.UI
             this.label1.Location = new System.Drawing.Point(631, 182);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(96, 30);
+            this.label1.Size = new System.Drawing.Size(84, 30);
             this.label1.TabIndex = 90;
-            this.label1.Text = "Scan (New)";
+            this.label1.Text = "New Scan";
             // 
             // btnExport
             // 

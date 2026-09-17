@@ -6,11 +6,15 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
+using System.Threading;
 using System.Windows.Forms;
 using WIA;
 using System.IO;
 using System.Drawing.Imaging;
+using System.Net.WebSockets;
+using System.Net.Http;
 
 namespace EMR_Win.UI
 {
@@ -32,7 +36,6 @@ namespace EMR_Win.UI
 
         private void SetupTab1Gradient()
         {
-            // Create the gradient panel in memory (completely safe from VS Designer Toolbox bugs)
             if (gradientPanelTab1 == null)
             {
                 gradientPanelTab1 = new EMR_Win.Controls.GradientPanel();
@@ -42,7 +45,6 @@ namespace EMR_Win.UI
                 gradientPanelTab1.Color2 = Color.CadetBlue;
                 gradientPanelTab1.Angle = 90f;
 
-                // Move existing child panels inside the gradient panel
                 tabImage.Controls.Remove(panelFillSlider);
                 tabImage.Controls.Remove(panelLeft);
                 tabImage.Controls.Remove(panelFillList);
@@ -51,7 +53,6 @@ namespace EMR_Win.UI
                 gradientPanelTab1.Controls.Add(panelLeft);
                 gradientPanelTab1.Controls.Add(panelFillList);
 
-                // Add the gradient panel to tabPage1
                 tabImage.Controls.Add(gradientPanelTab1);
                 gradientPanelTab1.SendToBack();
             }
@@ -60,8 +61,7 @@ namespace EMR_Win.UI
         public frmMedicalDischargeRecord()
         {
             InitializeComponent();
-            
-            // Enable double buffering on the MDI Client area
+
             MdiClient mdiClient = Controls.OfType<MdiClient>().FirstOrDefault();
             if (mdiClient != null)
             {
@@ -73,7 +73,7 @@ namespace EMR_Win.UI
 
         public frmMedicalDischargeRecord(frmMedicalRecordDocument parent)
         {
-            InitializeComponent();            
+            InitializeComponent();
             _parent = parent;
         }
 
@@ -82,7 +82,7 @@ namespace EMR_Win.UI
             get
             {
                 CreateParams cp = base.CreateParams;
-                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                cp.ExStyle |= 0x02000000;
                 return cp;
             }
         }
@@ -91,35 +91,18 @@ namespace EMR_Win.UI
         {
             try
             {
-                // Top Panel
                 gradientPanelTop.Color1 = Color.CadetBlue;
                 gradientPanelTop.Color2 = Color.Azure;
                 gradientPanelTop.Angle = 260f;
 
-                // Main Body Fill Panel
                 gPanelFill.Color1 = Color.Azure;
                 gPanelFill.Color2 = Color.CadetBlue;
                 gPanelFill.Angle = 90f;
 
-                // Main Body Fill Panel
                 gPanelFillMainContent.Color1 = Color.Azure;
                 gPanelFillMainContent.Color2 = Color.CadetBlue;
                 gPanelFillMainContent.Angle = 90f;
 
-                // Main Body Fill Panel
-                gPanelFill.Color1 = Color.Azure;
-                gPanelFill.Color2 = Color.CadetBlue;
-                gPanelFill.Angle = 90f;
-
-                // Fix TabPage 1 background gradient
-                //if (gradientPanelTab1 != null)
-                //{
-                //    gradientPanelTab1.Color1 = Color.Azure;
-                //    gradientPanelTab1.Color2 = Color.CadetBlue;
-                //    gradientPanelTab1.Angle = 90f;
-                //}
-
-                // This forces the TabControl to repaint, which automatically fires the DrawItem event
                 tabControlBody.Invalidate();
             }
             catch (Exception ex)
@@ -128,44 +111,22 @@ namespace EMR_Win.UI
             }
         }
 
-        private void tabPage2_Click(object sender, EventArgs e)
-        {
+        private void tabPage2_Click(object sender, EventArgs e) { }
 
-        }
-
-        private void lstPhoto_MouseClick(object sender, MouseEventArgs e)
-        {
-            //if (_syncing)
-            //    return;
-
-            //if (lstPhoto.SelectedIndices.Count == 0)
-            //    return;
-
-            //imageSliderPhoto.ShowImage(lstPhoto.SelectedIndices[0]);
-
-            //if (_syncing)
-            //    return;
-
-            //ListViewHitTestInfo hit = lstPhoto.HitTest(e.Location);
-            //if (hit.Item != null)
-            //{
-            //    int index = hit.Item.Index;
-            //    imageSliderPhoto.ShowImage(index);
-            //}
-        }
+        private void lstPhoto_MouseClick(object sender, MouseEventArgs e) { }
 
         private void frmMedicalDischargeRecord_Load(object sender, EventArgs e)
         {
             tabControlBody.DrawMode = TabDrawMode.OwnerDrawFixed;
             tabControlBody.DrawItem += tabControlBody_DrawItem;
 
-            // 1. Force all tab pages and child controls to initialize handles
+            imageSliderPhoto.ImageChanged += imageSliderPhoto_ImageChanged;
+
             foreach (TabPage tab in tabControlBody.TabPages)
             {
                 bool dummy = tab.Handle == IntPtr.Zero;
             }
 
-            // Setup background gradient programmatically
             SetupTab1Gradient();
 
             gPanelFill.SuspendLayout();
@@ -189,10 +150,9 @@ namespace EMR_Win.UI
         {
             foreach (TabPage page in tabControl.TabPages)
             {
-                page.UseVisualStyleBackColor = false; // Disable standard white tab fill
-                page.BackColor = Color.Transparent;  // Set backcolor to transparent
+                page.UseVisualStyleBackColor = false;
+                page.BackColor = Color.Transparent;
 
-                // Ensure transparent background for child text controls
                 EnableTransparentControls(page);
             }
         }
@@ -207,7 +167,6 @@ namespace EMR_Win.UI
                 }
                 else if (c is Panel && !(c is EMR_Win.Controls.GradientPanel))
                 {
-                    // Set standard panels (like panelFillSlider, panelLeftTop) to transparent
                     c.BackColor = Color.Transparent;
                 }
 
@@ -221,7 +180,7 @@ namespace EMR_Win.UI
         private void Default_Load()
         {
             string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
-            
+
             this.txtDocTypeID.Text = "106";
 
             this.lbRegNo.Text = "R/N: " + UtilitySystem.Sys_SelectedRegNo;
@@ -280,9 +239,6 @@ namespace EMR_Win.UI
         {
             this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
 
-            // =============================================================================================
-            // 1. MAIN TAB (Tab 1) CONTROLS
-            // =============================================================================================
             this.txtMName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
             this.txtMRegNo.DataBindings.Add("Text", bsEntryTmp, "RN", true);
 
@@ -310,11 +266,7 @@ namespace EMR_Win.UI
             this.txtMCod1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
             this.txtMCod1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
 
-            // =============================================================================================
-            // 2. INFO & DIAGNOSIS TAB (bsEntryTmp)
-            // =============================================================================================
             this.txtPatientID.DataBindings.Add("Text", bsEntryTmp, "PatientID", true);
-            // Synced with txtMName
             this.txtPName.DataBindings.Add("Text", bsEntryTmp, "PatientName", true);
 
             this.txtConsultID.DataBindings.Add("Text", bsEntryTmp, "ConsultID", true);
@@ -324,7 +276,6 @@ namespace EMR_Win.UI
 
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
 
-            // Synced with txtMRegNo
             this.txtRN.DataBindings.Add("Text", bsEntryTmp, "RN", true);
 
             this.txtAge.DataBindings.Add("Text", bsEntryTmp, "Age", true);
@@ -393,37 +344,27 @@ namespace EMR_Win.UI
 
             this.lblFileCount.DataBindings.Add("Text", bsEntryTmp, "PhotoCount", true);
 
-            // =============================================================================================
-            // 3. DETAIL TAB (bsEntryDetTmp)
-            // =============================================================================================
             this.dtpEventDate.DataBindings.Add("Value", bsEntryDetTmp, "EventDate", true);
             this.cboOrganisationUnit.DataBindings.Add("SelectedValue", bsEntryDetTmp, "OrgUnit", true);
 
-            // Synced with cboMTownship & cboMState
             this.cboTownship.DataBindings.Add("SelectedValue", bsEntryDetTmp, "TownshipID", true);
             this.cboState.DataBindings.Add("SelectedValue", bsEntryDetTmp, "StateDivisionID", true);
 
-            // Synced with txtMAdmissionNo
             this.txtAdmissionNo.DataBindings.Add("Text", bsEntryDetTmp, "RegNo", true);
 
-            // Synced with Gender radio buttons
             this.rdoMale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_M", true);
             this.rdoFemale.DataBindings.Add("Checked", bsEntryDetTmp, "Sex_F", true);
 
-            // Synced with Age range radio buttons
             this.rdoAge1.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange1", true);
             this.rdoAge2.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange2", true);
             this.rdoAge3.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange3", true);
             this.rdoAge4.DataBindings.Add("Checked", bsEntryDetTmp, "AgeRange4", true);
 
-            // Synced with txtMAgeYear
             this.txtAgeYear.DataBindings.Add("Text", bsEntryDetTmp, "Age", true);
 
-            // Synced with dtpMAdmDate & dtpMDischargeDate
             this.dtpAdmission.DataBindings.Add("Value", bsEntryDetTmp, "AdmissionDate", true);
             this.dtpDischarge.DataBindings.Add("Value", bsEntryDetTmp, "DischargeDate", true);
 
-            // Synced with txtMPDiagnosis, txtMPDiagnosisCode, txtMPDiagnosisCodeText
             this.richTextBoxDiagnosis.DataBindings.Add("Text", bsEntryDetTmp, "PDiagnosis", true);
             this.txtPCode.DataBindings.Add("Text", bsEntryDetTmp, "PCode", true);
             this.txtPCodeText.DataBindings.Add("Text", bsEntryDetTmp, "PCodeText", true);
@@ -436,7 +377,6 @@ namespace EMR_Win.UI
             this.txtC2CodeText.DataBindings.Add("Text", bsEntryDetTmp, "C2CodeText", true);
             this.richTextBoxCauseofInjury.DataBindings.Add("Text", bsEntryDetTmp, "ExternalCauseInjury", true);
 
-            // Synced with txtMCod1a, txtMCod1aCode, txtMCod1aCodeText
             this.richTextBoxDiseasetoDeath.DataBindings.Add("Text", bsEntryDetTmp, "COD", true);
             this.txtCOD1aCode.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCode", true);
             this.txtCOD1aCodeText.DataBindings.Add("Text", bsEntryDetTmp, "COD1aCodeText", true);
@@ -474,7 +414,6 @@ namespace EMR_Win.UI
                 dtEntryDetTmp = UtilitySql.GetDataTable("Select * From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
                 bsEntryDetTmp.DataSource = dtEntryDetTmp;
 
-                // Force bindings to push new data to UI
                 bsEntryTmp.ResetBindings(false);
                 bsEntryDetTmp.ResetBindings(false);
             }
@@ -506,56 +445,55 @@ namespace EMR_Win.UI
 
         private void LoadImagesFromDatabase()
         {
-            lstPhoto.Items.Clear(); 
-            lstPhoto.BeginUpdate(); // Prevent redrawing for every item added
+            lstPhoto.Items.Clear();
+            lstPhoto.BeginUpdate();
 
-            ImageList myImageList = new ImageList(); 
-            myImageList.ImageSize = new Size(64, 64); 
-            myImageList.ColorDepth = ColorDepth.Depth32Bit; 
-            lstPhoto.LargeImageList = myImageList; 
+            ImageList myImageList = new ImageList();
+            myImageList.ImageSize = new Size(64, 64);
+            myImageList.ColorDepth = ColorDepth.Depth32Bit;
+            lstPhoto.LargeImageList = myImageList;
 
-            string connectionString = UtilitySql.Sql_CnnStr; 
-            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp WHERE DocID=" + txtDocID.Text + " AND UserID=" + UtilitySystem.Sys_UserID; 
+            string connectionString = UtilitySql.Sql_CnnStr;
+            string query = "SELECT PhotoID, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp WHERE DocID=" + txtDocID.Text + " AND UserID=" + UtilitySystem.Sys_UserID;
 
-            using (SqlConnection connection = new SqlConnection(connectionString)) 
-            using (SqlCommand command = new SqlCommand(query, connection)) 
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
                 try
                 {
-                    connection.Open(); 
-                    using (SqlDataReader reader = command.ExecuteReader()) 
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        int imageIndex = 0; 
-                        while (reader.Read()) 
+                        int imageIndex = 0;
+                        while (reader.Read())
                         {
-                            string name = reader["Description"].ToString(); 
+                            string name = reader["Description"].ToString();
 
-                            if (reader["Photo"] != DBNull.Value) 
+                            if (reader["Photo"] != DBNull.Value)
                             {
-                                byte[] imageBytes = (byte[])reader["Photo"]; 
+                                byte[] imageBytes = (byte[])reader["Photo"];
 
-                                using (MemoryStream ms = new MemoryStream(imageBytes)) 
-                                using (Image fullImg = Image.FromStream(ms)) 
+                                using (MemoryStream ms = new MemoryStream(imageBytes))
+                                using (Image fullImg = Image.FromStream(ms))
                                 {
-                                    // Create a lightweight thumbnail for the list view
                                     Image thumb = fullImg.GetThumbnailImage(64, 64, () => false, IntPtr.Zero);
                                     myImageList.Images.Add(thumb);
                                 }
 
-                                ListViewItem item = new ListViewItem(name, imageIndex); 
-                                lstPhoto.Items.Add(item); 
-                                imageIndex++; 
+                                ListViewItem item = new ListViewItem(name, imageIndex);
+                                lstPhoto.Items.Add(item);
+                                imageIndex++;
                             }
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error loading images: " + ex.Message); 
+                    MessageBox.Show("Error loading images: " + ex.Message);
                 }
                 finally
                 {
-                    lstPhoto.EndUpdate(); // Resume redraw once
+                    lstPhoto.EndUpdate();
                 }
             }
         }
@@ -564,12 +502,6 @@ namespace EMR_Win.UI
         {
             imageSliderPhoto.ClearImages();
 
-            // 1. Initialize components
-            //ImageList myImageList = new ImageList();
-            //myImageList.ImageSize = new Size(64, 64); // Customize size
-            //myImageList.ColorDepth = ColorDepth.Depth32Bit;
-
-            // 2. Fetch from Database
             string connectionString = UtilitySql.Sql_CnnStr;
             string query = "SELECT PhotoID, PhotoSr, DocID, DocTypeID, Description, Photo FROM PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
 
@@ -585,38 +517,48 @@ namespace EMR_Win.UI
                             int imageIndex = 0;
                             int iDocTypeID = 0;
 
+                            string firstCaption = "";
+                            string firstDocType = "";
+                            string firstPage = "";
+
                             while (reader.Read())
                             {
                                 string page = reader["PhotoSr"].ToString();
                                 string name = reader["Description"].ToString();
 
-                                if (imageIndex == 0)
-                                {
-                                    this.lblPage.Tag = page;
-                                    this.lblPage.Text = "# " + page;
-                                    this.txtDescription.Text = name;
-                                    this.cboDocType.SelectedValue = reader["DocTypeID"].ToString();                                    
-                                }
-
-                                // Check if the image cell is not null
                                 if (reader["Photo"] != DBNull.Value)
                                 {
                                     iDocTypeID = Convert.ToInt32(reader["DocTypeID"].ToString());
+
+                                    if (imageIndex == 0)
+                                    {
+                                        firstPage = page;
+                                        firstCaption = name;
+                                        firstDocType = iDocTypeID.ToString();
+                                    }
+
                                     byte[] imageBytes = (byte[])reader["Photo"];
 
-                                    // Convert byte array to Image object
                                     using (MemoryStream ms = new MemoryStream(imageBytes))
                                     {
                                         Image img = Image.FromStream(ms);
                                         imageSliderPhoto.AddImage(img, iDocTypeID, name, Color.Maroon);
                                     }
 
-                                    // 3. Add item to ListView referencing the current image index
-                                    //ListViewItem item = new ListViewItem(name, imageIndex);
-                                    //lstPhoto.Items.Add(item);
-
-                                    imageIndex++; // Increment index for the next photo
+                                    imageIndex++;
                                 }
+                            }
+
+                            if (imageIndex > 0)
+                            {
+                                _syncing = true;
+
+                                this.lblPage.Tag = firstPage;
+                                this.lblPage.Text = "# " + firstPage;
+                                this.txtDescription.Text = firstCaption;
+                                this.cboDocType.SelectedValue = firstDocType;
+
+                                _syncing = false;
                             }
                         }
 
@@ -632,6 +574,15 @@ namespace EMR_Win.UI
                         else
                         {
                             this.lbFileCountDesp.Text = " file uploaded.";
+                        }
+
+                        if (lstPhoto.Items.Count > 0)
+                        {
+                            int lastIndex = lstPhoto.Items.Count - 1;
+                            lstPhoto.SelectedItems.Clear();
+                            lstPhoto.Items[lastIndex].Selected = true;
+                            lstPhoto.Items[lastIndex].Focused = true;
+                            lstPhoto.EnsureVisible(lastIndex);
                         }
                     }
                     catch (Exception ex)
@@ -684,220 +635,71 @@ namespace EMR_Win.UI
 
         private void ScanAndUpload()
         {
-            byte[] jpgBytes;
-
-            try
+            using (frmScannerPreview previewForm = new frmScannerPreview())
             {
-                //WIA.CommonDialog dialog = new WIA.CommonDialog();
-
-                //// Use correct JPEG GUID format
-                //const string wiaFormatJPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
-
-                //ImageFile image = dialog.ShowAcquireImage(
-                //    WiaDeviceType.ScannerDeviceType,
-                //    WiaImageIntent.ColorIntent,
-                //    WiaImageBias.MinimizeSize,
-                //    wiaFormatJPEG,
-                //    false, true, false);
-
-                DeviceManager manager = new DeviceManager();
-                DeviceInfo scannerInfo = null;
-
-                // Get first scanner
-                foreach (DeviceInfo info in manager.DeviceInfos)
+                if (previewForm.ShowDialog() == DialogResult.OK)
                 {
-                    if (info.Type == WiaDeviceType.ScannerDeviceType)
+                    byte[] jpgBytes = previewForm.CapturedJpgBytes;
+                    string customDescription = previewForm.CapturedDescription;
+                    int customDocTypeID = previewForm.CapturedDocTypeID;
+
+                    try
                     {
-                        scannerInfo = info;
-                        break;
+                        this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+                        int docId = Convert.ToInt32(this.txtDocID.Text);
+                        string NewDocID = "0";
+
+                        if (docId == 0)
+                        {
+                            Object[] paramTran = { "DocID", NewDocID };
+                            UtilitySql.ReturnProcedure("GetLastID", paramTran);
+                            NewDocID = paramTran[1].ToString();
+                            UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
+                            this.txtDocID.Text = NewDocID;
+                            docId = Convert.ToInt32(NewDocID);
+                        }
+
+                        int consultId = UtilitySystem.Sys_ConsultID;
+                        int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
+
+                        int procedureId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Procedure_ID) From Category_Procedures Where Category_ID=" + customDocTypeID + "), 0)"));
+                        int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
+
+                        int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+
+                        photoSr++;
+
+                        using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(UtilitySql.Sql_CnnStr))
+                        {
+                            con.Open();
+                            System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand(@"
+                            INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp
+                            (DocID, DocTypeID, ConsultID, PatientID, PhotoSr, Procedure_ID, Label_ID, Description, Photo, MultiSelected, MainSelected, UserID, Updated)
+                            VALUES
+                            (@DocID, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 0, 1, @UserID, 1)", con);
+
+                            cmd.Parameters.AddWithValue("@DocID", docId);
+                            cmd.Parameters.AddWithValue("@DocTypeID", customDocTypeID);
+                            cmd.Parameters.AddWithValue("@ConsultID", consultId);
+                            cmd.Parameters.AddWithValue("@PatientID", patientId);
+                            cmd.Parameters.AddWithValue("@PhotoSr", photoSr);
+                            cmd.Parameters.AddWithValue("@Procedure_ID", procedureId);
+                            cmd.Parameters.AddWithValue("@Label_ID", labelId);
+                            cmd.Parameters.AddWithValue("@Desc", customDescription);
+                            cmd.Parameters.Add("@Photo", System.Data.SqlDbType.VarBinary).Value = jpgBytes;
+                            cmd.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        LoadImagesFromDatabase();
+                        LoadImagesFromDatabase_ImageSlider();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Database Save Error: " + ex.Message, "Error");
                     }
                 }
-
-                if (scannerInfo == null)
-                {
-                    MessageBox.Show("No scanner found.");
-                    return;
-                }
-
-                Device device = scannerInfo.Connect();
-                Item item = device.Items[1];
-
-                // WIA property IDs
-                const int WIA_HORIZONTAL_DPI = 6147;
-                const int WIA_VERTICAL_DPI = 6148;
-                const int WIA_HORIZONTAL_EXTENT = 6151;
-                const int WIA_VERTICAL_EXTENT = 6152;
-
-                //// Set resolution to 100 DPI
-                //item.Properties[WIA_HORIZONTAL_DPI].set_Value(100);
-                //item.Properties[WIA_VERTICAL_DPI].set_Value(100);
-
-                //// Optional: set scan area size (in pixels)
-                //// Example: 8.27 x 11.69 in (A4) at 100 DPI
-                //item.Properties[WIA_HORIZONTAL_EXTENT].set_Value(827);
-                //item.Properties[WIA_VERTICAL_EXTENT].set_Value(1169);
-
-                try
-                {
-                    bool hFound = false;
-                    bool vFound = false;
-
-                    foreach (Property prop in item.Properties)
-                    {
-                        if (prop.PropertyID == WIA_HORIZONTAL_DPI)
-                        {
-                            prop.set_Value(100);
-                            hFound = true;
-                        }
-
-                        if (prop.PropertyID == WIA_VERTICAL_DPI)
-                        {
-                            prop.set_Value(100);
-                            vFound = true;
-                        }
-
-                        if (prop.PropertyID == WIA_HORIZONTAL_EXTENT)
-                        {
-                            prop.set_Value(827);
-                            vFound = true;
-                        }
-
-                        if (prop.PropertyID == WIA_VERTICAL_EXTENT)
-                        {
-                            prop.set_Value(1169);
-                            vFound = true;
-                        }
-                    }
-
-                    //MessageBox.Show($"H-DPI found: {hFound}, V-DPI found: {vFound}");
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
-
-                // Transfer as JPEG
-                const string WIA_FORMAT_JPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
-
-                ImageFile image = (ImageFile)item.Transfer(WIA_FORMAT_JPEG);
-
-                if (image == null)
-                {
-                    return;
-                }
-                else
-                {
-                    byte[] bmpBytes = (byte[])image.FileData.get_BinaryData();
-
-                    using (var msIn = new MemoryStream(bmpBytes))
-                    using (var bmp = new Bitmap(msIn))
-                    using (var msOut = new MemoryStream())
-                    {
-                        // keep 100 DPI
-                        bmp.SetResolution(100, 100);
-
-                        // save as JPEG with quality 85
-                        var jpgEncoder = ImageCodecInfo.GetImageEncoders()
-                            .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
-
-                        var encParams = new EncoderParameters(1);
-                        encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
-
-                        bmp.Save(msOut, jpgEncoder, encParams);
-
-                        jpgBytes = msOut.ToArray();
-
-                        // save jpgBytes to SQL Server VARBINARY(MAX)
-                    }
-                }
-
-                string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
-
-                if (File.Exists(tempPath))
-                {
-                    File.Delete(tempPath);
-                }
-                image.SaveFile(tempPath);
-
-                byte[] bytes = File.ReadAllBytes(tempPath);
-
-                string fileName = Guid.NewGuid() + ".jpg";
-
-                using (MemoryStream ms = new MemoryStream(bytes))
-                {
-                    Image uploadedImage = Image.FromStream(ms);
-
-                    // Add image to ImageList using its unique DB ID as the key
-                    lstPhoto.LargeImageList.Images.Add(1.ToString(), uploadedImage);
-
-                    // 6. Create and append the new item to the ListView
-                    ListViewItem newItem = new ListViewItem(fileName);
-                    newItem.ImageKey = 1.ToString();
-                    newItem.Tag = 1; // Stores DB ID for easy access later
-
-                    lstPhoto.Items.Add(newItem);
-                }
-
-                this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
-                int docId = Convert.ToInt32(this.txtDocID.Text);
-                string NewDocID = "0";
-
-                if (docId == 0)
-                {
-                    Object[] paramTran = { "DocID", NewDocID };
-                    UtilitySql.ReturnProcedure("GetLastID", paramTran);
-                    NewDocID = paramTran[1].ToString();
-                    UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
-                    this.txtDocID.Text = NewDocID;
-                    docId = Convert.ToInt32(NewDocID);
-                }
-
-                int docTypeId = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : Convert.ToInt32(this.txtDocTypeID.Text);
-                int consultId = UtilitySystem.Sys_ConsultID;
-                int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
-
-                //dUtil.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + userId + " And DocID=" + docId);
-                //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
-                int procedureId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Procedure_ID) From Category_Procedures Where Category_ID=" + docTypeId + "), 0)"));
-                int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
-
-                int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
-
-                string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
-
-                photoSr++;
-
-                using (SqlConnection con = new SqlConnection(UtilitySql.Sql_CnnStr))
-                {
-                    con.Open();
-
-                    SqlCommand cmd = new SqlCommand(@"
-                    INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp
-                    (DocID, DocTypeID, ConsultID, PatientID, PhotoSr, Procedure_ID, Label_ID, Description, Photo, MultiSelected, MainSelected, UserID, Updated)
-                    VALUES
-                    (@DocID, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 0, 1, @UserID, 1)", con);
-
-                    cmd.Parameters.AddWithValue("@DocID", docId);
-                    cmd.Parameters.AddWithValue("@DocTypeID", docTypeId);
-                    cmd.Parameters.AddWithValue("@ConsultID", consultId);
-                    cmd.Parameters.AddWithValue("@PatientID", patientId);
-                    cmd.Parameters.AddWithValue("@PhotoSr", photoSr);
-                    cmd.Parameters.AddWithValue("@Procedure_ID", procedureId);
-                    cmd.Parameters.AddWithValue("@Label_ID", labelId);
-                    cmd.Parameters.AddWithValue("@Desc", strDesp);
-                    cmd.Parameters.Add("@Photo", SqlDbType.VarBinary).Value = jpgBytes;
-                    cmd.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
-
-                    cmd.ExecuteNonQuery();
-
-                }
-
-                LoadImagesFromDatabase_ImageSlider();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Scan failed: " + ex.Message);
             }
         }
 
@@ -907,14 +709,12 @@ namespace EMR_Win.UI
 
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
-                // 1. Enable multiple file selection
                 openFileDialog.Multiselect = true;
                 openFileDialog.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
                 openFileDialog.Title = "Select Photos to Upload";
 
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    // Ensure the ListView's ImageList is initialized before starting the loop
                     if (lstPhoto.LargeImageList == null)
                     {
                         ImageList myImageList = new ImageList();
@@ -926,7 +726,6 @@ namespace EMR_Win.UI
 
                     int successCount = 0;
 
-                    // 2. Loop through all selected file paths
                     foreach (string filePath in openFileDialog.FileNames)
                     {
                         fileSr++;
@@ -934,25 +733,20 @@ namespace EMR_Win.UI
                         try
                         {
                             string fileName = Path.GetFileName(filePath);
-
-                            // 3. Read file into a byte array
                             byte[] imageBytes = File.ReadAllBytes(filePath);
 
-                            // 4. Save to DB (Uses the same SaveImageToDatabase method from earlier)
+                            // ဒီနေရာမှာ ပုံအကြီးတွေကိုပါ ချုံ့ပြီး (SaveImageToDatabase ထဲတွင်) သိမ်းမည်
                             int newId = SaveImageToDatabase(fileSr, fileName, imageBytes, true);
 
-                            // 5. Convert bytes back to an Image object for visual cache
-                            using (MemoryStream ms = new MemoryStream(imageBytes))
+                            // Database သို့ save ပြီးသောပုံကို ပြန်ယူ၍ List တွင်ပြမည်
+                            using (MemoryStream ms = new MemoryStream(GetImageBytesFromDB(newId)))
                             {
                                 Image uploadedImage = Image.FromStream(ms);
-
-                                // Add image to ImageList using its unique DB ID as the key
                                 lstPhoto.LargeImageList.Images.Add(newId.ToString(), uploadedImage);
 
-                                // 6. Create and append the new item to the ListView
                                 ListViewItem newItem = new ListViewItem(fileName);
                                 newItem.ImageKey = newId.ToString();
-                                newItem.Tag = newId; // Stores DB ID for easy access later
+                                newItem.Tag = newId;
 
                                 lstPhoto.Items.Add(newItem);
                             }
@@ -961,7 +755,6 @@ namespace EMR_Win.UI
                         }
                         catch (Exception ex)
                         {
-                            // Log or show error for the specific failed image, then continue with the rest
                             MessageBox.Show($"Failed to upload {Path.GetFileName(filePath)}. Error: {ex.Message}");
                         }
                     }
@@ -976,6 +769,39 @@ namespace EMR_Win.UI
             }
         }
 
+        // Database မှ ပုံကို Byte ပြန်ဆွဲထုတ်ရန် Helper Method
+        private byte[] GetImageBytesFromDB(int fileSr)
+        {
+            using (SqlConnection connection = new SqlConnection(UtilitySql.Sql_CnnStr))
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand("SELECT Photo FROM PD_Photo_MedicalDischargeRecord_Tmp WHERE DocID=@DocID AND PhotoSr=@PhotoSr AND UserID=@UserID", connection))
+                {
+                    command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                    command.Parameters.AddWithValue("@PhotoSr", fileSr);
+                    command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                    return (byte[])command.ExecuteScalar();
+                }
+            }
+        }
+
+        // Browse မှ ပုံများကို Database တွင် မသိမ်းမီ နေရာမစားစေရန် Resize ဖြင့်ချုံ့ပေးမည့် Method
+        private Bitmap ResizeImage(Bitmap image, int maxWidth)
+        {
+            if (image.Width <= maxWidth) return image;
+
+            int newWidth = maxWidth;
+            int newHeight = (int)(image.Height * ((float)newWidth / image.Width));
+
+            Bitmap newImage = new Bitmap(newWidth, newHeight);
+            using (Graphics g = Graphics.FromImage(newImage))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(image, 0, 0, newWidth, newHeight);
+            }
+            return newImage;
+        }
+
         private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes, bool bNew)
         {
             byte[] jpgBytes;
@@ -983,70 +809,74 @@ namespace EMR_Win.UI
             int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : 106;
             string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
 
-            //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
             using (var msIn = new MemoryStream(imageBytes))
             using (var bmp = new Bitmap(msIn))
-            using (var msOut = new MemoryStream())
             {
-                // keep 100 DPI
-                bmp.SetResolution(100, 100);
-
-                // save as JPEG with quality 85
-                var jpgEncoder = ImageCodecInfo.GetImageEncoders()
-                    .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
-
-                var encParams = new EncoderParameters(1);
-                encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
-
-                bmp.Save(msOut, jpgEncoder, encParams);
-
-                jpgBytes = msOut.ToArray();
-
-                // save jpgBytes to SQL Server VARBINARY(MAX)
-            }
-            
-            if ((bNew) || (fileSr == 0))
-            {
-                fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
-            }
-            else
-            {
-                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + this.txtDocID.Text + " And PhotoSr=" + fileSr);
+                // Browse ကနေရွေးလိုက်တဲ့ ပုံကြီးတွေကို Database မှာ နေရာမစားစေရန် အလိုအလျောက်ချုံ့မည် (Max Width 1600)
+                using (Bitmap processedBmp = ResizeImage(bmp, 1600))
+                using (var msOut = new MemoryStream())
+                {
+                    processedBmp.SetResolution(100, 100);
+                    var jpgEncoder = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+                    var encParams = new EncoderParameters(1);
+                    encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 70L); // Quality ကို 70 ဖြင့်သိမ်းမည်
+                    processedBmp.Save(msOut, jpgEncoder, encParams);
+                    jpgBytes = msOut.ToArray();
+                }
             }
 
             string connectionString = UtilitySql.Sql_CnnStr;
-            // The query returns the new ID of the inserted row
-            string query = "INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
-                        " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
-                        " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
-                        " @PhotoSr, @Description, @Photo, @MultiSelected, @MainSelected, @UserID, @Updated)";
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
-                    command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
-                    command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
-                    command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
-                    command.Parameters.AddWithValue("@ConsultID", UtilitySystem.Sys_ConsultID);
-                    command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
-                    command.Parameters.AddWithValue("@PhotoSr", fileSr);
-                    command.Parameters.AddWithValue("@Description", strDesp);
-                    command.Parameters.AddWithValue("@Photo", jpgBytes);
-                    command.Parameters.AddWithValue("@MultiSelected", 0);
-                    command.Parameters.AddWithValue("@MainSelected", 1);
-                    command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
-                    command.Parameters.AddWithValue("@Updated", 1);
+                connection.Open();
 
-                    connection.Open();
-                    // Execute and return the newly generated primary key ID
-                    //return (int)command.ExecuteScalar();
-                    command.ExecuteScalar();
-                    return 1;
+                if (bNew)
+                {
+                    fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
+
+                    string queryInsert = "INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
+                                " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
+                                " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
+                                " @PhotoSr, @Description, @Photo, @MultiSelected, @MainSelected, @UserID, @Updated)";
+
+                    using (SqlCommand command = new SqlCommand(queryInsert, connection))
+                    {
+                        command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                        command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
+                        command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
+                        command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
+                        command.Parameters.AddWithValue("@ConsultID", UtilitySystem.Sys_ConsultID);
+                        command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
+                        command.Parameters.AddWithValue("@PhotoSr", fileSr);
+                        command.Parameters.AddWithValue("@Description", strDesp);
+                        command.Parameters.AddWithValue("@Photo", jpgBytes);
+                        command.Parameters.AddWithValue("@MultiSelected", 0);
+                        command.Parameters.AddWithValue("@MainSelected", 1);
+                        command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                        command.Parameters.AddWithValue("@Updated", 1);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+                else
+                {
+                    string queryUpdate = "UPDATE PD_Photo_MedicalDischargeRecord_Tmp SET Description = @Description, DocTypeID = @DocTypeID, Updated = 1 " +
+                                         "WHERE UserID = @UserID AND DocID = @DocID AND PhotoSr = @PhotoSr";
+
+                    using (SqlCommand command = new SqlCommand(queryUpdate, connection))
+                    {
+                        command.Parameters.AddWithValue("@Description", strDesp);
+                        command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
+                        command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                        command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                        command.Parameters.AddWithValue("@PhotoSr", fileSr);
+
+                        command.ExecuteNonQuery();
+                    }
                 }
             }
+            return fileSr;
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -1069,9 +899,7 @@ namespace EMR_Win.UI
             UtilitySystem.Sys_DocID = vNewID;
 
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-
             UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_MedicalDischargeRecord_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
@@ -1097,7 +925,6 @@ namespace EMR_Win.UI
             this.txtPName.Text = UtilitySystem.Sys_PatientName;
             this.txtRN.Text = UtilitySystem.Sys_SelectedRegNo;
 
-
             this.txtAge.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
             this.txtAge.Text = txtAge.Text != "" ? txtAge.Text : "0";
 
@@ -1105,16 +932,13 @@ namespace EMR_Win.UI
 
             this.txtPhNo.Text = UtilitySql.fExecSql("Select Phone from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
             this.txtMRegNo.Text = UtilitySystem.Sys_SelectedRegNo;
-            this.txtMAgeYear.Text= UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
-            this.txtMAgeYear.Text= txtAge.Text != "" ? txtAge.Text : "0";
+            this.txtMAgeYear.Text = UtilitySql.fExecSql("Select Age from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
+            this.txtMAgeYear.Text = txtAge.Text != "" ? txtAge.Text : "0";
 
             string strTownship = UtilitySql.fExecSql("Select isnull(TSP_ID,0) from Patient where PatientID=" + UtilitySystem.Sys_PatientID);
-            //this.cboMTownship.SelectedValue= strTownship;
-            //this.cboState.SelectedValue = UtilitySql.fExecSql("Select isnull((Select isnull(StateDivisionID,0) from Township where StateDivisionID=" + strTownship + "), null)");
             if (!string.IsNullOrEmpty(strTownship) && int.TryParse(strTownship, out int tspId) && tspId > 0)
             {
-                this.cboMTownship.SelectedValue = tspId; // or strTownship depending on ValueMember type
-
+                this.cboMTownship.SelectedValue = tspId;
                 string strState = UtilitySql.fExecSql("Select isnull(StateDivisionID, 0) from Township where TownshipID=" + tspId);
 
                 if (int.TryParse(strState, out int stateId))
@@ -1127,7 +951,6 @@ namespace EMR_Win.UI
                 this.cboMTownship.SelectedIndex = -1;
                 this.cboState.SelectedIndex = -1;
             }
-
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -1169,10 +992,8 @@ namespace EMR_Win.UI
                 return;
             }
 
-            // Get the exact text of the clicked option
             string selectedText = e.ClickedItem.Text;
 
-            // Use a switch statement to run different code for each option
             switch (selectedText)
             {
                 case "Medical Discharge Record Print":
@@ -1250,6 +1071,7 @@ namespace EMR_Win.UI
             ScanAndUpload();
         }
 
+        // --- Export ထုတ်ရာတွင် ဖိုင်ဆိုဒ်မကြီးစေရန် ဤနေရာကို အသစ်ပြင်ဆင်ထားပါသည် ---
         private void btnExport_Click(object sender, EventArgs e)
         {
             Image image = (Image)imageSliderPhoto.CurrentImage;
@@ -1260,31 +1082,36 @@ namespace EMR_Win.UI
                 return;
             }
 
-            // Configure the save dialog
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
                 saveFileDialog.Title = "Export Image File";
-                saveFileDialog.Filter = "PNG Image|*.png|JPEG Image|*.jpg|Bitmap Image|*.bmp";
-                saveFileDialog.DefaultExt = "png";
+
+                // JPEG ကို ပထမဆုံးထားမည် (Default)
+                saveFileDialog.Filter = "JPEG Image|*.jpg|PNG Image|*.png|Bitmap Image|*.bmp";
+                saveFileDialog.DefaultExt = "jpg";
+                saveFileDialog.FilterIndex = 1;
 
                 if (saveFileDialog.ShowDialog() == DialogResult.OK)
                 {
-                    ImageFormat format = ImageFormat.Png;
-
-                    switch (saveFileDialog.FilterIndex)
-                    {
-                        case 2:
-                            format = ImageFormat.Jpeg;
-                            break;
-                        case 3:
-                            format = ImageFormat.Bmp;
-                            break;
-                    }
-
-                    // FIX: Create a fresh copy in memory to bypass GDI+ file locks
                     using (Bitmap bitmapCopy = new Bitmap(image))
                     {
-                        bitmapCopy.Save(saveFileDialog.FileName, format);
+                        if (saveFileDialog.FilterIndex == 1) // JPEG format
+                        {
+                            var jpgEncoder = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+                            var encParams = new EncoderParameters(1);
+
+                            // Export ထုတ်ချိန်တွင်လည်း ဖိုင်ဆိုဒ်မကြီးစေရန် Quality ကို ထိန်းထားမည်
+                            encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 80L);
+                            bitmapCopy.Save(saveFileDialog.FileName, jpgEncoder, encParams);
+                        }
+                        else if (saveFileDialog.FilterIndex == 2) // PNG
+                        {
+                            bitmapCopy.Save(saveFileDialog.FileName, ImageFormat.Png);
+                        }
+                        else // BMP
+                        {
+                            bitmapCopy.Save(saveFileDialog.FileName, ImageFormat.Bmp);
+                        }
                     }
 
                     MessageBox.Show("Image exported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1294,20 +1121,38 @@ namespace EMR_Win.UI
 
         private void btnDeleteImg_Click(object sender, EventArgs e)
         {
-            string PhotoDesp = imageSliderPhoto.CurrentCaption;
-            string PhotoID = UtilitySql.fExecSql("Select PhotoID From PD_Photo_MedicalDischargeRecord_Tmp Where Description='" + PhotoDesp + "' And DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-
-            if (PhotoID == "")
+            int targetPhotoSr = -1;
+            if (lstPhoto.SelectedIndices.Count > 0)
             {
-                MessageBox.Show("There is no current photo!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                targetPhotoSr = lstPhoto.SelectedIndices[0] + 1;
+            }
+            else
+            {
+                targetPhotoSr = imageSliderPhoto.CurrentIndex + 1;
+            }
+
+            if (targetPhotoSr <= 0)
+            {
+                MessageBox.Show("ဖျက်ရန် ပုံကို ရွေးချယ်ထားခြင်း မရှိပါ။", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
-            if (MessageBox.Show("Are you sure to delete this photo?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (MessageBox.Show("ပုံကို အမှန်တကယ် ဖျက်မှာ သေချာပါသလား?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
-                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Delete From EMR_IMG..PD_Photo Where DocID=" + txtDocID.Text + " And DocTypeID=106");
-                MessageBox.Show("Delete Complete.", UtilitySystem.Msg_Title);
+                string query = $"Delete From PD_Photo_MedicalDischargeRecord_Tmp Where DocID={txtDocID.Text} And UserID={UtilitySystem.Sys_UserID} And PhotoSr={targetPhotoSr}";
+
+                UtilitySql.ExecSql(query);
+
+                DataTable dtRemaining = UtilitySql.GetDataTable($"Select PhotoID From PD_Photo_MedicalDischargeRecord_Tmp Where DocID={txtDocID.Text} And UserID={UtilitySystem.Sys_UserID} Order By PhotoID", 0);
+                int newSr = 1;
+                foreach (DataRow row in dtRemaining.Rows)
+                {
+                    UtilitySql.ExecSql($"Update PD_Photo_MedicalDischargeRecord_Tmp Set PhotoSr={newSr} Where PhotoID={row["PhotoID"]}");
+                    newSr++;
+                }
+
+                MessageBox.Show("Delete Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 btnReload_Click(null, null);
             }
         }
@@ -1515,7 +1360,6 @@ namespace EMR_Win.UI
 
         private void btnSaveImage_Click(object sender, EventArgs e)
         {
-
             try
             {
                 int fileSr = 0;
@@ -1523,11 +1367,10 @@ namespace EMR_Win.UI
                 {
                     fileSr = Convert.ToInt32(this.lblPage.Tag);
                 }
-                
+
                 string fileName = this.txtDescription.Text;
 
-                // 3. Read file into a byte array
-                Image image = (Image) imageSliderPhoto.CurrentImage;
+                Image image = (Image)imageSliderPhoto.CurrentImage;
 
                 byte[] bmpBytes;
                 if (image == null)
@@ -1539,50 +1382,54 @@ namespace EMR_Win.UI
                     bmpBytes = UtilitySystem.ImageToByteArray(image);
                 }
 
-
-                // 4. Save to DB (Uses the same SaveImageToDatabase method from earlier)
                 int newId = SaveImageToDatabase(fileSr, fileName, bmpBytes, false);
             }
             catch (Exception ex)
             {
-                // Log or show error for the specific failed image, then continue with the rest
                 MessageBox.Show($"Failed to upload {this.txtDescription.Text}. Error: {ex.Message}");
             }
 
             MessageBox.Show("Temporary Saving Image Complete.", UtilitySystem.Msg_Title);
         }
 
-        private void imageSliderPhoto_LeftButtonClicked(object sender, EventArgs e)
-        {
+        private void imageSliderPhoto_LeftButtonClicked(object sender, EventArgs e) { }
 
-        }
-
-        private void imageSliderPhoto_RightButtonClicked(object sender, EventArgs e)
-        {
-            
-        }
+        private void imageSliderPhoto_RightButtonClicked(object sender, EventArgs e) { }
 
         private void imageSliderPhoto_ImageChanged(object sender, ImageChangedEventArgs e)
         {
+            if (_syncing)
+                return;
+
             _syncing = true;
-
-            lblPage.Tag = (e.PageIndex + 1).ToString();
-            lblPage.Text = "# " + (e.PageIndex + 1).ToString();
-            
-            this.cboDocType.SelectedValue = e.DocTypeID;
-            this.txtDescription.Text = e.Caption;
-
-            // Synchronize ListView selection
-            if (e.PageIndex >= 0 && e.PageIndex < lstPhoto.Items.Count)
+            try
             {
-                lstPhoto.SelectedItems.Clear();
+                lblPage.Tag = (e.PageIndex + 1).ToString();
+                lblPage.Text = "# " + (e.PageIndex + 1).ToString();
 
-                lstPhoto.Items[e.PageIndex].Selected = true;
-                lstPhoto.Items[e.PageIndex].Focused = true;
-                lstPhoto.EnsureVisible(e.PageIndex);
+                this.cboDocType.SelectedValue = e.DocTypeID;
+
+                if (e.PageIndex >= 0 && e.PageIndex < lstPhoto.Items.Count)
+                {
+                    if (lstPhoto.SelectedIndices.Count == 0 || lstPhoto.SelectedIndices[0] != e.PageIndex)
+                    {
+                        lstPhoto.SelectedItems.Clear();
+                        lstPhoto.Items[e.PageIndex].Selected = true;
+                        lstPhoto.Items[e.PageIndex].Focused = true;
+                        lstPhoto.EnsureVisible(e.PageIndex);
+                    }
+
+                    this.txtDescription.Text = lstPhoto.Items[e.PageIndex].Text;
+                }
+                else
+                {
+                    this.txtDescription.Text = e.Caption;
+                }
             }
-
-            _syncing = false;
+            finally
+            {
+                _syncing = false;
+            }
         }
 
         private void txtPrinciple_DoubleClick(object sender, EventArgs e)
@@ -1600,7 +1447,6 @@ namespace EMR_Win.UI
 
         private void tabControlBody_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Check if the Image Documents tab is selected (e.g., index 6 or by name)
             if (tabControlBody.SelectedTab == tabImage && !_imagesLoaded)
             {
                 if (!string.IsNullOrEmpty(txtDocID.Text))
@@ -1621,7 +1467,11 @@ namespace EMR_Win.UI
                 return;
 
             int selectedIndex = lstPhoto.SelectedIndices[0];
-            imageSliderPhoto.ShowImage(selectedIndex);
+
+            if (imageSliderPhoto.CurrentIndex != selectedIndex)
+            {
+                imageSliderPhoto.ShowImage(selectedIndex);
+            }
         }
 
         private void txtMPDiagnosisCodeText_DoubleClick(object sender, EventArgs e)
@@ -2032,7 +1882,7 @@ namespace EMR_Win.UI
             _isSyncing = true;
             try
             {
-                this.rdoMAge4.Checked = this.rdoAge4.Checked;
+                this.rdoMAge4.Checked = this.rdoMAge4.Checked;
             }
             finally
             {
@@ -2166,26 +2016,21 @@ namespace EMR_Win.UI
             TabPage tabPage = tabCtrl.TabPages[e.Index];
             Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
 
-            // Determine if the current tab is selected
             bool isSelected = (e.State == DrawItemState.Selected);
 
-            // Customize your colors
             Color textColor = isSelected ? Color.DarkGreen : Color.Black;
             Color backColor = isSelected ? Color.White : SystemColors.Control;
 
-            // 1. Draw the background
             using (SolidBrush backBrush = new SolidBrush(backColor))
             {
                 e.Graphics.FillRectangle(backBrush, tabBounds);
             }
 
-            // 2. Determine font style based on selection
             FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
 
             string tabCaption = tabPage.Text.Replace("&&", "&");
             tabCaption = tabCaption.Replace("&", "&&");
 
-            // 3. Draw the text using the new font style
             using (Font tabFont = new Font(e.Font, style))
             {
                 TextRenderer.DrawText(
@@ -2199,5 +2044,4 @@ namespace EMR_Win.UI
             }
         }
     }
-
 }

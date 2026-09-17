@@ -49,7 +49,7 @@ namespace EMR_Win
 
         protected virtual void OnImageChanged()
         {
-            if (_pageIndex <= 0) { return; }
+            if (_pageIndex < 0 || _pageIndex >= _imageList.Count) { return; } // ပထမပုံ (Index 0) အပါအဝင် အားလုံးအတွက် အလုပ်လုပ်စေရန် ပြင်ဆင်ခြင်း
             ImageChanged?.Invoke(this,
                 new ImageChangedEventArgs(
                     _pageIndex,
@@ -382,7 +382,18 @@ namespace EMR_Win
             try
             {
                 Color captionBgColor = Color.FromArgb(CaptionOpacity, _captionBgColor[_pageIndex].R, _captionBgColor[_pageIndex].G, _captionBgColor[_pageIndex].B);
-                g.DrawImage(_imageList[_pageIndex], new Rectangle(0, 0, this.Width, this.Height));
+
+                // ပုံကို အချိုးအစားမပျက်စေဘဲ အလယ်တည့်တည့်တွင် ချိန်ညှိ၍ ဆွဲခြင်း
+                Image img = _imageList[_pageIndex];
+                float scale = Math.Min((float)this.Width / img.Width, (float)this.Height / img.Height);
+                int drawWidth = (int)(img.Width * scale);
+                int drawHeight = (int)(img.Height * scale);
+                int drawX = (this.Width - drawWidth) / 2;
+                int drawY = (this.Height - drawHeight) / 2;
+
+                g.DrawImage(img, drawX, drawY, drawWidth, drawHeight);
+
+                // Caption နောက်ခံအရောင်ချယ်ခြင်း
                 g.FillRectangle(new SolidBrush(captionBgColor), new Rectangle(0, this.Height - this.CaptionHeight, this.Width, this.Height));
 
                 string caption = _captionList[_pageIndex];
@@ -390,23 +401,12 @@ namespace EMR_Win
 
                 CurrentImage = _imageList[_pageIndex];
 
-                PhotoIndex = _pageIndex;
+                // PhotoIndex = _pageIndex; // ဤနေရာတွင် Comment ပိတ်ထားသည်ကို အတိုင်းထားပါ
 
-                //SizeF fontSize = g.MeasureString(_captionList[_pageIndex], this.Font);
-
-                //PrivateFontCollection pfc = new PrivateFontCollection();
-                //pfc.AddFontFile(Application.StartupPath + @"\Fonts\PYIDAUNGSU-1.8.3_REGULAR.ttf");
-
-                //Font uFont = new Font(pfc.Families[0], 16, FontStyle.Regular);
-
-                //Font uFont = new Font("Pyidaungsu-2.5.3_Regular.ttf", 16, FontStyle.Bold);
                 Font uFont = new System.Drawing.Font("Pyidaungsu", 18, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 
                 SizeF fontSize = g.MeasureString(_captionList[_pageIndex], uFont);
-                //fontSize.Height = 50;
                 g.DrawString(_captionList[_pageIndex], uFont, new SolidBrush(this.ForeColor), _captionPosX, this.Height - 10 - (int)(this.CaptionHeight - (fontSize.Height / 2)));
-                //this.Invalidate();
-                //this.Refresh();
             }
             catch { }
         }
