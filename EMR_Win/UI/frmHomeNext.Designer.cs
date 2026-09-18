@@ -31,7 +31,8 @@ namespace EMR_Win.UI
         {
             this.tabCtrlNext = new System.Windows.Forms.TabControl();
             this.tabN = new System.Windows.Forms.TabPage();
-            this.txtNDOB = new System.Windows.Forms.TextBox();
+            this.chkNExpire = new System.Windows.Forms.CheckBox();
+            this.chkNDischarge = new System.Windows.Forms.CheckBox();
             this.label21 = new System.Windows.Forms.Label();
             this.cboNType = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -59,8 +60,9 @@ namespace EMR_Win.UI
             this.label1 = new System.Windows.Forms.Label();
             this.txtNRegNo = new System.Windows.Forms.TextBox();
             this.tabE = new System.Windows.Forms.TabPage();
+            this.chkEExpire = new System.Windows.Forms.CheckBox();
+            this.chkEDischarge = new System.Windows.Forms.CheckBox();
             this.btnPatientSearch = new System.Windows.Forms.Button();
-            this.txtEDOB = new System.Windows.Forms.TextBox();
             this.label22 = new System.Windows.Forms.Label();
             this.cboEType = new System.Windows.Forms.ComboBox();
             this.label11 = new System.Windows.Forms.Label();
@@ -91,10 +93,10 @@ namespace EMR_Win.UI
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
             this.txtPatientID = new System.Windows.Forms.TextBox();
-            this.chkNExpire = new System.Windows.Forms.CheckBox();
-            this.chkNDischarge = new System.Windows.Forms.CheckBox();
-            this.chkEExpire = new System.Windows.Forms.CheckBox();
-            this.chkEDischarge = new System.Windows.Forms.CheckBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label16 = new System.Windows.Forms.Label();
             this.tabCtrlNext.SuspendLayout();
             this.tabN.SuspendLayout();
             this.gBoxNGender.SuspendLayout();
@@ -117,9 +119,10 @@ namespace EMR_Win.UI
             // 
             // tabN
             // 
+            this.tabN.Controls.Add(this.label6);
+            this.tabN.Controls.Add(this.label5);
             this.tabN.Controls.Add(this.chkNExpire);
             this.tabN.Controls.Add(this.chkNDischarge);
-            this.tabN.Controls.Add(this.txtNDOB);
             this.tabN.Controls.Add(this.label21);
             this.tabN.Controls.Add(this.cboNType);
             this.tabN.Controls.Add(this.label10);
@@ -153,15 +156,27 @@ namespace EMR_Win.UI
             this.tabN.Text = "New Patient";
             this.tabN.UseVisualStyleBackColor = true;
             // 
-            // txtNDOB
+            // chkNExpire
             // 
-            this.txtNDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNDOB.Location = new System.Drawing.Point(155, 348);
-            this.txtNDOB.Name = "txtNDOB";
-            this.txtNDOB.Size = new System.Drawing.Size(256, 37);
-            this.txtNDOB.TabIndex = 90;
-            this.txtNDOB.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.txtNDOB.Validated += new System.EventHandler(this.txtNDOB_Validated);
+            this.chkNExpire.AutoSize = true;
+            this.chkNExpire.Location = new System.Drawing.Point(471, 357);
+            this.chkNExpire.Name = "chkNExpire";
+            this.chkNExpire.Size = new System.Drawing.Size(88, 34);
+            this.chkNExpire.TabIndex = 121;
+            this.chkNExpire.Text = "Expired";
+            this.chkNExpire.UseVisualStyleBackColor = true;
+            this.chkNExpire.CheckedChanged += new System.EventHandler(this.chkNExpire_CheckedChanged);
+            // 
+            // chkNDischarge
+            // 
+            this.chkNDischarge.AutoSize = true;
+            this.chkNDischarge.Location = new System.Drawing.Point(471, 295);
+            this.chkNDischarge.Name = "chkNDischarge";
+            this.chkNDischarge.Size = new System.Drawing.Size(114, 34);
+            this.chkNDischarge.TabIndex = 120;
+            this.chkNDischarge.Text = "Discharged";
+            this.chkNDischarge.UseVisualStyleBackColor = true;
+            this.chkNDischarge.CheckedChanged += new System.EventHandler(this.chkNDischarge_CheckedChanged);
             // 
             // label21
             // 
@@ -189,6 +204,7 @@ namespace EMR_Win.UI
             this.label10.Size = new System.Drawing.Size(86, 30);
             this.label10.TabIndex = 87;
             this.label10.Text = "Procedure";
+            this.label10.Visible = false;
             // 
             // cboNProcedure
             // 
@@ -198,6 +214,7 @@ namespace EMR_Win.UI
             this.cboNProcedure.Name = "cboNProcedure";
             this.cboNProcedure.Size = new System.Drawing.Size(155, 38);
             this.cboNProcedure.TabIndex = 86;
+            this.cboNProcedure.Visible = false;
             // 
             // label9
             // 
@@ -220,9 +237,9 @@ namespace EMR_Win.UI
             // txtNAgeM
             // 
             this.txtNAgeM.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNAgeM.Location = new System.Drawing.Point(293, 287);
+            this.txtNAgeM.Location = new System.Drawing.Point(281, 289);
             this.txtNAgeM.Name = "txtNAgeM";
-            this.txtNAgeM.Size = new System.Drawing.Size(118, 37);
+            this.txtNAgeM.Size = new System.Drawing.Size(66, 37);
             this.txtNAgeM.TabIndex = 83;
             this.txtNAgeM.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtNAgeM.Validated += new System.EventHandler(this.txtNAgeM_Validated);
@@ -240,11 +257,10 @@ namespace EMR_Win.UI
             // 
             this.dtpNDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNDOB.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNDOB.Location = new System.Drawing.Point(16, 351);
+            this.dtpNDOB.Location = new System.Drawing.Point(154, 348);
             this.dtpNDOB.Name = "dtpNDOB";
-            this.dtpNDOB.Size = new System.Drawing.Size(46, 37);
+            this.dtpNDOB.Size = new System.Drawing.Size(257, 37);
             this.dtpNDOB.TabIndex = 81;
-            this.dtpNDOB.Visible = false;
             this.dtpNDOB.ValueChanged += new System.EventHandler(this.dtpNDOB_ValueChanged);
             // 
             // label7
@@ -261,7 +277,7 @@ namespace EMR_Win.UI
             this.txtNAgeY.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNAgeY.Location = new System.Drawing.Point(154, 289);
             this.txtNAgeY.Name = "txtNAgeY";
-            this.txtNAgeY.Size = new System.Drawing.Size(119, 37);
+            this.txtNAgeY.Size = new System.Drawing.Size(67, 37);
             this.txtNAgeY.TabIndex = 79;
             this.txtNAgeY.Validated += new System.EventHandler(this.txtNAgeY_Validated);
             // 
@@ -411,10 +427,11 @@ namespace EMR_Win.UI
             // 
             // tabE
             // 
+            this.tabE.Controls.Add(this.label15);
+            this.tabE.Controls.Add(this.label16);
             this.tabE.Controls.Add(this.chkEExpire);
             this.tabE.Controls.Add(this.chkEDischarge);
             this.tabE.Controls.Add(this.btnPatientSearch);
-            this.tabE.Controls.Add(this.txtEDOB);
             this.tabE.Controls.Add(this.label22);
             this.tabE.Controls.Add(this.cboEType);
             this.tabE.Controls.Add(this.label11);
@@ -448,9 +465,30 @@ namespace EMR_Win.UI
             this.tabE.Text = "Existing Patient";
             this.tabE.UseVisualStyleBackColor = true;
             // 
+            // chkEExpire
+            // 
+            this.chkEExpire.AutoSize = true;
+            this.chkEExpire.Location = new System.Drawing.Point(472, 358);
+            this.chkEExpire.Name = "chkEExpire";
+            this.chkEExpire.Size = new System.Drawing.Size(88, 34);
+            this.chkEExpire.TabIndex = 123;
+            this.chkEExpire.Text = "Expired";
+            this.chkEExpire.UseVisualStyleBackColor = true;
+            this.chkEExpire.CheckedChanged += new System.EventHandler(this.chkEExpire_CheckedChanged);
+            // 
+            // chkEDischarge
+            // 
+            this.chkEDischarge.AutoSize = true;
+            this.chkEDischarge.Location = new System.Drawing.Point(472, 296);
+            this.chkEDischarge.Name = "chkEDischarge";
+            this.chkEDischarge.Size = new System.Drawing.Size(114, 34);
+            this.chkEDischarge.TabIndex = 122;
+            this.chkEDischarge.Text = "Discharged";
+            this.chkEDischarge.UseVisualStyleBackColor = true;
+            this.chkEDischarge.CheckedChanged += new System.EventHandler(this.chkEDischarge_CheckedChanged);
+            // 
             // btnPatientSearch
             // 
-            this.btnPatientSearch.BackgroundImage = global::EMR_Win.Properties.Resources.SearchBlue;
             this.btnPatientSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnPatientSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPatientSearch.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -462,17 +500,6 @@ namespace EMR_Win.UI
             this.btnPatientSearch.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnPatientSearch.UseVisualStyleBackColor = true;
             this.btnPatientSearch.Click += new System.EventHandler(this.btnPatientSearch_Click);
-            // 
-            // txtEDOB
-            // 
-            this.txtEDOB.Enabled = false;
-            this.txtEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEDOB.Location = new System.Drawing.Point(154, 348);
-            this.txtEDOB.Name = "txtEDOB";
-            this.txtEDOB.Size = new System.Drawing.Size(256, 37);
-            this.txtEDOB.TabIndex = 90;
-            this.txtEDOB.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.txtEDOB.Validated += new System.EventHandler(this.txtEDOB_Validated);
             // 
             // label22
             // 
@@ -500,6 +527,7 @@ namespace EMR_Win.UI
             this.label11.Size = new System.Drawing.Size(86, 30);
             this.label11.TabIndex = 87;
             this.label11.Text = "Procedure";
+            this.label11.Visible = false;
             // 
             // cboEProcedure
             // 
@@ -509,6 +537,7 @@ namespace EMR_Win.UI
             this.cboEProcedure.Name = "cboEProcedure";
             this.cboEProcedure.Size = new System.Drawing.Size(176, 38);
             this.cboEProcedure.TabIndex = 86;
+            this.cboEProcedure.Visible = false;
             // 
             // label12
             // 
@@ -534,7 +563,7 @@ namespace EMR_Win.UI
             this.txtEAgeM.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEAgeM.Location = new System.Drawing.Point(293, 287);
             this.txtEAgeM.Name = "txtEAgeM";
-            this.txtEAgeM.Size = new System.Drawing.Size(118, 37);
+            this.txtEAgeM.Size = new System.Drawing.Size(72, 37);
             this.txtEAgeM.TabIndex = 83;
             this.txtEAgeM.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtEAgeM.Validated += new System.EventHandler(this.txtEAgeM_Validated);
@@ -553,11 +582,10 @@ namespace EMR_Win.UI
             this.dtpEDOB.Enabled = false;
             this.dtpEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpEDOB.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpEDOB.Location = new System.Drawing.Point(16, 350);
+            this.dtpEDOB.Location = new System.Drawing.Point(154, 348);
             this.dtpEDOB.Name = "dtpEDOB";
-            this.dtpEDOB.Size = new System.Drawing.Size(46, 37);
+            this.dtpEDOB.Size = new System.Drawing.Size(257, 37);
             this.dtpEDOB.TabIndex = 81;
-            this.dtpEDOB.Visible = false;
             this.dtpEDOB.ValueChanged += new System.EventHandler(this.dtpEDOB_ValueChanged);
             // 
             // label14
@@ -575,7 +603,7 @@ namespace EMR_Win.UI
             this.txtEAgeY.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEAgeY.Location = new System.Drawing.Point(154, 289);
             this.txtEAgeY.Name = "txtEAgeY";
-            this.txtEAgeY.Size = new System.Drawing.Size(119, 37);
+            this.txtEAgeY.Size = new System.Drawing.Size(67, 37);
             this.txtEAgeY.TabIndex = 79;
             this.txtEAgeY.Validated += new System.EventHandler(this.txtEAgeY_Validated);
             // 
@@ -764,53 +792,45 @@ namespace EMR_Win.UI
             this.txtPatientID.Size = new System.Drawing.Size(22, 37);
             this.txtPatientID.TabIndex = 88;
             // 
-            // chkNExpire
+            // label5
             // 
-            this.chkNExpire.AutoSize = true;
-            this.chkNExpire.Location = new System.Drawing.Point(471, 357);
-            this.chkNExpire.Name = "chkNExpire";
-            this.chkNExpire.Size = new System.Drawing.Size(88, 34);
-            this.chkNExpire.TabIndex = 121;
-            this.chkNExpire.Text = "Expired";
-            this.chkNExpire.UseVisualStyleBackColor = true;
-            this.chkNExpire.CheckedChanged += new System.EventHandler(this.chkNExpire_CheckedChanged);
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(227, 295);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(32, 30);
+            this.label5.TabIndex = 122;
+            this.label5.Text = "Y /";
             // 
-            // chkNDischarge
+            // label6
             // 
-            this.chkNDischarge.AutoSize = true;
-            this.chkNDischarge.Location = new System.Drawing.Point(471, 295);
-            this.chkNDischarge.Name = "chkNDischarge";
-            this.chkNDischarge.Size = new System.Drawing.Size(114, 34);
-            this.chkNDischarge.TabIndex = 120;
-            this.chkNDischarge.Text = "Discharged";
-            this.chkNDischarge.UseVisualStyleBackColor = true;
-            this.chkNDischarge.CheckedChanged += new System.EventHandler(this.chkNDischarge_CheckedChanged);
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(366, 297);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(36, 30);
+            this.label6.TabIndex = 123;
+            this.label6.Text = "M /";
             // 
-            // chkEExpire
+            // label15
             // 
-            this.chkEExpire.AutoSize = true;
-            this.chkEExpire.Location = new System.Drawing.Point(472, 358);
-            this.chkEExpire.Name = "chkEExpire";
-            this.chkEExpire.Size = new System.Drawing.Size(88, 34);
-            this.chkEExpire.TabIndex = 123;
-            this.chkEExpire.Text = "Expired";
-            this.chkEExpire.UseVisualStyleBackColor = true;
-            this.chkEExpire.CheckedChanged += new System.EventHandler(this.chkEExpire_CheckedChanged);
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(366, 299);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(36, 30);
+            this.label15.TabIndex = 125;
+            this.label15.Text = "M /";
             // 
-            // chkEDischarge
+            // label16
             // 
-            this.chkEDischarge.AutoSize = true;
-            this.chkEDischarge.Location = new System.Drawing.Point(472, 296);
-            this.chkEDischarge.Name = "chkEDischarge";
-            this.chkEDischarge.Size = new System.Drawing.Size(114, 34);
-            this.chkEDischarge.TabIndex = 122;
-            this.chkEDischarge.Text = "Discharged";
-            this.chkEDischarge.UseVisualStyleBackColor = true;
-            this.chkEDischarge.CheckedChanged += new System.EventHandler(this.chkEDischarge_CheckedChanged);
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(227, 297);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(32, 30);
+            this.label16.TabIndex = 124;
+            this.label16.Text = "Y /";
             // 
             // frmHomeNext
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 30F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 30F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 520);
             this.Controls.Add(this.tabCtrlNext);
@@ -896,12 +916,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ComboBox cboNType;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.ComboBox cboEType;
-        private System.Windows.Forms.TextBox txtNDOB;
-        private System.Windows.Forms.TextBox txtEDOB;
         private System.Windows.Forms.Button btnPatientSearch;
         private System.Windows.Forms.CheckBox chkNExpire;
         private System.Windows.Forms.CheckBox chkNDischarge;
         private System.Windows.Forms.CheckBox chkEExpire;
         private System.Windows.Forms.CheckBox chkEDischarge;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label16;
     }
 }

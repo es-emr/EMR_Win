@@ -350,6 +350,12 @@
     <Compile Include="Reports\Report_Viewer.designer.cs">
       <DependentUpon>Report_Viewer.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.Designer.cs">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Consultation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -870,6 +876,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Report_Viewer.resx">
       <DependentUpon>Report_Viewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AutoCrop_Padding_Setting.resx">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Consultation.resx">
       <DependentUpon>Consultation.cs</DependentUpon>

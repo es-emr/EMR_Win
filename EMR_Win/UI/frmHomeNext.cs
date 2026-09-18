@@ -13,6 +13,7 @@ namespace EMR_Win.UI
 {
     public partial class frmHomeNext : Form
     {
+        private bool _isUpdatingDate = false;
         public frmHomeNext()
         {
             InitializeComponent();
@@ -26,6 +27,10 @@ namespace EMR_Win.UI
 
         private void btnNext_Click(object sender, EventArgs e)
         {
+            UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
             int vPatientID = 0;
             int NewTranID = 0;
             string strRegNo = "", strName = "", strGender = "2", strAge = "null", strAgeM = "null", strDoctor = "null", strProcedure = "null", strType = "null";
@@ -146,7 +151,7 @@ namespace EMR_Win.UI
                 }
 
                 UtilitySql.ExecSql("Update Patient Set Patient_Name=N'" + strName + "', Reg_Date='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', Reg_Time='" + this.dtpERegDate.Value.ToString("dd-MMM-yyyy") + "', " +
-                                " Sex = " + strGender + ", Age= " + strAge + ", Age_Month=" + strAgeM + ", Date_Of_Birth='" + Convert.ToDateTime(this.txtEDOB.Text).ToString("dd-MMM-yyyy") + "', " +
+                                " Sex = " + strGender + ", Age= " + strAge + ", Age_Month=" + strAgeM + ", Date_Of_Birth='" + Convert.ToDateTime(this.dtpEDOB.Value).ToString("dd-MMM-yyyy") + "', " +
                                 " Doctor_ID=" + strDoctor + ", Procedure_ID=" + strProcedure + ", Dis_Date=null, Exp_Date=null " +
                                 " Where PatientID=" + vPatientID);
 
@@ -222,7 +227,8 @@ namespace EMR_Win.UI
                 if (strDOB != "")
                 {
                     //this.txtEDOB.Text = Convert.ToDateTime(strDOB).ToString("dd/MM/yyyy");
-                    this.txtEDOB.Text = strDOB;
+                    //this.txtEDOB.Text = strDOB;
+                    this.dtpEDOB.Value = Convert.ToDateTime(strDOB);
                 }
 
                 //if (strDOB != "")
@@ -318,8 +324,8 @@ namespace EMR_Win.UI
                 this.rdoEFemale.Enabled = true;
                 this.txtEAgeY.Enabled = true;
                 this.txtEAgeM.Enabled = true;
-                //this.dtpEDOB.Enabled = true;
-                this.txtEDOB.Enabled = true;
+                this.dtpEDOB.Enabled = true;
+                //this.txtEDOB.Enabled = true;
             }
             else
             {
@@ -329,8 +335,8 @@ namespace EMR_Win.UI
                 this.rdoEFemale.Enabled = false;
                 this.txtEAgeY.Enabled = false;
                 this.txtEAgeM.Enabled = false;
-                //this.dtpEDOB.Enabled = false;
-                this.txtEDOB.Enabled = false;
+                this.dtpEDOB.Enabled = false;
+                //this.txtEDOB.Enabled = false;
 
                 MessageBox.Show("Not Found Patient Record!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
@@ -339,38 +345,115 @@ namespace EMR_Win.UI
 
         private void txtNAgeY_Validated(object sender, EventArgs e)
         {
-            string vYear = this.txtNAgeY.Text;
-            string vMonth = this.txtNAgeM.Text;
-            string vDate = Calculate_DOB_ByText(vYear, vMonth);
-            //this.dtpNDOB.Value = Convert.ToDateTime(vDate);
-            this.txtNDOB.Text = vDate;
+            if (_isUpdatingDate) return;
+
+            Object[] currentAge = Calculate_YearMonth_ByDate(this.dtpNDOB.Value);
+            if (this.txtNAgeY.Text == currentAge[0].ToString() && this.txtNAgeM.Text == currentAge[1].ToString())
+                return;
+
+            _isUpdatingDate = true;
+            try
+            {
+                string vYear = string.IsNullOrWhiteSpace(this.txtNAgeY.Text) ? "0" : this.txtNAgeY.Text;
+                string vMonth = string.IsNullOrWhiteSpace(this.txtNAgeM.Text) ? "0" : this.txtNAgeM.Text;
+
+                string vDate = Calculate_DOB_ByText(vYear, vMonth);
+
+                DateTime parsedDate;
+                if (DateTime.TryParse(vDate, out parsedDate))
+                {
+                    this.dtpNDOB.Value = parsedDate;
+                }
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
         }
 
         private void txtNAgeM_Validated(object sender, EventArgs e)
         {
-            string vYear = this.txtNAgeY.Text;
-            string vMonth = this.txtNAgeM.Text;
-            string vDate = Calculate_DOB_ByText(vYear, vMonth);
-            //this.dtpNDOB.Value = Convert.ToDateTime(vDate);
-            this.txtNDOB.Text = vDate;
+            if (_isUpdatingDate) return;
+
+            Object[] currentAge = Calculate_YearMonth_ByDate(this.dtpNDOB.Value);
+            if (this.txtNAgeY.Text == currentAge[0].ToString() && this.txtNAgeM.Text == currentAge[1].ToString())
+                return;
+
+            _isUpdatingDate = true;
+            try
+            {
+                string vYear = string.IsNullOrWhiteSpace(this.txtNAgeY.Text) ? "0" : this.txtNAgeY.Text;
+                string vMonth = string.IsNullOrWhiteSpace(this.txtNAgeM.Text) ? "0" : this.txtNAgeM.Text;
+
+                string vDate = Calculate_DOB_ByText(vYear, vMonth);
+
+                DateTime parsedDate;
+                if (DateTime.TryParse(vDate, out parsedDate))
+                {
+                    this.dtpNDOB.Value = parsedDate;
+                }
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
         }
 
         private void txtEAgeY_Validated(object sender, EventArgs e)
         {
-            string vYear = this.txtEAgeY.Text;
-            string vMonth = this.txtEAgeM.Text;
-            string vDate = Calculate_DOB_ByText(vYear, vMonth);
-            //this.dtpEDOB.Value = Convert.ToDateTime(vDate);
-            this.txtEDOB.Text = vDate;
+            if (_isUpdatingDate) return;
+
+            // Prevent overwriting the exact date if the age hasn't actually been modified
+            Object[] currentAge = Calculate_YearMonth_ByDate(this.dtpEDOB.Value);
+            if (this.txtEAgeY.Text == currentAge[0].ToString() && this.txtEAgeM.Text == currentAge[1].ToString())
+                return;
+
+            _isUpdatingDate = true;
+            try
+            {
+                string vYear = string.IsNullOrWhiteSpace(this.txtEAgeY.Text) ? "0" : this.txtEAgeY.Text;
+                string vMonth = string.IsNullOrWhiteSpace(this.txtEAgeM.Text) ? "0" : this.txtEAgeM.Text;
+
+                string vDate = Calculate_DOB_ByText(vYear, vMonth);
+
+                DateTime parsedDate;
+                if (DateTime.TryParse(vDate, out parsedDate))
+                {
+                    this.dtpEDOB.Value = parsedDate;
+                }
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
         }
 
         private void txtEAgeM_Validated(object sender, EventArgs e)
         {
-            string vYear = this.txtEAgeY.Text;
-            string vMonth = this.txtEAgeM.Text;
-            string vDate = Calculate_DOB_ByText(vYear, vMonth);
-            //this.dtpEDOB.Value = Convert.ToDateTime(vDate);
-            this.txtEDOB.Text = vDate;
+            if (_isUpdatingDate) return;
+
+            Object[] currentAge = Calculate_YearMonth_ByDate(this.dtpEDOB.Value);
+            if (this.txtEAgeY.Text == currentAge[0].ToString() && this.txtEAgeM.Text == currentAge[1].ToString())
+                return;
+
+            _isUpdatingDate = true;
+            try
+            {
+                string vYear = string.IsNullOrWhiteSpace(this.txtEAgeY.Text) ? "0" : this.txtEAgeY.Text;
+                string vMonth = string.IsNullOrWhiteSpace(this.txtEAgeM.Text) ? "0" : this.txtEAgeM.Text;
+
+                string vDate = Calculate_DOB_ByText(vYear, vMonth);
+
+                DateTime parsedDate;
+                if (DateTime.TryParse(vDate, out parsedDate))
+                {
+                    this.dtpEDOB.Value = parsedDate;
+                }
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
         }
 
         private string Calculate_DOB_ByText(string vYear, string vMonth)
@@ -395,61 +478,86 @@ namespace EMR_Win.UI
 
         private void dtpNDOB_ValueChanged(object sender, EventArgs e)
         {
+            if (_isUpdatingDate) return;
+            _isUpdatingDate = true;
+            try
+            {
+                Object[] param = { "0", "0" };
+                param = Calculate_YearMonth_ByDate(this.dtpNDOB.Value);
+                string vYear = param[0].ToString();
+                string vMonth = param[1].ToString();
+                this.txtNAgeY.Text = vYear;
+                this.txtNAgeM.Text = vMonth;
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
+        }
+
+        private void dtpEDOB_ValueChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingDate) return;
+            _isUpdatingDate = true;
+            try
+            {
+                Object[] param = { "0", "0" };
+                param = Calculate_YearMonth_ByDate(this.dtpEDOB.Value);
+                string vYear = param[0].ToString();
+                string vMonth = param[1].ToString();
+                this.txtEAgeY.Text = vYear;
+                this.txtEAgeM.Text = vMonth;
+            }
+            finally
+            {
+                _isUpdatingDate = false;
+            }
+        }
+
+        private void txtNDOB_Validated(object sender, EventArgs e)
+        {
             //Object[] param = { "0", "0" };
-            //param = Calculate_YearMonth_ByDate(this.dtpNDOB.Value);
+            //param = Calculate_YearMonth_ByText(this.txtNDOB.Text);
             //string vYear = param[0].ToString();
             //string vMonth = param[1].ToString();
             //this.txtNAgeY.Text = vYear;
             //this.txtNAgeM.Text = vMonth;
         }
 
-        private void dtpEDOB_ValueChanged(object sender, EventArgs e)
+        private void txtEDOB_Validated(object sender, EventArgs e)
         {
             //Object[] param = { "0", "0" };
-            //param = Calculate_YearMonth_ByDate(this.dtpEDOB.Value);
+            //param = Calculate_YearMonth_ByText(this.txtEDOB.Text);
             //string vYear = param[0].ToString();
             //string vMonth = param[1].ToString();
             //this.txtEAgeY.Text = vYear;
             //this.txtEAgeM.Text = vMonth;
         }
 
-        private void txtNDOB_Validated(object sender, EventArgs e)
+        private Object[] Calculate_YearMonth_ByDate(DateTime vDate)
         {
             Object[] param = { "0", "0" };
-            param = Calculate_YearMonth_ByText(this.txtNDOB.Text);
-            string vYear = param[0].ToString();
-            string vMonth = param[1].ToString();
-            this.txtNAgeY.Text = vYear;
-            this.txtNAgeM.Text = vMonth;
-        }
-
-        private void txtEDOB_Validated(object sender, EventArgs e)
-        {
-            Object[] param = { "0", "0" };
-            param = Calculate_YearMonth_ByText(this.txtEDOB.Text);
-            string vYear = param[0].ToString();
-            string vMonth = param[1].ToString();
-            this.txtEAgeY.Text = vYear;
-            this.txtEAgeM.Text = vMonth;
-        }
-
-        private Object[] Calculate_YearMonth_ByText(String vDate)
-        {
-            Object[] param = { "0", "0" };
-            string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + vDate + "',getdate())");
-            string vMonth = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Month('" + vDate + "',getdate())");
+            // Format safely for SQL using dd-MMM-yyyy to avoid MM/dd vs dd/MM culture crashes
+            string formattedDate = vDate.ToString("dd-MMM-yyyy");
+            string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + formattedDate + "',getdate())");
+            string vMonth = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Month('" + formattedDate + "',getdate())");
             param[0] = vYear;
             param[1] = vMonth;
             return param;
         }
 
-        private Object[] Calculate_YearMonth_ByDate(DateTime vDate)
+        private Object[] Calculate_YearMonth_ByText(String vDate)
         {
             Object[] param = { "0", "0" };
-            string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + vDate + "',getdate())");
-            string vMonth = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Month('" + vDate + "',getdate())");
-            param[0] = vYear;
-            param[1] = vMonth;
+            DateTime parsedDate;
+            if (DateTime.TryParse(vDate, out parsedDate))
+            {
+                string formattedDate = parsedDate.ToString("dd-MMM-yyyy");
+                string vYear = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Year('" + formattedDate + "',getdate())");
+                string vMonth = UtilitySql.fExecSql(" Select dbo.DiffMonthDay_Month('" + formattedDate + "',getdate())");
+                param[0] = vYear;
+                param[1] = vMonth;
+            }
             return param;
         }
 

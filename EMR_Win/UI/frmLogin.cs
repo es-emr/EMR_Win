@@ -283,6 +283,12 @@ namespace EMR_Win
             Application.Exit();
         }
 
+        private void picLogo_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySql.ExecSql("Update User_Status Set Status=0, Remark=Null");
+            MessageBox.Show("Clear User Status Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK);
+        }
+
 
         //private void cboUser_KeyUp(object sender, KeyEventArgs e)
         //{

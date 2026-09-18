@@ -11,6 +11,11 @@ namespace EMR_Win.UI
 {
     public partial class frmScannerPreview : Form
     {
+        int paddingLeft = -5;
+        int paddingRight = -80;
+        int paddingTop = -5;
+        int paddingBottom = 50;
+
         private FilterInfoCollection videoDevices;
         private VideoCaptureDevice videoSource;
 
@@ -47,6 +52,16 @@ namespace EMR_Win.UI
 
             picPreview.BackColor = Color.Black;
             picPreview.SizeMode = PictureBoxSizeMode.Zoom;
+
+            UtilitySystem.Sys_Top = paddingTop;
+            UtilitySystem.Sys_Left = paddingLeft;
+            UtilitySystem.Sys_Bottom = paddingBottom;
+            UtilitySystem.Sys_Right = paddingRight;
+
+            this.txtTop.Text = paddingTop.ToString();
+            this.txtLeft.Text = paddingLeft.ToString();
+            this.txtBottom.Text = paddingBottom.ToString();
+            this.txtRight.Text = paddingRight.ToString();
 
             InitializeCamera();
         }
@@ -204,10 +219,10 @@ namespace EMR_Win.UI
                     return sourceBmp;
                 }
 
-                int paddingLeft = -5;
-                int paddingRight = -80;
-                int paddingTop = -5;
-                int paddingBottom = 50;
+                paddingLeft = Convert.ToInt32(this.txtLeft.Text);
+                paddingRight = Convert.ToInt32(this.txtRight.Text);
+                paddingTop = Convert.ToInt32(this.txtTop.Text);
+                paddingBottom = Convert.ToInt32(this.txtBottom.Text);
 
                 minX = Math.Max(0, minX - paddingLeft);
                 minY = Math.Max(0, minY - paddingTop);
@@ -334,6 +349,27 @@ namespace EMR_Win.UI
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnPaddingSetting_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_Top = paddingTop;
+            UtilitySystem.Sys_Left = paddingLeft;
+            UtilitySystem.Sys_Bottom = paddingBottom;
+            UtilitySystem.Sys_Right = paddingRight;
+
+            Form frmPopup = new AutoCrop_Padding_Setting();
+            frmPopup.ShowDialog();
+
+            paddingTop = UtilitySystem.Sys_Top;
+            paddingLeft = UtilitySystem.Sys_Left;
+            paddingBottom = UtilitySystem.Sys_Bottom;
+            paddingRight = UtilitySystem.Sys_Right;
+
+            this.txtTop.Text = paddingTop.ToString();
+            this.txtLeft.Text = paddingLeft.ToString();
+            this.txtBottom.Text = paddingBottom.ToString();
+            this.txtRight.Text = paddingRight.ToString();
         }
     }
 }

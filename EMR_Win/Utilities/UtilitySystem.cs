@@ -1011,6 +1011,33 @@ namespace EMR_Win
             set { _Sys_SelectedID = value; }
         }
 
-       
+        private static Int32 _Sys_Top;
+        public static Int32 Sys_Top
+        {
+            get { return _Sys_Top; }
+            set { _Sys_Top = value; }
+        }
+
+        private static Int32 _Sys_Left;
+        public static Int32 Sys_Left
+        {
+            get { return _Sys_Left; }
+            set { _Sys_Left = value; }
+        }
+
+        private static Int32 _Sys_Bottom;
+        public static Int32 Sys_Bottom
+        {
+            get { return _Sys_Bottom; }
+            set { _Sys_Bottom = value; }
+        }
+
+        private static Int32 _Sys_Right;
+        public static Int32 Sys_Right
+        {
+            get { return _Sys_Right; }
+            set { _Sys_Right = value; }
+        }
+
     }
 }

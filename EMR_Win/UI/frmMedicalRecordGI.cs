@@ -164,6 +164,11 @@ namespace EMR_Win.UI
             {
                 btnPatientSearch_Click(null, null);
             }
+
+            if (UtilitySystem.Sys_UserGroup == 3)
+            {
+                this.btnSetting.Enabled = false;
+            }
         }
 
         private void Load_Setting()

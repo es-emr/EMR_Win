@@ -100,8 +100,14 @@ namespace EMR_Win.UI
             bsBooking.DataSource = dtBooking;
             dgvBooking.DataSource = bsBooking;
 
+            UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.fExecSql("Delete From PD_MedicalDischargeRecord_Tmp where UserID= " + UtilitySystem.Sys_UserID);
             UtilitySql.fExecSql("Delete From PD_MDR_Detail_Tmp where UserID= " + UtilitySystem.Sys_UserID);
+
+            if (UtilitySystem.Sys_UserGroup== 3)
+            {
+                this.btnSetting.Enabled = false;
+            }
         }
 
         private void Load_Setting()

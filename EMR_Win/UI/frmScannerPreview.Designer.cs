@@ -17,6 +17,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmScannerPreview));
             this.picPreview = new System.Windows.Forms.PictureBox();
             this.lblStatus = new System.Windows.Forms.Label();
             this.btnCapture = new System.Windows.Forms.Button();
@@ -31,6 +32,11 @@
             this.lblQuality = new System.Windows.Forms.Label();
             this.chkAutoCrop = new System.Windows.Forms.CheckBox();
             this.panelFill = new System.Windows.Forms.Panel();
+            this.btnPaddingSetting = new System.Windows.Forms.Button();
+            this.txtTop = new System.Windows.Forms.TextBox();
+            this.txtBottom = new System.Windows.Forms.TextBox();
+            this.txtRight = new System.Windows.Forms.TextBox();
+            this.txtLeft = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.picPreview)).BeginInit();
             this.panelTop.SuspendLayout();
             this.panelBottom.SuspendLayout();
@@ -140,6 +146,7 @@
             // 
             // panelBottom
             // 
+            this.panelBottom.Controls.Add(this.btnPaddingSetting);
             this.panelBottom.Controls.Add(this.cboQuality);
             this.panelBottom.Controls.Add(this.lblQuality);
             this.panelBottom.Controls.Add(this.chkAutoCrop);
@@ -187,11 +194,58 @@
             // panelFill
             // 
             this.panelFill.Controls.Add(this.picPreview);
+            this.panelFill.Controls.Add(this.txtRight);
+            this.panelFill.Controls.Add(this.txtLeft);
+            this.panelFill.Controls.Add(this.txtBottom);
+            this.panelFill.Controls.Add(this.txtTop);
             this.panelFill.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelFill.Location = new System.Drawing.Point(0, 59);
             this.panelFill.Name = "panelFill";
             this.panelFill.Size = new System.Drawing.Size(927, 686);
             this.panelFill.TabIndex = 6;
+            // 
+            // btnPaddingSetting
+            // 
+            this.btnPaddingSetting.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnPaddingSetting.BackgroundImage")));
+            this.btnPaddingSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnPaddingSetting.Location = new System.Drawing.Point(599, 19);
+            this.btnPaddingSetting.Name = "btnPaddingSetting";
+            this.btnPaddingSetting.Size = new System.Drawing.Size(32, 29);
+            this.btnPaddingSetting.TabIndex = 8;
+            this.btnPaddingSetting.UseVisualStyleBackColor = true;
+            this.btnPaddingSetting.Click += new System.EventHandler(this.btnPaddingSetting_Click);
+            // 
+            // txtTop
+            // 
+            this.txtTop.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTop.Location = new System.Drawing.Point(202, 151);
+            this.txtTop.Name = "txtTop";
+            this.txtTop.Size = new System.Drawing.Size(43, 37);
+            this.txtTop.TabIndex = 103;
+            // 
+            // txtBottom
+            // 
+            this.txtBottom.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtBottom.Location = new System.Drawing.Point(202, 206);
+            this.txtBottom.Name = "txtBottom";
+            this.txtBottom.Size = new System.Drawing.Size(43, 37);
+            this.txtBottom.TabIndex = 104;
+            // 
+            // txtRight
+            // 
+            this.txtRight.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRight.Location = new System.Drawing.Point(265, 206);
+            this.txtRight.Name = "txtRight";
+            this.txtRight.Size = new System.Drawing.Size(43, 37);
+            this.txtRight.TabIndex = 106;
+            // 
+            // txtLeft
+            // 
+            this.txtLeft.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLeft.Location = new System.Drawing.Point(265, 151);
+            this.txtLeft.Name = "txtLeft";
+            this.txtLeft.Size = new System.Drawing.Size(43, 37);
+            this.txtLeft.TabIndex = 105;
             // 
             // frmScannerPreview
             // 
@@ -211,6 +265,7 @@
             this.panelBottom.ResumeLayout(false);
             this.panelBottom.PerformLayout();
             this.panelFill.ResumeLayout(false);
+            this.panelFill.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -231,5 +286,10 @@
         private System.Windows.Forms.CheckBox chkAutoCrop;
         private System.Windows.Forms.Label lblQuality;
         private System.Windows.Forms.ComboBox cboQuality;
+        private System.Windows.Forms.Button btnPaddingSetting;
+        private System.Windows.Forms.TextBox txtRight;
+        private System.Windows.Forms.TextBox txtLeft;
+        private System.Windows.Forms.TextBox txtBottom;
+        private System.Windows.Forms.TextBox txtTop;
     }
 }

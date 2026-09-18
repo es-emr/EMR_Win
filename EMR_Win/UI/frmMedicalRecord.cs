@@ -124,6 +124,11 @@ namespace EMR_Win.UI
             {
                 Fill_Tree();
             }
+
+            if (UtilitySystem.Sys_UserGroup == 3)
+            {
+                this.btnSetting.Enabled = false;
+            }
         }
 
         private void Load_Setting()

@@ -42,12 +42,12 @@ namespace EMR_Win
             this.cboUser = new System.Windows.Forms.ComboBox();
             this.txtPWD = new System.Windows.Forms.TextBox();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.lbVersion = new System.Windows.Forms.Label();
             this.panelBottom = new EMR_Win.Controls.GradientPanel();
             this.panelBody.SuspendLayout();
             this.panelTop.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -227,7 +227,7 @@ namespace EMR_Win
             this.panelTop.Angle = 90F;
             this.panelTop.Color1 = System.Drawing.Color.White;
             this.panelTop.Color2 = System.Drawing.Color.White;
-            this.panelTop.Controls.Add(this.pictureBox1);
+            this.panelTop.Controls.Add(this.picLogo);
             this.panelTop.Controls.Add(this.lbVersion);
             this.panelTop.Controls.Add(this.lblTitle);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
@@ -237,16 +237,17 @@ namespace EMR_Win
             this.panelTop.Size = new System.Drawing.Size(883, 151);
             this.panelTop.TabIndex = 17;
             // 
-            // pictureBox1
+            // picLogo
             // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = global::EMR_Win.Properties.Resources.SSC_Logo;
-            this.pictureBox1.Location = new System.Drawing.Point(180, 70);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(93, 60);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 22;
-            this.pictureBox1.TabStop = false;
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.Image = global::EMR_Win.Properties.Resources.SSC_Logo;
+            this.picLogo.Location = new System.Drawing.Point(180, 70);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(93, 60);
+            this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLogo.TabIndex = 22;
+            this.picLogo.TabStop = false;
+            this.picLogo.DoubleClick += new System.EventHandler(this.picLogo_DoubleClick);
             // 
             // lbVersion
             // 
@@ -296,7 +297,7 @@ namespace EMR_Win
             this.panelBody.PerformLayout();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -316,7 +317,7 @@ namespace EMR_Win
         private System.Windows.Forms.Label lbGolfClub;
         private System.Windows.Forms.ComboBox cboDepartment;
         private System.Windows.Forms.Label lbVersion;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.CheckBox chkKeep;
     }
 }
