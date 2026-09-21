@@ -635,6 +635,225 @@ namespace EMR_Win.UI
 
         private void ScanAndUpload()
         {
+            byte[] jpgBytes;
+
+            try
+            {
+                //WIA.CommonDialog dialog = new WIA.CommonDialog();
+
+                //// Use correct JPEG GUID format
+                //const string wiaFormatJPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+
+                //ImageFile image = dialog.ShowAcquireImage(
+                //    WiaDeviceType.ScannerDeviceType,
+                //    WiaImageIntent.ColorIntent,
+                //    WiaImageBias.MinimizeSize,
+                //    wiaFormatJPEG,
+                //    false, true, false);
+
+                DeviceManager manager = new DeviceManager();
+                DeviceInfo scannerInfo = null;
+
+                // Get first scanner
+                foreach (DeviceInfo info in manager.DeviceInfos)
+                {
+                    if (info.Type == WiaDeviceType.ScannerDeviceType)
+                    {
+                        scannerInfo = info;
+                        break;
+                    }
+                }
+
+                if (scannerInfo == null)
+                {
+                    MessageBox.Show("No scanner found.");
+                    return;
+                }
+
+                Device device = scannerInfo.Connect();
+                Item item = device.Items[1];
+
+                // WIA property IDs
+                const int WIA_HORIZONTAL_DPI = 6147;
+                const int WIA_VERTICAL_DPI = 6148;
+                const int WIA_HORIZONTAL_EXTENT = 6151;
+                const int WIA_VERTICAL_EXTENT = 6152;
+
+                //// Set resolution to 100 DPI
+                //item.Properties[WIA_HORIZONTAL_DPI].set_Value(100);
+                //item.Properties[WIA_VERTICAL_DPI].set_Value(100);
+
+                //// Optional: set scan area size (in pixels)
+                //// Example: 8.27 x 11.69 in (A4) at 100 DPI
+                //item.Properties[WIA_HORIZONTAL_EXTENT].set_Value(827);
+                //item.Properties[WIA_VERTICAL_EXTENT].set_Value(1169);
+
+                try
+                {
+                    bool hFound = false;
+                    bool vFound = false;
+
+                    foreach (Property prop in item.Properties)
+                    {
+                        if (prop.PropertyID == WIA_HORIZONTAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            hFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_HORIZONTAL_EXTENT)
+                        {
+                            prop.set_Value(827);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_EXTENT)
+                        {
+                            prop.set_Value(1169);
+                            vFound = true;
+                        }
+                    }
+
+                    //MessageBox.Show($"H-DPI found: {hFound}, V-DPI found: {vFound}");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+
+                // Transfer as JPEG
+                const string WIA_FORMAT_JPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+
+                ImageFile image = (ImageFile)item.Transfer(WIA_FORMAT_JPEG);
+
+                if (image == null)
+                {
+                    return;
+                }
+                else
+                {
+                    byte[] bmpBytes = (byte[])image.FileData.get_BinaryData();
+
+                    using (var msIn = new MemoryStream(bmpBytes))
+                    using (var bmp = new Bitmap(msIn))
+                    using (var msOut = new MemoryStream())
+                    {
+                        // keep 100 DPI
+                        bmp.SetResolution(100, 100);
+
+                        // save as JPEG with quality 85
+                        var jpgEncoder = ImageCodecInfo.GetImageEncoders()
+                            .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                        var encParams = new EncoderParameters(1);
+                        encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
+
+                        bmp.Save(msOut, jpgEncoder, encParams);
+
+                        jpgBytes = msOut.ToArray();
+
+                        // save jpgBytes to SQL Server VARBINARY(MAX)
+                    }
+                }
+
+                string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
+
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+                image.SaveFile(tempPath);
+
+                byte[] bytes = File.ReadAllBytes(tempPath);
+
+                string fileName = Guid.NewGuid() + ".jpg";
+
+                using (MemoryStream ms = new MemoryStream(bytes))
+                {
+                    Image uploadedImage = Image.FromStream(ms);
+
+                    // Add image to ImageList using its unique DB ID as the key
+                    lstPhoto.LargeImageList.Images.Add(1.ToString(), uploadedImage);
+
+                    // 6. Create and append the new item to the ListView
+                    ListViewItem newItem = new ListViewItem(fileName);
+                    newItem.ImageKey = 1.ToString();
+                    newItem.Tag = 1; // Stores DB ID for easy access later
+
+                    lstPhoto.Items.Add(newItem);
+                }
+
+                this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+                int docId = Convert.ToInt32(this.txtDocID.Text);
+                string NewDocID = "0";
+
+                if (docId == 0)
+                {
+                    Object[] paramTran = { "DocID", NewDocID };
+                    UtilitySql.ReturnProcedure("GetLastID", paramTran);
+                    NewDocID = paramTran[1].ToString();
+                    UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
+                    this.txtDocID.Text = NewDocID;
+                    docId = Convert.ToInt32(NewDocID);
+                }
+
+                int docTypeId = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : Convert.ToInt32(this.txtDocTypeID.Text);
+                int consultId = UtilitySystem.Sys_ConsultID;
+                int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
+
+                //dUtil.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + userId + " And DocID=" + docId);
+                //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                int procedureId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Procedure_ID) From Category_Procedures Where Category_ID=" + docTypeId + "), 0)"));
+                int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
+
+                int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+
+                string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
+
+                photoSr++;
+
+                using (SqlConnection con = new SqlConnection(UtilitySql.Sql_CnnStr))
+                {
+                    con.Open();
+
+                    SqlCommand cmd = new SqlCommand(@"
+                    INSERT INTO PD_Photo_MedicalDischargeRecord_Tmp
+                    (DocID, DocTypeID, ConsultID, PatientID, PhotoSr, Procedure_ID, Label_ID, Description, Photo, MultiSelected, MainSelected, UserID, Updated)
+                    VALUES
+                    (@DocID, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 0, 1, @UserID, 1)", con);
+
+                    cmd.Parameters.AddWithValue("@DocID", docId);
+                    cmd.Parameters.AddWithValue("@DocTypeID", docTypeId);
+                    cmd.Parameters.AddWithValue("@ConsultID", consultId);
+                    cmd.Parameters.AddWithValue("@PatientID", patientId);
+                    cmd.Parameters.AddWithValue("@PhotoSr", photoSr);
+                    cmd.Parameters.AddWithValue("@Procedure_ID", procedureId);
+                    cmd.Parameters.AddWithValue("@Label_ID", labelId);
+                    cmd.Parameters.AddWithValue("@Desc", strDesp);
+                    cmd.Parameters.Add("@Photo", SqlDbType.VarBinary).Value = jpgBytes;
+                    cmd.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+
+                    cmd.ExecuteNonQuery();
+
+                }
+
+                LoadImagesFromDatabase_ImageSlider();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Scan failed: " + ex.Message);
+            }
+        }
+
+        private void ScanAndUpload_CZUR()
+        {
             using (frmScannerPreview previewForm = new frmScannerPreview())
             {
                 if (previewForm.ShowDialog() == DialogResult.OK)
@@ -2042,6 +2261,11 @@ namespace EMR_Win.UI
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
                 );
             }
+        }
+
+        private void btnScanCZUR_Click(object sender, EventArgs e)
+        {
+            ScanAndUpload();
         }
     }
 }

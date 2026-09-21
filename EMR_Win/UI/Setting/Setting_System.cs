@@ -23,29 +23,35 @@ namespace EMR_Win.UI.Setting
 
         private void btnClearDB_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-            {
-                UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, UtilitySystem.Sys_UserID);
-                MessageBox.Show("Complete.", UtilitySystem.Msg_Title);
-            }
+            //if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            //{
+                //UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, UtilitySystem.Sys_UserID);
+                //MessageBox.Show("Complete.", UtilitySystem.Msg_Title);                
+            //}
+            Form frmPopup = new Setting_System_ClearData(3);
+            frmPopup.ShowDialog();
         }
 
         private void btnClearEntry_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-            {
-                UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, UtilitySystem.Sys_UserID);
-                MessageBox.Show("Complete.", UtilitySystem.Msg_Title);
-            }
+            //if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            //{
+                //UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, UtilitySystem.Sys_UserID);
+                //MessageBox.Show("Complete.", UtilitySystem.Msg_Title);
+            //}
+            Form frmPopup = new Setting_System_ClearData(2);
+            frmPopup.ShowDialog();
         }
 
         private void btnClearSetting_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-            {
-                UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, UtilitySystem.Sys_UserID);
-                MessageBox.Show("Complete.", UtilitySystem.Msg_Title);
-            }
+            //if (MessageBox.Show("Are you sure to delete?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            //{
+                //UtilitySql.AppendProcedure("Utility_Delete_Admin_Tools", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, UtilitySystem.Sys_UserID);
+                //MessageBox.Show("Complete.", UtilitySystem.Msg_Title);                
+            //}
+            Form frmPopup = new Setting_System_ClearData(1);
+            frmPopup.ShowDialog();
         }
 
         private void btnUpdateLastID_Click(object sender, EventArgs e)
