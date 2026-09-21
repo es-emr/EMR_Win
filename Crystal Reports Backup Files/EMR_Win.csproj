@@ -1,0 +1,1712 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2BDA28F6-9409-48C1-9BDB-960DC614E9C6}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>EMR_Win</RootNamespace>
+    <AssemblyName>EMR_Win</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge, Version=2.2.5.0, Culture=neutral, PublicKeyToken=c1db6ff4eaa06aeb, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.2.2.5\lib\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video, Version=2.2.5.0, Culture=neutral, PublicKeyToken=cbfb6e07d173c401, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.Video.2.2.5\lib\AForge.Video.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.DirectShow, Version=2.2.5.0, Culture=neutral, PublicKeyToken=61ea4348d43881b7, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.Video.DirectShow.2.2.5\lib\AForge.Video.DirectShow.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Data.AdoDotNetInterop, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.VSDesigner, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.12\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.14.0.0.1\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Reporting.WinForms.v11.1.0.0.0\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Windows.11.0.3452\lib\net40\Microsoft.ReportViewer.DataVisualization.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.337.80\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Reporting.WinForms.v11.1.0.0.0\lib\Microsoft.ReportViewer.ProcessingObjectModel.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.WebForms.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Reporting.WinForms.v11.1.0.0.0\lib\Microsoft.ReportViewer.WinForms.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Reporting.WinForms.v11.1.0.0.0\lib\Microsoft.SqlServer.Types.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.6.0.0\lib\net461\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.10.0.12\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.6.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Permissions.6.0.0\lib\net461\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.10.0.12\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.10.0.12\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\GradientPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\ImageSlider.cs" />
+    <Compile Include="Controls\MyPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\TransparentLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\ucDay.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucDay.designer.cs">
+      <DependentUpon>ucDay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DC_Summary_COD.cs">
+      <DependentUpon>CR_Rpt_DC_Summary_COD.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DC_Summary.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CR_Rpt_DC_Summary.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_COD_Detail.cs">
+      <DependentUpon>CR_Rpt_COD_Detail.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Discharge_Detail.cs">
+      <DependentUpon>CR_Rpt_Discharge_Detail.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_COD_Detail_Main.cs">
+      <DependentUpon>CR_Rpt_COD_Detail_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Discharge_Detail_Main.cs">
+      <DependentUpon>CR_Rpt_Discharge_Detail_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Visit_History.cs">
+      <DependentUpon>CR_Rpt_Visit_History.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Patient_List.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CR_Rpt_Patient_List.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.cs">
+      <DependentUpon>CR_Rpt_MedicalDischargeRecord_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Patient_Info.cs">
+      <DependentUpon>CR_Rpt_Patient_Info.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_EUS_Main.cs">
+      <DependentUpon>CR_Rpt_EUS_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_EUS_Photo.cs">
+      <DependentUpon>CR_Rpt_EUS_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_EUS.cs">
+      <DependentUpon>CR_Rpt_EUS.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DBE.cs">
+      <DependentUpon>CR_Rpt_DBE.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DBE_Main.cs">
+      <DependentUpon>CR_Rpt_DBE_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_ERCP_Main.cs">
+      <DependentUpon>CR_Rpt_ERCP_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_DBE_Photo.cs">
+      <DependentUpon>CR_Rpt_DBE_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_ERCP_Photo.cs">
+      <DependentUpon>CR_Rpt_ERCP_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_ERCP.cs">
+      <DependentUpon>CR_Rpt_ERCP.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Colonoscopy.cs">
+      <DependentUpon>CR_Rpt_Colonoscopy.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Colonoscopy_Photo.cs">
+      <DependentUpon>CR_Rpt_Colonoscopy_Photo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Colonoscopy_Main.cs">
+      <DependentUpon>CR_Rpt_Colonoscopy_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Main.cs">
+      <DependentUpon>CR_Rpt_MedicalDischargeRecord_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord.cs">
+      <DependentUpon>CR_Rpt_MedicalDischargeRecord.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Gastroscopy.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CR_Rpt_Gastroscopy.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Gastroscopy_Main.cs">
+      <DependentUpon>CR_Rpt_Gastroscopy_Main.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CR_Rpt_Gastroscopy_Photo.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CR_Rpt_Gastroscopy_Photo.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MS_Report_Viewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\MS_Report_Viewer.designer.cs">
+      <DependentUpon>MS_Report_Viewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Report_Viewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Report_Viewer.designer.cs">
+      <DependentUpon>Report_Viewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.Designer.cs">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Consultation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Consultation.Designer.cs">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Consult_Browser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Consult_Browser.Designer.cs">
+      <DependentUpon>Consult_Browser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmICDCodeFilter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmICDCodeFilter.Designer.cs">
+      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmColonoscopy.Designer.cs">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmDBE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmDBE.Designer.cs">
+      <DependentUpon>frmDBE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmERCP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmERCP.Designer.cs">
+      <DependentUpon>frmERCP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmEUS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmEUS.Designer.cs">
+      <DependentUpon>frmEUS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmGastroscopy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmGastroscopy.Designer.cs">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmGeneral.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmGeneral.Designer.cs">
+      <DependentUpon>frmGeneral.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmHome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHome.Designer.cs">
+      <DependentUpon>frmHome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmHomeNext.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHomeNext.Designer.cs">
+      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmLogin.designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmHomeGI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmHomeGI.Designer.cs">
+      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmImage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmImage.Designer.cs">
+      <DependentUpon>frmImage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalDischargeRecord.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalDischargeRecord.Designer.cs">
+      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDocument.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDocument.Designer.cs">
+      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordImaging.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordImaging.Designer.cs">
+      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordGI.Designer.cs">
+      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecord.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecord.Designer.cs">
+      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmPatientSummaryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPatientSummaryForm.Designer.cs">
+      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmPhoto.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPhoto.Designer.cs">
+      <DependentUpon>frmPhoto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmReport.designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\frmScannerPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmScannerPreview.Designer.cs">
+      <DependentUpon>frmScannerPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medication_Browser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medication_Browser.Designer.cs">
+      <DependentUpon>Medication_Browser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Patient_Browser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Browser.Designer.cs">
+      <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Registration_Allergies.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Registration_Allergies.Designer.cs">
+      <DependentUpon>Registration_Allergies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Registration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Registration.Designer.cs">
+      <DependentUpon>Registration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Risk_Factor_Disease.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
+      <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Generics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Generics.Designer.cs">
+      <DependentUpon>Setting_Generics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_ICD_Code.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_ICD_Code.designer.cs">
+      <DependentUpon>Setting_ICD_Code.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Allergy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Allergy.designer.cs">
+      <DependentUpon>Setting_Allergy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Branch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Branch.designer.cs">
+      <DependentUpon>Setting_Branch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Category.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Category.designer.cs">
+      <DependentUpon>Setting_Category.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Chemical.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Chemical.designer.cs">
+      <DependentUpon>Setting_Chemical.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_City.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_City.designer.cs">
+      <DependentUpon>Setting_City.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Department.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Department.designer.cs">
+      <DependentUpon>Setting_Department.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Disease.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Disease.designer.cs">
+      <DependentUpon>Setting_Disease.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Duodenum_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Duodenum_Type.designer.cs">
+      <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Infection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Infection.designer.cs">
+      <DependentUpon>Setting_Infection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Initial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Initial.Designer.cs">
+      <DependentUpon>Setting_Initial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine.Designer.cs">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Brand.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Brand.designer.cs">
+      <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Medicine_Type.Designer.cs">
+      <DependentUpon>Setting_Medicine_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Nation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Nation.designer.cs">
+      <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Special.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Special.Designer.cs">
+      <DependentUpon>Setting_Special.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_State_Division.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_State_Division.designer.cs">
+      <DependentUpon>Setting_State_Division.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Suggest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Suggest.designer.cs">
+      <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.designer.cs">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Stomach_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Stomach_Type.designer.cs">
+      <DependentUpon>Setting_Stomach_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Oesophagus_Type.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Oesophagus_Type.designer.cs">
+      <DependentUpon>Setting_Oesophagus_Type.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures_Label.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures_Label.designer.cs">
+      <DependentUpon>Setting_Procedures_Label.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Procedures.designer.cs">
+      <DependentUpon>Setting_Procedures.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Result_Code.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Result_Code.designer.cs">
+      <DependentUpon>Setting_Lab_Test_Result_Code.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code_BK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code_BK.Designer.cs">
+      <DependentUpon>Setting_Lab_Test_Code_BK.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Lab_Test_Code.designer.cs">
+      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Township.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Township.designer.cs">
+      <DependentUpon>Setting_Township.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_User.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_User.designer.cs">
+      <DependentUpon>Setting_User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Person.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Person.Designer.cs">
+      <DependentUpon>Setting_Person.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_System.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_System.Designer.cs">
+      <DependentUpon>Setting_System.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Village.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Village.designer.cs">
+      <DependentUpon>Setting_Village.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\UtilityExcel.cs" />
+    <Compile Include="Utilities\UtilitySql.cs" />
+    <Compile Include="Utilities\UtilitySystem.cs" />
+    <Content Include="Images\Button\delete-bin-blue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\delete-bin-red-small.png" />
+    <Content Include="Images\Button\delete-bin-red.png" />
+    <Content Include="Images\Button\left-arrow-2.png" />
+    <Content Include="Images\Button\right-arrow-2.png" />
+    <Content Include="Images\Button\TrashBinRedGrid.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\TrashBinRedGrid.png" />
+    <None Include="Resources\delete-bin-blue.png" />
+    <None Include="Resources\save-arrow.png" />
+    <None Include="Resources\Save-as.png" />
+    <None Include="Resources\left-arrow-2.png" />
+    <None Include="Resources\right-arrow-2.png" />
+    <None Include="Resources\delete-bin-red-small.png" />
+    <None Include="Resources\delete-bin-red.png" />
+    <Content Include="Images\ScannedImages\default-image.jpg" />
+    <None Include="Resources\default-image.jpg" />
+    <None Include="Resources\camera.png" />
+    <Content Include="Resources\down-arrow-2.png" />
+    <Content Include="Resources\up-arrow-2.png" />
+    <None Include="packages.config" />
+    <None Include="Resources\TrashBinRedGrid.png" />
+    <None Include="Resources\delete-bin-blue.png" />
+    <None Include="Resources\Print_White_Icon.png" />
+    <None Include="Resources\Clear_Filter_Icon.png" />
+    <None Include="Resources\Excel_Icon.png" />
+    <EmbeddedResource Include="Controls\ucDay.resx">
+      <DependentUpon>ucDay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Reports\CR_Rpt_DC_Summary_COD.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DC_Summary_COD.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_DC_Summary.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DC_Summary.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_COD_Detail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_COD_Detail.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Discharge_Detail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Discharge_Detail.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_COD_Detail_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_COD_Detail_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Discharge_Detail_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Discharge_Detail_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Visit_History.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Visit_History.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Patient_List.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Patient_List.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_MedicalDischargeRecord_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Patient_Info.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Patient_Info.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_EUS_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_EUS_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_EUS_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_EUS_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_EUS.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_EUS.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_DBE.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DBE.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_DBE_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DBE_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_ERCP_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_ERCP_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_DBE_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_DBE_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_ERCP_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_ERCP_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_ERCP.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_ERCP.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Colonoscopy.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Colonoscopy.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Colonoscopy_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Colonoscopy_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Colonoscopy_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Colonoscopy_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_MedicalDischargeRecord_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_MedicalDischargeRecord.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_MedicalDischargeRecord.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Gastroscopy.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Gastroscopy.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Gastroscopy_Main.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Gastroscopy_Main.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CR_Rpt_Gastroscopy_Photo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CR_Rpt_Gastroscopy_Photo.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\MS_Report_Viewer.resx">
+      <DependentUpon>MS_Report_Viewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Report_Viewer.resx">
+      <DependentUpon>Report_Viewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AutoCrop_Padding_Setting.resx">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Consultation.resx">
+      <DependentUpon>Consultation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Consult_Browser.resx">
+      <DependentUpon>Consult_Browser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmICDCodeFilter.resx">
+      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmColonoscopy.resx">
+      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmDBE.resx">
+      <DependentUpon>frmDBE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmERCP.resx">
+      <DependentUpon>frmERCP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmEUS.resx">
+      <DependentUpon>frmEUS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmGastroscopy.resx">
+      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHome.resx">
+      <DependentUpon>frmHome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHomeNext.resx">
+      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmHomeGI.resx">
+      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmImage.resx">
+      <DependentUpon>frmImage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
+      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordDocument.resx">
+      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordImaging.resx">
+      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
+      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecord.resx">
+      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
+      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmPhoto.resx">
+      <DependentUpon>frmPhoto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmReport.resx">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmScannerPreview.resx">
+      <DependentUpon>frmScannerPreview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Medication_Browser.resx">
+      <DependentUpon>Medication_Browser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Patient_Browser.resx">
+      <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Registration_Allergies.resx">
+      <DependentUpon>Registration_Allergies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Registration.resx">
+      <DependentUpon>Registration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
+      <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Generics.resx">
+      <DependentUpon>Setting_Generics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_ICD_Code.resx">
+      <DependentUpon>Setting_ICD_Code.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Allergy.resx">
+      <DependentUpon>Setting_Allergy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Branch.resx">
+      <DependentUpon>Setting_Branch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Category.resx">
+      <DependentUpon>Setting_Category.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Chemical.resx">
+      <DependentUpon>Setting_Chemical.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_City.resx">
+      <DependentUpon>Setting_City.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Department.resx">
+      <DependentUpon>Setting_Department.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Disease.resx">
+      <DependentUpon>Setting_Disease.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Duodenum_Type.resx">
+      <DependentUpon>Setting_Duodenum_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Infection.resx">
+      <DependentUpon>Setting_Infection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Initial.resx">
+      <DependentUpon>Setting_Initial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine.resx">
+      <DependentUpon>Setting_Medicine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine_Brand.resx">
+      <DependentUpon>Setting_Medicine_Brand.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Medicine_Type.resx">
+      <DependentUpon>Setting_Medicine_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Nation.resx">
+      <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Special.resx">
+      <DependentUpon>Setting_Special.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_State_Division.resx">
+      <DependentUpon>Setting_State_Division.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
+      <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Therapeutic_Procedure.resx">
+      <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Stomach_Type.resx">
+      <DependentUpon>Setting_Stomach_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Oesophagus_Type.resx">
+      <DependentUpon>Setting_Oesophagus_Type.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Procedures_Label.resx">
+      <DependentUpon>Setting_Procedures_Label.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Procedures.resx">
+      <DependentUpon>Setting_Procedures.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Result_Code.resx">
+      <DependentUpon>Setting_Lab_Test_Result_Code.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code_BK.resx">
+      <DependentUpon>Setting_Lab_Test_Code_BK.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_System.resx">
+      <DependentUpon>Setting_System.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Lab_Test_Code.resx">
+      <DependentUpon>Setting_Lab_Test_Code.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Township.resx">
+      <DependentUpon>Setting_Township.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_User.resx">
+      <DependentUpon>Setting_User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Person.resx">
+      <DependentUpon>Setting_Person.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Village.resx">
+      <DependentUpon>Setting_Village.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Fonts\PYIDAUNGSU-1.8.3_BOLD.TTF" />
+    <None Include="Fonts\PYIDAUNGSU-1.8.3_NUMBERS.TTF" />
+    <None Include="Fonts\PYIDAUNGSU-1.8.3_REGULAR.TTF" />
+    <None Include="Fonts\Roboto-Black.ttf" />
+    <None Include="Fonts\Roboto-BlackItalic.ttf" />
+    <None Include="Fonts\Roboto-Bold.ttf" />
+    <None Include="Fonts\Roboto-BoldItalic.ttf" />
+    <None Include="Fonts\Roboto-Italic.ttf" />
+    <None Include="Fonts\Roboto-Light.ttf" />
+    <None Include="Fonts\Roboto-LightItalic.ttf" />
+    <None Include="Fonts\Roboto-Medium.ttf" />
+    <None Include="Fonts\Roboto-MediumItalic.ttf" />
+    <None Include="Fonts\Roboto-Regular.ttf" />
+    <None Include="Fonts\Roboto-Thin.ttf" />
+    <None Include="Fonts\Roboto-ThinItalic.ttf" />
+    <Content Include="Images\Button\Buttons.psd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Images\Setting\Setting.psd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\Button\AddDoc.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\AddForm.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\AddScan.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Clear_Filter.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Clear_Filter_Icon.png" />
+    <Content Include="Images\Button\Collapse.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\CrossRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\DeleteCrossRedRoundCorner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\down-arrow-2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Excel_Icon.png" />
+    <Content Include="Images\Button\Expand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Exp_Img2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\FolderClosed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\FolderOpened.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\History.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Minus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\More2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\MoreRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\MoreRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\New.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\NextRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Pause.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PauseRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PauseRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Play.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PlayRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PlayRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Plus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Plus2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PreviousRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintPurple.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintWhite.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\PrintYellow.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Print_White_Icon.png" />
+    <Content Include="Images\Button\qr-code-blank.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\qr-code.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Record.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RecordStop.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Refresh.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RefreshBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\RegisterRectGreen.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Save.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SaveGray.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Scanner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SearchBlue.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\SearchBlueRoundCorner.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StockRoundBlack_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopPlay.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\StopRoundBlue_MR.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Sync_DB.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRoundGreen.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\TrashBinRoundRed.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\up-arrow-2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Update_DB.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Windows.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\Windows2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button\WindowsRoundBlue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\address-book--pencil.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\address-book-open.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\alarm-clock-blue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\bullet.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\bulletred.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Cashier.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\CostCentre.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Department.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Doctor_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Doctor_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\document.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Education.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Family.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Holiday.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Inbox.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\JobStatus.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\JobStatus2.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\LabTechnician.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Lang.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\LeaveType.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Mail.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\MailType.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nationality.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nurse_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Nurse_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Options.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\OptionsDim.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\patient.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Patient_Female.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Patient_Male.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\PayGroup.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Post.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\profile.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\property-blue.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\recycle.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\RosterGroup.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\RuleAward.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\ScrollDown.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\ScrollUp.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SentItem.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SetupButtom.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\Shift.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SplitLeft.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\SplitRight.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\System_Setting.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Common\User.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Default_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Default_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\EMR.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\EMR2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ES.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ESLogo%28Small%29.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\ESLogo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\GI_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\OriginalLogo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\Pinlon-Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC-Banner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\SSC_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML-banner.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML-banner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YAML.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGH.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGHG_Icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Logos\YGHG_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Consultation.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Consultation2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Exit-Menu.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Exit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Logout-Menu.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Logout.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\OPDBlueCross.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Person.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Register.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\register2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Report.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setting.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setting2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Setup.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Anaesthetic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Bronchoscopy.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\Colonoscopy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\colposcopy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Report\OGDS.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Sample\sign_000.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Sample\sign_001.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\ScannedImages\photo_tmp.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Brand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Category.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Chemical.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\City.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Country.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Disease.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Doctor.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Generic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Initial.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Medicine.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Reaction.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Scope.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Special.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Township.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\User.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\138x140\Village.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Brand.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Category.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Chemical.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\City.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Country.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Disease.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Doctor.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Generic.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Initial.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTechnician.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestClass.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestCode.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\LabTestResultCode.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Medicine.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Reaction.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Scope.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Special.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\SystemSetting.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Township.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Unit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\User.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Setting\Village.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\Exp_Img2.png" />
+    <None Include="Resources\Exp_Img.jfif" />
+    <None Include="Resources\EMR.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="WIA">
+      <Guid>{94A0E92D-43C0-494E-AC29-FD45948A5221}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+</Project>
