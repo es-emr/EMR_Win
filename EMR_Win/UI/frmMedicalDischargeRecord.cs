@@ -2265,7 +2265,7 @@ namespace EMR_Win.UI
 
         private void btnScanCZUR_Click(object sender, EventArgs e)
         {
-            ScanAndUpload();
+            ScanAndUpload_CZUR();
         }
     }
 }
