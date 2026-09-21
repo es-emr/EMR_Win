@@ -133,6 +133,16 @@ namespace EMR_Win.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap book_scan_czur {
+            get {
+                object obj = ResourceManager.GetObject("book_scan_czur", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Brand {
             get {
                 object obj = ResourceManager.GetObject("Brand", resourceCulture);
