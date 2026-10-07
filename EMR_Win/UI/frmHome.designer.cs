@@ -603,7 +603,7 @@ namespace EMR_Win.UI
             this.dgvDocument.Name = "dgvDocument";
             this.dgvDocument.ReadOnly = true;
             this.dgvDocument.RowHeadersWidth = 51;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
             this.dgvDocument.Size = new System.Drawing.Size(1569, 530);
@@ -1259,7 +1259,7 @@ namespace EMR_Win.UI
             this.rdoDisNotImproved.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoDisNotImproved.Location = new System.Drawing.Point(52, 71);
             this.rdoDisNotImproved.Name = "rdoDisNotImproved";
-            this.rdoDisNotImproved.Size = new System.Drawing.Size(219, 34);
+            this.rdoDisNotImproved.Size = new System.Drawing.Size(217, 34);
             this.rdoDisNotImproved.TabIndex = 4;
             this.rdoDisNotImproved.TabStop = true;
             this.rdoDisNotImproved.Text = "Discharge - Not Improved";
@@ -1271,7 +1271,7 @@ namespace EMR_Win.UI
             this.rdoDisImproved.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoDisImproved.Location = new System.Drawing.Point(52, 42);
             this.rdoDisImproved.Name = "rdoDisImproved";
-            this.rdoDisImproved.Size = new System.Drawing.Size(188, 34);
+            this.rdoDisImproved.Size = new System.Drawing.Size(186, 34);
             this.rdoDisImproved.TabIndex = 3;
             this.rdoDisImproved.TabStop = true;
             this.rdoDisImproved.Text = "Discharge - Improved";
@@ -1307,7 +1307,7 @@ namespace EMR_Win.UI
             this.rdoDisRecovered.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rdoDisRecovered.Location = new System.Drawing.Point(52, 11);
             this.rdoDisRecovered.Name = "rdoDisRecovered";
-            this.rdoDisRecovered.Size = new System.Drawing.Size(195, 34);
+            this.rdoDisRecovered.Size = new System.Drawing.Size(193, 34);
             this.rdoDisRecovered.TabIndex = 0;
             this.rdoDisRecovered.Text = "Discharge - Recovered";
             this.rdoDisRecovered.UseVisualStyleBackColor = true;

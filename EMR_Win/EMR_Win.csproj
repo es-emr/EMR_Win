@@ -25,7 +25,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationRevision>2</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -54,10 +54,10 @@
     <SignManifests>true</SignManifests>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>456D41F38B255128836FBBD6ED36A8AC2023629E</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>61EF2707292966BA2CB786FBD9C6A1CFFA6B3E0E</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>EMR_Win_2_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>EMR_Win_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -759,6 +759,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <None Include="EMR_Win_2_TemporaryKey.pfx" />
+    <None Include="EMR_Win_TemporaryKey.pfx" />
     <None Include="Resources\TrashBinRedGrid.png" />
     <None Include="Resources\delete-bin-blue.png" />
     <None Include="Resources\save-arrow.png" />
