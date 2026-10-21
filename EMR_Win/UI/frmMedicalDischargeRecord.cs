@@ -464,6 +464,8 @@ namespace EMR_Win.UI
             {
                 gPanelFill.Enabled = true;
             }
+
+            this.txtDocDate.Text = UtilitySql.fExecSql("Select DocDate From PD_MedicalDischargeRecord Where DocID=" + this.txtDocID.Text);
         }
 
         private void LoadImagesFromDatabase()
