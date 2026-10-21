@@ -604,6 +604,7 @@ namespace EMR_Win.UI
             this.dgvDocument.ReadOnly = true;
             this.dgvDocument.RowHeadersWidth = 51;
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDocument.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocument.RowTemplate.Height = 24;
             this.dgvDocument.Size = new System.Drawing.Size(1177, 431);
@@ -1262,7 +1263,7 @@ namespace EMR_Win.UI
             this.rdoDisNotImproved.Location = new System.Drawing.Point(39, 58);
             this.rdoDisNotImproved.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.rdoDisNotImproved.Name = "rdoDisNotImproved";
-            this.rdoDisNotImproved.Size = new System.Drawing.Size(185, 28);
+            this.rdoDisNotImproved.Size = new System.Drawing.Size(219, 34);
             this.rdoDisNotImproved.TabIndex = 4;
             this.rdoDisNotImproved.TabStop = true;
             this.rdoDisNotImproved.Text = "Discharge - Not Improved";
@@ -1275,7 +1276,7 @@ namespace EMR_Win.UI
             this.rdoDisImproved.Location = new System.Drawing.Point(39, 34);
             this.rdoDisImproved.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.rdoDisImproved.Name = "rdoDisImproved";
-            this.rdoDisImproved.Size = new System.Drawing.Size(159, 28);
+            this.rdoDisImproved.Size = new System.Drawing.Size(188, 34);
             this.rdoDisImproved.TabIndex = 3;
             this.rdoDisImproved.TabStop = true;
             this.rdoDisImproved.Text = "Discharge - Improved";
@@ -1314,7 +1315,7 @@ namespace EMR_Win.UI
             this.rdoDisRecovered.Location = new System.Drawing.Point(39, 9);
             this.rdoDisRecovered.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.rdoDisRecovered.Name = "rdoDisRecovered";
-            this.rdoDisRecovered.Size = new System.Drawing.Size(163, 28);
+            this.rdoDisRecovered.Size = new System.Drawing.Size(195, 34);
             this.rdoDisRecovered.TabIndex = 0;
             this.rdoDisRecovered.Text = "Discharge - Recovered";
             this.rdoDisRecovered.UseVisualStyleBackColor = true;

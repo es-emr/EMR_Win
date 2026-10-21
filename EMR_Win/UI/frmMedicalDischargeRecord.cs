@@ -295,6 +295,7 @@ namespace EMR_Win.UI
             this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
             this.txtDocNo.DataBindings.Add("Text", bsEntryTmp, "DocNo", true);
             this.dtpDocDT.DataBindings.Add("Value", bsEntryTmp, "DocTime", true);
+            this.txtDocDate.DataBindings.Add("Text", bsEntryTmp, "DocDate", true);
 
             this.txtRoom.DataBindings.Add("Text", bsEntryTmp, "RoomNo", true);
 
@@ -1235,24 +1236,37 @@ namespace EMR_Win.UI
 
             string selectedText = e.ClickedItem.Text;
 
+            if (this.txtDocDate.Text == "")
+            {
+                this.txtDocDate.Text = this.dtpDocDT.Value.ToString("dd-MMM-yyyy");
+            }
+
+            bsEntryTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM PD_MedicalDischargeRecord_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
+
+            bsEntryDetTmp.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM PD_MDR_Detail_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryDetTmp);
+
+            this.Invalidate();
+
             switch (selectedText)
             {
                 case "Medical Discharge Record Print":
-                    UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Print", Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
                     EMR_Win.Reports.Report_Viewer rptPrint = new EMR_Win.Reports.Report_Viewer("PD_MedicalDischargeRecord_Print");
                     rptPrint.ShowDialog();
                     break;
 
                 case "Basic Info && Discharge Detail Print":
-                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
                     EMR_Win.Reports.Report_Viewer rptPrint2 = new EMR_Win.Reports.Report_Viewer("PD_Discharge_Detail_Print");
                     rptPrint2.ShowDialog();
                     break;
 
                 case "Medical Certificate of Cause of Death Print":
-                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), this.dtpDocDT.Value.ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("PD_MDR_Detail_Print", Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), Convert.ToDateTime(this.txtDocDate.Text).ToString("dd-MMM-yyyy"), "", this.txtDocNo.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
                     EMR_Win.Reports.Report_Viewer rptPrint3 = new EMR_Win.Reports.Report_Viewer("PD_COD_Print");
                     rptPrint3.ShowDialog();
@@ -2290,9 +2304,9 @@ namespace EMR_Win.UI
             ScanAndUpload_CZUR();
         }
 
-        private void cboTypeOperation_SelectedIndexChanged(object sender, EventArgs e)
+        private void dtpDocDT_ValueChanged(object sender, EventArgs e)
         {
-
+            this.txtDocDate.Text = this.dtpDocDT.Value.ToString("dd-MMM-yyyy");
         }
     }
 }
