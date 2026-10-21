@@ -130,6 +130,28 @@ namespace EMR_Win.UI
             SetupTab1Gradient();
 
             gPanelFill.SuspendLayout();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             gradientPanelTop.SuspendLayout();
 
             this.WindowState = FormWindowState.Maximized;
@@ -2266,6 +2288,11 @@ namespace EMR_Win.UI
         private void btnScanCZUR_Click(object sender, EventArgs e)
         {
             ScanAndUpload_CZUR();
+        }
+
+        private void cboTypeOperation_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
