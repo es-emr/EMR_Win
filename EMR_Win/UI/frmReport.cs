@@ -77,7 +77,7 @@ namespace EMR_Win.UI
                                 " Union Select -13 DateID, 'Previous Year' DateType, 20 As Sr Union Select -14 DateID, 'This Year' DateType, 21 As Sr Union Select -15 DateID, 'Next Year' DateType, 22 As Sr " +
                                 " Union Select -16 DateID, '-- All --' DateType, 23 As Sr Union Select -17 DateID, '-- Custom --' DateType, 24 As Sr) Tmp Order By Sr ");
 
-            this.cboDate.SelectedValue = "-16";
+            this.cboDate.SelectedValue = "-1";
             cboDate_SelectedIndexChanged(null, null);
 
             UtilitySql.FillCombo(cboBranch, "BranchID", "BranchName", "Select 0 BranchID, '' BranchName Union Select BranchID, BranchName From Branch Order By BranchName");

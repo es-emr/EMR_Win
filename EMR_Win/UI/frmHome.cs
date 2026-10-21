@@ -62,7 +62,8 @@ namespace EMR_Win.UI
             this.dtpStartDate.Value = DateTime.Today;
             this.dtpEndDate.Value = DateTime.Today;
 
-            chkAll_CheckedChanged(null, null);
+            //this.chkAll.Checked = false;
+            //chkAll_CheckedChanged(null, null);
 
             this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
 
