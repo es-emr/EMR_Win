@@ -30,7 +30,6 @@ namespace EMR_Win
         /// </summary>
         private void InitializeComponent()
         {
-            this.lblTitle = new System.Windows.Forms.Label();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.chkKeep = new System.Windows.Forms.CheckBox();
             this.btnExit = new System.Windows.Forms.Button();
@@ -41,28 +40,15 @@ namespace EMR_Win
             this.lbUser = new System.Windows.Forms.Label();
             this.cboUser = new System.Windows.Forms.ComboBox();
             this.txtPWD = new System.Windows.Forms.TextBox();
+            this.panelBottom = new EMR_Win.Controls.GradientPanel();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.lbVersion = new System.Windows.Forms.Label();
-            this.panelBottom = new EMR_Win.Controls.GradientPanel();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.panelBody.SuspendLayout();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lblTitle
-            // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblTitle.Location = new System.Drawing.Point(308, 74);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(98, 65);
-            this.lblTitle.TabIndex = 14;
-            this.lblTitle.Text = "EMR";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelBody
             // 
@@ -94,7 +80,7 @@ namespace EMR_Win
             this.chkKeep.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkKeep.Location = new System.Drawing.Point(317, 270);
             this.chkKeep.Name = "chkKeep";
-            this.chkKeep.Size = new System.Drawing.Size(123, 39);
+            this.chkKeep.Size = new System.Drawing.Size(100, 31);
             this.chkKeep.TabIndex = 21;
             this.chkKeep.Text = "Keep User";
             this.chkKeep.UseVisualStyleBackColor = false;
@@ -138,7 +124,7 @@ namespace EMR_Win
             this.lbGolfClub.Location = new System.Drawing.Point(175, 206);
             this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbGolfClub.Name = "lbGolfClub";
-            this.lbGolfClub.Size = new System.Drawing.Size(117, 35);
+            this.lbGolfClub.Size = new System.Drawing.Size(93, 27);
             this.lbGolfClub.TabIndex = 20;
             this.lbGolfClub.Text = "Department";
             this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -153,12 +139,12 @@ namespace EMR_Win
             this.cboDepartment.ForeColor = System.Drawing.Color.Black;
             this.cboDepartment.FormattingEnabled = true;
             this.cboDepartment.IntegralHeight = false;
-            this.cboDepartment.ItemHeight = 35;
+            this.cboDepartment.ItemHeight = 27;
             this.cboDepartment.Location = new System.Drawing.Point(319, 199);
             this.cboDepartment.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.cboDepartment.MaxDropDownItems = 5;
             this.cboDepartment.Name = "cboDepartment";
-            this.cboDepartment.Size = new System.Drawing.Size(213, 43);
+            this.cboDepartment.Size = new System.Drawing.Size(213, 35);
             this.cboDepartment.TabIndex = 19;
             // 
             // lbPassword
@@ -170,7 +156,7 @@ namespace EMR_Win
             this.lbPassword.Location = new System.Drawing.Point(177, 141);
             this.lbPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbPassword.Name = "lbPassword";
-            this.lbPassword.Size = new System.Drawing.Size(96, 35);
+            this.lbPassword.Size = new System.Drawing.Size(78, 27);
             this.lbPassword.TabIndex = 18;
             this.lbPassword.Text = "Password";
             this.lbPassword.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -184,7 +170,7 @@ namespace EMR_Win
             this.lbUser.Location = new System.Drawing.Point(175, 66);
             this.lbUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbUser.Name = "lbUser";
-            this.lbUser.Size = new System.Drawing.Size(53, 35);
+            this.lbUser.Size = new System.Drawing.Size(43, 27);
             this.lbUser.TabIndex = 17;
             this.lbUser.Text = "User";
             this.lbUser.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -199,12 +185,12 @@ namespace EMR_Win
             this.cboUser.ForeColor = System.Drawing.Color.Black;
             this.cboUser.FormattingEnabled = true;
             this.cboUser.IntegralHeight = false;
-            this.cboUser.ItemHeight = 35;
+            this.cboUser.ItemHeight = 27;
             this.cboUser.Location = new System.Drawing.Point(317, 63);
             this.cboUser.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.cboUser.MaxDropDownItems = 5;
             this.cboUser.Name = "cboUser";
-            this.cboUser.Size = new System.Drawing.Size(213, 43);
+            this.cboUser.Size = new System.Drawing.Size(213, 35);
             this.cboUser.TabIndex = 16;
             // 
             // txtPWD
@@ -221,6 +207,18 @@ namespace EMR_Win
             this.txtPWD.PasswordChar = '*';
             this.txtPWD.Size = new System.Drawing.Size(215, 35);
             this.txtPWD.TabIndex = 13;
+            // 
+            // panelBottom
+            // 
+            this.panelBottom.Angle = 90F;
+            this.panelBottom.Color1 = System.Drawing.Color.White;
+            this.panelBottom.Color2 = System.Drawing.Color.White;
+            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelBottom.Location = new System.Drawing.Point(0, 514);
+            this.panelBottom.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.panelBottom.Name = "panelBottom";
+            this.panelBottom.Size = new System.Drawing.Size(883, 70);
+            this.panelBottom.TabIndex = 18;
             // 
             // panelTop
             // 
@@ -240,7 +238,7 @@ namespace EMR_Win
             // picLogo
             // 
             this.picLogo.BackColor = System.Drawing.Color.Transparent;
-            this.picLogo.Image = global::EMR_Win.Properties.Resources.SSC_Logo;
+            this.picLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.picLogo.Location = new System.Drawing.Point(180, 70);
             this.picLogo.Name = "picLogo";
             this.picLogo.Size = new System.Drawing.Size(93, 60);
@@ -258,27 +256,29 @@ namespace EMR_Win
             this.lbVersion.Location = new System.Drawing.Point(672, 93);
             this.lbVersion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbVersion.Name = "lbVersion";
-            this.lbVersion.Size = new System.Drawing.Size(34, 35);
+            this.lbVersion.Size = new System.Drawing.Size(27, 27);
             this.lbVersion.TabIndex = 21;
             this.lbVersion.Text = "v2";
             this.lbVersion.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lbVersion.Visible = false;
             // 
-            // panelBottom
+            // lblTitle
             // 
-            this.panelBottom.Angle = 90F;
-            this.panelBottom.Color1 = System.Drawing.Color.White;
-            this.panelBottom.Color2 = System.Drawing.Color.White;
-            this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelBottom.Location = new System.Drawing.Point(0, 514);
-            this.panelBottom.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.panelBottom.Name = "panelBottom";
-            this.panelBottom.Size = new System.Drawing.Size(883, 70);
-            this.panelBottom.TabIndex = 18;
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
+            this.lblTitle.Location = new System.Drawing.Point(308, 74);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(78, 52);
+            this.lblTitle.TabIndex = 14;
+            this.lblTitle.Text = "EMR";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // frmLogin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(40)))), ((int)(((byte)(45)))));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;

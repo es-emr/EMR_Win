@@ -690,6 +690,21 @@ namespace EMR_Win
             Sys_DocNo = "";
             Sys_PhotoID = 0;
             Sys_Description = "";
+
+            Sys_Short = UtilitySql.fExecSql("select OrgShort from System_Setting");
+
+            string strImgName = "ESLogo.png";
+
+            if (UtilitySystem.Sys_Short == "DEMO")
+            {
+                strImgName = "ESLogo.png";
+            }
+            else
+            {
+                strImgName = UtilitySystem.Sys_Short + "_Logo.png";
+            }
+
+            LogoPath = Application.StartupPath + "\\Images\\Logos\\" + strImgName;
         }
 
         public static bool Registration_Check()

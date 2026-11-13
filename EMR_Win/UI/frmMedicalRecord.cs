@@ -73,6 +73,8 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
+
             Load_Setting();
 
             DateTime dtFrom, dtTo;
@@ -1716,9 +1718,11 @@ namespace EMR_Win.UI
 
                 Object[] param = { "ConsultID", vNewID };
                 UtilitySql.ReturnProcedure("GetLastID", param);
-                UtilitySystem.Sys_ConsultID = Int32.Parse(param[1].ToString());
-                this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
+
                 vNewID = Int32.Parse(param[1].ToString());
+
+                UtilitySystem.Sys_ConsultID = vNewID;
+                this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
 
                 UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                 UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
@@ -1733,6 +1737,7 @@ namespace EMR_Win.UI
 
             UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
             UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+
             Consultation window = new Consultation();
             window.ShowDialog();
         }

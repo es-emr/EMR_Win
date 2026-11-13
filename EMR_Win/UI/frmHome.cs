@@ -59,6 +59,8 @@ namespace EMR_Win.UI
         {
             Load_Setting();
 
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
+
             this.dtpStartDate.Value = DateTime.Today;
             this.dtpEndDate.Value = DateTime.Today;
 

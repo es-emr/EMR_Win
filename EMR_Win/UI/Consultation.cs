@@ -168,7 +168,7 @@ namespace EMR_Win.UI
         private void Bind_Data()
         {
             this.txtConsultID.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
-            this.txtConsultNo.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
+            this.txtConsultNo.DataBindings.Add("Text", bsConsultTmp, "ConsultNo", true);
 
             this.cmbConsType.DataBindings.Add("SelectedValue", bsConsultTmp, "ConsultType", true);
             this.cboPatientType.DataBindings.Add("SelectedValue", bsConsultTmp, "PatientType", true);
@@ -221,54 +221,54 @@ namespace EMR_Win.UI
         private void Search_Visit_Info()
         {
             this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
-            this.txtConsultNo.Text = UtilitySql.fExecSql("Select ConsultNo From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtConsultNo.Text = UtilitySql.fExecSql("Select ConsultNo From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
             // Vitals
-            string strVDate = UtilitySql.fExecSql("Select VitalsDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            string strVTime = UtilitySql.fExecSql("Select VitalsTime From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strVDate = UtilitySql.fExecSql("Select VitalsDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            string strVTime = UtilitySql.fExecSql("Select VitalsTime From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             strVDate = strVDate != "" ? strVDate : DateTime.Today.ToString("dd/MM/yyyy");
             strVTime = strVTime != "" ? strVTime : DateTime.Now.ToString("dd/MM/yyyy hh:mm");
             this.dtNDate.Value = Convert.ToDateTime(strVDate);
             this.dtNTime.Value = Convert.ToDateTime(strVTime);
-            this.txtPulse.Text = UtilitySql.fExecSql("Select PulseMin From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtTemperature.Text = UtilitySql.fExecSql("Select Temperature From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtRespiratoryRate.Text = UtilitySql.fExecSql("Select Respiratory_Rate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtBloodOxy.Text = UtilitySql.fExecSql("Select Blood_Oxygen_Substration From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtRBS.Text = UtilitySql.fExecSql("Select RBS From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtHeight.Text = UtilitySql.fExecSql("Select Height From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtWeight.Text = UtilitySql.fExecSql("Select Weight From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtBMI.Text = UtilitySql.fExecSql("Select BMI From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtCondition.Text = UtilitySql.fExecSql("Select Condition From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtSystolic.Text = UtilitySql.fExecSql("Select Systolic_blood_pressure From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtDiastolic.Text = UtilitySql.fExecSql("Select Diastolic_blood_pressure From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.txtGCS.Text = UtilitySql.fExecSql("Select GCS From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.txtPulse.Text = UtilitySql.fExecSql("Select PulseMin From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtTemperature.Text = UtilitySql.fExecSql("Select Temperature From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtRespiratoryRate.Text = UtilitySql.fExecSql("Select Respiratory_Rate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtBloodOxy.Text = UtilitySql.fExecSql("Select Blood_Oxygen_Substration From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtRBS.Text = UtilitySql.fExecSql("Select RBS From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtHeight.Text = UtilitySql.fExecSql("Select Height From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtWeight.Text = UtilitySql.fExecSql("Select Weight From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtBMI.Text = UtilitySql.fExecSql("Select BMI From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtCondition.Text = UtilitySql.fExecSql("Select Condition From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtSystolic.Text = UtilitySql.fExecSql("Select Systolic_blood_pressure From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtDiastolic.Text = UtilitySql.fExecSql("Select Diastolic_blood_pressure From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.txtGCS.Text = UtilitySql.fExecSql("Select GCS From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
             //Consult
-            string strCDate = UtilitySql.fExecSql("Select CDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            string strCTime = UtilitySql.fExecSql("Select CTime From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strCDate = UtilitySql.fExecSql("Select CDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            string strCTime = UtilitySql.fExecSql("Select CTime From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             strCDate = strCDate != "" ? strCDate : DateTime.Today.ToString("dd/MM/yyyy");
             strCTime = strCTime != "" ? strCTime : DateTime.Now.ToString("dd/MM/yyyy hh:mm");
             this.dtpConsultDate.Value = Convert.ToDateTime(strCDate);
             this.dtpConsultTime.Value = Convert.ToDateTime(strCTime);
-            this.richTextBoxComplaint.Text = UtilitySql.fExecSql("Select Complaint From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxPhyExam.Text = UtilitySql.fExecSql("Select Physical_Exam From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxFollowUp.Text = UtilitySql.fExecSql("Select Note From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxComplaint.Text = UtilitySql.fExecSql("Select Complaint From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxPhyExam.Text = UtilitySql.fExecSql("Select Physical_Exam From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxFollowUp.Text = UtilitySql.fExecSql("Select Note From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
             //Investigation
-            this.richTextBoxInvestigation.Text = UtilitySql.fExecSql("Select Investigation From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxInvestigation.Text = UtilitySql.fExecSql("Select Investigation From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
             //Medication
-            string strTDate = UtilitySql.fExecSql("Select TreatmentDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            string strADate = UtilitySql.fExecSql("Select AppointmentDate From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            string strTDate = UtilitySql.fExecSql("Select TreatmentDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            string strADate = UtilitySql.fExecSql("Select AppointmentDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             strTDate = strTDate != "" ? strTDate : DateTime.Today.ToString("dd/MM/yyyy");
             strADate = strADate != "" ? strADate : DateTime.Today.ToString("dd/MM/yyyy");
             this.dtVisitDate.Value = Convert.ToDateTime(strTDate);
             this.dtAppointmentDate.Value = Convert.ToDateTime(strADate);
-            this.richTextBoxTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxSpecial.Text = UtilitySql.fExecSql("Select Instruction From Consult_His Where ConsultID=" + this.txtConsultID.Text);
-            this.richTextBoxRefer.Text = UtilitySql.fExecSql("Select ReferTo From Consult_His Where ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxSpecial.Text = UtilitySql.fExecSql("Select Instruction From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
+            this.richTextBoxRefer.Text = UtilitySql.fExecSql("Select ReferTo From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
             
         }
