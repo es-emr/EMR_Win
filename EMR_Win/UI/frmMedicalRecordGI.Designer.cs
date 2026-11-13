@@ -40,6 +40,51 @@ namespace EMR_Win.UI
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbInfo = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.settingMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.tspMSystem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuSystem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuBranch = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDepartment = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMPerson = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuPerson = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuUser = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDoctorInitial = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDoctorSpecial = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMMedicine = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuMedicine = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuChemical = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuBrand = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuGeneric = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuMedicineType = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMDiagnosis = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDocCategory = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDisease = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuAllergy = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuInfection = new System.Windows.Forms.ToolStripMenuItem();
+            this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMenuProcedure = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuPLabel = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuOType = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuDType = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuLabTestResultCode = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.tspMLocation = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuVillage = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuTownship = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
+            this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
             this.panelLeft = new EMR_Win.Controls.GradientPanel();
             this.btnPatientSearch = new System.Windows.Forms.Button();
             this.tabCtrlDoc = new System.Windows.Forms.TabControl();
@@ -118,52 +163,9 @@ namespace EMR_Win.UI
             this.btnRegister = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.picLogo = new System.Windows.Forms.PictureBox();
-            this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
-            this.settingMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.tspMSystem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuSystem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuBranch = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDepartment = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMPerson = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuPerson = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuUser = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDoctorInitial = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDoctorSpecial = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.tspMMedicine = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuMedicine = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuChemical = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuBrand = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuGeneric = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuMedicineType = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMDiagnosis = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDocCategory = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDisease = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuAllergy = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuInfection = new System.Windows.Forms.ToolStripMenuItem();
-            this.iCDCodeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
-            this.tspMenuProcedure = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuPLabel = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuOType = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuDType = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-            this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuLabTestResultCode = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.tspMLocation = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuVillage = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuTownship = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
-            this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip.SuspendLayout();
+            this.ctxMenuOptions.SuspendLayout();
+            this.settingMenuStrip.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.tabCtrlDoc.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -179,8 +181,6 @@ namespace EMR_Win.UI
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).BeginInit();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
-            this.ctxMenuOptions.SuspendLayout();
-            this.settingMenuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
             // statusStrip
@@ -213,6 +213,324 @@ namespace EMR_Win.UI
             this.tslbInfo.Name = "tslbInfo";
             this.tslbInfo.Size = new System.Drawing.Size(80, 17);
             this.tslbInfo.Text = "© 2026 - EMR";
+            // 
+            // ctxMenuOptions
+            // 
+            this.ctxMenuOptions.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.ctxMenuOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripLogout,
+            this.toolStripExit});
+            this.ctxMenuOptions.Name = "ctxMenuOptions";
+            this.ctxMenuOptions.Size = new System.Drawing.Size(113, 48);
+            this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
+            // 
+            // toolStripLogout
+            // 
+            this.toolStripLogout.Name = "toolStripLogout";
+            this.toolStripLogout.Size = new System.Drawing.Size(112, 22);
+            this.toolStripLogout.Text = "Logout";
+            // 
+            // toolStripExit
+            // 
+            this.toolStripExit.Name = "toolStripExit";
+            this.toolStripExit.Size = new System.Drawing.Size(112, 22);
+            this.toolStripExit.Text = "Exit";
+            // 
+            // settingMenuStrip
+            // 
+            this.settingMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.settingMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMSystem,
+            this.tspMPerson,
+            this.toolStripSeparator3,
+            this.tspMMedicine,
+            this.tspMDiagnosis,
+            this.toolStripSeparator4,
+            this.tspMLab,
+            this.toolStripSeparator1,
+            this.tspMLocation});
+            this.settingMenuStrip.Name = "ctxMenuOptions";
+            this.settingMenuStrip.Size = new System.Drawing.Size(166, 154);
+            // 
+            // tspMSystem
+            // 
+            this.tspMSystem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuSystem,
+            this.tspMenuBranch,
+            this.tspMenuDepartment});
+            this.tspMSystem.Name = "tspMSystem";
+            this.tspMSystem.Size = new System.Drawing.Size(165, 22);
+            this.tspMSystem.Text = "System Setting";
+            // 
+            // tspMenuSystem
+            // 
+            this.tspMenuSystem.Name = "tspMenuSystem";
+            this.tspMenuSystem.Size = new System.Drawing.Size(166, 22);
+            this.tspMenuSystem.Text = "System";
+            // 
+            // tspMenuBranch
+            // 
+            this.tspMenuBranch.Name = "tspMenuBranch";
+            this.tspMenuBranch.Size = new System.Drawing.Size(166, 22);
+            this.tspMenuBranch.Text = "Hospital (Branch)";
+            // 
+            // tspMenuDepartment
+            // 
+            this.tspMenuDepartment.Name = "tspMenuDepartment";
+            this.tspMenuDepartment.Size = new System.Drawing.Size(166, 22);
+            this.tspMenuDepartment.Text = "Department";
+            // 
+            // tspMPerson
+            // 
+            this.tspMPerson.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuPerson,
+            this.tspMenuUser,
+            this.tspMenuDoctorInitial,
+            this.tspMenuDoctorSpecial});
+            this.tspMPerson.Name = "tspMPerson";
+            this.tspMPerson.Size = new System.Drawing.Size(165, 22);
+            this.tspMPerson.Text = "Person Setting";
+            // 
+            // tspMenuPerson
+            // 
+            this.tspMenuPerson.Name = "tspMenuPerson";
+            this.tspMenuPerson.Size = new System.Drawing.Size(150, 22);
+            this.tspMenuPerson.Text = "Person";
+            // 
+            // tspMenuUser
+            // 
+            this.tspMenuUser.Name = "tspMenuUser";
+            this.tspMenuUser.Size = new System.Drawing.Size(150, 22);
+            this.tspMenuUser.Text = "User";
+            // 
+            // tspMenuDoctorInitial
+            // 
+            this.tspMenuDoctorInitial.Name = "tspMenuDoctorInitial";
+            this.tspMenuDoctorInitial.Size = new System.Drawing.Size(150, 22);
+            this.tspMenuDoctorInitial.Text = "Doctor Initial";
+            // 
+            // tspMenuDoctorSpecial
+            // 
+            this.tspMenuDoctorSpecial.Name = "tspMenuDoctorSpecial";
+            this.tspMenuDoctorSpecial.Size = new System.Drawing.Size(150, 22);
+            this.tspMenuDoctorSpecial.Text = "Doctor Special";
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(162, 6);
+            // 
+            // tspMMedicine
+            // 
+            this.tspMMedicine.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuMedicine,
+            this.tspMenuChemical,
+            this.tspMenuBrand,
+            this.tspMenuGeneric,
+            this.tspMenuMedicineType});
+            this.tspMMedicine.Name = "tspMMedicine";
+            this.tspMMedicine.Size = new System.Drawing.Size(165, 22);
+            this.tspMMedicine.Text = "Medicine Setting";
+            // 
+            // tspMenuMedicine
+            // 
+            this.tspMenuMedicine.Name = "tspMenuMedicine";
+            this.tspMenuMedicine.Size = new System.Drawing.Size(151, 22);
+            this.tspMenuMedicine.Text = "Medicine";
+            // 
+            // tspMenuChemical
+            // 
+            this.tspMenuChemical.Name = "tspMenuChemical";
+            this.tspMenuChemical.Size = new System.Drawing.Size(151, 22);
+            this.tspMenuChemical.Text = "Chemical";
+            // 
+            // tspMenuBrand
+            // 
+            this.tspMenuBrand.Name = "tspMenuBrand";
+            this.tspMenuBrand.Size = new System.Drawing.Size(151, 22);
+            this.tspMenuBrand.Text = "Brand";
+            // 
+            // tspMenuGeneric
+            // 
+            this.tspMenuGeneric.Name = "tspMenuGeneric";
+            this.tspMenuGeneric.Size = new System.Drawing.Size(151, 22);
+            this.tspMenuGeneric.Text = "Generic";
+            // 
+            // tspMenuMedicineType
+            // 
+            this.tspMenuMedicineType.Name = "tspMenuMedicineType";
+            this.tspMenuMedicineType.Size = new System.Drawing.Size(151, 22);
+            this.tspMenuMedicineType.Text = "Medicine Type";
+            // 
+            // tspMDiagnosis
+            // 
+            this.tspMDiagnosis.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuDocCategory,
+            this.tspMenuDisease,
+            this.tspMenuAllergy,
+            this.tspMenuInfection,
+            this.iCDCodeToolStripMenuItem,
+            this.toolStripSeparator5,
+            this.tspMenuProcedure,
+            this.tspMenuPLabel,
+            this.tspMenuOType,
+            this.tspMenuDType,
+            this.tspMenuSType,
+            this.tspMenuTProcedure,
+            this.tspMenuSuggest});
+            this.tspMDiagnosis.Name = "tspMDiagnosis";
+            this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
+            this.tspMDiagnosis.Text = "Diagnosis Setting";
+            // 
+            // tspMenuDocCategory
+            // 
+            this.tspMenuDocCategory.Name = "tspMenuDocCategory";
+            this.tspMenuDocCategory.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuDocCategory.Text = "Document Category";
+            // 
+            // tspMenuDisease
+            // 
+            this.tspMenuDisease.Name = "tspMenuDisease";
+            this.tspMenuDisease.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuDisease.Text = "Disease";
+            // 
+            // tspMenuAllergy
+            // 
+            this.tspMenuAllergy.Name = "tspMenuAllergy";
+            this.tspMenuAllergy.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuAllergy.Text = "Allergy";
+            // 
+            // tspMenuInfection
+            // 
+            this.tspMenuInfection.Name = "tspMenuInfection";
+            this.tspMenuInfection.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuInfection.Text = "Infection";
+            // 
+            // iCDCodeToolStripMenuItem
+            // 
+            this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.iCDCodeToolStripMenuItem.Text = "ICD Code";
+            // 
+            // toolStripSeparator5
+            // 
+            this.toolStripSeparator5.Name = "toolStripSeparator5";
+            this.toolStripSeparator5.Size = new System.Drawing.Size(191, 6);
+            // 
+            // tspMenuProcedure
+            // 
+            this.tspMenuProcedure.Name = "tspMenuProcedure";
+            this.tspMenuProcedure.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuProcedure.Text = "Procedure";
+            // 
+            // tspMenuPLabel
+            // 
+            this.tspMenuPLabel.Name = "tspMenuPLabel";
+            this.tspMenuPLabel.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuPLabel.Text = "Procedure Label";
+            // 
+            // tspMenuOType
+            // 
+            this.tspMenuOType.Name = "tspMenuOType";
+            this.tspMenuOType.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuOType.Text = "Oesophagus Type";
+            // 
+            // tspMenuDType
+            // 
+            this.tspMenuDType.Name = "tspMenuDType";
+            this.tspMenuDType.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuDType.Text = "Duodenum Type";
+            // 
+            // tspMenuSType
+            // 
+            this.tspMenuSType.Name = "tspMenuSType";
+            this.tspMenuSType.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuSType.Text = "Stomach Type";
+            // 
+            // tspMenuTProcedure
+            // 
+            this.tspMenuTProcedure.Name = "tspMenuTProcedure";
+            this.tspMenuTProcedure.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuTProcedure.Text = "Therapeutic Procedure";
+            // 
+            // tspMenuSuggest
+            // 
+            this.tspMenuSuggest.Name = "tspMenuSuggest";
+            this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
+            this.tspMenuSuggest.Text = "Suggest";
+            // 
+            // toolStripSeparator4
+            // 
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new System.Drawing.Size(162, 6);
+            // 
+            // tspMLab
+            // 
+            this.tspMLab.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuLabTestCode,
+            this.tspMenuLabTestResultCode});
+            this.tspMLab.Name = "tspMLab";
+            this.tspMLab.Size = new System.Drawing.Size(165, 22);
+            this.tspMLab.Text = "Lab Setting";
+            // 
+            // tspMenuLabTestCode
+            // 
+            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
+            this.tspMenuLabTestCode.Size = new System.Drawing.Size(183, 22);
+            this.tspMenuLabTestCode.Text = "Lab Test Code";
+            // 
+            // tspMenuLabTestResultCode
+            // 
+            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
+            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(183, 22);
+            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
+            // 
+            // tspMLocation
+            // 
+            this.tspMLocation.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tspMenuVillage,
+            this.tspMenuTownship,
+            this.tspMenuCity,
+            this.tspMenuState,
+            this.tspMenuNation});
+            this.tspMLocation.Name = "tspMLocation";
+            this.tspMLocation.Size = new System.Drawing.Size(165, 22);
+            this.tspMLocation.Text = "Location Setting";
+            // 
+            // tspMenuVillage
+            // 
+            this.tspMenuVillage.Name = "tspMenuVillage";
+            this.tspMenuVillage.Size = new System.Drawing.Size(153, 22);
+            this.tspMenuVillage.Text = "Village";
+            // 
+            // tspMenuTownship
+            // 
+            this.tspMenuTownship.Name = "tspMenuTownship";
+            this.tspMenuTownship.Size = new System.Drawing.Size(153, 22);
+            this.tspMenuTownship.Text = "Township";
+            // 
+            // tspMenuCity
+            // 
+            this.tspMenuCity.Name = "tspMenuCity";
+            this.tspMenuCity.Size = new System.Drawing.Size(153, 22);
+            this.tspMenuCity.Text = "City";
+            // 
+            // tspMenuState
+            // 
+            this.tspMenuState.Name = "tspMenuState";
+            this.tspMenuState.Size = new System.Drawing.Size(153, 22);
+            this.tspMenuState.Text = "State / Division";
+            // 
+            // tspMenuNation
+            // 
+            this.tspMenuNation.Name = "tspMenuNation";
+            this.tspMenuNation.Size = new System.Drawing.Size(153, 22);
+            this.tspMenuNation.Text = "Nation";
             // 
             // panelLeft
             // 
@@ -266,7 +584,9 @@ namespace EMR_Win.UI
             this.tabCtrlDoc.SelectedIndex = 0;
             this.tabCtrlDoc.Size = new System.Drawing.Size(259, 369);
             this.tabCtrlDoc.TabIndex = 35;
+            this.tabCtrlDoc.SelectedIndexChanged += new System.EventHandler(this.tabCtrlDoc_SelectedIndexChanged);
             this.tabCtrlDoc.TabIndexChanged += new System.EventHandler(this.tabCtrlDoc_TabIndexChanged);
+            this.tabCtrlDoc.Validated += new System.EventHandler(this.tabCtrlDoc_Validated);
             // 
             // tabPage1
             // 
@@ -1166,324 +1486,6 @@ namespace EMR_Win.UI
             this.picLogo.TabIndex = 27;
             this.picLogo.TabStop = false;
             // 
-            // ctxMenuOptions
-            // 
-            this.ctxMenuOptions.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.ctxMenuOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripLogout,
-            this.toolStripExit});
-            this.ctxMenuOptions.Name = "ctxMenuOptions";
-            this.ctxMenuOptions.Size = new System.Drawing.Size(113, 48);
-            this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
-            // 
-            // toolStripLogout
-            // 
-            this.toolStripLogout.Name = "toolStripLogout";
-            this.toolStripLogout.Size = new System.Drawing.Size(112, 22);
-            this.toolStripLogout.Text = "Logout";
-            // 
-            // toolStripExit
-            // 
-            this.toolStripExit.Name = "toolStripExit";
-            this.toolStripExit.Size = new System.Drawing.Size(112, 22);
-            this.toolStripExit.Text = "Exit";
-            // 
-            // settingMenuStrip
-            // 
-            this.settingMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.settingMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMSystem,
-            this.tspMPerson,
-            this.toolStripSeparator3,
-            this.tspMMedicine,
-            this.tspMDiagnosis,
-            this.toolStripSeparator4,
-            this.tspMLab,
-            this.toolStripSeparator1,
-            this.tspMLocation});
-            this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(166, 154);
-            // 
-            // tspMSystem
-            // 
-            this.tspMSystem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuSystem,
-            this.tspMenuBranch,
-            this.tspMenuDepartment});
-            this.tspMSystem.Name = "tspMSystem";
-            this.tspMSystem.Size = new System.Drawing.Size(165, 22);
-            this.tspMSystem.Text = "System Setting";
-            // 
-            // tspMenuSystem
-            // 
-            this.tspMenuSystem.Name = "tspMenuSystem";
-            this.tspMenuSystem.Size = new System.Drawing.Size(166, 22);
-            this.tspMenuSystem.Text = "System";
-            // 
-            // tspMenuBranch
-            // 
-            this.tspMenuBranch.Name = "tspMenuBranch";
-            this.tspMenuBranch.Size = new System.Drawing.Size(166, 22);
-            this.tspMenuBranch.Text = "Hospital (Branch)";
-            // 
-            // tspMenuDepartment
-            // 
-            this.tspMenuDepartment.Name = "tspMenuDepartment";
-            this.tspMenuDepartment.Size = new System.Drawing.Size(166, 22);
-            this.tspMenuDepartment.Text = "Department";
-            // 
-            // tspMPerson
-            // 
-            this.tspMPerson.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuPerson,
-            this.tspMenuUser,
-            this.tspMenuDoctorInitial,
-            this.tspMenuDoctorSpecial});
-            this.tspMPerson.Name = "tspMPerson";
-            this.tspMPerson.Size = new System.Drawing.Size(165, 22);
-            this.tspMPerson.Text = "Person Setting";
-            // 
-            // tspMenuPerson
-            // 
-            this.tspMenuPerson.Name = "tspMenuPerson";
-            this.tspMenuPerson.Size = new System.Drawing.Size(150, 22);
-            this.tspMenuPerson.Text = "Person";
-            // 
-            // tspMenuUser
-            // 
-            this.tspMenuUser.Name = "tspMenuUser";
-            this.tspMenuUser.Size = new System.Drawing.Size(150, 22);
-            this.tspMenuUser.Text = "User";
-            // 
-            // tspMenuDoctorInitial
-            // 
-            this.tspMenuDoctorInitial.Name = "tspMenuDoctorInitial";
-            this.tspMenuDoctorInitial.Size = new System.Drawing.Size(150, 22);
-            this.tspMenuDoctorInitial.Text = "Doctor Initial";
-            // 
-            // tspMenuDoctorSpecial
-            // 
-            this.tspMenuDoctorSpecial.Name = "tspMenuDoctorSpecial";
-            this.tspMenuDoctorSpecial.Size = new System.Drawing.Size(150, 22);
-            this.tspMenuDoctorSpecial.Text = "Doctor Special";
-            // 
-            // toolStripSeparator3
-            // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(162, 6);
-            // 
-            // tspMMedicine
-            // 
-            this.tspMMedicine.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuMedicine,
-            this.tspMenuChemical,
-            this.tspMenuBrand,
-            this.tspMenuGeneric,
-            this.tspMenuMedicineType});
-            this.tspMMedicine.Name = "tspMMedicine";
-            this.tspMMedicine.Size = new System.Drawing.Size(165, 22);
-            this.tspMMedicine.Text = "Medicine Setting";
-            // 
-            // tspMenuMedicine
-            // 
-            this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(151, 22);
-            this.tspMenuMedicine.Text = "Medicine";
-            // 
-            // tspMenuChemical
-            // 
-            this.tspMenuChemical.Name = "tspMenuChemical";
-            this.tspMenuChemical.Size = new System.Drawing.Size(151, 22);
-            this.tspMenuChemical.Text = "Chemical";
-            // 
-            // tspMenuBrand
-            // 
-            this.tspMenuBrand.Name = "tspMenuBrand";
-            this.tspMenuBrand.Size = new System.Drawing.Size(151, 22);
-            this.tspMenuBrand.Text = "Brand";
-            // 
-            // tspMenuGeneric
-            // 
-            this.tspMenuGeneric.Name = "tspMenuGeneric";
-            this.tspMenuGeneric.Size = new System.Drawing.Size(151, 22);
-            this.tspMenuGeneric.Text = "Generic";
-            // 
-            // tspMenuMedicineType
-            // 
-            this.tspMenuMedicineType.Name = "tspMenuMedicineType";
-            this.tspMenuMedicineType.Size = new System.Drawing.Size(151, 22);
-            this.tspMenuMedicineType.Text = "Medicine Type";
-            // 
-            // tspMDiagnosis
-            // 
-            this.tspMDiagnosis.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuDocCategory,
-            this.tspMenuDisease,
-            this.tspMenuAllergy,
-            this.tspMenuInfection,
-            this.iCDCodeToolStripMenuItem,
-            this.toolStripSeparator5,
-            this.tspMenuProcedure,
-            this.tspMenuPLabel,
-            this.tspMenuOType,
-            this.tspMenuDType,
-            this.tspMenuSType,
-            this.tspMenuTProcedure,
-            this.tspMenuSuggest});
-            this.tspMDiagnosis.Name = "tspMDiagnosis";
-            this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
-            this.tspMDiagnosis.Text = "Diagnosis Setting";
-            // 
-            // tspMenuDocCategory
-            // 
-            this.tspMenuDocCategory.Name = "tspMenuDocCategory";
-            this.tspMenuDocCategory.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuDocCategory.Text = "Document Category";
-            // 
-            // tspMenuDisease
-            // 
-            this.tspMenuDisease.Name = "tspMenuDisease";
-            this.tspMenuDisease.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuDisease.Text = "Disease";
-            // 
-            // tspMenuAllergy
-            // 
-            this.tspMenuAllergy.Name = "tspMenuAllergy";
-            this.tspMenuAllergy.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuAllergy.Text = "Allergy";
-            // 
-            // tspMenuInfection
-            // 
-            this.tspMenuInfection.Name = "tspMenuInfection";
-            this.tspMenuInfection.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuInfection.Text = "Infection";
-            // 
-            // iCDCodeToolStripMenuItem
-            // 
-            this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
-            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.iCDCodeToolStripMenuItem.Text = "ICD Code";
-            // 
-            // toolStripSeparator5
-            // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(191, 6);
-            // 
-            // tspMenuProcedure
-            // 
-            this.tspMenuProcedure.Name = "tspMenuProcedure";
-            this.tspMenuProcedure.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuProcedure.Text = "Procedure";
-            // 
-            // tspMenuPLabel
-            // 
-            this.tspMenuPLabel.Name = "tspMenuPLabel";
-            this.tspMenuPLabel.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuPLabel.Text = "Procedure Label";
-            // 
-            // tspMenuOType
-            // 
-            this.tspMenuOType.Name = "tspMenuOType";
-            this.tspMenuOType.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuOType.Text = "Oesophagus Type";
-            // 
-            // tspMenuDType
-            // 
-            this.tspMenuDType.Name = "tspMenuDType";
-            this.tspMenuDType.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuDType.Text = "Duodenum Type";
-            // 
-            // tspMenuSType
-            // 
-            this.tspMenuSType.Name = "tspMenuSType";
-            this.tspMenuSType.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuSType.Text = "Stomach Type";
-            // 
-            // tspMenuTProcedure
-            // 
-            this.tspMenuTProcedure.Name = "tspMenuTProcedure";
-            this.tspMenuTProcedure.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuTProcedure.Text = "Therapeutic Procedure";
-            // 
-            // tspMenuSuggest
-            // 
-            this.tspMenuSuggest.Name = "tspMenuSuggest";
-            this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
-            this.tspMenuSuggest.Text = "Suggest";
-            // 
-            // toolStripSeparator4
-            // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(162, 6);
-            // 
-            // tspMLab
-            // 
-            this.tspMLab.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuLabTestCode,
-            this.tspMenuLabTestResultCode});
-            this.tspMLab.Name = "tspMLab";
-            this.tspMLab.Size = new System.Drawing.Size(165, 22);
-            this.tspMLab.Text = "Lab Setting";
-            // 
-            // tspMenuLabTestCode
-            // 
-            this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
-            this.tspMenuLabTestCode.Size = new System.Drawing.Size(183, 22);
-            this.tspMenuLabTestCode.Text = "Lab Test Code";
-            // 
-            // tspMenuLabTestResultCode
-            // 
-            this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
-            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(183, 22);
-            this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
-            // 
-            // tspMLocation
-            // 
-            this.tspMLocation.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tspMenuVillage,
-            this.tspMenuTownship,
-            this.tspMenuCity,
-            this.tspMenuState,
-            this.tspMenuNation});
-            this.tspMLocation.Name = "tspMLocation";
-            this.tspMLocation.Size = new System.Drawing.Size(165, 22);
-            this.tspMLocation.Text = "Location Setting";
-            // 
-            // tspMenuVillage
-            // 
-            this.tspMenuVillage.Name = "tspMenuVillage";
-            this.tspMenuVillage.Size = new System.Drawing.Size(153, 22);
-            this.tspMenuVillage.Text = "Village";
-            // 
-            // tspMenuTownship
-            // 
-            this.tspMenuTownship.Name = "tspMenuTownship";
-            this.tspMenuTownship.Size = new System.Drawing.Size(153, 22);
-            this.tspMenuTownship.Text = "Township";
-            // 
-            // tspMenuCity
-            // 
-            this.tspMenuCity.Name = "tspMenuCity";
-            this.tspMenuCity.Size = new System.Drawing.Size(153, 22);
-            this.tspMenuCity.Text = "City";
-            // 
-            // tspMenuState
-            // 
-            this.tspMenuState.Name = "tspMenuState";
-            this.tspMenuState.Size = new System.Drawing.Size(153, 22);
-            this.tspMenuState.Text = "State / Division";
-            // 
-            // tspMenuNation
-            // 
-            this.tspMenuNation.Name = "tspMenuNation";
-            this.tspMenuNation.Size = new System.Drawing.Size(153, 22);
-            this.tspMenuNation.Text = "Nation";
-            // 
             // frmMedicalRecordGI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1499,6 +1501,8 @@ namespace EMR_Win.UI
             this.Load += new System.EventHandler(this.frmMedicalRecordGI_Load);
             this.statusStrip.ResumeLayout(false);
             this.statusStrip.PerformLayout();
+            this.ctxMenuOptions.ResumeLayout(false);
+            this.settingMenuStrip.ResumeLayout(false);
             this.panelLeft.ResumeLayout(false);
             this.panelLeft.PerformLayout();
             this.tabCtrlDoc.ResumeLayout(false);
@@ -1516,8 +1520,6 @@ namespace EMR_Win.UI
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
-            this.ctxMenuOptions.ResumeLayout(false);
-            this.settingMenuStrip.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 

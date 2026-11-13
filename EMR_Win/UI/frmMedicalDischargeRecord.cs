@@ -131,27 +131,6 @@ namespace EMR_Win.UI
 
             gPanelFill.SuspendLayout();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             gradientPanelTop.SuspendLayout();
 
             this.WindowState = FormWindowState.Maximized;

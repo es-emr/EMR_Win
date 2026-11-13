@@ -490,7 +490,8 @@ namespace EMR_Win.UI
             {
                 Form frmMain = new EMR_Win.UI.frmMedicalRecordGI();
                 frmMain.Show();
-                this.Close();
+                frmMain.Focus();
+                this.Hide();
             }
         }
 
@@ -531,16 +532,18 @@ namespace EMR_Win.UI
             strPatientID = strPatientID != "" ? strPatientID : "0";
             int iPatientID = Convert.ToInt32(strPatientID);
 
-            this.Hide();
             Form frmMain = new EMR_Win.UI.frmMedicalRecordGI(iPatientID, iDocID, iDocTypeID);
             frmMain.Show();
+            frmMain.Focus();
+            this.Hide();
         }
 
         private void btnHome_Click(object sender, EventArgs e)
         {
             //Form Main = new EMR_Win.UI.frmHomeGI();
             //Main.Show();
-            //this.Close();
+            //Main.Focus();
+            //this.Hide();
         }
 
         private void btnReport_Click(object sender, EventArgs e)

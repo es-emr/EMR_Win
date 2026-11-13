@@ -1242,9 +1242,9 @@ namespace EMR_Win.UI
             // groupBoxStatus
             // 
             this.groupBoxStatus.BackColor = System.Drawing.Color.Transparent;
+            this.groupBoxStatus.Controls.Add(this.rdoAll);
             this.groupBoxStatus.Controls.Add(this.rdoDisNotImproved);
             this.groupBoxStatus.Controls.Add(this.rdoDisImproved);
-            this.groupBoxStatus.Controls.Add(this.rdoAll);
             this.groupBoxStatus.Controls.Add(this.rdoExpire);
             this.groupBoxStatus.Controls.Add(this.rdoDisRecovered);
             this.groupBoxStatus.Location = new System.Drawing.Point(880, 12);
