@@ -1748,10 +1748,15 @@ namespace EMR_Win.UI
             string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
             int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
 
-            string strProcedureID = this.dgvVisitConsult[8, e.RowIndex].Value.ToString();
-            int iProcedureID = strProcedureID != "" ? Convert.ToInt32(strProcedureID) : 0;
-            
+            UtilitySystem.Sys_ConsultID = iConsultID;
+            UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
 
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+
+            Consultation window = new Consultation();
+            window.ShowDialog();
 
         }
 
