@@ -32,16 +32,16 @@ namespace EMR_Win.UI
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label lblHProblem;
             System.Windows.Forms.Label lblStroke;
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblConsultation = new System.Windows.Forms.Label();
             this.lblUniqueCode = new System.Windows.Forms.Label();
             this.lblName = new System.Windows.Forms.Label();
@@ -107,6 +107,9 @@ namespace EMR_Win.UI
             this.dgvTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label10 = new System.Windows.Forms.Label();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
+            this.txtConsultID = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.tabInfection = new System.Windows.Forms.TabPage();
             this.richTextBoxInfect = new System.Windows.Forms.RichTextBox();
             this.lblInfection = new System.Windows.Forms.Label();
@@ -333,9 +336,6 @@ namespace EMR_Win.UI
             this.gradientHeader = new EMR_Win.Controls.GradientPanel();
             this.label2 = new System.Windows.Forms.Label();
             this.cboPatientType = new System.Windows.Forms.ComboBox();
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
-            this.txtConsultID = new System.Windows.Forms.TextBox();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripSave = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSaveClose = new System.Windows.Forms.ToolStripMenuItem();
@@ -529,9 +529,9 @@ namespace EMR_Win.UI
             this.btnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnNew.FlatAppearance.BorderSize = 0;
             this.btnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNew.Location = new System.Drawing.Point(958, 14);
+            this.btnNew.Location = new System.Drawing.Point(972, 14);
             this.btnNew.Name = "btnNew";
-            this.btnNew.Size = new System.Drawing.Size(54, 31);
+            this.btnNew.Size = new System.Drawing.Size(40, 31);
             this.btnNew.TabIndex = 6;
             this.btnNew.UseVisualStyleBackColor = true;
             this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
@@ -542,9 +542,9 @@ namespace EMR_Win.UI
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDelete.FlatAppearance.BorderSize = 0;
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Location = new System.Drawing.Point(1057, 15);
+            this.btnDelete.Location = new System.Drawing.Point(1071, 15);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(54, 31);
+            this.btnDelete.Size = new System.Drawing.Size(40, 31);
             this.btnDelete.TabIndex = 6;
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -555,9 +555,9 @@ namespace EMR_Win.UI
             this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnPrint.FlatAppearance.BorderSize = 0;
             this.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPrint.Location = new System.Drawing.Point(1171, 12);
+            this.btnPrint.Location = new System.Drawing.Point(1185, 12);
             this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(54, 31);
+            this.btnPrint.Size = new System.Drawing.Size(40, 31);
             this.btnPrint.TabIndex = 6;
             this.btnPrint.UseVisualStyleBackColor = true;
             this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
@@ -568,9 +568,9 @@ namespace EMR_Win.UI
             this.btnHistory.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnHistory.FlatAppearance.BorderSize = 0;
             this.btnHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHistory.Location = new System.Drawing.Point(1275, 13);
+            this.btnHistory.Location = new System.Drawing.Point(1289, 13);
             this.btnHistory.Name = "btnHistory";
-            this.btnHistory.Size = new System.Drawing.Size(54, 31);
+            this.btnHistory.Size = new System.Drawing.Size(40, 31);
             this.btnHistory.TabIndex = 6;
             this.btnHistory.UseVisualStyleBackColor = true;
             this.btnHistory.Click += new System.EventHandler(this.btnHistory_Click);
@@ -621,9 +621,9 @@ namespace EMR_Win.UI
             this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Location = new System.Drawing.Point(1386, 15);
+            this.btnSave.Location = new System.Drawing.Point(1400, 15);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(54, 31);
+            this.btnSave.Size = new System.Drawing.Size(40, 31);
             this.btnSave.TabIndex = 6;
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -1049,9 +1049,9 @@ namespace EMR_Win.UI
             // 
             // dataGridAllergies
             // 
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dataGridAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dataGridAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
             this.dataGridAllergies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridAllergies.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtAdmissionID,
@@ -1063,14 +1063,14 @@ namespace EMR_Win.UI
             this.dgvTxtRemark,
             this.dgvTxtEntryDate,
             this.dgvTxtEntryUser});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridAllergies.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridAllergies.DefaultCellStyle = dataGridViewCellStyle12;
             this.dataGridAllergies.Location = new System.Drawing.Point(30, 60);
             this.dataGridAllergies.Name = "dataGridAllergies";
             this.dataGridAllergies.RowHeadersWidth = 51;
@@ -1157,6 +1157,30 @@ namespace EMR_Win.UI
             this.label10.Size = new System.Drawing.Size(61, 24);
             this.label10.TabIndex = 0;
             this.label10.Text = "Allergies";
+            // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(207, 158);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(89, 31);
+            this.chkUpdated.TabIndex = 10;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            // 
+            // txtConsultID
+            // 
+            this.txtConsultID.Location = new System.Drawing.Point(169, 156);
+            this.txtConsultID.Name = "txtConsultID";
+            this.txtConsultID.Size = new System.Drawing.Size(14, 34);
+            this.txtConsultID.TabIndex = 9;
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Location = new System.Drawing.Point(149, 156);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(14, 34);
+            this.txtPatientID.TabIndex = 8;
             // 
             // tabInfection
             // 
@@ -1255,17 +1279,17 @@ namespace EMR_Win.UI
             // 
             // dgvVaccination
             // 
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             this.dgvVaccination.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVaccination.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvVaccineTxtPatientID,
@@ -1472,9 +1496,9 @@ namespace EMR_Win.UI
             // 
             // dgvCurMedication
             // 
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
             this.dgvCurMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCurMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvMedHisTxtAdmissionID,
@@ -1487,14 +1511,14 @@ namespace EMR_Win.UI
             this.dgvMedHisTxtFrequencyUnit,
             this.dgvMedHisTxtNumOfDay,
             this.dgvMedHisCboType});
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvCurMedication.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle16.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle16.Font = new System.Drawing.Font("Pyidaungsu", 11.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCurMedication.DefaultCellStyle = dataGridViewCellStyle16;
             this.dgvCurMedication.Location = new System.Drawing.Point(20, 71);
             this.dgvCurMedication.Name = "dgvCurMedication";
             this.dgvCurMedication.RowHeadersWidth = 51;
@@ -2540,17 +2564,17 @@ namespace EMR_Win.UI
             // 
             // dgvLabTestResult
             // 
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvLabTestResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvLabTestResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle17.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle17.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvLabTestResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle18.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvLabTestResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle18;
             this.dgvLabTestResult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLabTestResult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvLTRTxtLabID,
@@ -3203,17 +3227,17 @@ namespace EMR_Win.UI
             // 
             // dgvMedication
             // 
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle19.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle19.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle20.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle20.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle20;
             this.dgvMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvMedTxtAdmissionID,
@@ -3463,6 +3487,7 @@ namespace EMR_Win.UI
             this.btnDocScan.Size = new System.Drawing.Size(42, 36);
             this.btnDocScan.TabIndex = 2;
             this.btnDocScan.UseVisualStyleBackColor = true;
+            this.btnDocScan.Click += new System.EventHandler(this.btnDocScan_Click);
             // 
             // trvDocument
             // 
@@ -3535,30 +3560,6 @@ namespace EMR_Win.UI
             this.cboPatientType.Name = "cboPatientType";
             this.cboPatientType.Size = new System.Drawing.Size(160, 25);
             this.cboPatientType.TabIndex = 12;
-            // 
-            // chkUpdated
-            // 
-            this.chkUpdated.AutoSize = true;
-            this.chkUpdated.Location = new System.Drawing.Point(207, 158);
-            this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(89, 31);
-            this.chkUpdated.TabIndex = 10;
-            this.chkUpdated.Text = "Updated";
-            this.chkUpdated.UseVisualStyleBackColor = true;
-            // 
-            // txtConsultID
-            // 
-            this.txtConsultID.Location = new System.Drawing.Point(169, 156);
-            this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(14, 34);
-            this.txtConsultID.TabIndex = 9;
-            // 
-            // txtPatientID
-            // 
-            this.txtPatientID.Location = new System.Drawing.Point(149, 156);
-            this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(14, 34);
-            this.txtPatientID.TabIndex = 8;
             // 
             // ctxMenuOptions
             // 

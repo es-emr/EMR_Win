@@ -394,5 +394,11 @@ namespace EMR_Win.UI
                     break;
             }
         }
+
+        private void btnDocScan_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new frmImage();
+            frmPopup.ShowDialog();
+        }
     }
 }

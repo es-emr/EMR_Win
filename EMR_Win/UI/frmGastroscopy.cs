@@ -266,6 +266,8 @@ namespace EMR_Win.UI
 
                     int successCount = 0;
 
+                    fileSr = lstPhoto.Items.Count;
+
                     // 2. Loop through all selected file paths
                     foreach (string filePath in openFileDialog.FileNames)
                     {
@@ -316,7 +318,7 @@ namespace EMR_Win.UI
 
         private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes)
         {
-            UtilitySql.ExecSql("Delete From PD_Photo_Gastroscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            //UtilitySql.ExecSql("Delete From PD_Photo_Gastroscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             string connectionString = UtilitySql.Sql_CnnStr;
             // The query returns the new ID of the inserted row
