@@ -2030,6 +2030,7 @@ namespace EMR_Win.UI
             this.txtSearchPatient.Size = new System.Drawing.Size(172, 35);
             this.txtSearchPatient.TabIndex = 2;
             this.txtSearchPatient.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtSearchPatient.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSearchPatient_KeyDown);
             // 
             // lblSearchPatient
             // 

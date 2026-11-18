@@ -1898,6 +1898,14 @@ namespace EMR_Win.UI
 
             Reload_Data();
         }
+
+        private void txtSearchPatient_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnPatientSearch_Click(sender, e);
+            }
+        }
     }
 }
 
