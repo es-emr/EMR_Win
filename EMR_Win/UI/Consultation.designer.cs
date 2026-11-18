@@ -3671,7 +3671,6 @@ namespace EMR_Win.UI
             this.btnDocScan.Size = new System.Drawing.Size(47, 34);
             this.btnDocScan.TabIndex = 2;
             this.btnDocScan.UseVisualStyleBackColor = true;
-            this.btnDocScan.Click += new System.EventHandler(this.btnDocScan_Click);
             // 
             // trvDocument
             // 
