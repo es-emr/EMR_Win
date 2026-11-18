@@ -97,6 +97,14 @@ namespace EMR_Win.UI
             bsVisit.DataSource = dtVisit;
             dgvVisitConsult.DataSource = bsVisit;
 
+            UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            bsEntryTmp = new BindingSource();
+            dtEntryTmp = new DataTable();
+
+            dtEntryTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryTmp.DataSource = dtEntryTmp;
+
             bsMedication = new BindingSource();
             dtMedication = new DataTable();
 
@@ -131,6 +139,14 @@ namespace EMR_Win.UI
             {
                 this.btnSetting.Enabled = false;
             }
+
+            Bind_Data();
+        }
+
+        private void Reload_Data()
+        {
+            dtEntryTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryTmp.DataSource = dtEntryTmp;
         }
 
         private void Load_Setting()
@@ -951,17 +967,26 @@ namespace EMR_Win.UI
             dgvMedication.Invalidate();
             dgvMedication.Refresh();
 
-            dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where PatientID=0", fillOptions.normal);
-            bsAllergies.DataSource = dtAllergies;
-            dgvAllergies.DataSource = bsAllergies;
-            dgvAllergies.Invalidate();
-            dgvAllergies.Refresh();
+        public void clearFunction()
+        {
+            this.richTextDiagnosis.Text = null;
+            this.richTextHOPI.Text = null;
+            this.richTextNote.Text = null;
+            this.richTextTreatment.Text = null;
+            this.lblDDate.Text = null;
+            this.lblDoctorName.Text = null;
 
-            dtLabResult = UtilitySql.GetDataTable("Select * From Lab_Test_Result Where Patient_ID=0", fillOptions.normal);
-            bsLabResult.DataSource = dtLabResult;
-            dgvLabResult.DataSource = bsLabResult;
-            dgvLabResult.Invalidate();
-            dgvLabResult.Refresh();
+            this.lblVitalDate.Text = null;
+            this.lblPulseData.Text = null;
+            this.lblTempData.Text = null;
+            this.lblRespData.Text = null;
+            this.lblHeightData.Text = null;
+            this.lblWeightData.Text = null;
+            this.lblBloodData1.Text = null;
+            this.lblBloodData2.Text = null;
+            this.lblBloodCondition.Text = null;
+            this.lblRBSData.Text = null;
+            this.lblGCSData.Text = null;
         }
 
         public void OracleSearch()
@@ -1718,7 +1743,7 @@ namespace EMR_Win.UI
             this.richTextHOPI.DataBindings.Add("Text", bsEntryTmp, "HOPI", true);
             this.richTextNote.DataBindings.Add("Text", bsEntryTmp, "Note", true);
             this.richTextTreatment.DataBindings.Add("Text", bsEntryTmp, "Treatment", true);
-            this.lblDDate.DataBindings.Add("Text", bsEntryTmp, "WardName", true);
+            this.lblDDate.DataBindings.Add("Text", bsEntryTmp, "CDate", true);
             this.lblDoctorName.DataBindings.Add("Text", bsEntryTmp, "DoctorID", true);
             //this.lblSpecialist.DataBindings.Add("Text",bsEntryTmp, true);
 
@@ -1727,7 +1752,7 @@ namespace EMR_Win.UI
             this.lblTempData.DataBindings.Add("Text", bsEntryTmp, "Temperature", true);
             this.lblRespData.DataBindings.Add("Text", bsEntryTmp, "Respiratory_rate", true);
             this.lblHeightData.DataBindings.Add("Text", bsEntryTmp, "Height", true);
-            this.lblWeightData.DataBindings.Add("Value", bsEntryTmp, "Weight", true);
+            this.lblWeightData.DataBindings.Add("Text", bsEntryTmp, "Weight", true);
             this.lblBloodData1.DataBindings.Add("Text", bsEntryTmp, "Diastolic_blood_pressure", true);
             this.lblBloodData2.DataBindings.Add("Text", bsEntryTmp, "Systolic_blood_pressure", true);
             this.lblBloodCondition.DataBindings.Add("Text", bsEntryTmp, "Condition", true);
@@ -1918,6 +1943,29 @@ namespace EMR_Win.UI
         private void picLogo_DoubleClick(object sender, EventArgs e)
         {
             clearFunction();
+        }
+
+        private void dgvVisitConsult_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            UtilitySystem.Sys_ConsultID = iConsultID;
+            UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
+
+            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+
+            Reload_Data();
+        }
+
+        private void txtSearchPatient_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnPatientSearch_Click(sender, e);
+            }
         }
     }
 }

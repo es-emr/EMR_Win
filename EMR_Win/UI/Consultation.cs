@@ -36,6 +36,64 @@ namespace EMR_Win.UI
                 //panelBody.Color1 = Color.Azure;
                 //panelBody.Color2 = Color.CadetBlue;
                 //panelBody.Angle = 90f;
+
+                // gPanelTop
+                gradientHeader.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                gradientHeader.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                gradientHeader.Angle = 90f;
+
+                // gPanelInfo
+                gradientPanel2.Color1 = Color.Azure;
+                gradientPanel2.Color2 = Color.CadetBlue;
+                gradientPanel2.Angle = 90f;
+
+                gradientPanel3.Color1 = Color.Azure;
+                gradientPanel3.Color2 = Color.CadetBlue;
+                gradientPanel3.Angle = 90f;
+
+                gradientPanelLabResult.Color1 = Color.Azure;
+                gradientPanelLabResult.Color2 = Color.CadetBlue;
+                gradientPanelLabResult.Angle = 90f;
+
+                gradientPanelInvest.Color1 = Color.Azure;
+                gradientPanelInvest.Color2 = Color.CadetBlue;
+                gradientPanelInvest.Angle = 90f;
+
+                gradientPanelDoc.Color1 = Color.Azure;
+                gradientPanelDoc.Color2 = Color.CadetBlue;
+                gradientPanelDoc.Angle = 90f;
+
+                gradientPanelMedication.Color1 = Color.Azure;
+                gradientPanelMedication.Color2 = Color.CadetBlue;
+                gradientPanelMedication.Angle = 90f;
+
+                //gPanelHistory.Color1 = Color.Azure;
+                //gPanelHistory.Color2 = Color.CadetBlue;
+                //gPanelHistory.Angle = 90f;
+
+                //gPanelRelative.Color1 = Color.Azure;
+                //gPanelRelative.Color2 = Color.CadetBlue;
+                //gPanelRelative.Angle = 90f;
+
+                //gPanelLifeStyle.Color1 = Color.Azure;
+                //gPanelLifeStyle.Color2 = Color.CadetBlue;
+                //gPanelLifeStyle.Angle = 90f;
+
+                //gPanelAllergy.Color1 = Color.Azure;
+                //gPanelAllergy.Color2 = Color.CadetBlue;
+                //gPanelAllergy.Angle = 90f;
+
+                //gPanelInfection.Color1 = Color.Azure;
+                //gPanelInfection.Color2 = Color.CadetBlue;
+                //gPanelInfection.Angle = 90f;
+
+                //gPanelVaccination.Color1 = Color.Azure;
+                //gPanelVaccination.Color2 = Color.CadetBlue;
+                //gPanelVaccination.Angle = 90f;
+
+                //gPanelDocument.Color1 = Color.Azure;
+                //gPanelDocument.Color2 = Color.CadetBlue;
+                //gPanelDocument.Angle = 90f;
             }
             catch (Exception ex)
             {
@@ -46,8 +104,9 @@ namespace EMR_Win.UI
 
         public Consultation()
         {
-            Customize_Theme();
             InitializeComponent();
+            Customize_Theme();
+            
         }
 
         private void Consultation_Load(object sender, EventArgs e)
@@ -393,6 +452,16 @@ namespace EMR_Win.UI
                     MessageBox.Show("Unknown option clicked.");
                     break;
             }
+        }
+
+        private void panelLabResult_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void dgvLabTestResult_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
 
         private void btnDocScan_Click(object sender, EventArgs e)
