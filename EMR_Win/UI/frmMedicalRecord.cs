@@ -879,8 +879,7 @@ namespace EMR_Win.UI
                 lblUCode.Text = UtilitySystem.Sys_SelectedUCode;
 
                 clearFunction();
-                txtConsultID.Text = "";
-                UtilitySystem.Sys_SelectedConsultID = 0;
+                
                 Search();
 
                 if (chkVisit == true)
@@ -889,15 +888,80 @@ namespace EMR_Win.UI
 
                     //lblPrevHis_MouseUp(null, null);
                 }
-
-
             }
-
         }
 
         public void clearFunction()
         {
+            txtSearchPatient.Text = "";
+            lblPatientRegNo.Text = "";
+            txtUPregNo.Text = "";
+            txtAdmissionID.Text = "";
+            lblUCode.Text = "";
+            txtConsultID.Text = "0";
+            UtilitySystem.Sys_SelectedConsultID = 0;
+            txtPatientID.Text = "0";
 
+            UtilitySystem.Sys_SelectedRegNo = "";
+            UtilitySystem.Sys_SelectedUPregNo = "";
+            UtilitySystem.Sys_SelectedAdmissionID = 0;
+            UtilitySystem.Sys_SelectedUCode = "";
+            UtilitySystem.Sys_PatientID = 0;
+            UtilitySystem.Sys_PatientName = "";
+            UtilitySystem.Sys_SelectedConsultID = 0;
+            UtilitySystem.Sys_ConsultID = 0;
+
+            this.lblPatientName.Text = "";
+            UtilitySystem.Sys_PatientName = "";
+            string strSex = "2";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatientImg.BackgroundImage = new Bitmap(vImgPath);
+
+            this.lblGender.Text = "";
+            this.lblAge.Text = "";
+            this.lblPatientRegNo.Text = "";
+            this.lblUCode.Text = "";
+            this.lblAddress.Text = "";
+            this.richTextDiagnosis.Text = "";
+            this.richTextHOPI.Text = "";
+            this.richTextTreatment.Text = "";
+            this.richTextNote.Text = "";
+            this.txtUPregNo.Text = "";
+            this.txtAdmissionID.Text = "";
+            this.txtConsultID.Text = "";
+
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=0", fillOptions.normal);
+            bsVisit.DataSource = dtVisit;
+            dgvVisitConsult.DataSource = bsVisit;
+            dgvVisitConsult.Invalidate();
+            dgvVisitConsult.Refresh();
+
+            dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+            bsMedication.DataSource = dtMedication;
+            dgvMedication.DataSource = bsMedication;
+            dgvMedication.Invalidate();
+            dgvMedication.Refresh();
+
+            dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where PatientID=0", fillOptions.normal);
+            bsAllergies.DataSource = dtAllergies;
+            dgvAllergies.DataSource = bsAllergies;
+            dgvAllergies.Invalidate();
+            dgvAllergies.Refresh();
+
+            dtLabResult = UtilitySql.GetDataTable("Select * From Lab_Test_Result Where Patient_ID=0", fillOptions.normal);
+            bsLabResult.DataSource = dtLabResult;
+            dgvLabResult.DataSource = bsLabResult;
+            dgvLabResult.Invalidate();
+            dgvLabResult.Refresh();
         }
 
         public void OracleSearch()
@@ -1849,6 +1913,11 @@ namespace EMR_Win.UI
                 UtilitySystem.ChkSkip = true;
                 btnPatientSearch_Click(null, null);
             }
+        }
+
+        private void picLogo_DoubleClick(object sender, EventArgs e)
+        {
+            clearFunction();
         }
     }
 }
