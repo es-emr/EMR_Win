@@ -513,7 +513,7 @@ namespace EMR_Win.UI
                 frm.ShowDialog();
                 if (!UtilitySystem.ChkSkip)
                 {
-                    this.txtSearchPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);                    
+                    this.txtSearchPatient.Text = UtilitySql.fExecSql("Select Max(RegNo) From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
                     UtilitySystem.ChkSkip = true;
                     btnPatientSearch_Click(null, null);
                 }
@@ -527,8 +527,8 @@ namespace EMR_Win.UI
                 this.lblPatientName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + iPatientID);
                 UtilitySystem.Sys_PatientName = this.lblPatientName.Text;
                 string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + iPatientID);
-                
-                string vImgPath="";
+
+                string vImgPath = "";
                 if (strSex == "1")
                 {
                     vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
@@ -895,7 +895,7 @@ namespace EMR_Win.UI
                 lblUCode.Text = UtilitySystem.Sys_SelectedUCode;
 
                 clearFunction();
-                
+
                 Search();
 
                 if (chkVisit == true)
@@ -955,24 +955,6 @@ namespace EMR_Win.UI
             this.txtAdmissionID.Text = "";
             this.txtConsultID.Text = "";
 
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=0", fillOptions.normal);
-            bsVisit.DataSource = dtVisit;
-            dgvVisitConsult.DataSource = bsVisit;
-            dgvVisitConsult.Invalidate();
-            dgvVisitConsult.Refresh();
-
-            dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
-            bsMedication.DataSource = dtMedication;
-            dgvMedication.DataSource = bsMedication;
-            dgvMedication.Invalidate();
-            dgvMedication.Refresh();
-
-        public void clearFunction()
-        {
-            this.richTextDiagnosis.Text = null;
-            this.richTextHOPI.Text = null;
-            this.richTextNote.Text = null;
-            this.richTextTreatment.Text = null;
             this.lblDDate.Text = null;
             this.lblDoctorName.Text = null;
 
@@ -987,6 +969,18 @@ namespace EMR_Win.UI
             this.lblBloodCondition.Text = null;
             this.lblRBSData.Text = null;
             this.lblGCSData.Text = null;
+
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID=0", fillOptions.normal);
+            bsVisit.DataSource = dtVisit;
+            dgvVisitConsult.DataSource = bsVisit;
+            dgvVisitConsult.Invalidate();
+            dgvVisitConsult.Refresh();
+
+            dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+            bsMedication.DataSource = dtMedication;
+            dgvMedication.DataSource = bsMedication;
+            dgvMedication.Invalidate();
+            dgvMedication.Refresh();
         }
 
         public void OracleSearch()
@@ -1712,30 +1706,6 @@ namespace EMR_Win.UI
             }
 
         }
-
-
-
-
-
-        //private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        //{
-        //    string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
-        //    int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
-
-        //    this.txtConsultID.Text = strConsultID;
-
-        //    foreach (Form children in this.MdiChildren)
-        //    {
-        //        children.Close();
-        //    }
-        //    Form ChildForm = new Consultation();
-        //    ChildForm.MdiParent = this;
-        //    ChildForm.Dock = DockStyle.Fill;
-        //    ChildForm.Show();
-        //    ChildForm.WindowState = FormWindowState.Maximized;
-        //}
-
-
 
         public void Bind_Data()
         {
