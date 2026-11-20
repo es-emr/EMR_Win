@@ -103,12 +103,14 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
+
             Load_Setting();
 
             this.lblTitle.Text = UtilitySql.fExecSql("Select Title From System_Setting");
 
             this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
-            if (this.txtPatientID.Text == "")
+            if (this.txtPatientID.Text != "")
             {
                 this.txtPatient.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + this.txtPatientID.Text);
             }
@@ -160,7 +162,7 @@ namespace EMR_Win.UI
             bsEUS.DataSource = dtEUS;
             dgvEUS.DataSource = bsEUS;
 
-            if (this.txtPatient.Text == "")
+            if (this.txtPatient.Text != "")
             {
                 btnPatientSearch_Click(null, null);
             }
@@ -594,92 +596,80 @@ namespace EMR_Win.UI
 
         private void tabCtrlDoc_TabIndexChanged(object sender, EventArgs e)
         {
-            if (this.tabCtrlDoc.SelectedIndex == 0)
-            {
-                this.txtDocTypeID.Text = "100";
-            }
-            else if (this.tabCtrlDoc.SelectedIndex == 1)
-            {
-                this.txtDocTypeID.Text = "101";
-            }
-            else if (this.tabCtrlDoc.SelectedIndex == 2)
-            {
-                this.txtDocTypeID.Text = "102";
-            }
-            else if (this.tabCtrlDoc.SelectedIndex == 3)
-            {
-                this.txtDocTypeID.Text = "103";
-            }
-            else if (this.tabCtrlDoc.SelectedIndex == 4)
-            {
-                this.txtDocTypeID.Text = "104";
-            }
-            Set_Entry_Form();
+            tabChange();
         }
 
         private void Set_Entry_Form() {
+            try
+            {
+                btnPatientSearch.Focus();
 
-            this.txtDocTypeID.Text = this.txtDocTypeID.Text != "" ? this.txtDocTypeID.Text : "100";
+                this.txtDocTypeID.Text = this.txtDocTypeID.Text != "" ? this.txtDocTypeID.Text : "100";
 
-            if (this.txtDocTypeID.Text == "100")
-            {
-                foreach (Form children in this.MdiChildren)
+                if (this.txtDocTypeID.Text == "100")
                 {
-                    children.Close();
+                    foreach (Form children in this.MdiChildren)
+                    {
+                        children.Close();
+                    }
+                    Form ChildForm = new frmGastroscopy();
+                    ChildForm.MdiParent = this;
+                    ChildForm.Dock = DockStyle.Fill;
+                    ChildForm.Show();
+                    ChildForm.WindowState = FormWindowState.Maximized;
                 }
-                Form ChildForm = new frmGastroscopy();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
+                else if (this.txtDocTypeID.Text == "101")
+                {
+                    foreach (Form children in this.MdiChildren)
+                    {
+                        children.Close();
+                    }
+                    Form ChildForm = new frmColonoscopy();
+                    ChildForm.MdiParent = this;
+                    ChildForm.Dock = DockStyle.Fill;
+                    ChildForm.Show();
+                    ChildForm.WindowState = FormWindowState.Maximized;
+                }
+                else if (this.txtDocTypeID.Text == "102")
+                {
+                    foreach (Form children in this.MdiChildren)
+                    {
+                        children.Close();
+                    }
+                    Form ChildForm = new frmERCP();
+                    ChildForm.MdiParent = this;
+                    ChildForm.Dock = DockStyle.Fill;
+                    ChildForm.Show();
+                    ChildForm.WindowState = FormWindowState.Maximized;
+                }
+                else if (this.txtDocTypeID.Text == "103")
+                {
+                    foreach (Form children in this.MdiChildren)
+                    {
+                        children.Close();
+                    }
+                    Form ChildForm = new frmDBE();
+                    ChildForm.MdiParent = this;
+                    ChildForm.Dock = DockStyle.Fill;
+                    ChildForm.Show();
+                    ChildForm.WindowState = FormWindowState.Maximized;
+                }
+                else if (this.txtDocTypeID.Text == "104")
+                {
+                    foreach (Form children in this.MdiChildren)
+                    {
+                        children.Close();
+                    }
+                    Form ChildForm = new frmEUS();
+                    ChildForm.MdiParent = this;
+                    ChildForm.Dock = DockStyle.Fill;
+                    ChildForm.Show();
+                    ChildForm.WindowState = FormWindowState.Maximized;
+                }
             }
-            else if (this.txtDocTypeID.Text == "101")
+            catch(Exception ex)
             {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
-                Form ChildForm = new frmColonoscopy();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
-            }
-            else if (this.txtDocTypeID.Text == "102")
-            {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
-                Form ChildForm = new frmERCP();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
-            }
-            else if (this.txtDocTypeID.Text == "103")
-            {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
-                Form ChildForm = new frmDBE();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
-            }
-            else if (this.txtDocTypeID.Text == "104")
-            {
-                foreach (Form children in this.MdiChildren)
-                {
-                    children.Close();
-                }
-                Form ChildForm = new frmEUS();
-                ChildForm.MdiParent = this;
-                ChildForm.Dock = DockStyle.Fill;
-                ChildForm.Show();
-                ChildForm.WindowState = FormWindowState.Maximized;
+                
             }
         }
 
@@ -834,6 +824,41 @@ namespace EMR_Win.UI
                 UtilitySystem.ChkSkip = true;
                 btnPatientSearch_Click(null, null);
             }
+        }
+
+        private void tabCtrlDoc_Validated(object sender, EventArgs e)
+        {
+            tabChange();
+        }
+
+        private void tabChange()
+        {
+            if (this.tabCtrlDoc.SelectedIndex == 0)
+            {
+                this.txtDocTypeID.Text = "100";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 1)
+            {
+                this.txtDocTypeID.Text = "101";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 2)
+            {
+                this.txtDocTypeID.Text = "102";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 3)
+            {
+                this.txtDocTypeID.Text = "103";
+            }
+            else if (this.tabCtrlDoc.SelectedIndex == 4)
+            {
+                this.txtDocTypeID.Text = "104";
+            }
+            Set_Entry_Form();
+        }
+
+        private void tabCtrlDoc_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            tabChange();
         }
     }
 }

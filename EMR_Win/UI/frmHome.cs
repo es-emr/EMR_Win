@@ -59,10 +59,13 @@ namespace EMR_Win.UI
         {
             Load_Setting();
 
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
+
             this.dtpStartDate.Value = DateTime.Today;
             this.dtpEndDate.Value = DateTime.Today;
 
-            chkAll_CheckedChanged(null, null);
+            //this.chkAll.Checked = false;
+            //chkAll_CheckedChanged(null, null);
 
             this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
 

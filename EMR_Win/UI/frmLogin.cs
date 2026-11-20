@@ -125,6 +125,8 @@ namespace EMR_Win
                 this.txtPWD.Text = UtilitySystem.Sys_LastUserPWD;
                 this.cboDepartment.SelectedValue = UtilitySystem.Sys_LastDeptID;
             }
+
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
         }
 
         private void btnLogIn_Click(object sender, EventArgs e)

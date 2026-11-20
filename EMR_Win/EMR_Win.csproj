@@ -473,12 +473,6 @@
     <Compile Include="UI\frmMedicalRecordDocument.Designer.cs">
       <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordImaging.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecordImaging.Designer.cs">
-      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\frmMedicalRecordGI.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -955,9 +949,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecordDocument.resx">
       <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordImaging.resx">
-      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
       <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>

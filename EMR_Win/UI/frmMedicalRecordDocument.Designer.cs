@@ -30,10 +30,10 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.tslb1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
@@ -119,7 +119,7 @@ namespace EMR_Win.UI
             this.lbRegister = new System.Windows.Forms.Label();
             this.btnRegister = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.statusStrip.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
@@ -131,7 +131,7 @@ namespace EMR_Win.UI
             this.panelLeftTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).BeginInit();
             this.panelTop.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // statusStrip
@@ -141,29 +141,29 @@ namespace EMR_Win.UI
             this.tslb1,
             this.tslbUser,
             this.tslbInfo});
-            this.statusStrip.Location = new System.Drawing.Point(0, 760);
+            this.statusStrip.Location = new System.Drawing.Point(0, 617);
             this.statusStrip.Name = "statusStrip";
-            this.statusStrip.Padding = new System.Windows.Forms.Padding(0, 0, 17, 0);
-            this.statusStrip.Size = new System.Drawing.Size(1664, 26);
+            this.statusStrip.Padding = new System.Windows.Forms.Padding(0, 0, 13, 0);
+            this.statusStrip.Size = new System.Drawing.Size(1248, 22);
             this.statusStrip.TabIndex = 2;
             this.statusStrip.Text = "StatusStrip";
             // 
             // tslb1
             // 
             this.tslb1.Name = "tslb1";
-            this.tslb1.Size = new System.Drawing.Size(129, 20);
+            this.tslb1.Size = new System.Drawing.Size(102, 17);
             this.tslb1.Text = "Patient Registered";
             // 
             // tslbUser
             // 
             this.tslbUser.Name = "tslbUser";
-            this.tslbUser.Size = new System.Drawing.Size(82, 20);
+            this.tslbUser.Size = new System.Drawing.Size(65, 17);
             this.tslbUser.Text = "User Name";
             // 
             // tslbInfo
             // 
             this.tslbInfo.Name = "tslbInfo";
-            this.tslbInfo.Size = new System.Drawing.Size(102, 20);
+            this.tslbInfo.Size = new System.Drawing.Size(80, 17);
             this.tslbInfo.Text = "© 2026 - EMR";
             // 
             // ctxMenuOptions
@@ -173,19 +173,19 @@ namespace EMR_Win.UI
             this.toolStripLogout,
             this.toolStripExit});
             this.ctxMenuOptions.Name = "ctxMenuOptions";
-            this.ctxMenuOptions.Size = new System.Drawing.Size(126, 52);
+            this.ctxMenuOptions.Size = new System.Drawing.Size(113, 48);
             this.ctxMenuOptions.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.ctxMenuOptions_ItemClicked);
             // 
             // toolStripLogout
             // 
             this.toolStripLogout.Name = "toolStripLogout";
-            this.toolStripLogout.Size = new System.Drawing.Size(125, 24);
+            this.toolStripLogout.Size = new System.Drawing.Size(112, 22);
             this.toolStripLogout.Text = "Logout";
             // 
             // toolStripExit
             // 
             this.toolStripExit.Name = "toolStripExit";
-            this.toolStripExit.Size = new System.Drawing.Size(125, 24);
+            this.toolStripExit.Size = new System.Drawing.Size(112, 22);
             this.toolStripExit.Text = "Exit";
             // 
             // settingMenuStrip
@@ -202,7 +202,7 @@ namespace EMR_Win.UI
             this.toolStripSeparator1,
             this.tspMLocation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(195, 166);
+            this.settingMenuStrip.Size = new System.Drawing.Size(166, 154);
             // 
             // tspMSystem
             // 
@@ -211,25 +211,25 @@ namespace EMR_Win.UI
             this.tspMenuBranch,
             this.tspMenuDepartment});
             this.tspMSystem.Name = "tspMSystem";
-            this.tspMSystem.Size = new System.Drawing.Size(194, 24);
+            this.tspMSystem.Size = new System.Drawing.Size(165, 22);
             this.tspMSystem.Text = "System Setting";
             // 
             // tspMenuSystem
             // 
             this.tspMenuSystem.Name = "tspMenuSystem";
-            this.tspMenuSystem.Size = new System.Drawing.Size(207, 26);
+            this.tspMenuSystem.Size = new System.Drawing.Size(166, 22);
             this.tspMenuSystem.Text = "System";
             // 
             // tspMenuBranch
             // 
             this.tspMenuBranch.Name = "tspMenuBranch";
-            this.tspMenuBranch.Size = new System.Drawing.Size(207, 26);
+            this.tspMenuBranch.Size = new System.Drawing.Size(166, 22);
             this.tspMenuBranch.Text = "Hospital (Branch)";
             // 
             // tspMenuDepartment
             // 
             this.tspMenuDepartment.Name = "tspMenuDepartment";
-            this.tspMenuDepartment.Size = new System.Drawing.Size(207, 26);
+            this.tspMenuDepartment.Size = new System.Drawing.Size(166, 22);
             this.tspMenuDepartment.Text = "Department";
             // 
             // tspMPerson
@@ -240,37 +240,37 @@ namespace EMR_Win.UI
             this.tspMenuDoctorInitial,
             this.tspMenuDoctorSpecial});
             this.tspMPerson.Name = "tspMPerson";
-            this.tspMPerson.Size = new System.Drawing.Size(194, 24);
+            this.tspMPerson.Size = new System.Drawing.Size(165, 22);
             this.tspMPerson.Text = "Person Setting";
             // 
             // tspMenuPerson
             // 
             this.tspMenuPerson.Name = "tspMenuPerson";
-            this.tspMenuPerson.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuPerson.Size = new System.Drawing.Size(150, 22);
             this.tspMenuPerson.Text = "Person";
             // 
             // tspMenuUser
             // 
             this.tspMenuUser.Name = "tspMenuUser";
-            this.tspMenuUser.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuUser.Size = new System.Drawing.Size(150, 22);
             this.tspMenuUser.Text = "User";
             // 
             // tspMenuDoctorInitial
             // 
             this.tspMenuDoctorInitial.Name = "tspMenuDoctorInitial";
-            this.tspMenuDoctorInitial.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuDoctorInitial.Size = new System.Drawing.Size(150, 22);
             this.tspMenuDoctorInitial.Text = "Doctor Initial";
             // 
             // tspMenuDoctorSpecial
             // 
             this.tspMenuDoctorSpecial.Name = "tspMenuDoctorSpecial";
-            this.tspMenuDoctorSpecial.Size = new System.Drawing.Size(190, 26);
+            this.tspMenuDoctorSpecial.Size = new System.Drawing.Size(150, 22);
             this.tspMenuDoctorSpecial.Text = "Doctor Special";
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(191, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMMedicine
             // 
@@ -281,37 +281,37 @@ namespace EMR_Win.UI
             this.tspMenuGeneric,
             this.tspMenuMedicineType});
             this.tspMMedicine.Name = "tspMMedicine";
-            this.tspMMedicine.Size = new System.Drawing.Size(194, 24);
+            this.tspMMedicine.Size = new System.Drawing.Size(165, 22);
             this.tspMMedicine.Text = "Medicine Setting";
             // 
             // tspMenuMedicine
             // 
             this.tspMenuMedicine.Name = "tspMenuMedicine";
-            this.tspMenuMedicine.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicine.Size = new System.Drawing.Size(151, 22);
             this.tspMenuMedicine.Text = "Medicine";
             // 
             // tspMenuChemical
             // 
             this.tspMenuChemical.Name = "tspMenuChemical";
-            this.tspMenuChemical.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuChemical.Size = new System.Drawing.Size(151, 22);
             this.tspMenuChemical.Text = "Chemical";
             // 
             // tspMenuBrand
             // 
             this.tspMenuBrand.Name = "tspMenuBrand";
-            this.tspMenuBrand.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuBrand.Size = new System.Drawing.Size(151, 22);
             this.tspMenuBrand.Text = "Brand";
             // 
             // tspMenuGeneric
             // 
             this.tspMenuGeneric.Name = "tspMenuGeneric";
-            this.tspMenuGeneric.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuGeneric.Size = new System.Drawing.Size(151, 22);
             this.tspMenuGeneric.Text = "Generic";
             // 
             // tspMenuMedicineType
             // 
             this.tspMenuMedicineType.Name = "tspMenuMedicineType";
-            this.tspMenuMedicineType.Size = new System.Drawing.Size(188, 26);
+            this.tspMenuMedicineType.Size = new System.Drawing.Size(151, 22);
             this.tspMenuMedicineType.Text = "Medicine Type";
             // 
             // tspMDiagnosis
@@ -331,90 +331,90 @@ namespace EMR_Win.UI
             this.tspMenuTProcedure,
             this.tspMenuSuggest});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
-            this.tspMDiagnosis.Size = new System.Drawing.Size(194, 24);
+            this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
             // 
             // tspMenuDocCategory
             // 
             this.tspMenuDocCategory.Name = "tspMenuDocCategory";
-            this.tspMenuDocCategory.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuDocCategory.Size = new System.Drawing.Size(194, 22);
             this.tspMenuDocCategory.Text = "Document Category";
             // 
             // tspMenuDisease
             // 
             this.tspMenuDisease.Name = "tspMenuDisease";
-            this.tspMenuDisease.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuDisease.Size = new System.Drawing.Size(194, 22);
             this.tspMenuDisease.Text = "Disease";
             // 
             // tspMenuAllergy
             // 
             this.tspMenuAllergy.Name = "tspMenuAllergy";
-            this.tspMenuAllergy.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuAllergy.Size = new System.Drawing.Size(194, 22);
             this.tspMenuAllergy.Text = "Allergy";
             // 
             // tspMenuInfection
             // 
             this.tspMenuInfection.Name = "tspMenuInfection";
-            this.tspMenuInfection.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuInfection.Size = new System.Drawing.Size(194, 22);
             this.tspMenuInfection.Text = "Infection";
             // 
             // iCDCodeToolStripMenuItem
             // 
             this.iCDCodeToolStripMenuItem.Name = "iCDCodeToolStripMenuItem";
-            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(241, 26);
+            this.iCDCodeToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
             this.iCDCodeToolStripMenuItem.Text = "ICD Code";
             // 
             // toolStripSeparator5
             // 
             this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(238, 6);
+            this.toolStripSeparator5.Size = new System.Drawing.Size(191, 6);
             // 
             // tspMenuProcedure
             // 
             this.tspMenuProcedure.Name = "tspMenuProcedure";
-            this.tspMenuProcedure.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuProcedure.Size = new System.Drawing.Size(194, 22);
             this.tspMenuProcedure.Text = "Procedure";
             // 
             // tspMenuPLabel
             // 
             this.tspMenuPLabel.Name = "tspMenuPLabel";
-            this.tspMenuPLabel.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuPLabel.Size = new System.Drawing.Size(194, 22);
             this.tspMenuPLabel.Text = "Procedure Label";
             // 
             // tspMenuOType
             // 
             this.tspMenuOType.Name = "tspMenuOType";
-            this.tspMenuOType.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuOType.Size = new System.Drawing.Size(194, 22);
             this.tspMenuOType.Text = "Oesophagus Type";
             // 
             // tspMenuDType
             // 
             this.tspMenuDType.Name = "tspMenuDType";
-            this.tspMenuDType.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuDType.Size = new System.Drawing.Size(194, 22);
             this.tspMenuDType.Text = "Duodenum Type";
             // 
             // tspMenuSType
             // 
             this.tspMenuSType.Name = "tspMenuSType";
-            this.tspMenuSType.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuSType.Size = new System.Drawing.Size(194, 22);
             this.tspMenuSType.Text = "Stomach Type";
             // 
             // tspMenuTProcedure
             // 
             this.tspMenuTProcedure.Name = "tspMenuTProcedure";
-            this.tspMenuTProcedure.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuTProcedure.Size = new System.Drawing.Size(194, 22);
             this.tspMenuTProcedure.Text = "Therapeutic Procedure";
             // 
             // tspMenuSuggest
             // 
             this.tspMenuSuggest.Name = "tspMenuSuggest";
-            this.tspMenuSuggest.Size = new System.Drawing.Size(241, 26);
+            this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
             this.tspMenuSuggest.Text = "Suggest";
             // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(191, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMLab
             // 
@@ -422,25 +422,25 @@ namespace EMR_Win.UI
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode});
             this.tspMLab.Name = "tspMLab";
-            this.tspMLab.Size = new System.Drawing.Size(194, 24);
+            this.tspMLab.Size = new System.Drawing.Size(165, 22);
             this.tspMLab.Text = "Lab Setting";
             // 
             // tspMenuLabTestCode
             // 
             this.tspMenuLabTestCode.Name = "tspMenuLabTestCode";
-            this.tspMenuLabTestCode.Size = new System.Drawing.Size(229, 26);
+            this.tspMenuLabTestCode.Size = new System.Drawing.Size(183, 22);
             this.tspMenuLabTestCode.Text = "Lab Test Code";
             // 
             // tspMenuLabTestResultCode
             // 
             this.tspMenuLabTestResultCode.Name = "tspMenuLabTestResultCode";
-            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(229, 26);
+            this.tspMenuLabTestResultCode.Size = new System.Drawing.Size(183, 22);
             this.tspMenuLabTestResultCode.Text = "Lab Test Result Code";
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(191, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMLocation
             // 
@@ -451,37 +451,37 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.tspMLocation.Name = "tspMLocation";
-            this.tspMLocation.Size = new System.Drawing.Size(194, 24);
+            this.tspMLocation.Size = new System.Drawing.Size(165, 22);
             this.tspMLocation.Text = "Location Setting";
             // 
             // tspMenuVillage
             // 
             this.tspMenuVillage.Name = "tspMenuVillage";
-            this.tspMenuVillage.Size = new System.Drawing.Size(193, 26);
+            this.tspMenuVillage.Size = new System.Drawing.Size(153, 22);
             this.tspMenuVillage.Text = "Village";
             // 
             // tspMenuTownship
             // 
             this.tspMenuTownship.Name = "tspMenuTownship";
-            this.tspMenuTownship.Size = new System.Drawing.Size(193, 26);
+            this.tspMenuTownship.Size = new System.Drawing.Size(153, 22);
             this.tspMenuTownship.Text = "Township";
             // 
             // tspMenuCity
             // 
             this.tspMenuCity.Name = "tspMenuCity";
-            this.tspMenuCity.Size = new System.Drawing.Size(193, 26);
+            this.tspMenuCity.Size = new System.Drawing.Size(153, 22);
             this.tspMenuCity.Text = "City";
             // 
             // tspMenuState
             // 
             this.tspMenuState.Name = "tspMenuState";
-            this.tspMenuState.Size = new System.Drawing.Size(193, 26);
+            this.tspMenuState.Size = new System.Drawing.Size(153, 22);
             this.tspMenuState.Text = "State / Division";
             // 
             // tspMenuNation
             // 
             this.tspMenuNation.Name = "tspMenuNation";
-            this.tspMenuNation.Size = new System.Drawing.Size(193, 26);
+            this.tspMenuNation.Size = new System.Drawing.Size(153, 22);
             this.tspMenuNation.Text = "Nation";
             // 
             // panelLeft
@@ -492,10 +492,10 @@ namespace EMR_Win.UI
             this.panelLeft.Controls.Add(this.panelLeftFill);
             this.panelLeft.Controls.Add(this.panelLeftTop);
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panelLeft.Location = new System.Drawing.Point(0, 76);
-            this.panelLeft.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.panelLeft.Location = new System.Drawing.Point(0, 62);
+            this.panelLeft.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(451, 684);
+            this.panelLeft.Size = new System.Drawing.Size(338, 555);
             this.panelLeft.TabIndex = 0;
             // 
             // panelLeftFill
@@ -503,27 +503,29 @@ namespace EMR_Win.UI
             this.panelLeftFill.Controls.Add(this.panelLeftFillFill);
             this.panelLeftFill.Controls.Add(this.panelLeftFillTop);
             this.panelLeftFill.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelLeftFill.Location = new System.Drawing.Point(0, 148);
+            this.panelLeftFill.Location = new System.Drawing.Point(0, 121);
+            this.panelLeftFill.Margin = new System.Windows.Forms.Padding(2);
             this.panelLeftFill.Name = "panelLeftFill";
-            this.panelLeftFill.Size = new System.Drawing.Size(451, 536);
+            this.panelLeftFill.Size = new System.Drawing.Size(338, 434);
             this.panelLeftFill.TabIndex = 59;
             // 
             // panelLeftFillFill
             // 
             this.panelLeftFillFill.Controls.Add(this.dgvDoc);
             this.panelLeftFillFill.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelLeftFillFill.Location = new System.Drawing.Point(0, 61);
+            this.panelLeftFillFill.Location = new System.Drawing.Point(0, 50);
+            this.panelLeftFillFill.Margin = new System.Windows.Forms.Padding(2);
             this.panelLeftFillFill.Name = "panelLeftFillFill";
-            this.panelLeftFillFill.Size = new System.Drawing.Size(451, 475);
+            this.panelLeftFillFill.Size = new System.Drawing.Size(338, 384);
             this.panelLeftFillFill.TabIndex = 55;
             // 
             // dgvDoc
             // 
             this.dgvDoc.AllowUserToAddRows = false;
             this.dgvDoc.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvDocTxtConsultID,
@@ -534,12 +536,12 @@ namespace EMR_Win.UI
             this.dgvDocTxtConsultant});
             this.dgvDoc.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvDoc.Location = new System.Drawing.Point(0, 0);
-            this.dgvDoc.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.dgvDoc.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDoc.Name = "dgvDoc";
             this.dgvDoc.ReadOnly = true;
             this.dgvDoc.RowHeadersWidth = 51;
             this.dgvDoc.RowTemplate.Height = 24;
-            this.dgvDoc.Size = new System.Drawing.Size(451, 475);
+            this.dgvDoc.Size = new System.Drawing.Size(338, 384);
             this.dgvDoc.TabIndex = 53;
             this.dgvDoc.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDoc_CellClick);
             this.dgvDoc.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDoc_DataError);
@@ -568,8 +570,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocDate
             // 
             this.dgvDocTxtDocDate.DataPropertyName = "DocDate";
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvDocTxtDocDate.HeaderText = "Date";
             this.dgvDocTxtDocDate.MinimumWidth = 6;
             this.dgvDocTxtDocDate.Name = "dgvDocTxtDocDate";
@@ -589,8 +591,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocNo
             // 
             this.dgvDocTxtDocNo.DataPropertyName = "DocNo";
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvDocTxtDocNo.HeaderText = "Doc No.";
             this.dgvDocTxtDocNo.MinimumWidth = 6;
             this.dgvDocTxtDocNo.Name = "dgvDocTxtDocNo";
@@ -600,8 +602,8 @@ namespace EMR_Win.UI
             // dgvDocTxtConsultant
             // 
             this.dgvDocTxtConsultant.DataPropertyName = "Consultant";
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvDocTxtConsultant.HeaderText = "Consultant";
             this.dgvDocTxtConsultant.MinimumWidth = 6;
             this.dgvDocTxtConsultant.Name = "dgvDocTxtConsultant";
@@ -615,8 +617,9 @@ namespace EMR_Win.UI
             this.panelLeftFillTop.Controls.Add(this.lblVistConsult);
             this.panelLeftFillTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelLeftFillTop.Location = new System.Drawing.Point(0, 0);
+            this.panelLeftFillTop.Margin = new System.Windows.Forms.Padding(2);
             this.panelLeftFillTop.Name = "panelLeftFillTop";
-            this.panelLeftFillTop.Size = new System.Drawing.Size(451, 61);
+            this.panelLeftFillTop.Size = new System.Drawing.Size(338, 50);
             this.panelLeftFillTop.TabIndex = 54;
             // 
             // lblVistConsult
@@ -625,10 +628,10 @@ namespace EMR_Win.UI
             this.lblVistConsult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblVistConsult.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVistConsult.ForeColor = System.Drawing.Color.DarkGreen;
-            this.lblVistConsult.Location = new System.Drawing.Point(24, 15);
+            this.lblVistConsult.Location = new System.Drawing.Point(18, 12);
             this.lblVistConsult.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblVistConsult.Name = "lblVistConsult";
-            this.lblVistConsult.Size = new System.Drawing.Size(161, 33);
+            this.lblVistConsult.Size = new System.Drawing.Size(121, 27);
             this.lblVistConsult.TabIndex = 51;
             this.lblVistConsult.Text = "Patient Document";
             // 
@@ -648,43 +651,44 @@ namespace EMR_Win.UI
             this.panelLeftTop.Controls.Add(this.lbPatient);
             this.panelLeftTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelLeftTop.Location = new System.Drawing.Point(0, 0);
+            this.panelLeftTop.Margin = new System.Windows.Forms.Padding(2);
             this.panelLeftTop.Name = "panelLeftTop";
-            this.panelLeftTop.Size = new System.Drawing.Size(451, 148);
+            this.panelLeftTop.Size = new System.Drawing.Size(338, 121);
             this.panelLeftTop.TabIndex = 58;
             // 
             // picPatientImg
             // 
             this.picPatientImg.BackgroundImage = global::EMR_Win.Properties.Resources.Patient_Female;
             this.picPatientImg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.picPatientImg.Location = new System.Drawing.Point(0, 15);
-            this.picPatientImg.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.picPatientImg.Location = new System.Drawing.Point(0, 12);
+            this.picPatientImg.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.picPatientImg.Name = "picPatientImg";
-            this.picPatientImg.Size = new System.Drawing.Size(118, 115);
+            this.picPatientImg.Size = new System.Drawing.Size(88, 93);
             this.picPatientImg.TabIndex = 28;
             this.picPatientImg.TabStop = false;
             // 
             // txtConsultID
             // 
-            this.txtConsultID.Location = new System.Drawing.Point(61, 99);
-            this.txtConsultID.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.txtConsultID.Location = new System.Drawing.Point(46, 80);
+            this.txtConsultID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(33, 22);
+            this.txtConsultID.Size = new System.Drawing.Size(26, 20);
             this.txtConsultID.TabIndex = 57;
             // 
             // txtDocTypeID
             // 
-            this.txtDocTypeID.Location = new System.Drawing.Point(25, 99);
-            this.txtDocTypeID.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.txtDocTypeID.Location = new System.Drawing.Point(19, 80);
+            this.txtDocTypeID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtDocTypeID.Name = "txtDocTypeID";
-            this.txtDocTypeID.Size = new System.Drawing.Size(33, 22);
+            this.txtDocTypeID.Size = new System.Drawing.Size(26, 20);
             this.txtDocTypeID.TabIndex = 39;
             // 
             // txtPatientID
             // 
-            this.txtPatientID.Location = new System.Drawing.Point(25, 56);
-            this.txtPatientID.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.txtPatientID.Location = new System.Drawing.Point(19, 46);
+            this.txtPatientID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(33, 22);
+            this.txtPatientID.Size = new System.Drawing.Size(26, 20);
             this.txtPatientID.TabIndex = 37;
             // 
             // btnPatientSearch
@@ -693,20 +697,20 @@ namespace EMR_Win.UI
             this.btnPatientSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnPatientSearch.FlatAppearance.BorderSize = 0;
             this.btnPatientSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPatientSearch.Location = new System.Drawing.Point(298, 18);
-            this.btnPatientSearch.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnPatientSearch.Location = new System.Drawing.Point(224, 15);
+            this.btnPatientSearch.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnPatientSearch.Name = "btnPatientSearch";
-            this.btnPatientSearch.Size = new System.Drawing.Size(45, 38);
+            this.btnPatientSearch.Size = new System.Drawing.Size(34, 31);
             this.btnPatientSearch.TabIndex = 36;
             this.btnPatientSearch.UseVisualStyleBackColor = true;
             this.btnPatientSearch.Click += new System.EventHandler(this.btnPatientSearch_Click);
             // 
             // txtDocID
             // 
-            this.txtDocID.Location = new System.Drawing.Point(64, 56);
-            this.txtDocID.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.txtDocID.Location = new System.Drawing.Point(48, 46);
+            this.txtDocID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtDocID.Name = "txtDocID";
-            this.txtDocID.Size = new System.Drawing.Size(33, 22);
+            this.txtDocID.Size = new System.Drawing.Size(26, 20);
             this.txtDocID.TabIndex = 38;
             // 
             // lbGenderAge
@@ -714,20 +718,20 @@ namespace EMR_Win.UI
             this.lbGenderAge.AutoSize = true;
             this.lbGenderAge.BackColor = System.Drawing.Color.Transparent;
             this.lbGenderAge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbGenderAge.Location = new System.Drawing.Point(130, 108);
+            this.lbGenderAge.Location = new System.Drawing.Point(98, 88);
             this.lbGenderAge.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbGenderAge.Name = "lbGenderAge";
-            this.lbGenderAge.Size = new System.Drawing.Size(105, 30);
+            this.lbGenderAge.Size = new System.Drawing.Size(89, 24);
             this.lbGenderAge.TabIndex = 32;
             this.lbGenderAge.Text = "Gender / Age";
             // 
             // txtSearchPatient
             // 
             this.txtSearchPatient.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchPatient.Location = new System.Drawing.Point(202, 16);
-            this.txtSearchPatient.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.txtSearchPatient.Location = new System.Drawing.Point(152, 13);
+            this.txtSearchPatient.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtSearchPatient.Name = "txtSearchPatient";
-            this.txtSearchPatient.Size = new System.Drawing.Size(84, 37);
+            this.txtSearchPatient.Size = new System.Drawing.Size(64, 31);
             this.txtSearchPatient.TabIndex = 29;
             // 
             // lbName
@@ -735,10 +739,10 @@ namespace EMR_Win.UI
             this.lbName.AutoSize = true;
             this.lbName.BackColor = System.Drawing.Color.Transparent;
             this.lbName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbName.Location = new System.Drawing.Point(130, 65);
+            this.lbName.Location = new System.Drawing.Point(98, 53);
             this.lbName.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbName.Name = "lbName";
-            this.lbName.Size = new System.Drawing.Size(55, 30);
+            this.lbName.Size = new System.Drawing.Size(45, 24);
             this.lbName.TabIndex = 31;
             this.lbName.Text = "Name";
             // 
@@ -747,10 +751,10 @@ namespace EMR_Win.UI
             this.lbPatient.AutoSize = true;
             this.lbPatient.BackColor = System.Drawing.Color.Transparent;
             this.lbPatient.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbPatient.Location = new System.Drawing.Point(130, 23);
+            this.lbPatient.Location = new System.Drawing.Point(98, 19);
             this.lbPatient.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbPatient.Name = "lbPatient";
-            this.lbPatient.Size = new System.Drawing.Size(69, 30);
+            this.lbPatient.Size = new System.Drawing.Size(56, 24);
             this.lbPatient.TabIndex = 30;
             this.lbPatient.Text = "Reg No.";
             this.lbPatient.DoubleClick += new System.EventHandler(this.lbPatient_DoubleClick);
@@ -771,12 +775,12 @@ namespace EMR_Win.UI
             this.panelTop.Controls.Add(this.lbRegister);
             this.panelTop.Controls.Add(this.btnRegister);
             this.panelTop.Controls.Add(this.lblTitle);
-            this.panelTop.Controls.Add(this.pictureBox1);
+            this.panelTop.Controls.Add(this.picLogo);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1664, 76);
+            this.panelTop.Size = new System.Drawing.Size(1248, 62);
             this.panelTop.TabIndex = 4;
             // 
             // label1
@@ -785,10 +789,10 @@ namespace EMR_Win.UI
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(1313, 28);
+            this.label1.Location = new System.Drawing.Point(985, 23);
             this.label1.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(69, 33);
+            this.label1.Size = new System.Drawing.Size(54, 26);
             this.label1.TabIndex = 40;
             this.label1.Text = "Report";
             // 
@@ -799,10 +803,10 @@ namespace EMR_Win.UI
             this.btnReport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnReport.FlatAppearance.BorderSize = 0;
             this.btnReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReport.Location = new System.Drawing.Point(1256, 18);
-            this.btnReport.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnReport.Location = new System.Drawing.Point(942, 15);
+            this.btnReport.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnReport.Name = "btnReport";
-            this.btnReport.Size = new System.Drawing.Size(49, 49);
+            this.btnReport.Size = new System.Drawing.Size(37, 40);
             this.btnReport.TabIndex = 39;
             this.btnReport.UseVisualStyleBackColor = false;
             this.btnReport.Click += new System.EventHandler(this.btnReport_Click);
@@ -813,10 +817,10 @@ namespace EMR_Win.UI
             this.lbHome.BackColor = System.Drawing.Color.Transparent;
             this.lbHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbHome.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbHome.Location = new System.Drawing.Point(779, 27);
+            this.lbHome.Location = new System.Drawing.Point(584, 22);
             this.lbHome.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbHome.Name = "lbHome";
-            this.lbHome.Size = new System.Drawing.Size(62, 33);
+            this.lbHome.Size = new System.Drawing.Size(49, 26);
             this.lbHome.TabIndex = 38;
             this.lbHome.Text = "Home";
             // 
@@ -827,10 +831,10 @@ namespace EMR_Win.UI
             this.btnHome.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnHome.FlatAppearance.BorderSize = 0;
             this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHome.Location = new System.Drawing.Point(722, 15);
-            this.btnHome.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnHome.Location = new System.Drawing.Point(542, 12);
+            this.btnHome.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnHome.Name = "btnHome";
-            this.btnHome.Size = new System.Drawing.Size(49, 49);
+            this.btnHome.Size = new System.Drawing.Size(37, 40);
             this.btnHome.TabIndex = 37;
             this.btnHome.UseVisualStyleBackColor = false;
             this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
@@ -841,10 +845,10 @@ namespace EMR_Win.UI
             this.label14.BackColor = System.Drawing.Color.Transparent;
             this.label14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label14.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(1480, 28);
+            this.label14.Location = new System.Drawing.Point(1110, 23);
             this.label14.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(44, 33);
+            this.label14.Size = new System.Drawing.Size(36, 26);
             this.label14.TabIndex = 36;
             this.label14.Text = "Exit";
             // 
@@ -855,10 +859,10 @@ namespace EMR_Win.UI
             this.btnExit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnExit.FlatAppearance.BorderSize = 0;
             this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnExit.Location = new System.Drawing.Point(1423, 18);
-            this.btnExit.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnExit.Location = new System.Drawing.Point(1067, 15);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(49, 49);
+            this.btnExit.Size = new System.Drawing.Size(37, 40);
             this.btnExit.TabIndex = 35;
             this.btnExit.UseVisualStyleBackColor = false;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
@@ -869,10 +873,10 @@ namespace EMR_Win.UI
             this.lbSetting.BackColor = System.Drawing.Color.Transparent;
             this.lbSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbSetting.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbSetting.Location = new System.Drawing.Point(1141, 28);
+            this.lbSetting.Location = new System.Drawing.Point(856, 23);
             this.lbSetting.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbSetting.Name = "lbSetting";
-            this.lbSetting.Size = new System.Drawing.Size(71, 33);
+            this.lbSetting.Size = new System.Drawing.Size(57, 26);
             this.lbSetting.TabIndex = 34;
             this.lbSetting.Text = "Setting";
             // 
@@ -883,10 +887,10 @@ namespace EMR_Win.UI
             this.btnSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnSetting.FlatAppearance.BorderSize = 0;
             this.btnSetting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSetting.Location = new System.Drawing.Point(1082, 18);
-            this.btnSetting.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnSetting.Location = new System.Drawing.Point(812, 15);
+            this.btnSetting.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnSetting.Name = "btnSetting";
-            this.btnSetting.Size = new System.Drawing.Size(49, 49);
+            this.btnSetting.Size = new System.Drawing.Size(37, 40);
             this.btnSetting.TabIndex = 33;
             this.btnSetting.UseVisualStyleBackColor = false;
             this.btnSetting.Click += new System.EventHandler(this.btnSetting_Click);
@@ -897,10 +901,10 @@ namespace EMR_Win.UI
             this.lbRegister.BackColor = System.Drawing.Color.Transparent;
             this.lbRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbRegister.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbRegister.Location = new System.Drawing.Point(951, 28);
+            this.lbRegister.Location = new System.Drawing.Point(713, 23);
             this.lbRegister.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbRegister.Name = "lbRegister";
-            this.lbRegister.Size = new System.Drawing.Size(80, 33);
+            this.lbRegister.Size = new System.Drawing.Size(63, 26);
             this.lbRegister.TabIndex = 30;
             this.lbRegister.Text = "Register";
             this.lbRegister.Click += new System.EventHandler(this.lbRegister_Click);
@@ -912,10 +916,10 @@ namespace EMR_Win.UI
             this.btnRegister.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnRegister.FlatAppearance.BorderSize = 0;
             this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRegister.Location = new System.Drawing.Point(893, 18);
-            this.btnRegister.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
+            this.btnRegister.Location = new System.Drawing.Point(670, 15);
+            this.btnRegister.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.btnRegister.Name = "btnRegister";
-            this.btnRegister.Size = new System.Drawing.Size(49, 49);
+            this.btnRegister.Size = new System.Drawing.Size(37, 40);
             this.btnRegister.TabIndex = 29;
             this.btnRegister.UseVisualStyleBackColor = false;
             this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
@@ -925,35 +929,34 @@ namespace EMR_Win.UI
             this.lblTitle.AutoSize = true;
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(129, 19);
+            this.lblTitle.Location = new System.Drawing.Point(97, 15);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(411, 41);
+            this.lblTitle.Size = new System.Drawing.Size(326, 33);
             this.lblTitle.TabIndex = 28;
             this.lblTitle.Text = "Electronic Medical Record (Document)";
             // 
-            // pictureBox1
+            // picLogo
             // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.BackgroundImage = global::EMR_Win.Properties.Resources.SSC_Logo;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Location = new System.Drawing.Point(39, 8);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(1, 3, 1, 3);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(71, 59);
-            this.pictureBox1.TabIndex = 27;
-            this.pictureBox1.TabStop = false;
+            this.picLogo.BackColor = System.Drawing.Color.Transparent;
+            this.picLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.picLogo.Location = new System.Drawing.Point(29, 6);
+            this.picLogo.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
+            this.picLogo.Name = "picLogo";
+            this.picLogo.Size = new System.Drawing.Size(53, 48);
+            this.picLogo.TabIndex = 27;
+            this.picLogo.TabStop = false;
             // 
             // frmMedicalRecordDocument
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1664, 786);
+            this.ClientSize = new System.Drawing.Size(1248, 639);
             this.Controls.Add(this.panelLeft);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.statusStrip);
             this.IsMdiContainer = true;
-            this.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "frmMedicalRecordDocument";
             this.Text = " ";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
@@ -972,7 +975,7 @@ namespace EMR_Win.UI
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -990,7 +993,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lbRegister;
         private System.Windows.Forms.Button btnRegister;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lbGenderAge;
         private System.Windows.Forms.Label lbName;
         private System.Windows.Forms.Label lbPatient;

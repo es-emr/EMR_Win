@@ -83,6 +83,8 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
+
             Load_Setting();
 
             DateTime dtFrom, dtTo;

@@ -7,11 +7,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using System.Drawing.Imaging;
+using System.Data.SqlClient;
 
 namespace EMR_Win.UI
 {
     public partial class frmImage : Form
     {
+        private bool _imagesLoaded = false;
+        private bool _syncing = false;
+        private bool _isSyncing = false;
+
         DataTable dtTreeParent;
         DataTable dtTreeChild;
 
@@ -30,19 +37,6 @@ namespace EMR_Win.UI
                 panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
                 panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
                 panelTop.Angle = 90f;
-
-                // panelBody
-                panelBody.Color1 = Color.Azure;   // #4BB2F9
-                panelBody.Color2 = Color.CadetBlue;  // #82DCD4
-                panelBody.Angle = 90f;
-
-                //gPanelLeft.Color1 = Color.Azure;
-                //gPanelLeft.Color2 = Color.CadetBlue;
-                //gPanelLeft.Angle = 90f;
-
-                //gPanelRightImg.Color1 = Color.Azure;
-                //gPanelRightImg.Color2 = Color.CadetBlue;
-                //gPanelRightImg.Angle = 90f;
             }
             catch (Exception ex)
             {
@@ -59,6 +53,10 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            this.cboDocType.DataSource = UtilitySql.GetDataTable("Select Category_ID, CategoryDesp From Category Where IsNull(Active,0)<>0 Order By CategoryDesp", 0);
+            this.cboDocType.ValueMember = "Category_ID";
+            this.cboDocType.DisplayMember = "CategoryDesp";
+
             DateTime dtFrom, dtTo;
             dtFrom = DateTime.Today;
             dtTo = DateTime.Today.AddDays(1);
@@ -232,38 +230,26 @@ namespace EMR_Win.UI
                 this.txtCategoryID.Text = "0";
                 this.txtDocID.Text = "0";
 
-                if (trvDoc.SelectedNode.Text == "Summary Form")
+                this.btnAddScan.Focus();
+
+                strNodeKey = trvDoc.SelectedNode.Name;
+                strNodeText = trvDoc.SelectedNode.Text;
+
+                if (strNodeKey.StartsWith("p-"))
                 {
-                    gPanelRightSummary.Visible = true;
-                    btnSaveSummary.Focus();
-
-                    gPanelRightImg.Visible = false;
+                    vCategory = strNodeText;
+                    GetCategory = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
+                    this.txtCategoryID.Text = GetCategory.ToString();
                 }
-                else if (trvDoc.SelectedNode.Text != "" && trvDoc.SelectedNode.Text != "Patient Documents")
+                else if (strNodeKey.StartsWith("c-"))
                 {
-                    gPanelRightImg.Visible = true;
-                    this.btnAddScan.Focus();
-
-                    gPanelRightSummary.Visible = false;
-
-                    strNodeKey = trvDoc.SelectedNode.Name;
-                    strNodeText = trvDoc.SelectedNode.Text;
-
-                    if (strNodeKey.StartsWith("p-"))
-                    {
-                        vCategory = strNodeText;
-                        GetCategory = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
-                        this.txtCategoryID.Text = GetCategory.ToString();
-                    }
-                    else if (strNodeKey.StartsWith("c-"))
-                    {
-                        vDoc = strNodeText;
-                        GetDoc = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
-                        this.txtDocID.Text = GetDoc.ToString();
-                    }
-
-                    this.lblPhotoTitle.Text = vDoc + " - " + vCategory;
+                    vDoc = strNodeText;
+                    GetDoc = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
+                    this.txtDocID.Text = GetDoc.ToString();
+                    this.txtDocNo.Text = GetDoc.ToString();
                 }
+
+                this.lblPhotoTitle.Text = vDoc + " - " + vCategory;
             }
             catch (Exception ex)
             {
@@ -280,5 +266,276 @@ namespace EMR_Win.UI
         {
 
         }
+
+        private void btnSaveToFile_Click(object sender, EventArgs e)
+        {
+            Image image = (Image)imageSliderPhoto.CurrentImage;
+
+            if (image == null)
+            {
+                MessageBox.Show("No image available to export.");
+                return;
+            }
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Title = "Export Image File";
+
+                // JPEG ကို ပထမဆုံးထားမည် (Default)
+                saveFileDialog.Filter = "JPEG Image|*.jpg|PNG Image|*.png|Bitmap Image|*.bmp";
+                saveFileDialog.DefaultExt = "jpg";
+                saveFileDialog.FilterIndex = 1;
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    using (Bitmap bitmapCopy = new Bitmap(image))
+                    {
+                        if (saveFileDialog.FilterIndex == 1) // JPEG format
+                        {
+                            var jpgEncoder = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+                            var encParams = new EncoderParameters(1);
+
+                            // Export ထုတ်ချိန်တွင်လည်း ဖိုင်ဆိုဒ်မကြီးစေရန် Quality ကို ထိန်းထားမည်
+                            encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 80L);
+                            bitmapCopy.Save(saveFileDialog.FileName, jpgEncoder, encParams);
+                        }
+                        else if (saveFileDialog.FilterIndex == 2) // PNG
+                        {
+                            bitmapCopy.Save(saveFileDialog.FileName, ImageFormat.Png);
+                        }
+                        else // BMP
+                        {
+                            bitmapCopy.Save(saveFileDialog.FileName, ImageFormat.Bmp);
+                        }
+                    }
+
+                    MessageBox.Show("Image exported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void btnBrowse_Click(object sender, EventArgs e)
+        {
+            int fileSr = 0;
+
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Multiselect = true;
+                openFileDialog.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+                openFileDialog.Title = "Select Photos to Upload";
+
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    int successCount = 0;
+
+                    foreach (string filePath in openFileDialog.FileNames)
+                    {
+                        fileSr++;
+
+                        try
+                        {
+                            string fileName = Path.GetFileName(filePath);
+                            byte[] imageBytes = File.ReadAllBytes(filePath);
+
+                            // ဒီနေရာမှာ ပုံအကြီးတွေကိုပါ ချုံ့ပြီး (SaveImageToDatabase ထဲတွင်) သိမ်းမည်
+                            int newId = SaveImageToDatabase(fileSr, fileName, imageBytes, true);
+
+                            successCount++;
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Failed to upload {Path.GetFileName(filePath)}. Error: {ex.Message}");
+                        }
+                    }
+
+                    LoadImagesFromDatabase_ImageSlider();
+
+                    if (successCount > 0)
+                    {
+                        MessageBox.Show($"{successCount} photo(s) saved and added successfully!");
+                    }
+                }
+            }
+        }
+
+        // Browse မှ ပုံများကို Database တွင် မသိမ်းမီ နေရာမစားစေရန် Resize ဖြင့်ချုံ့ပေးမည့် Method
+        private Bitmap ResizeImage(Bitmap image, int maxWidth)
+        {
+            if (image.Width <= maxWidth) return image;
+
+            int newWidth = maxWidth;
+            int newHeight = (int)(image.Height * ((float)newWidth / image.Width));
+
+            Bitmap newImage = new Bitmap(newWidth, newHeight);
+            using (Graphics g = Graphics.FromImage(newImage))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(image, 0, 0, newWidth, newHeight);
+            }
+            return newImage;
+        }
+
+        private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes, bool bNew)
+        {
+            byte[] jpgBytes;
+
+            int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : 106;
+            string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
+
+            using (var msIn = new MemoryStream(imageBytes))
+            using (var bmp = new Bitmap(msIn))
+            {
+                // Browse ကနေရွေးလိုက်တဲ့ ပုံကြီးတွေကို Database မှာ နေရာမစားစေရန် အလိုအလျောက်ချုံ့မည် (Max Width 1600)
+                using (Bitmap processedBmp = ResizeImage(bmp, 1600))
+                using (var msOut = new MemoryStream())
+                {
+                    processedBmp.SetResolution(100, 100);
+                    var jpgEncoder = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+                    var encParams = new EncoderParameters(1);
+                    encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 70L); // Quality ကို 70 ဖြင့်သိမ်းမည်
+                    processedBmp.Save(msOut, jpgEncoder, encParams);
+                    jpgBytes = msOut.ToArray();
+                }
+            }
+
+            string connectionString = UtilitySql.Sql_CnnStr;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                if (bNew)
+                {
+                    fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
+
+                    string queryInsert = "INSERT INTO PD_Photo_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
+                                " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
+                                " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
+                                " @PhotoSr, @Description, @Photo, @MultiSelected, @MainSelected, @UserID, @Updated)";
+
+                    using (SqlCommand command = new SqlCommand(queryInsert, connection))
+                    {
+                        command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                        command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
+                        command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
+                        command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
+                        command.Parameters.AddWithValue("@ConsultID", UtilitySystem.Sys_ConsultID);
+                        command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
+                        command.Parameters.AddWithValue("@PhotoSr", fileSr);
+                        command.Parameters.AddWithValue("@Description", strDesp);
+                        command.Parameters.AddWithValue("@Photo", jpgBytes);
+                        command.Parameters.AddWithValue("@MultiSelected", 0);
+                        command.Parameters.AddWithValue("@MainSelected", 1);
+                        command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                        command.Parameters.AddWithValue("@Updated", 1);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+                else
+                {
+                    string queryUpdate = "UPDATE PD_Photo_MedicalDischargeRecord_Tmp SET Description = @Description, DocTypeID = @DocTypeID, Updated = 1 " +
+                                         "WHERE UserID = @UserID AND DocID = @DocID AND PhotoSr = @PhotoSr";
+
+                    using (SqlCommand command = new SqlCommand(queryUpdate, connection))
+                    {
+                        command.Parameters.AddWithValue("@Description", strDesp);
+                        command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
+                        command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                        command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                        command.Parameters.AddWithValue("@PhotoSr", fileSr);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            return fileSr;
+        }
+
+        private void LoadImagesFromDatabase_ImageSlider()
+        {
+            imageSliderPhoto.ClearImages();
+
+            string connectionString = UtilitySql.Sql_CnnStr;
+            string query = "SELECT PhotoID, PhotoSr, DocID, DocTypeID, Description, Photo FROM PD_Photo_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            int imageIndex = 0;
+                            int iDocTypeID = 0;
+
+                            string firstCaption = "";
+                            string firstDocType = "";
+                            string firstPage = "";
+
+                            while (reader.Read())
+                            {
+                                string page = reader["PhotoSr"].ToString();
+                                string name = reader["Description"].ToString();
+
+                                if (reader["Photo"] != DBNull.Value)
+                                {
+                                    iDocTypeID = Convert.ToInt32(reader["DocTypeID"].ToString());
+
+                                    if (imageIndex == 0)
+                                    {
+                                        firstPage = page;
+                                        firstCaption = name;
+                                        firstDocType = iDocTypeID.ToString();
+                                    }
+
+                                    byte[] imageBytes = (byte[])reader["Photo"];
+
+                                    using (MemoryStream ms = new MemoryStream(imageBytes))
+                                    {
+                                        Image img = Image.FromStream(ms);
+                                        imageSliderPhoto.AddImage(img, iDocTypeID, name, Color.Maroon);
+                                    }
+
+                                    imageIndex++;
+                                }
+                            }
+
+                            if (imageIndex > 0)
+                            {
+                                _syncing = true;
+
+                                this.lblPage.Tag = firstPage;
+                                this.lblPage.Text = "# " + firstPage;
+                                this.txtDescription.Text = firstCaption;
+                                this.cboDocType.SelectedValue = firstDocType;
+
+                                _syncing = false;
+                            }
+                        }
+
+                        imageSliderPhoto.Refresh();
+
+                        int iFCount = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+                        this.lblFileCount.Text = iFCount.ToString();
+                        if (iFCount > 1)
+                        {
+                            this.lbFileCountDesp.Text = " files uploaded.";
+                        }
+                        else
+                        {
+                            this.lbFileCountDesp.Text = " file uploaded.";
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error loading images: " + ex.Message);
+                    }
+                }
+            }
+        }
+
     }
 }
