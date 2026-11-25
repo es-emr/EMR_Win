@@ -3595,9 +3595,10 @@ namespace EMR_Win.UI
             // richTextBoxTreatment
             // 
             this.richTextBoxTreatment.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.richTextBoxTreatment.Location = new System.Drawing.Point(89, 75);
+            this.richTextBoxTreatment.Location = new System.Drawing.Point(114, 78);
+            this.richTextBoxTreatment.Margin = new System.Windows.Forms.Padding(4);
             this.richTextBoxTreatment.Name = "richTextBoxTreatment";
-            this.richTextBoxTreatment.Size = new System.Drawing.Size(1382, 118);
+            this.richTextBoxTreatment.Size = new System.Drawing.Size(1335, 159);
             this.richTextBoxTreatment.TabIndex = 3;
             this.richTextBoxTreatment.Text = "";
             // 
@@ -3605,27 +3606,30 @@ namespace EMR_Win.UI
             // 
             this.dtAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dtAppointmentDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtAppointmentDate.Location = new System.Drawing.Point(1264, 23);
+            this.dtAppointmentDate.Location = new System.Drawing.Point(1190, 24);
+            this.dtAppointmentDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtAppointmentDate.Name = "dtAppointmentDate";
-            this.dtAppointmentDate.Size = new System.Drawing.Size(200, 28);
+            this.dtAppointmentDate.Size = new System.Drawing.Size(256, 33);
             this.dtAppointmentDate.TabIndex = 2;
             // 
             // dtVisitDate
             // 
             this.dtVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dtVisitDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtVisitDate.Location = new System.Drawing.Point(261, 23);
+            this.dtVisitDate.Location = new System.Drawing.Point(337, 21);
+            this.dtVisitDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtVisitDate.Name = "dtVisitDate";
-            this.dtVisitDate.Size = new System.Drawing.Size(200, 28);
+            this.dtVisitDate.Size = new System.Drawing.Size(256, 33);
             this.dtVisitDate.TabIndex = 2;
             // 
             // lblAppointmentDate
             // 
             this.lblAppointmentDate.AutoSize = true;
             this.lblAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAppointmentDate.Location = new System.Drawing.Point(1127, 28);
+            this.lblAppointmentDate.Location = new System.Drawing.Point(1023, 26);
+            this.lblAppointmentDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAppointmentDate.Name = "lblAppointmentDate";
-            this.lblAppointmentDate.Size = new System.Drawing.Size(110, 21);
+            this.lblAppointmentDate.Size = new System.Drawing.Size(131, 26);
             this.lblAppointmentDate.TabIndex = 1;
             this.lblAppointmentDate.Text = "-Appointment Date";
             // 
@@ -3633,9 +3637,10 @@ namespace EMR_Win.UI
             // 
             this.lblVisitDate.AutoSize = true;
             this.lblVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVisitDate.Location = new System.Drawing.Point(192, 28);
+            this.lblVisitDate.Location = new System.Drawing.Point(247, 24);
+            this.lblVisitDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVisitDate.Name = "lblVisitDate";
-            this.lblVisitDate.Size = new System.Drawing.Size(53, 21);
+            this.lblVisitDate.Size = new System.Drawing.Size(63, 26);
             this.lblVisitDate.TabIndex = 1;
             this.lblVisitDate.Text = "-visit on";
             // 
@@ -3763,6 +3768,41 @@ namespace EMR_Win.UI
             this.trvDocument.Size = new System.Drawing.Size(1244, 663);
             this.trvDocument.TabIndex = 1;
             // 
+            // btnDocAdd
+            // 
+            this.btnDocAdd.BackgroundImage = global::EMR_Win.Properties.Resources.AddDoc;
+            this.btnDocAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDocAdd.FlatAppearance.BorderSize = 0;
+            this.btnDocAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDocAdd.Location = new System.Drawing.Point(1206, 29);
+            this.btnDocAdd.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDocAdd.Name = "btnDocAdd";
+            this.btnDocAdd.Size = new System.Drawing.Size(47, 34);
+            this.btnDocAdd.TabIndex = 2;
+            this.btnDocAdd.UseVisualStyleBackColor = true;
+            // 
+            // btnDocScan
+            // 
+            this.btnDocScan.BackgroundImage = global::EMR_Win.Properties.Resources.AddScan;
+            this.btnDocScan.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDocScan.FlatAppearance.BorderSize = 0;
+            this.btnDocScan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDocScan.Location = new System.Drawing.Point(1072, 35);
+            this.btnDocScan.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDocScan.Name = "btnDocScan";
+            this.btnDocScan.Size = new System.Drawing.Size(47, 34);
+            this.btnDocScan.TabIndex = 2;
+            this.btnDocScan.UseVisualStyleBackColor = true;
+            // 
+            // trvDocument
+            // 
+            this.trvDocument.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.trvDocument.Location = new System.Drawing.Point(146, 87);
+            this.trvDocument.Margin = new System.Windows.Forms.Padding(4);
+            this.trvDocument.Name = "trvDocument";
+            this.trvDocument.Size = new System.Drawing.Size(1244, 663);
+            this.trvDocument.TabIndex = 1;
+            // 
             // lblDocument
             // 
             this.lblDocument.AutoSize = true;
@@ -3863,7 +3903,7 @@ namespace EMR_Win.UI
             // 
             // Consultation
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(5F, 17F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 30F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;

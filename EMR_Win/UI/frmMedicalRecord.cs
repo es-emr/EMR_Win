@@ -102,7 +102,17 @@ namespace EMR_Win.UI
             bsEntryTmp = new BindingSource();
             dtEntryTmp = new DataTable();
 
-            dtEntryTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            string sqlConsultTmp =
+                "Select c.*, " +
+                "LTRIM(RTRIM(ISNULL(di.Doctor_initial_name, '') + ' ' + ISNULL(p.Person_Name, ''))) As DoctorFullName, " +
+                "ISNULL(ds.Doctor_Special_Name, '') As Doctor_Special_Name " +
+                "From Consult_Tmp c " +
+                "Left Join Person p On c.DoctorID = p.Person_ID " +
+                "Left Join Doctor_Initial di On p.Doctor_initial_id = di.Doctor_initial_id " +
+                "Left Join Doctor_Special ds On p.Doctor_Special_ID = ds.Doctor_Special_ID " +
+                "Where c.UserID=" + UtilitySystem.Sys_UserID;
+
+            dtEntryTmp = UtilitySql.GetDataTable(sqlConsultTmp, fillOptions.normal);
             bsEntryTmp.DataSource = dtEntryTmp;
 
             bsMedication = new BindingSource();
@@ -145,7 +155,17 @@ namespace EMR_Win.UI
 
         private void Reload_Data()
         {
-            dtEntryTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            string sqlConsultTmp =
+                        "Select c.*, " +
+                        "LTRIM(RTRIM(ISNULL(di.Doctor_initial_name, '') + ' ' + ISNULL(p.Person_Name, ''))) As DoctorFullName, " +
+                        "ISNULL(ds.Doctor_Special_Name, '') As Doctor_Special_Name " +
+                        "From Consult_Tmp c " +
+                        "Left Join Person p On c.DoctorID = p.Person_ID " +
+                        "Left Join Doctor_Initial di On p.Doctor_initial_id = di.Doctor_initial_id " +
+                        "Left Join Doctor_Special ds On p.Doctor_Special_ID = ds.Doctor_Special_ID " +
+                        "Where c.UserID=" + UtilitySystem.Sys_UserID;
+
+            dtEntryTmp = UtilitySql.GetDataTable(sqlConsultTmp, fillOptions.normal);
             bsEntryTmp.DataSource = dtEntryTmp;
         }
 
@@ -563,11 +583,43 @@ namespace EMR_Win.UI
 
 
 
-                dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                //dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                //bsVisit.DataSource = dtVisit;
+                //dgvVisitConsult.DataSource = bsVisit;
+                //dgvVisitConsult.Invalidate();
+                //dgvVisitConsult.Refresh();
+
+                dtVisit = UtilitySql.GetDataTable(
+                                    "Select * From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0 Order By ConsultID Asc",
+                                    fillOptions.normal);
                 bsVisit.DataSource = dtVisit;
                 dgvVisitConsult.DataSource = bsVisit;
                 dgvVisitConsult.Invalidate();
                 dgvVisitConsult.Refresh();
+
+                if (dtVisit.Rows.Count > 0)
+                {
+                    int lastRowIndex = dtVisit.Rows.Count - 1;
+
+                    dgvVisitConsult.ClearSelection();
+                    dgvVisitConsult.Rows[lastRowIndex].Selected = true;
+                    dgvVisitConsult.CurrentCell = dgvVisitConsult.Rows[lastRowIndex].Cells["dgVisitTxtCTime"];
+
+                    string lastConsultID = dgvVisitConsult.Rows[lastRowIndex].Cells["dgVisitTxtConsultID"].Value?.ToString() ?? "0";
+                    this.txtConsultID.Text = lastConsultID;
+                    UtilitySystem.Sys_ConsultID = Convert.ToInt32(lastConsultID);
+
+                    UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+                    Reload_Data();
+                }
+                else
+                {
+                    this.txtConsultID.Text = "0";
+                    UtilitySystem.Sys_ConsultID = 0;
+                    UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                    Reload_Data();
+                    clearFunction();
+                }
 
                 dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
                 bsMedication.DataSource = dtMedication;
@@ -958,12 +1010,15 @@ namespace EMR_Win.UI
             this.lblDDate.Text = null;
             this.lblDoctorName.Text = null;
 
+            this.lblSpecialist.Text = null;
+
             this.lblVitalDate.Text = null;
             this.lblPulseData.Text = null;
             this.lblTempData.Text = null;
             this.lblRespData.Text = null;
             this.lblHeightData.Text = null;
             this.lblWeightData.Text = null;
+            this.lblBMIData.Text = null;
             this.lblBloodData1.Text = null;
             this.lblBloodData2.Text = null;
             this.lblBloodCondition.Text = null;
@@ -1707,6 +1762,30 @@ namespace EMR_Win.UI
 
         }
 
+
+
+
+
+        //private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        //{
+        //    string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+        //    int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+        //    this.txtConsultID.Text = strConsultID;
+
+        //    foreach (Form children in this.MdiChildren)
+        //    {
+        //        children.Close();
+        //    }
+        //    Form ChildForm = new Consultation();
+        //    ChildForm.MdiParent = this;
+        //    ChildForm.Dock = DockStyle.Fill;
+        //    ChildForm.Show();
+        //    ChildForm.WindowState = FormWindowState.Maximized;
+        //}
+
+
+
         public void Bind_Data()
         {
             this.richTextDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
@@ -1714,8 +1793,8 @@ namespace EMR_Win.UI
             this.richTextNote.DataBindings.Add("Text", bsEntryTmp, "Note", true);
             this.richTextTreatment.DataBindings.Add("Text", bsEntryTmp, "Treatment", true);
             this.lblDDate.DataBindings.Add("Text", bsEntryTmp, "CDate", true);
-            this.lblDoctorName.DataBindings.Add("Text", bsEntryTmp, "DoctorID", true);
-            //this.lblSpecialist.DataBindings.Add("Text",bsEntryTmp, true);
+            this.lblDoctorName.DataBindings.Add("Text", bsEntryTmp, "DoctorFullName", true);
+            this.lblSpecialist.DataBindings.Add("Text", bsEntryTmp, "Doctor_Special_Name", true);
 
             this.lblVitalDate.DataBindings.Add("Text", bsEntryTmp, "VitalsDate", true);
             this.lblPulseData.DataBindings.Add("Text", bsEntryTmp, "PulseMin", true);
@@ -1723,6 +1802,7 @@ namespace EMR_Win.UI
             this.lblRespData.DataBindings.Add("Text", bsEntryTmp, "Respiratory_rate", true);
             this.lblHeightData.DataBindings.Add("Text", bsEntryTmp, "Height", true);
             this.lblWeightData.DataBindings.Add("Text", bsEntryTmp, "Weight", true);
+            this.lblBMIData.DataBindings.Add("Text", bsEntryTmp, "BMI", true);
             this.lblBloodData1.DataBindings.Add("Text", bsEntryTmp, "Diastolic_blood_pressure", true);
             this.lblBloodData2.DataBindings.Add("Text", bsEntryTmp, "Systolic_blood_pressure", true);
             this.lblBloodCondition.DataBindings.Add("Text", bsEntryTmp, "Condition", true);
@@ -1800,17 +1880,33 @@ namespace EMR_Win.UI
 
             Consultation window = new Consultation();
             window.ShowDialog();
+
+            Search_Patient(UtilitySystem.Sys_PatientID);
         }
 
         private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
-            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+            //string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            //int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            //UtilitySystem.Sys_ConsultID = iConsultID;
+            //UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
+
+            //this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            //UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+
+            //Consultation window = new Consultation();
+            //window.ShowDialog();
+
+            if (e.RowIndex < 0 || this.dgvVisitConsult.Rows[e.RowIndex].IsNewRow) return;
+
+            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value?.ToString() ?? "";
+            int iConsultID = !string.IsNullOrEmpty(strConsultID) ? Convert.ToInt32(strConsultID) : 0;
 
             UtilitySystem.Sys_ConsultID = iConsultID;
             UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
-
-            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+            this.txtConsultID.Text = iConsultID.ToString();
 
             UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
 
@@ -1917,16 +2013,28 @@ namespace EMR_Win.UI
 
         private void dgvVisitConsult_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
-            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+            //string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value.ToString();
+            //int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            //UtilitySystem.Sys_ConsultID = iConsultID;
+            //UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
+
+            //this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+
+            //UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
+
+            //Reload_Data();
+
+            if (e.RowIndex < 0 || this.dgvVisitConsult.Rows[e.RowIndex].IsNewRow) return;
+
+            string strConsultID = this.dgvVisitConsult[0, e.RowIndex].Value?.ToString() ?? "";
+            int iConsultID = !string.IsNullOrEmpty(strConsultID) ? Convert.ToInt32(strConsultID) : 0;
 
             UtilitySystem.Sys_ConsultID = iConsultID;
             UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(txtPatientID.Text) ? 0 : Convert.ToInt32(txtPatientID.Text);
-
-            this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
+            this.txtConsultID.Text = iConsultID.ToString();
 
             UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
-
             Reload_Data();
         }
 

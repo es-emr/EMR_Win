@@ -106,7 +106,11 @@ namespace EMR_Win.UI
         {
             InitializeComponent();
             Customize_Theme();
-            
+
+            this.txtHeight.TextChanged += txtHeight_TextChanged;
+            this.txtWeight.TextChanged += txtWeight_TextChanged;
+            this.cmbDoctor.SelectedIndexChanged += cmbDoctor_SelectedIndexChanged;
+
         }
 
         private void Consultation_Load(object sender, EventArgs e)
@@ -218,10 +222,68 @@ namespace EMR_Win.UI
 
         private void Reload_Data()
         {
+            dtConsultTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsConsultTmp.DataSource = dtConsultTmp;
+            bsConsultTmp.ResetBindings(false);
+
+            if (dtConsultTmp.Rows.Count > 0)
+            {
+                this.txtConsultID.Text = dtConsultTmp.Rows[0]["ConsultID"].ToString();
+                UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+            }
+
             dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvMedication.DataSource = bsMedicationTmp;
+
             Fill_Tree();
+        }
+
+        private void Calculate_BMI()
+        {
+            if (double.TryParse(this.txtHeight.Text.Trim(), out double heightCm) &&
+                double.TryParse(this.txtWeight.Text.Trim(), out double weightKg) &&
+                heightCm > 0 && weightKg > 0)
+            {
+                double heightM = heightCm / 100.0;
+                double bmi = Math.Round(weightKg / (heightM * heightM), 2);
+
+                this.txtBMI.Text = bmi.ToString("0.00");
+
+                
+                if (bmi < 18.5)
+                {
+                    this.txtCondition.Text = "Underweight";
+                }
+                else if (bmi < 25.0)
+                {
+                    this.txtCondition.Text = "Normal";
+                }
+                else if (bmi < 30.0)
+                {
+                    this.txtCondition.Text = "Overweight";
+                }
+                else
+                {
+                    this.txtCondition.Text = "Obese";
+                }
+            }
+            else
+            {
+                this.txtBMI.Text = "";
+                this.txtCondition.Text = "";
+            }
+
+            
+            if (this.txtBMI.DataBindings["Text"] != null)
+            {
+                this.txtBMI.DataBindings["Text"].WriteValue();
+            }
+
+            if (this.txtCondition.DataBindings["Text"] != null)
+            {
+                this.txtCondition.DataBindings["Text"].WriteValue();
+            }
         }
 
         private void Bind_Data()
@@ -231,6 +293,8 @@ namespace EMR_Win.UI
 
             this.cmbConsType.DataBindings.Add("SelectedValue", bsConsultTmp, "ConsultType", true);
             this.cboPatientType.DataBindings.Add("SelectedValue", bsConsultTmp, "PatientType", true);
+
+            this.cmbDoctor.DataBindings.Add("SelectedValue", bsConsultTmp, "DoctorID", true);
 
             // Vitals
             this.dtNDate.DataBindings.Add("Value", bsConsultTmp, "VitalsDate", true);
@@ -338,7 +402,7 @@ namespace EMR_Win.UI
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    btnSave_Click(null, null);
+                    Save_Entry();
                 }
             }
 
@@ -352,10 +416,16 @@ namespace EMR_Win.UI
             UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, CDate, CTime, PatientID, UserID, Updated) " +
-                            " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            UtilitySql.ExecSql(
+                "Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
+                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
+
+            
+            this.cmbDoctor.SelectedIndex = -1;
+            this.cmbConsType.SelectedIndex = -1;
+            this.cboPatientType.SelectedIndex = -1;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -368,6 +438,12 @@ namespace EMR_Win.UI
             try
             {
                 bsConsultTmp.EndEdit();
+
+                if (dtConsultTmp.Rows.Count > 0)
+                {
+                    this.txtConsultID.Text = dtConsultTmp.Rows[0]["ConsultID"].ToString();
+                }
+
                 UtilitySql.SaveData("SELECT * FROM Consult_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtConsultTmp);
 
                 bsMedicationTmp.EndEdit();
@@ -468,6 +544,64 @@ namespace EMR_Win.UI
         {
             Form frmPopup = new frmImage();
             frmPopup.ShowDialog();
+        }
+
+        private void txtHeight_TextChanged(object sender, EventArgs e)
+        {
+            Calculate_BMI();
+        }
+
+        private void txtWeight_TextChanged(object sender, EventArgs e)
+        {
+            Calculate_BMI();
+        }
+
+        private void btnGCS_Click(object sender, EventArgs e)
+        {
+            using (frmGCS frm = new frmGCS())
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    
+                    this.txtGCS.Text = frm.GcsScore.ToString();
+
+                    
+                    if (this.txtGCS.DataBindings["Text"] != null)
+                    {
+                        this.txtGCS.DataBindings["Text"].WriteValue();
+                    }
+                }
+            }
+        }
+
+        private void cmbDoctor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Show_Doctor_Spec();
+        }
+
+        private void Show_Doctor_Spec()
+        {
+            
+            if (this.cmbDoctor.SelectedValue == null || this.cmbDoctor.SelectedValue is DataRowView)
+            {
+                this.lblSpec.Text = "";
+                return;
+            }
+
+            if (int.TryParse(this.cmbDoctor.SelectedValue.ToString(), out int doctorID))
+            {
+                string spec = UtilitySql.fExecSql(
+                    "Select ISNULL(ds.Doctor_Special_Name, '') " +
+                    "From Person p " +
+                    "Left Join Doctor_Special ds On p.Doctor_Special_ID = ds.Doctor_Special_ID " +
+                    "Where p.Person_ID=" + doctorID);
+
+                this.lblSpec.Text = spec;
+            }
+            else
+            {
+                this.lblSpec.Text = "";
+            }
         }
     }
 }
