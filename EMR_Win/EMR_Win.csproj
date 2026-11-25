@@ -389,6 +389,12 @@
     <Compile Include="UI\Consult_Browser.Designer.cs">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmGCS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmGCS.Designer.cs">
+      <DependentUpon>frmGCS.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmICDCodeFilter.cs">
       <SubType>Form</SubType>
     </Compile>

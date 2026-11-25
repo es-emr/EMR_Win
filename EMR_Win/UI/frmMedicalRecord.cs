@@ -1830,6 +1830,8 @@ namespace EMR_Win.UI
 
             Consultation window = new Consultation();
             window.ShowDialog();
+
+            Search_Patient(UtilitySystem.Sys_PatientID);
         }
 
         private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
