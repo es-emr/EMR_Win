@@ -84,14 +84,6 @@ namespace EMR_Win.UI
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.trvDoc = new System.Windows.Forms.TreeView();
             this.dgvAllergies = new System.Windows.Forms.DataGridView();
-            this.dgvTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvCboSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblAllergies = new System.Windows.Forms.Label();
             this.dgvLabResult = new System.Windows.Forms.DataGridView();
             this.dgvLTRTxtLabID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -205,6 +197,14 @@ namespace EMR_Win.UI
             this.btnPatientSearch = new System.Windows.Forms.Button();
             this.txtSearchPatient = new System.Windows.Forms.TextBox();
             this.lblSearchPatient = new System.Windows.Forms.Label();
+            this.dgvTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelBody.SuspendLayout();
@@ -616,6 +616,7 @@ namespace EMR_Win.UI
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvAllergies.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllergies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllergies.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvTxtAdmissionID,
@@ -633,83 +634,6 @@ namespace EMR_Win.UI
             this.dgvAllergies.RowTemplate.Height = 24;
             this.dgvAllergies.Size = new System.Drawing.Size(474, 151);
             this.dgvAllergies.TabIndex = 40;
-            // 
-            // dgvTxtAdmissionID
-            // 
-            this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
-            this.dgvTxtAdmissionID.HeaderText = "AdmissionID";
-            this.dgvTxtAdmissionID.MinimumWidth = 6;
-            this.dgvTxtAdmissionID.Name = "dgvTxtAdmissionID";
-            this.dgvTxtAdmissionID.ReadOnly = true;
-            this.dgvTxtAdmissionID.Visible = false;
-            this.dgvTxtAdmissionID.Width = 125;
-            // 
-            // dgvTxtPAllergyID
-            // 
-            this.dgvTxtPAllergyID.DataPropertyName = "PAllergyID";
-            this.dgvTxtPAllergyID.HeaderText = "P_Allergy_ID";
-            this.dgvTxtPAllergyID.MinimumWidth = 6;
-            this.dgvTxtPAllergyID.Name = "dgvTxtPAllergyID";
-            this.dgvTxtPAllergyID.ReadOnly = true;
-            this.dgvTxtPAllergyID.Visible = false;
-            this.dgvTxtPAllergyID.Width = 125;
-            // 
-            // dgvTxtAllergyID
-            // 
-            this.dgvTxtAllergyID.DataPropertyName = "AllergyID";
-            this.dgvTxtAllergyID.HeaderText = "AllergyID";
-            this.dgvTxtAllergyID.MinimumWidth = 6;
-            this.dgvTxtAllergyID.Name = "dgvTxtAllergyID";
-            this.dgvTxtAllergyID.ReadOnly = true;
-            this.dgvTxtAllergyID.Visible = false;
-            this.dgvTxtAllergyID.Width = 125;
-            // 
-            // dgvTxtAllergy
-            // 
-            this.dgvTxtAllergy.DataPropertyName = "Allergy";
-            this.dgvTxtAllergy.HeaderText = "Allergy";
-            this.dgvTxtAllergy.MinimumWidth = 6;
-            this.dgvTxtAllergy.Name = "dgvTxtAllergy";
-            this.dgvTxtAllergy.ReadOnly = true;
-            this.dgvTxtAllergy.Width = 125;
-            // 
-            // dgvTxtReaction
-            // 
-            this.dgvTxtReaction.DataPropertyName = "Reaction";
-            this.dgvTxtReaction.HeaderText = "Reactions";
-            this.dgvTxtReaction.MinimumWidth = 6;
-            this.dgvTxtReaction.Name = "dgvTxtReaction";
-            this.dgvTxtReaction.ReadOnly = true;
-            this.dgvTxtReaction.Width = 125;
-            // 
-            // dgvCboSeverity
-            // 
-            this.dgvCboSeverity.DataPropertyName = "Severity";
-            this.dgvCboSeverity.HeaderText = "Severity";
-            this.dgvCboSeverity.MinimumWidth = 6;
-            this.dgvCboSeverity.Name = "dgvCboSeverity";
-            this.dgvCboSeverity.ReadOnly = true;
-            this.dgvCboSeverity.Width = 125;
-            // 
-            // dgvTxtEntryDate
-            // 
-            this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
-            this.dgvTxtEntryDate.HeaderText = "Date";
-            this.dgvTxtEntryDate.MinimumWidth = 6;
-            this.dgvTxtEntryDate.Name = "dgvTxtEntryDate";
-            this.dgvTxtEntryDate.ReadOnly = true;
-            this.dgvTxtEntryDate.Visible = false;
-            this.dgvTxtEntryDate.Width = 125;
-            // 
-            // dgvTxtEntryUser
-            // 
-            this.dgvTxtEntryUser.DataPropertyName = "EntryUser";
-            this.dgvTxtEntryUser.HeaderText = "EntryUserID";
-            this.dgvTxtEntryUser.MinimumWidth = 6;
-            this.dgvTxtEntryUser.Name = "dgvTxtEntryUser";
-            this.dgvTxtEntryUser.ReadOnly = true;
-            this.dgvTxtEntryUser.Visible = false;
-            this.dgvTxtEntryUser.Width = 125;
             // 
             // lblAllergies
             // 
@@ -2094,6 +2018,75 @@ namespace EMR_Win.UI
             this.lblSearchPatient.TabIndex = 1;
             this.lblSearchPatient.Text = "Search Patient #";
             // 
+            // dgvTxtAdmissionID
+            // 
+            this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
+            this.dgvTxtAdmissionID.HeaderText = "AdmissionID";
+            this.dgvTxtAdmissionID.MinimumWidth = 6;
+            this.dgvTxtAdmissionID.Name = "dgvTxtAdmissionID";
+            this.dgvTxtAdmissionID.ReadOnly = true;
+            this.dgvTxtAdmissionID.Visible = false;
+            // 
+            // dgvTxtPAllergyID
+            // 
+            this.dgvTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
+            this.dgvTxtPAllergyID.HeaderText = "P_Allergy_ID";
+            this.dgvTxtPAllergyID.MinimumWidth = 6;
+            this.dgvTxtPAllergyID.Name = "dgvTxtPAllergyID";
+            this.dgvTxtPAllergyID.ReadOnly = true;
+            this.dgvTxtPAllergyID.Visible = false;
+            // 
+            // dgvTxtAllergyID
+            // 
+            this.dgvTxtAllergyID.DataPropertyName = "AllergyID";
+            this.dgvTxtAllergyID.HeaderText = "AllergyID";
+            this.dgvTxtAllergyID.MinimumWidth = 6;
+            this.dgvTxtAllergyID.Name = "dgvTxtAllergyID";
+            this.dgvTxtAllergyID.ReadOnly = true;
+            this.dgvTxtAllergyID.Visible = false;
+            // 
+            // dgvTxtAllergy
+            // 
+            this.dgvTxtAllergy.DataPropertyName = "Allergies";
+            this.dgvTxtAllergy.HeaderText = "Allergy";
+            this.dgvTxtAllergy.MinimumWidth = 6;
+            this.dgvTxtAllergy.Name = "dgvTxtAllergy";
+            this.dgvTxtAllergy.ReadOnly = true;
+            // 
+            // dgvTxtReaction
+            // 
+            this.dgvTxtReaction.DataPropertyName = "Reactions";
+            this.dgvTxtReaction.HeaderText = "Reactions";
+            this.dgvTxtReaction.MinimumWidth = 6;
+            this.dgvTxtReaction.Name = "dgvTxtReaction";
+            this.dgvTxtReaction.ReadOnly = true;
+            // 
+            // dgvCboSeverity
+            // 
+            this.dgvCboSeverity.DataPropertyName = "SeverityName";
+            this.dgvCboSeverity.HeaderText = "Severity";
+            this.dgvCboSeverity.MinimumWidth = 6;
+            this.dgvCboSeverity.Name = "dgvCboSeverity";
+            this.dgvCboSeverity.ReadOnly = true;
+            // 
+            // dgvTxtEntryDate
+            // 
+            this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
+            this.dgvTxtEntryDate.HeaderText = "Date";
+            this.dgvTxtEntryDate.MinimumWidth = 6;
+            this.dgvTxtEntryDate.Name = "dgvTxtEntryDate";
+            this.dgvTxtEntryDate.ReadOnly = true;
+            this.dgvTxtEntryDate.Visible = false;
+            // 
+            // dgvTxtEntryUser
+            // 
+            this.dgvTxtEntryUser.DataPropertyName = "EntryUserID";
+            this.dgvTxtEntryUser.HeaderText = "EntryUserID";
+            this.dgvTxtEntryUser.MinimumWidth = 6;
+            this.dgvTxtEntryUser.Name = "dgvTxtEntryUser";
+            this.dgvTxtEntryUser.ReadOnly = true;
+            this.dgvTxtEntryUser.Visible = false;
+            // 
             // frmMedicalRecord
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 22F);
@@ -2207,14 +2200,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtConsultID;
         private System.Windows.Forms.TextBox txtAdmissionID;
         private System.Windows.Forms.TextBox txtUPregNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAdmissionID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtPAllergyID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergyID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergy;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReaction;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvCboSeverity;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryUser;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvLTRTxtLabID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvLTRCboLabTestCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvLTRCboResultCode;
@@ -2299,5 +2284,13 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
         private System.Windows.Forms.ToolStripMenuItem tspMenuBrand;
         private System.Windows.Forms.PictureBox picLogo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAdmissionID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtPAllergyID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergyID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergy;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReaction;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvCboSeverity;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryUser;
     }
 }

@@ -627,7 +627,12 @@ namespace EMR_Win.UI
                 dgvMedication.Invalidate();
                 dgvMedication.Refresh();
 
-                dtAllergies = UtilitySql.GetDataTable("Select * From Patient_Allergy Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                dtAllergies = UtilitySql.GetDataTable(
+                                "Select pa.*, ISNULL(s.SeverityName, '') As SeverityName " +
+                                "From Patient_Allergy pa " +
+                                "Left Join Severity s On pa.SeverityID = s.SeverityID " +
+                                "Where pa.PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(pa.Deleted,0)=0",
+                                fillOptions.normal);
                 bsAllergies.DataSource = dtAllergies;
                 dgvAllergies.DataSource = bsAllergies;
                 dgvAllergies.Invalidate();

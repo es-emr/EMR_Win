@@ -18,10 +18,28 @@ namespace EMR_Win.UI
         DataTable dtMedicationTmp;
         BindingSource bsMedicationTmp;
 
+        DataTable dtAllergies;
+        BindingSource bsAllergies;
+
+        DataTable dtVaccination;
+        BindingSource bsVaccination;
+        DateTimePicker dtpVaccinationGrid;
+        private bool _isSettingVaccinDate = false;
+
         DataTable dtTreeParent;
         DataTable dtTreeChild;
 
         private static int noteID;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        private const int WM_KEYDOWN = 0x0100;
+
+        private int _vaccinRowIndex = -1;
+        private int _vaccinColIndex = -1;
+        private bool _cancelVaccinDate = false;
+
+        private bool _isCalendarOpen = false;
 
         public void Customize_Theme()
         {
@@ -111,6 +129,10 @@ namespace EMR_Win.UI
             this.txtWeight.TextChanged += txtWeight_TextChanged;
             this.cmbDoctor.SelectedIndexChanged += cmbDoctor_SelectedIndexChanged;
 
+            //this.btnAllergiesAdd.Click += btnAllergiesAdd_Click;
+            //this.btnRemoveAllergies.Click += btnRemoveAllergies_Click;
+            //this.dataGridAllergies.CellDoubleClick += dataGridAllergies_CellDoubleClick;
+
         }
 
         private void Consultation_Load(object sender, EventArgs e)
@@ -138,7 +160,85 @@ namespace EMR_Win.UI
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvMedication.DataSource = bsMedicationTmp;
 
+
+            //this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
+            //this.dgvTxtPAllergyID.DataPropertyName = "PAllergyID";
+            //this.dgvAllergyID.DataPropertyName = "AllergyID";
+            //this.dgvTxtAllergy.DataPropertyName = "Allergy";
+            //this.dgvTxtReaction.DataPropertyName = "Reaction";
+            //this.dgvCboSeverity.DataPropertyName = "Severity";
+            //this.dgvTxtRemark.DataPropertyName = "Remark";
+            //this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
+            //this.dgvTxtEntryUser.DataPropertyName = "EntryUser";
+            this.dataGridAllergies.AutoGenerateColumns = false;
+
+            bsAllergies = new BindingSource();
+
+
+            Load_Allergies();
+            Init_Vaccination_Grid();
+
             Fill_Tree();
+        }
+
+        private void Init_Vaccination_Grid()
+        {
+            this.dgvVaccination.AutoGenerateColumns = false;
+            this.dgvVaccineTxtAppDateTime.DefaultCellStyle.Format = "dd/MM/yyyy";
+            this.dgvVaccineTxtVaccinationDateTime.DefaultCellStyle.Format = "dd/MM/yyyy";
+
+            this.dgvVaccineTxtAppDateTime.ReadOnly = true;
+            this.dgvVaccineTxtVaccinationDateTime.ReadOnly = true;
+
+            dtpVaccinationGrid = new DateTimePicker();
+            dtpVaccinationGrid.Format = DateTimePickerFormat.Custom;
+            dtpVaccinationGrid.CustomFormat = "dd/MM/yyyy";
+            dtpVaccinationGrid.Font = new Font("Pyidaungsu", 9.5F);
+            dtpVaccinationGrid.Visible = false;
+
+            dtpVaccinationGrid.ValueChanged += dtpVaccinationGrid_ValueChanged;
+            dtpVaccinationGrid.CloseUp += dtpVaccinationGrid_CloseUp;
+            dtpVaccinationGrid.Leave += (s, e) => dtpVaccinationGrid.Visible = false;
+            dtpVaccinationGrid.KeyDown += dtpVaccinationGrid_KeyDown;
+
+            this.dgvVaccination.Controls.Add(dtpVaccinationGrid);
+
+            this.dgvVaccination.CellMouseDown += dgvVaccination_CellMouseDown;
+            this.dgvVaccination.Scroll += (s, e) => dtpVaccinationGrid.Visible = false;
+            this.dgvVaccination.ColumnWidthChanged += (s, e) => dtpVaccinationGrid.Visible = false;
+            this.dgvVaccination.DataError += (s, e) => { e.ThrowException = false; };
+
+            bsVaccination = new BindingSource();
+            Load_Vaccination();
+        }
+
+        private void Load_Vaccination()
+        {
+            dtVaccination = UtilitySql.GetDataTable(
+                "Select * From Vaccination Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0 Order By AutoID",
+                fillOptions.normal);
+            bsVaccination.DataSource = dtVaccination;
+            this.dgvVaccination.DataSource = bsVaccination;
+        }
+
+        private bool IsVaccinationDateColumn(int columnIndex)
+        {
+            if (columnIndex < 0 || columnIndex >= this.dgvVaccination.Columns.Count) return false;
+            string colName = this.dgvVaccination.Columns[columnIndex].Name;
+            return colName == "dgvVaccineTxtAppDateTime" || colName == "dgvVaccineTxtVaccinationDateTime";
+        }
+
+        private void Load_Allergies()
+        {
+            string sql =
+                "Select pa.*, ISNULL(s.SeverityName, '') As SeverityName " +
+                "From Patient_Allergy pa " +
+                "Left Join Severity s On pa.SeverityID = s.SeverityID " +
+                "Where pa.PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(pa.Deleted,0)=0";
+
+            dtAllergies = UtilitySql.GetDataTable(sql, fillOptions.normal);
+            bsAllergies.DataSource = dtAllergies;
+            this.dataGridAllergies.DataSource = bsAllergies;
         }
 
         private void Fill_Tree()
@@ -449,6 +549,11 @@ namespace EMR_Win.UI
                 bsMedicationTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
 
+                //bsAllergies.EndEdit();
+                //UtilitySql.SaveData("SELECT * FROM Patient_Allergy WHERE PatientID = " + UtilitySystem.Sys_PatientID, dtAllergies);
+
+                Save_Vaccination();
+
                 UtilitySql.AppendProcedure("Consult_Confirm", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
@@ -603,5 +708,272 @@ namespace EMR_Win.UI
                 this.lblSpec.Text = "";
             }
         }
+
+        private void btnAllergiesAdd_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(this.txtPatientID.Text)
+                ? UtilitySystem.Sys_PatientID
+                : Convert.ToInt32(this.txtPatientID.Text);
+
+            using (Registration_Allergies frm = new Registration_Allergies())
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    Load_Allergies();
+                }
+            }
+        }
+
+        private void btnRemoveAllergies_Click(object sender, EventArgs e)
+        {
+            if (this.dataGridAllergies.CurrentRow == null) return;
+
+            string strAllergyID = this.dataGridAllergies.CurrentRow.Cells["dgvAllergyID"].Value?.ToString() ?? "";
+            if (string.IsNullOrEmpty(strAllergyID)) return;
+
+            if (MessageBox.Show("Are you sure to delete this allergy?", UtilitySystem.Msg_Title,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                int patientID = UtilitySystem.Sys_PatientID;
+                int userID = UtilitySystem.Sys_UserID;
+
+                UtilitySql.ExecSql(
+                    "Update Patient_Allergy Set Deleted=1, DeleteDT=getdate(), DeleteUser=" + userID +
+                    " Where PatientID=" + patientID + " And AllergyID=" + strAllergyID);
+
+                UtilitySql.ExecSql(
+                    "Update Patient_Allergy_Detail Set Deleted=1, DeleteDT=getdate(), DeleteUser=" + userID +
+                    " Where PatientID=" + patientID + " And AllergyID=" + strAllergyID);
+
+                Load_Allergies();
+            }
+        }
+
+        private void dataGridAllergies_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || this.dataGridAllergies.Rows[e.RowIndex].IsNewRow) return;
+
+            string strAllergyID = this.dataGridAllergies.Rows[e.RowIndex].Cells["dgvAllergyID"].Value?.ToString() ?? "";
+            if (!int.TryParse(strAllergyID, out int allergyID) || allergyID <= 0) return;
+
+            UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(this.txtPatientID.Text)
+                ? UtilitySystem.Sys_PatientID
+                : Convert.ToInt32(this.txtPatientID.Text);
+
+            using (Registration_Allergies frm = new Registration_Allergies(allergyID))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    Load_Allergies();
+                }
+            }
+        }
+
+        private void btnEditInfection_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+        private void dgvVaccination_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+
+            if (e.RowIndex < 0 || !IsVaccinationDateColumn(e.ColumnIndex))
+            {
+                dtpVaccinationGrid.Visible = false;
+                return;
+            }
+
+            this.dgvVaccination.EndEdit();
+            bsVaccination.EndEdit();
+
+            if (e.RowIndex >= this.dgvVaccination.Rows.Count) return;
+
+            _vaccinRowIndex = e.RowIndex;
+            _vaccinColIndex = e.ColumnIndex;
+            _cancelVaccinDate = false;
+            _isCalendarOpen = false;
+
+            this.dgvVaccination.CurrentCell = this.dgvVaccination.Rows[e.RowIndex].Cells[e.ColumnIndex];
+
+            Rectangle rect = this.dgvVaccination.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+            dtpVaccinationGrid.Bounds = rect;
+
+            _isSettingVaccinDate = true;
+            object cellVal = this.dgvVaccination.Rows[e.RowIndex].Cells[e.ColumnIndex].Value;
+            if (cellVal != null && cellVal != DBNull.Value && DateTime.TryParse(cellVal.ToString(), out DateTime parsedDate))
+            {
+                dtpVaccinationGrid.Value = parsedDate;
+            }
+            else
+            {
+                dtpVaccinationGrid.Value = DateTime.Today;
+            }
+            _isSettingVaccinDate = false;
+
+            this.BeginInvoke(new Action(() =>
+            {
+                if (_vaccinRowIndex < 0 || _vaccinColIndex < 0) return;
+
+                dtpVaccinationGrid.Visible = true;
+                dtpVaccinationGrid.Focus();
+                PostMessage(dtpVaccinationGrid.Handle, WM_KEYDOWN, (IntPtr)Keys.F4, IntPtr.Zero);
+            }));
+        }
+
+        private void Apply_Vaccination_Date()
+        {
+            if (_cancelVaccinDate || _vaccinRowIndex < 0 || _vaccinColIndex < 0) return;
+            if (_vaccinRowIndex >= this.dgvVaccination.Rows.Count) return;
+
+            string dataProp = this.dgvVaccination.Columns[_vaccinColIndex].DataPropertyName;
+            DateTime picked = dtpVaccinationGrid.Value.Date;
+
+            object valueToSet = (dtVaccination != null && dtVaccination.Columns.Contains(dataProp) &&
+                                 dtVaccination.Columns[dataProp].DataType == typeof(DateTime))
+                ? (object)picked
+                : picked.ToString("dd/MM/yyyy");
+
+            if (this.dgvVaccination.Rows[_vaccinRowIndex].IsNewRow)
+            {
+                bsVaccination.CancelEdit();
+                DataRowView drv = (DataRowView)bsVaccination.AddNew();
+                drv["PatientID"] = UtilitySystem.Sys_PatientID;
+                drv["Deleted"] = false;
+                drv[dataProp] = valueToSet;
+                bsVaccination.EndEdit();
+
+                int newIndex = bsVaccination.IndexOf(drv);
+                if (newIndex >= 0) _vaccinRowIndex = newIndex;
+            }
+            else if (this.dgvVaccination.Rows[_vaccinRowIndex].DataBoundItem is DataRowView drv)
+            {
+                drv[dataProp] = valueToSet;
+                bsVaccination.EndEdit();
+            }
+
+            if (_vaccinRowIndex >= 0 && _vaccinRowIndex < this.dgvVaccination.Rows.Count)
+            {
+                this.dgvVaccination.CurrentCell = this.dgvVaccination.Rows[_vaccinRowIndex].Cells[_vaccinColIndex];
+            }
+            this.dgvVaccination.Refresh();
+        }
+
+        private void dtpVaccinationGrid_ValueChanged(object sender, EventArgs e)
+        {
+            // Calendar ပွင့်နေတုန်း လပြောင်းရွေးနေရင် ကြိုမထည့်သေးဘဲ CloseUp မှ တစ်ခါတည်း ထည့်ခြင်း
+            if (_isSettingVaccinDate || _isCalendarOpen) return;
+            Apply_Vaccination_Date();
+        }
+
+        private void dtpVaccinationGrid_CloseUp(object sender, EventArgs e)
+        {
+            _isCalendarOpen = false;
+            if (!_cancelVaccinDate)
+            {
+                Apply_Vaccination_Date();
+            }
+            dtpVaccinationGrid.Visible = false;
+        }
+
+        private void dtpVaccinationGrid_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                Apply_Vaccination_Date();
+                dtpVaccinationGrid.Visible = false;
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
+            else if (e.KeyCode == Keys.Escape)
+            {
+                _cancelVaccinDate = true;
+                dtpVaccinationGrid.Visible = false;
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void Save_Vaccination()
+        {
+            if (dtpVaccinationGrid != null) dtpVaccinationGrid.Visible = false;
+
+            this.dgvVaccination.EndEdit();
+            bsVaccination.EndEdit();
+
+            int patientID = UtilitySystem.Sys_PatientID;
+            string regNo = UtilitySql.fExecSql("Select isnull(RegNo,'') From Patient Where PatientID=" + patientID);
+            string uCode = UtilitySql.fExecSql("Select isnull(UCode,'') From Patient Where PatientID=" + patientID);
+            string strAdm = UtilitySql.fExecSql("Select isnull(ADMISSION_ID,0) From Patient Where PatientID=" + patientID);
+            int admissionID = int.TryParse(strAdm, out int adm) ? adm : 0;
+
+            for (int i = dtVaccination.Rows.Count - 1; i >= 0; i--)
+            {
+                DataRow row = dtVaccination.Rows[i];
+                if (row.RowState == DataRowState.Deleted) continue;
+
+                bool isEmpty =
+                    string.IsNullOrWhiteSpace(row["VaccinationName"]?.ToString()) &&
+                    string.IsNullOrWhiteSpace(row["VaccineName"]?.ToString()) &&
+                    string.IsNullOrWhiteSpace(row["Vaccinator"]?.ToString()) &&
+                    string.IsNullOrWhiteSpace(row["VaccinationSite"]?.ToString()) &&
+                    string.IsNullOrWhiteSpace(row["Remark"]?.ToString()) &&
+                    (row["AppointmentDateTime"] == DBNull.Value || string.IsNullOrWhiteSpace(row["AppointmentDateTime"].ToString())) &&
+                    (row["VaccinationDateTime"] == DBNull.Value || string.IsNullOrWhiteSpace(row["VaccinationDateTime"].ToString()));
+
+                if (isEmpty)
+                {
+                    row.Delete();
+                    continue;
+                }
+
+                if (row["PatientID"] == DBNull.Value) row["PatientID"] = patientID;
+                if (row["RegNo"] == DBNull.Value) row["RegNo"] = regNo;
+                if (row["UCode"] == DBNull.Value) row["UCode"] = uCode;
+                if (row["AdmissionID"] == DBNull.Value) row["AdmissionID"] = admissionID;
+                if (row["VaccinationID"] == DBNull.Value) row["VaccinationID"] = 0;
+                if (row["Deleted"] == DBNull.Value) row["Deleted"] = false;
+            }
+
+            UtilitySql.SaveData(
+                "SELECT * FROM Vaccination WHERE PatientID = " + patientID + " AND isnull(Deleted,0)=0",
+                dtVaccination);
+
+            Load_Vaccination();
+        }
+
+        private void btnRemoveVaccin_Click(object sender, EventArgs e)
+        {
+            if (dtpVaccinationGrid != null) dtpVaccinationGrid.Visible = false;
+            if (this.dgvVaccination.CurrentRow == null || this.dgvVaccination.CurrentRow.IsNewRow) return;
+
+            if (MessageBox.Show("Are you sure to delete this vaccination?", UtilitySystem.Msg_Title,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            if (this.dgvVaccination.CurrentRow.DataBoundItem is DataRowView drv)
+            {
+                if (drv["AutoID"] != DBNull.Value && Convert.ToInt32(drv["AutoID"]) > 0)
+                {
+                    int autoID = Convert.ToInt32(drv["AutoID"]);
+                    UtilitySql.ExecSql(
+                        "Update Vaccination Set Deleted=1, DeleteDT=getdate(), DeleteUser=" + UtilitySystem.Sys_UserID +
+                        " Where AutoID=" + autoID);
+
+                    drv.Row.Delete();
+                    drv.Row.AcceptChanges();
+                }
+                else
+                {
+                    bsVaccination.RemoveCurrent();
+                }
+            }
+        }
+
+       
     }
 }
