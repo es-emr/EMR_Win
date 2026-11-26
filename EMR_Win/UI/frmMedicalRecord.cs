@@ -451,7 +451,7 @@ namespace EMR_Win.UI
                 nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
-                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
@@ -2044,6 +2044,16 @@ namespace EMR_Win.UI
             {
                 btnPatientSearch_Click(sender, e);
             }
+        }
+
+        private void btnAddDoc_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnTrashBin_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -30,14 +30,17 @@ namespace EMR_Win.UI
         DataTable dtAllergyTmp;
         BindingSource bsAllergyTmp;
 
-        DataTable dtInfection;
-        BindingSource bsInfection;
+        DataTable dtPInfection;
+        BindingSource bsPInfection;
 
         DataTable dtVaccinationTmp;
         BindingSource bsVaccinationTmp;
 
         DataTable dtDocument;
         BindingSource bsDocument;
+
+        DataTable dtTreeParent;
+        DataTable dtTreeChild;
 
         public Registration()
         {
@@ -107,8 +110,8 @@ namespace EMR_Win.UI
         {
             Customize_Theme();
             Default_Load();
-            Bind_Data();
             Reload_Data();
+            Bind_Data();
         }
 
         private void Default_Load()
@@ -172,10 +175,6 @@ namespace EMR_Win.UI
             this.dgvMedHisCboType.DataSource = UtilitySql.GetDataTable("Select 0 As Type_ID, '' As Type_Name Union Select Type_ID, Type_Name From Medicine_Type Order By Type_Name", 0);
             this.dgvMedHisCboType.ValueMember = "Type_ID";
             this.dgvMedHisCboType.DisplayMember = "Type_Name";
-
-            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.PatientID=" + UtilitySystem.Sys_PatientID, 0);
-            this.lstRiskFactor.ValueMember = "DiseaseID";
-            this.lstRiskFactor.DisplayMember = "DiseaseName";
         }
 
         private void Bind_Data()
@@ -225,6 +224,50 @@ namespace EMR_Win.UI
 
             this.txtPassportNo.DataBindings.Add("Text", bsEntryTmp, "PASSPORT_NO", true);
             this.cboNation.DataBindings.Add("SelectedValue", bsEntryTmp, "NATIOn_ID", true);
+
+            // Relative
+
+            this.txtCancer.DataBindings.Add("Text", bsRelative, "Cancer", true);
+            this.txtDiabetes.DataBindings.Add("Text", bsRelative, "Diabetes", true);
+            this.txtHeartProblems.DataBindings.Add("Text", bsRelative, "HeartProblems", true);
+            this.txtEpilepsy.DataBindings.Add("Text", bsRelative, "Epilepsy", true);
+            this.txtSuicide.DataBindings.Add("Text", bsRelative, "Suicide", true);
+            this.txtTuberculosis.DataBindings.Add("Text", bsRelative, "Tuberculosis", true);
+            this.txtHighBloodPressure.DataBindings.Add("Text", bsRelative, "HighBloodPressure", true);
+            this.txtStroke.DataBindings.Add("Text", bsRelative, "Stroke", true);
+            this.txtMentalIllness.DataBindings.Add("Text", bsRelative, "MentalIllness", true);
+            this.txtOtherRelative.DataBindings.Add("Text", bsRelative, "Other", true);
+
+            // LifeStyle
+
+            this.txtTobacco.DataBindings.Add("Text", bsLifeStyle, "TobaccoDesp", true);
+            this.txtCoffee.DataBindings.Add("Text", bsLifeStyle, "CoffeeDesp", true);
+            this.txtAlcohol.DataBindings.Add("Text", bsLifeStyle, "AlcoholDesp", true);
+            this.txtRecreationalDrugs.DataBindings.Add("Text", bsLifeStyle, "RecreationalDrugsDesp", true);
+            this.txtCounseling.DataBindings.Add("Text", bsLifeStyle, "CounselingDesp", true);
+            this.txtExercisePatterns.DataBindings.Add("Text", bsLifeStyle, "ExercisePatternsDesp", true);
+            this.txtHazardousActivities.DataBindings.Add("Text", bsLifeStyle, "HazardousActivitiesDesp", true);
+            this.txtSleepPatterns.DataBindings.Add("Text", bsLifeStyle, "SleepPatternsDesp", true);
+            this.txtSeatbeltUse.DataBindings.Add("Text", bsLifeStyle, "SeatbeltUseDesp", true);
+            this.txtOtherLifeStyle.DataBindings.Add("Text", bsLifeStyle, "Other", true);
+
+            this.txtTobaccoStatus.DataBindings.Add("Text", bsLifeStyle, "Tobacco", true);
+            this.txtCoffeeStatus.DataBindings.Add("Text", bsLifeStyle, "Coffee", true);
+            this.txtAlcoholStatus.DataBindings.Add("Text", bsLifeStyle, "Alcohol", true);
+            this.txtRecreationalDrugsStatus.DataBindings.Add("Text", bsLifeStyle, "RecreationalDrugs", true);
+            this.txtCounselingStatus.DataBindings.Add("Text", bsLifeStyle, "Counseling", true);
+            this.txtExercisePatternsStatus.DataBindings.Add("Text", bsLifeStyle, "ExercisePatterns", true);
+            this.txtHazardousActivitiesStatus.DataBindings.Add("Text", bsLifeStyle, "HazardousActivities", true);
+
+            this.dtpTobacco.DataBindings.Add("Value", bsLifeStyle, "TobaccoQuitDate", true);
+            this.dtpCoffee.DataBindings.Add("Value", bsLifeStyle, "CoffeeQuitDate", true);
+            this.dtpAlcohol.DataBindings.Add("Value", bsLifeStyle, "AlcoholQuitDate", true);
+            this.dtpRDrug.DataBindings.Add("Value", bsLifeStyle, "RecreationalDrugsQuitDate", true);
+            this.dtpCounseling.DataBindings.Add("Value", bsLifeStyle, "CounselingQuitDate", true);
+            this.dtpExercise.DataBindings.Add("Value", bsLifeStyle, "ExercisePatternsQuitDate", true);
+            this.dtpHazard.DataBindings.Add("Value", bsLifeStyle, "HazardousActivitiesQuitDate", true);
+
+            Load_LifeStyle_Status_Check();
         }
 
         private void Reload_Data()
@@ -245,15 +288,150 @@ namespace EMR_Win.UI
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvCurMedication.DataSource = bsMedicationTmp;
 
+            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID + " And rfd.PatientID=" + UtilitySystem.Sys_PatientID, 0);
+            this.lstRiskFactor.ValueMember = "DiseaseID";
+            this.lstRiskFactor.DisplayMember = "DiseaseName";
+
+            dtRelative = UtilitySql.GetDataTable("Select * From History_Relative_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsRelative = new BindingSource();
+            bsRelative.DataSource = dtRelative;
+
+            //foreach (DataRow drRelative in dtRelative.Rows)
+            //{
+            //    txtCancer.Text = drRelative["Cancer"] != DBNull.Value ? drRelative["Cancer"].ToString() : "";
+            //    txtDiabetes.Text = drRelative["Diabetes"] != DBNull.Value ? drRelative["Diabetes"].ToString() : "";
+            //    txtHeartProblems.Text = drRelative["HeartProblems"] != DBNull.Value ? drRelative["HeartProblems"].ToString() : "";
+            //    txtEpilepsy.Text = drRelative["Epilepsy"] != DBNull.Value ? drRelative["Epilepsy"].ToString() : "";
+            //    txtSuicide.Text = drRelative["Suicide"] != DBNull.Value ? drRelative["Suicide"].ToString() : "";
+            //    txtTuberculosis.Text = drRelative["Tuberculosis"] != DBNull.Value ? drRelative["Tuberculosis"].ToString() : "";
+            //    txtHighBloodPressure.Text = drRelative["HighBloodPressure"] != DBNull.Value ? drRelative["HighBloodPressure"].ToString() : "";
+            //    txtStroke.Text = drRelative["Stroke"] != DBNull.Value ? drRelative["Stroke"].ToString() : "";
+            //    txtMentalIllness.Text = drRelative["MentalIllness"] != DBNull.Value ? drRelative["MentalIllness"].ToString() : "";
+            //    txtOtherRelative.Text = drRelative["Other"] != DBNull.Value ? drRelative["Other"].ToString() : "";
+            //}
+
+            dtLifeStyle = UtilitySql.GetDataTable("Select * From History_Lifestyle_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsLifeStyle = new BindingSource();
+            bsLifeStyle.DataSource = dtLifeStyle;
+
+            int vTobacco = 0, vCoffee = 0, vAlcohol = 0, vRecreationalDrugs = 0, vCounseling = 0, vExercisePatterns = 0, vHazardousActivities = 0;
+            string vTobaccoQDateStr = "";
+            string vCoffeeQDateStr = "";
+            string vAlcoholQDateStr = "";
+            string vRecreationalDrugsQDateStr = "";
+            string vCounselingQDateStr = "";
+            string vExercisePatternsQDateStr = "";
+            string vHazardousActivitiesQDateStr = "";
+
+            Load_LifeStyle_Status_Check();
+
+            //foreach (DataRow drLife in dtLifeStyle.Rows)
+            //{
+            //    vTobacco = drLife["Tobacco"] != DBNull.Value ? Convert.ToInt32(drLife["Tobacco"]) : 0;
+            //    txtTobacco.Text = drLife["TobaccoDesp"] != DBNull.Value ? drLife["TobaccoDesp"].ToString() : "";
+            //    vTobaccoQDateStr = drLife["TobaccoQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["TobaccoQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vCoffee = drLife["Coffee"] != DBNull.Value ? Convert.ToInt32(drLife["Coffee"]) : 0;
+            //    txtCoffee.Text = drLife["CoffeeDesp"] != DBNull.Value ? drLife["CoffeeDesp"].ToString() : "";
+            //    vCoffeeQDateStr = drLife["CoffeeQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["CoffeeQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vAlcohol = drLife["Alcohol"] != DBNull.Value ? Convert.ToInt32(drLife["Alcohol"]) : 0;
+            //    txtAlcohol.Text = drLife["AlcoholDesp"] != DBNull.Value ? drLife["AlcoholDesp"].ToString() : "";
+            //    vAlcoholQDateStr = drLife["AlcoholQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["AlcoholQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vRecreationalDrugs = drLife["RecreationalDrugs"] != DBNull.Value ? Convert.ToInt32(drLife["RecreationalDrugs"]) : 0;
+            //    txtRecreationalDrugs.Text = drLife["RecreationalDrugsDesp"] != DBNull.Value ? drLife["RecreationalDrugsDesp"].ToString() : "";
+            //    vRecreationalDrugsQDateStr = drLife["RecreationalDrugsQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["RecreationalDrugsQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vCounseling = drLife["Counseling"] != DBNull.Value ? Convert.ToInt32(drLife["Counseling"]) : 0;
+            //    txtCounseling.Text = drLife["CounselingDesp"] != DBNull.Value ? drLife["CounselingDesp"].ToString() : "";
+            //    vCounselingQDateStr = drLife["CounselingQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["CounselingQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vExercisePatterns = drLife["ExercisePatterns"] != DBNull.Value ? Convert.ToInt32(drLife["ExercisePatterns"]) : 0;
+            //    txtExercisePatterns.Text = drLife["ExercisePatternsDesp"] != DBNull.Value ? drLife["ExercisePatternsDesp"].ToString() : "";
+            //    vExercisePatternsQDateStr = drLife["ExercisePatternsQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["ExercisePatternsQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    vHazardousActivities = drLife["HazardousActivities"] != DBNull.Value ? Convert.ToInt32(drLife["HazardousActivities"]) : 0;
+            //    txtHazardousActivities.Text = drLife["HazardousActivitiesDesp"] != DBNull.Value ? drLife["HazardousActivitiesDesp"].ToString() : "";
+            //    vHazardousActivitiesQDateStr = drLife["HazardousActivitiesQuitDate"] != DBNull.Value ? Convert.ToDateTime(drLife["HazardousActivitiesQuitDate"]).ToString("dd-MMM-yy") : "";
+
+            //    txtSleepPatterns.Text = drLife["SleepPatternsDesp"] != DBNull.Value ? drLife["SleepPatternsDesp"].ToString() : "";
+            //    txtSeatbeltUse.Text = drLife["SeatbeltUseDesp"] != DBNull.Value ? drLife["SeatbeltUseDesp"].ToString() : "";
+            //    txtOtherLifeStyle.Text = drLife["Other"] != DBNull.Value ? drLife["Other"].ToString() : "";
+            //}
+
+            //if (vTobacco == 1) { txtTobaccoStatus.Text = "Current"; }
+            //else if (vTobacco == 2) { txtTobaccoStatus.Text = "Quit (" + vTobaccoQDateStr + ")"; }
+            //else if (vTobacco == 3) { txtTobaccoStatus.Text = "Never"; }
+            //else if (vTobacco == 4) { txtTobaccoStatus.Text = "N/A"; }
+
+            //if (vCoffee == 1) { txtCoffeeStatus.Text = "Current"; }
+            //else if (vCoffee == 2) { txtCoffeeStatus.Text = "Quit (" + vCoffeeQDateStr + ")"; }
+            //else if (vCoffee == 3) { txtCoffeeStatus.Text = "Never"; }
+            //else if (vCoffee == 4) { txtCoffeeStatus.Text = "N/A"; }
+
+            //if (vAlcohol == 1) { txtAlcoholStatus.Text = "Current"; }
+            //else if (vAlcohol == 2) { txtAlcoholStatus.Text = "Quit (" + vAlcoholQDateStr + ")"; }
+            //else if (vAlcohol == 3) { txtAlcoholStatus.Text = "Never"; }
+            //else if (vAlcohol == 4) { txtAlcoholStatus.Text = "N/A"; }
+
+            //if (vRecreationalDrugs == 1) { txtRecreationalDrugsStatus.Text = "Current"; }
+            //else if (vRecreationalDrugs == 2) { txtRecreationalDrugsStatus.Text = "Quit (" + vRecreationalDrugsQDateStr + ")"; }
+            //else if (vRecreationalDrugs == 3) { txtRecreationalDrugsStatus.Text = "Never"; }
+            //else if (vRecreationalDrugs == 4) { txtRecreationalDrugsStatus.Text = "N/A"; }
+
+            //if (vCounseling == 1) { txtCounselingStatus.Text = "Current"; }
+            //else if (vCounseling == 2) { txtCounselingStatus.Text = "Quit (" + vCounselingQDateStr + ")"; }
+            //else if (vCounseling == 3) { txtCounselingStatus.Text = "Never"; }
+            //else if (vCounseling == 4) { txtCounselingStatus.Text = "N/A"; }
+
+            //if (vExercisePatterns == 1) { txtExercisePatternsStatus.Text = "Current"; }
+            //else if (vExercisePatterns == 2) { txtExercisePatternsStatus.Text = "Quit (" + vExercisePatternsQDateStr + ")"; }
+            //else if (vExercisePatterns == 3) { txtExercisePatternsStatus.Text = "Never"; }
+            //else if (vExercisePatterns == 4) { txtExercisePatternsStatus.Text = "N/A"; }
+
+            //if (vHazardousActivities == 1) { txtHazardousActivitiesStatus.Text = "Current"; }
+            //else if (vHazardousActivities == 2) { txtHazardousActivitiesStatus.Text = "Quit (" + vHazardousActivitiesQDateStr + ")"; }
+            //else if (vHazardousActivities == 3) { txtHazardousActivitiesStatus.Text = "Never"; }
+            //else if (vHazardousActivities == 4) { txtHazardousActivitiesStatus.Text = "N/A"; }
+
             dtAllergyTmp = UtilitySql.GetDataTable("Select * From Patient_Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsAllergyTmp = new BindingSource();
             bsAllergyTmp.DataSource = dtAllergyTmp;
             dgvAllergies.DataSource = bsAllergyTmp;
 
+            UtilitySql.ExecSql("Delete From Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID);
+
+            UtilitySql.ExecSql("Insert Into Patient_Infection_Tmp (PatientID, InfectionID, InfectionName, UserID) " +
+                                " Select " + UtilitySystem.Sys_PatientID + ", InfectionID, Name, " + UtilitySystem.Sys_UserID + " From Infection Order By Name");
+
+            UtilitySql.ExecSql("Update Patient_Infection_Tmp Set Selected=1 From Patient_Infection_Tmp tmp Join Patient_Infection pi On tmp.PatientID=pi.PatientID And tmp.InfectionID=pi.InfectionID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
+
+            dtPInfection = UtilitySql.GetDataTable("SELECT * FROM Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID + " Order By InfectionName", fillOptions.normal);
+
+            if (bsPInfection == null)
+            {
+                bsPInfection = new BindingSource();
+            }
+            bsPInfection.DataSource = dtPInfection;
+
+            this.chkLstInfection.DataSource = bsPInfection;
+            this.chkLstInfection.DisplayMember = "InfectionName";
+            this.chkLstInfection.ValueMember = "InfectionID";
+
+            for (int i = 0; i < dtPInfection.Rows.Count; i++)
+            {
+                object val = dtPInfection.Rows[i]["Selected"];
+                bool isChecked = val != DBNull.Value && Convert.ToInt32(val) == 1;
+                this.chkLstInfection.SetItemChecked(i, isChecked);
+            }
+
             dtVaccinationTmp = UtilitySql.GetDataTable("Select * From Vaccination_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsVaccinationTmp = new BindingSource();
             bsVaccinationTmp.DataSource = dtVaccinationTmp;
             dgvVaccination.DataSource = bsVaccinationTmp;
+
+            Fill_Tree();
 
             string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + this.txtPatientID.Text);
 
@@ -267,6 +445,113 @@ namespace EMR_Win.UI
                 vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
             }
             this.picPatient.BackgroundImage = new Bitmap(vImgPath);
+        }
+
+        private void Load_LifeStyle_Status_Check()
+        {
+            int vTobacco = 0, vCoffee = 0, vAlcohol = 0, vRecreationalDrugs = 0, vCounseling = 0, vExercisePatterns = 0, vHazardousActivities = 0;
+            
+            vTobacco = string.IsNullOrEmpty(txtTobaccoStatus.Text) ? Convert.ToInt32(txtTobaccoStatus.Text) : 0;
+            vCoffee = string.IsNullOrEmpty(txtCoffeeStatus.Text) ? Convert.ToInt32(txtCoffeeStatus.Text) : 0;
+            vAlcohol = string.IsNullOrEmpty(txtAlcoholStatus.Text) ? Convert.ToInt32(txtAlcoholStatus.Text) : 0;
+            vRecreationalDrugs = string.IsNullOrEmpty(txtRecreationalDrugsStatus.Text) ? Convert.ToInt32(txtRecreationalDrugsStatus.Text) : 0;
+            vCounseling = string.IsNullOrEmpty(txtCounselingStatus.Text) ? Convert.ToInt32(txtCounselingStatus.Text) : 0;
+            vExercisePatterns = string.IsNullOrEmpty(txtExercisePatternsStatus.Text) ? Convert.ToInt32(txtExercisePatternsStatus.Text) : 0;
+            vHazardousActivities = string.IsNullOrEmpty(txtHazardousActivitiesStatus.Text) ? Convert.ToInt32(txtHazardousActivitiesStatus.Text) : 0;
+
+            if (vTobacco == 1) { rdoTCurrent.Checked = true; }
+            else if (vTobacco == 2) { rdoTQuit.Checked = true; }
+            else if (vTobacco == 3) { rdoTNever.Checked = true; }
+            else if (vTobacco == 4) { rdoTNA.Checked = true; }
+
+            if (vCoffee == 1) { rdoCCurrent.Checked = true; }
+            else if (vCoffee == 2) { rdoCQuit.Checked = true; }
+            else if (vCoffee == 3) { rdoCNever.Checked = true; }
+            else if (vCoffee == 4) { rdoCNA.Checked = true; }
+
+            if (vAlcohol == 1) { rdoACurrent.Checked = true; }
+            else if (vAlcohol == 2) { rdoAQuit.Checked = true; }
+            else if (vAlcohol == 3) { rdoANever.Checked = true; }
+            else if (vAlcohol == 4) { rdoANA.Checked = true; }
+
+            if (vRecreationalDrugs == 1) { rdoRCurrent.Checked = true; }
+            else if (vRecreationalDrugs == 2) { rdoRQuit.Checked = true; }
+            else if (vRecreationalDrugs == 3) { rdoRNever.Checked = true; }
+            else if (vRecreationalDrugs == 4) { rdoRNA.Checked = true; }
+
+            if (vCounseling == 1) { rdoGCurrent.Checked = true; }
+            else if (vCounseling == 2) { rdoGQuit.Checked = true; }
+            else if (vCounseling == 3) { rdoGNever.Checked = true; }
+            else if (vCounseling == 4) { rdoGNA.Checked = true; }
+
+            if (vExercisePatterns == 1) { rdoECurrent.Checked = true; }
+            else if (vExercisePatterns == 2) { rdoEQuit.Checked = true; }
+            else if (vExercisePatterns == 3) { rdoENever.Checked = true; }
+            else if (vExercisePatterns == 4) { rdoENA.Checked = true; }
+
+            if (vHazardousActivities == 1) { rdoHCurrent.Checked = true; }
+            else if (vHazardousActivities == 2) { rdoHQuit.Checked = true; }
+            else if (vHazardousActivities == 3) { rdoHNever.Checked = true; }
+            else if (vHazardousActivities == 4) { rdoHNA.Checked = true; }
+        }
+
+        private void Fill_Tree()
+        {
+            this.trvDocument.Nodes.Clear();
+            string vKey, vText;
+
+            vKey = "root";
+            vText = "Patient Documents";
+
+            TreeNode nodeParent = trvDocument.Nodes.Add(vKey, vText);
+
+            dtTreeParent = new DataTable();
+            dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
+
+            dtTreeChild = new DataTable();
+
+            TreeNode nodeSummray = trvDocument.Nodes.Add("p-0", "Summary Form");
+
+            foreach (DataRow parent in dtTreeParent.Rows)
+            {
+                nodeParent = trvDocument.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+
+                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                }
+            }
+
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
+
+            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+
+            trvDocument.ExpandAll();
+        }
+
+        protected void ColorNodes(TreeNode root, Color firstColor, Color secondColor)
+        {
+            root.ForeColor = root.Index % 2 == 0 ? firstColor : secondColor;
+
+            foreach (TreeNode childNode in root.Nodes)
+            {
+                Color nextColor = childNode.ForeColor = childNode.Index % 2 == 0 ? firstColor : secondColor;
+
+                if (childNode.Nodes.Count > 0)
+                {
+                    // alternate colors for the next node
+                    if (nextColor == firstColor)
+                        ColorNodes(childNode, secondColor, firstColor);
+                    else
+                        ColorNodes(childNode, firstColor, secondColor);
+                }
+            }
         }
 
         private void txtNRCNo_TextChanged(object sender, EventArgs e)
@@ -470,11 +755,11 @@ namespace EMR_Win.UI
         private void Default_Medication_Fill(int vRowIndex)
         {
             //PatientID
-            if (dgvCurMedication[1, vRowIndex].Value == null)
+            if (dgvCurMedication[1, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[1, vRowIndex].Value = Convert.ToInt32(txtPatientID.Text);
 
             //MedicationID
-            if (dgvCurMedication[3, vRowIndex].Value == null)
+            if (dgvCurMedication[3, vRowIndex].Value == DBNull.Value)
             {
                 //New MedicationID
                 int vNewID = 0;
@@ -485,11 +770,11 @@ namespace EMR_Win.UI
             }
 
             //UserID
-            if (dgvCurMedication[4, vRowIndex].Value == null)
+            if (dgvCurMedication[4, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[4, vRowIndex].Value = UtilitySystem.Sys_UserID;
 
             //Updated
-            if (dgvCurMedication[5, vRowIndex].Value == null)
+            if (dgvCurMedication[5, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[5, vRowIndex].Value = 1;
         }
 
@@ -504,35 +789,35 @@ namespace EMR_Win.UI
             string vType = UtilitySql.fExecSql("Select Type From Medicine Where Medicine_ID=" + vMedicineID);
 
             //Code
-            if (dgvCurMedication[6, vRowIndex].Value == null)
+            if (dgvCurMedication[6, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[6, vRowIndex].Value = vCode;
 
             //Medicine
-            if (dgvCurMedication[7, vRowIndex].Value == null)
+            if (dgvCurMedication[7, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[7, vRowIndex].Value = vMedicineID;
 
             //Dose
-            if (dgvCurMedication[8, vRowIndex].Value == null)
+            if (dgvCurMedication[8, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[8, vRowIndex].Value = vDose;
 
             //Frequency
-            if (dgvCurMedication[9, vRowIndex].Value == null)
+            if (dgvCurMedication[9, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[9, vRowIndex].Value = vFrequency;
 
             //Frequency Unit
-            if (dgvCurMedication[10, vRowIndex].Value == null)
+            if (dgvCurMedication[10, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[10, vRowIndex].Value = vFUnit;
 
             //NumOfDay
-            if (dgvCurMedication[11, vRowIndex].Value == null)
+            if (dgvCurMedication[11, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[11, vRowIndex].Value = vDay;
 
             //Specification
-            if (dgvCurMedication[12, vRowIndex].Value == null)
+            if (dgvCurMedication[12, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[12, vRowIndex].Value = vSpecification;
 
             //Medicine_Type_ID
-            if (dgvCurMedication[13, vRowIndex].Value == null)
+            if (dgvCurMedication[13, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[13, vRowIndex].Value = vType;
         }
 
@@ -590,12 +875,20 @@ namespace EMR_Win.UI
         {
             Form frmPoupup = new Risk_Factor_Disease();
             frmPoupup.ShowDialog();
+
+            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID + " And rfd.PatientID=" + UtilitySystem.Sys_PatientID, 0);
+            this.lstRiskFactor.ValueMember = "DiseaseID";
+            this.lstRiskFactor.DisplayMember = "DiseaseName";
         }
 
         private void btnAddAllergy_Click(object sender, EventArgs e)
         {
             Form frmPoupup = new Registration_Allergies();
             frmPoupup.ShowDialog();
+
+            dtAllergyTmp = UtilitySql.GetDataTable("Select * From Patient_Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsAllergyTmp.DataSource = dtAllergyTmp;
+            dgvAllergies.DataSource = bsAllergyTmp;
         }
 
         private void dgvCurMedication_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -628,8 +921,20 @@ namespace EMR_Win.UI
             bsMedicationTmp.EndEdit();
             UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
 
+            //bsRiskFactor.EndEdit();
+            //UtilitySql.SaveData("SELECT * FROM Risk_Factors_Diseases_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtRiskFactor);
+
+            bsRelative.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM History_Relative_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtRelative);
+
+            bsLifeStyle.EndEdit();
+            UtilitySql.SaveData("SELECT * FROM History_Lifestyle_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtLifeStyle);
+
             bsAllergyTmp.EndEdit();
             UtilitySql.SaveData("SELECT * FROM Patient_Allergy_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtAllergyTmp);
+
+            //bsPInfection.EndEdit();
+            //UtilitySql.SaveData("SELECT * FROM Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtPInfection);
 
             bsVaccinationTmp.EndEdit();
             UtilitySql.SaveData("SELECT * FROM Vaccination_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtVaccinationTmp);
@@ -672,6 +977,288 @@ namespace EMR_Win.UI
                 default:
                     MessageBox.Show("Unknown option clicked.");
                     break;
+            }
+        }
+
+        private void btnAddMed_Click(object sender, EventArgs e)
+        {
+            Form frmPoupup = new Medication_Browser();
+            frmPoupup.ShowDialog();
+
+            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsMedicationTmp.DataSource = dtMedicationTmp;
+            dgvCurMedication.DataSource = bsMedicationTmp;
+        }
+
+        private void btnRemoveMed_Click(object sender, EventArgs e)
+        {
+            var vMedicationID = dgvCurMedication.CurrentRow.Cells["dgvMedHisTxtMedicationID"].Value != DBNull.Value ? dgvCurMedication.CurrentRow.Cells["dgvMedHisTxtMedicationID"].Value.ToString() : "0";
+            if (vMedicationID != "0")
+            {
+                if (MessageBox.Show("Are you sure to remove this current medication row?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And MedicationID=" + vMedicationID);
+
+                    dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    //bsMedicationTmp = new BindingSource();
+                    bsMedicationTmp.DataSource = dtMedicationTmp;
+                    dgvCurMedication.DataSource = bsMedicationTmp;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Pls select current medication row first!");
+                return;
+            }
+        }
+
+        private void btnRiskFactorDelete_Click(object sender, EventArgs e)
+        {
+            if (this.lstRiskFactor.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select an item to delete.", "Info",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Are you sure you want to delete the selected risk factor?",
+                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            //if (this.lstRiskFactor.DataSource is DataTable dt)
+            //{
+            //    // SelectedItem is a DataRowView when bound to a DataTable
+            //    if (this.lstRiskFactor.SelectedItem is DataRowView rowView)
+            //    {
+            //        rowView.Row.Delete(); // Marks row as Deleted (or use dt.Rows.Remove(rowView.Row) to remove immediately)
+            //    }
+            //}
+
+            int diseaseId = Convert.ToInt32(this.lstRiskFactor.SelectedValue);
+            UtilitySql.ExecSql("Delete From Risk_Factors_Diseases Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID + " And DiseaseID=" + diseaseId);
+
+            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID + " And rfd.PatientID=" + UtilitySystem.Sys_PatientID, 0);
+            this.lstRiskFactor.ValueMember = "DiseaseID";
+            this.lstRiskFactor.DisplayMember = "DiseaseName";
+        }
+
+        private void btnScanDoc_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new frmImage();
+            frmPopup.ShowDialog();
+        }
+
+        private void btnAddDoc_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDelDoc_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chkLstInfection_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= this.chkLstInfection.Items.Count)
+            {
+                return;
+            }
+
+            if (this.chkLstInfection.Items[e.Index] is DataRowView rowView)
+            {
+                int infectionId = Convert.ToInt32(rowView["InfectionID"]);
+                int isSelected = (e.NewValue == CheckState.Checked) ? 1 : 0;
+
+                string sql = "Update Patient_Infection_Tmp Set Selected = " + isSelected +
+                             " Where InfectionID = " + infectionId +
+                             " And UserID = " + UtilitySystem.Sys_UserID;
+
+                UtilitySql.ExecSql(sql);
+            }
+        }
+
+        private void rdoTCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoTCurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoTQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoTNever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set Tobacco=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtTobaccoStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoCCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoCCurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoCQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoCNever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set Coffee=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtCoffeeStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoACurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoACurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoAQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoANever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set Alcohol=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtAlcoholStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoRCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoRCurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoRQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoRNever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set RecreationalDrugs=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtRecreationalDrugsStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoGCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoGCurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoGQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoGNever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set Counseling=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtCounselingStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoECurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoECurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoEQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoENever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set ExercisePatterns=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtExercisePatternsStatus.Text = iStatus.ToString();
+        }
+
+        private void rdoHCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            int iStatus = 0;
+            if (rdoHCurrent.Checked)
+            {
+                iStatus = 1;
+            }
+            else if (rdoHQuit.Checked)
+            {
+                iStatus = 2;
+            }
+            else if (rdoHNever.Checked)
+            {
+                iStatus = 3;
+            }
+            else
+            {
+                iStatus = 4;
+            }
+            //UtilitySql.ExecSql("Update History_LifeStyle_Tmp Set HazardousActivities=" + iStatus + " Where UserID=" + UtilitySystem.Sys_UserID + " And PatientID=" + UtilitySystem.Sys_PatientID);
+            txtHazardousActivitiesStatus.Text = iStatus.ToString();
+        }
+
+        private void btnRemoveAllergy_Click(object sender, EventArgs e)
+        {
+            var vPAllergyID = dgvAllergies.CurrentRow.Cells["dgvAllergyTxtPAllergyID"].Value != DBNull.Value ? dgvAllergies.CurrentRow.Cells["dgvAllergyTxtPAllergyID"].Value.ToString() : "0";
+            if (vPAllergyID != "0")
+            {
+                if (MessageBox.Show("Are you sure to remove this allergy row?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From Patient_Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And MedicationID=" + vPAllergyID);
+
+                    dtAllergyTmp = UtilitySql.GetDataTable("Select * From Patient_Allergy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    bsAllergyTmp.DataSource = dtAllergyTmp;
+                    dgvAllergies.DataSource = bsAllergyTmp;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Pls select allergy row first!");
+                return;
             }
         }
     }

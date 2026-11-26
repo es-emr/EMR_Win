@@ -97,6 +97,10 @@ namespace EMR_Win.UI
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
             this.txtPatientID = new System.Windows.Forms.TextBox();
+            this.txtNAdmNo = new System.Windows.Forms.TextBox();
+            this.label23 = new System.Windows.Forms.Label();
+            this.label24 = new System.Windows.Forms.Label();
+            this.txtEAdmNo = new System.Windows.Forms.TextBox();
             this.tabCtrlNext.SuspendLayout();
             this.tabN.SuspendLayout();
             this.gBoxNGender.SuspendLayout();
@@ -119,6 +123,8 @@ namespace EMR_Win.UI
             // 
             // tabN
             // 
+            this.tabN.Controls.Add(this.txtNAdmNo);
+            this.tabN.Controls.Add(this.label23);
             this.tabN.Controls.Add(this.label6);
             this.tabN.Controls.Add(this.label5);
             this.tabN.Controls.Add(this.chkNExpire);
@@ -439,12 +445,14 @@ namespace EMR_Win.UI
             this.txtNRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNRegNo.Location = new System.Drawing.Point(154, 35);
             this.txtNRegNo.Name = "txtNRegNo";
-            this.txtNRegNo.Size = new System.Drawing.Size(257, 31);
+            this.txtNRegNo.Size = new System.Drawing.Size(94, 31);
             this.txtNRegNo.TabIndex = 66;
             this.txtNRegNo.Validated += new System.EventHandler(this.txtNRegNo_Validated);
             // 
             // tabE
             // 
+            this.tabE.Controls.Add(this.txtEAdmNo);
+            this.tabE.Controls.Add(this.label24);
             this.tabE.Controls.Add(this.label15);
             this.tabE.Controls.Add(this.label16);
             this.tabE.Controls.Add(this.chkEExpire);
@@ -786,7 +794,7 @@ namespace EMR_Win.UI
             this.txtERegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtERegNo.Location = new System.Drawing.Point(154, 35);
             this.txtERegNo.Name = "txtERegNo";
-            this.txtERegNo.Size = new System.Drawing.Size(211, 31);
+            this.txtERegNo.Size = new System.Drawing.Size(73, 31);
             this.txtERegNo.TabIndex = 66;
             // 
             // panel1
@@ -828,6 +836,41 @@ namespace EMR_Win.UI
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(22, 31);
             this.txtPatientID.TabIndex = 88;
+            // 
+            // txtNAdmNo
+            // 
+            this.txtNAdmNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNAdmNo.Location = new System.Drawing.Point(317, 35);
+            this.txtNAdmNo.Name = "txtNAdmNo";
+            this.txtNAdmNo.Size = new System.Drawing.Size(94, 31);
+            this.txtNAdmNo.TabIndex = 124;
+            this.txtNAdmNo.Validated += new System.EventHandler(this.txtNAdmNo_Validated);
+            // 
+            // label23
+            // 
+            this.label23.AutoSize = true;
+            this.label23.Location = new System.Drawing.Point(254, 38);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(62, 24);
+            this.label23.TabIndex = 125;
+            this.label23.Text = "Adm No.";
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(232, 38);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(62, 24);
+            this.label24.TabIndex = 127;
+            this.label24.Text = "Adm No.";
+            // 
+            // txtEAdmNo
+            // 
+            this.txtEAdmNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEAdmNo.Location = new System.Drawing.Point(293, 35);
+            this.txtEAdmNo.Name = "txtEAdmNo";
+            this.txtEAdmNo.Size = new System.Drawing.Size(73, 31);
+            this.txtEAdmNo.TabIndex = 126;
             // 
             // frmHomeNext
             // 
@@ -926,5 +969,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.TextBox txtNAdmNo;
+        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.TextBox txtEAdmNo;
+        private System.Windows.Forms.Label label24;
     }
 }

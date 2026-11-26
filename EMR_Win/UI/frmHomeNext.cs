@@ -209,9 +209,26 @@ namespace EMR_Win.UI
         {
             DateTime dtTmp;
 
-            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
-            if (this.txtPatientID.Text != "")
+            this.txtPatientID.Text = "";
+
+            if ((!string.IsNullOrEmpty(txtERegNo.Text)) && (!string.IsNullOrWhiteSpace(txtERegNo.Text)))
             {
+                this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "' Or U_PReg_No='" + this.txtERegNo.Text + "'");
+            }
+            else if ((!string.IsNullOrEmpty(txtEAdmNo.Text)) && (!string.IsNullOrWhiteSpace(txtEAdmNo.Text)))
+            {
+                this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where U_Admission_ID='" + this.txtEAdmNo.Text + "'");
+            }
+            else
+            {
+                MessageBox.Show("Pls, Fill Reg No./Admission No. First!");
+                return;
+            }
+
+            if ((this.txtPatientID.Text != "") && (this.txtPatientID.Text != "0"))
+            {
+                this.txtERegNo.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + this.txtPatientID.Text);
+                this.txtEAdmNo.Text = UtilitySql.fExecSql("Select U_Admission_ID From Patient Where PatientID=" + this.txtPatientID.Text);
                 this.txtEName.Text = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
                 
                 string strGender = UtilitySql.fExecSql("Select SEX From Patient Where PatientID=" + this.txtPatientID.Text);
@@ -563,10 +580,10 @@ namespace EMR_Win.UI
 
         private void txtNRegNo_Validated(object sender, EventArgs e)
         {
-            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtERegNo.Text + "'");
+            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where RegNo='" + this.txtNRegNo.Text + "' Or U_Preg_No='" + this.txtNRegNo.Text + "'");
             if (this.txtPatientID.Text != "")
             {
-                string vName = UtilitySql.fExecSql("Select PatientName From Patient Where PatientID=" + this.txtPatientID.Text);
+                string vName = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
                 MessageBox.Show("There is patient name with '" + vName + "' already exist!");
                 return;
             }
@@ -625,6 +642,17 @@ namespace EMR_Win.UI
             {
                 this.dtpEExpDate.Visible = false;
                 this.lblEExpDate.Visible = false;
+            }
+        }
+
+        private void txtNAdmNo_Validated(object sender, EventArgs e)
+        {
+            this.txtPatientID.Text = UtilitySql.fExecSql("Select Max(PatientID) From Patient Where U_Admission_ID='" + this.txtNAdmNo.Text + "'");
+            if (this.txtPatientID.Text != "")
+            {
+                string vName = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
+                MessageBox.Show("There is patient name with '" + vName + "' already exist!");
+                return;
             }
         }
     }
