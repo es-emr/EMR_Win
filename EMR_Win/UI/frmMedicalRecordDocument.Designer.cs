@@ -30,10 +30,10 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.tslb1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
@@ -108,11 +108,11 @@ namespace EMR_Win.UI
             this.lbName = new System.Windows.Forms.Label();
             this.lbPatient = new System.Windows.Forms.Label();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lbReport = new System.Windows.Forms.Label();
             this.btnReport = new System.Windows.Forms.Button();
             this.lbHome = new System.Windows.Forms.Label();
             this.btnHome = new System.Windows.Forms.Button();
-            this.label14 = new System.Windows.Forms.Label();
+            this.lbExit = new System.Windows.Forms.Label();
             this.btnExit = new System.Windows.Forms.Button();
             this.lbSetting = new System.Windows.Forms.Label();
             this.btnSetting = new System.Windows.Forms.Button();
@@ -523,9 +523,9 @@ namespace EMR_Win.UI
             // 
             this.dgvDoc.AllowUserToAddRows = false;
             this.dgvDoc.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvDoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvDocTxtConsultID,
@@ -570,8 +570,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocDate
             // 
             this.dgvDocTxtDocDate.DataPropertyName = "DocDate";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle10;
             this.dgvDocTxtDocDate.HeaderText = "Date";
             this.dgvDocTxtDocDate.MinimumWidth = 6;
             this.dgvDocTxtDocDate.Name = "dgvDocTxtDocDate";
@@ -591,8 +591,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocNo
             // 
             this.dgvDocTxtDocNo.DataPropertyName = "DocNo";
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle11;
             this.dgvDocTxtDocNo.HeaderText = "Doc No.";
             this.dgvDocTxtDocNo.MinimumWidth = 6;
             this.dgvDocTxtDocNo.Name = "dgvDocTxtDocNo";
@@ -602,8 +602,8 @@ namespace EMR_Win.UI
             // dgvDocTxtConsultant
             // 
             this.dgvDocTxtConsultant.DataPropertyName = "Consultant";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle12;
             this.dgvDocTxtConsultant.HeaderText = "Consultant";
             this.dgvDocTxtConsultant.MinimumWidth = 6;
             this.dgvDocTxtConsultant.Name = "dgvDocTxtConsultant";
@@ -764,11 +764,11 @@ namespace EMR_Win.UI
             this.panelTop.Angle = 90F;
             this.panelTop.Color1 = System.Drawing.Color.White;
             this.panelTop.Color2 = System.Drawing.Color.White;
-            this.panelTop.Controls.Add(this.label1);
+            this.panelTop.Controls.Add(this.lbReport);
             this.panelTop.Controls.Add(this.btnReport);
             this.panelTop.Controls.Add(this.lbHome);
             this.panelTop.Controls.Add(this.btnHome);
-            this.panelTop.Controls.Add(this.label14);
+            this.panelTop.Controls.Add(this.lbExit);
             this.panelTop.Controls.Add(this.btnExit);
             this.panelTop.Controls.Add(this.lbSetting);
             this.panelTop.Controls.Add(this.btnSetting);
@@ -783,18 +783,21 @@ namespace EMR_Win.UI
             this.panelTop.Size = new System.Drawing.Size(1248, 62);
             this.panelTop.TabIndex = 4;
             // 
-            // label1
+            // lbReport
             // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(985, 23);
-            this.label1.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(54, 26);
-            this.label1.TabIndex = 40;
-            this.label1.Text = "Report";
+            this.lbReport.AutoSize = true;
+            this.lbReport.BackColor = System.Drawing.Color.Transparent;
+            this.lbReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbReport.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbReport.Location = new System.Drawing.Point(985, 23);
+            this.lbReport.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.lbReport.Name = "lbReport";
+            this.lbReport.Size = new System.Drawing.Size(54, 26);
+            this.lbReport.TabIndex = 40;
+            this.lbReport.Text = "Report";
+            this.lbReport.Click += new System.EventHandler(this.btnReport_Click);
+            this.lbReport.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbReport_MouseDown);
+            this.lbReport.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbReport_MouseUp);
             // 
             // btnReport
             // 
@@ -823,6 +826,9 @@ namespace EMR_Win.UI
             this.lbHome.Size = new System.Drawing.Size(49, 26);
             this.lbHome.TabIndex = 38;
             this.lbHome.Text = "Home";
+            this.lbHome.Click += new System.EventHandler(this.btnHome_Click);
+            this.lbHome.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbHome_MouseDown);
+            this.lbHome.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbHome_MouseUp);
             // 
             // btnHome
             // 
@@ -839,18 +845,21 @@ namespace EMR_Win.UI
             this.btnHome.UseVisualStyleBackColor = false;
             this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
             // 
-            // label14
+            // lbExit
             // 
-            this.label14.AutoSize = true;
-            this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label14.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(1110, 23);
-            this.label14.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(36, 26);
-            this.label14.TabIndex = 36;
-            this.label14.Text = "Exit";
+            this.lbExit.AutoSize = true;
+            this.lbExit.BackColor = System.Drawing.Color.Transparent;
+            this.lbExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lbExit.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbExit.Location = new System.Drawing.Point(1110, 23);
+            this.lbExit.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.lbExit.Name = "lbExit";
+            this.lbExit.Size = new System.Drawing.Size(36, 26);
+            this.lbExit.TabIndex = 36;
+            this.lbExit.Text = "Exit";
+            this.lbExit.Click += new System.EventHandler(this.btnExit_Click);
+            this.lbExit.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbExit_MouseDown);
+            this.lbExit.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbExit_MouseUp);
             // 
             // btnExit
             // 
@@ -879,6 +888,9 @@ namespace EMR_Win.UI
             this.lbSetting.Size = new System.Drawing.Size(57, 26);
             this.lbSetting.TabIndex = 34;
             this.lbSetting.Text = "Setting";
+            this.lbSetting.Click += new System.EventHandler(this.btnSetting_Click);
+            this.lbSetting.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbSetting_MouseDown);
+            this.lbSetting.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbSetting_MouseUp);
             // 
             // btnSetting
             // 
@@ -908,6 +920,8 @@ namespace EMR_Win.UI
             this.lbRegister.TabIndex = 30;
             this.lbRegister.Text = "Register";
             this.lbRegister.Click += new System.EventHandler(this.lbRegister_Click);
+            this.lbRegister.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbRegister_MouseDown);
+            this.lbRegister.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbRegister_MouseUp);
             // 
             // btnRegister
             // 
@@ -986,7 +1000,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolTip toolTip;
         private Controls.GradientPanel panelTop;
         public Controls.GradientPanel panelLeft;
-        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label lbExit;
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Label lbSetting;
         private System.Windows.Forms.Button btnSetting;
@@ -1007,7 +1021,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lbHome;
         private System.Windows.Forms.Button btnHome;
         private System.Windows.Forms.TextBox txtDocTypeID;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lbReport;
         private System.Windows.Forms.Button btnReport;
         private System.Windows.Forms.ContextMenuStrip ctxMenuOptions;
         private System.Windows.Forms.ToolStripMenuItem toolStripLogout;

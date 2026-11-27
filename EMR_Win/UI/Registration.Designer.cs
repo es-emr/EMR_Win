@@ -173,9 +173,29 @@ namespace EMR_Win.UI
             this.tabLifestyle = new System.Windows.Forms.TabPage();
             this.gPanelLifeStyle = new EMR_Win.Controls.GradientPanel();
             this.gradientPanel1 = new EMR_Win.Controls.GradientPanel();
+            this.txtHazardousActivitiesStatus = new System.Windows.Forms.TextBox();
+            this.gBoxTobacco = new System.Windows.Forms.GroupBox();
+            this.dtpTobacco = new System.Windows.Forms.DateTimePicker();
+            this.rdoTNA = new System.Windows.Forms.RadioButton();
+            this.rdoTNever = new System.Windows.Forms.RadioButton();
+            this.rdoTQuit = new System.Windows.Forms.RadioButton();
+            this.rdoTCurrent = new System.Windows.Forms.RadioButton();
+            this.label12 = new System.Windows.Forms.Label();
+            this.txtExercisePatternsStatus = new System.Windows.Forms.TextBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txtCounselingStatus = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.txtRecreationalDrugsStatus = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtAlcoholStatus = new System.Windows.Forms.TextBox();
             this.lblOtherLife = new System.Windows.Forms.Label();
             this.lblSeatbeltUse = new System.Windows.Forms.Label();
+            this.txtCoffeeStatus = new System.Windows.Forms.TextBox();
             this.lblCounseling = new System.Windows.Forms.Label();
+            this.txtTobaccoStatus = new System.Windows.Forms.TextBox();
             this.lblSleepPatterns = new System.Windows.Forms.Label();
             this.lblRecreationalDrugs = new System.Windows.Forms.Label();
             this.txtOtherLifeStyle = new System.Windows.Forms.TextBox();
@@ -193,6 +213,42 @@ namespace EMR_Win.UI
             this.lblExercisePatterns = new System.Windows.Forms.Label();
             this.lblCoffee = new System.Windows.Forms.Label();
             this.lblTobacco = new System.Windows.Forms.Label();
+            this.gBoxCoffee = new System.Windows.Forms.GroupBox();
+            this.dtpCoffee = new System.Windows.Forms.DateTimePicker();
+            this.rdoCNA = new System.Windows.Forms.RadioButton();
+            this.rdoCNever = new System.Windows.Forms.RadioButton();
+            this.rdoCQuit = new System.Windows.Forms.RadioButton();
+            this.rdoCCurrent = new System.Windows.Forms.RadioButton();
+            this.gBoxAlcohol = new System.Windows.Forms.GroupBox();
+            this.dtpAlcohol = new System.Windows.Forms.DateTimePicker();
+            this.rdoANA = new System.Windows.Forms.RadioButton();
+            this.rdoANever = new System.Windows.Forms.RadioButton();
+            this.rdoAQuit = new System.Windows.Forms.RadioButton();
+            this.rdoACurrent = new System.Windows.Forms.RadioButton();
+            this.gBoxRDrug = new System.Windows.Forms.GroupBox();
+            this.dtpRDrug = new System.Windows.Forms.DateTimePicker();
+            this.rdoRNA = new System.Windows.Forms.RadioButton();
+            this.rdoRNever = new System.Windows.Forms.RadioButton();
+            this.rdoRQuit = new System.Windows.Forms.RadioButton();
+            this.rdoRCurrent = new System.Windows.Forms.RadioButton();
+            this.gBoxCounseling = new System.Windows.Forms.GroupBox();
+            this.dtpCounseling = new System.Windows.Forms.DateTimePicker();
+            this.rdoGNA = new System.Windows.Forms.RadioButton();
+            this.rdoGNever = new System.Windows.Forms.RadioButton();
+            this.rdoGQuit = new System.Windows.Forms.RadioButton();
+            this.rdoGCurrent = new System.Windows.Forms.RadioButton();
+            this.gBoxExercise = new System.Windows.Forms.GroupBox();
+            this.dtpExercise = new System.Windows.Forms.DateTimePicker();
+            this.rdoENA = new System.Windows.Forms.RadioButton();
+            this.rdoENever = new System.Windows.Forms.RadioButton();
+            this.rdoEQuit = new System.Windows.Forms.RadioButton();
+            this.rdoECurrent = new System.Windows.Forms.RadioButton();
+            this.gBoxHazard = new System.Windows.Forms.GroupBox();
+            this.dtpHazard = new System.Windows.Forms.DateTimePicker();
+            this.rdoHNA = new System.Windows.Forms.RadioButton();
+            this.rdoHNever = new System.Windows.Forms.RadioButton();
+            this.rdoHQuit = new System.Windows.Forms.RadioButton();
+            this.rdoHCurrent = new System.Windows.Forms.RadioButton();
             this.tabAllergies = new System.Windows.Forms.TabPage();
             this.gradientPanel8 = new EMR_Win.Controls.GradientPanel();
             this.gPanelAllergy = new EMR_Win.Controls.GradientPanel();
@@ -201,6 +257,15 @@ namespace EMR_Win.UI
             this.btnRemoveAllergy = new System.Windows.Forms.Button();
             this.btnAddAllergy = new System.Windows.Forms.Button();
             this.dgvAllergies = new System.Windows.Forms.DataGridView();
+            this.dgvAllergyTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtRemark = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvAllergyTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabInfections = new System.Windows.Forms.TabPage();
             this.gradientPanel9 = new EMR_Win.Controls.GradientPanel();
             this.gPanelInfection = new EMR_Win.Controls.GradientPanel();
@@ -247,71 +312,6 @@ namespace EMR_Win.UI
             this.toolStripSave = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSaveClose = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripClose = new System.Windows.Forms.ToolStripMenuItem();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.gBoxTobacco = new System.Windows.Forms.GroupBox();
-            this.rdoTCurrent = new System.Windows.Forms.RadioButton();
-            this.rdoTQuit = new System.Windows.Forms.RadioButton();
-            this.rdoTNever = new System.Windows.Forms.RadioButton();
-            this.rdoTNA = new System.Windows.Forms.RadioButton();
-            this.dtpTobacco = new System.Windows.Forms.DateTimePicker();
-            this.gBoxCoffee = new System.Windows.Forms.GroupBox();
-            this.dtpCoffee = new System.Windows.Forms.DateTimePicker();
-            this.rdoCNA = new System.Windows.Forms.RadioButton();
-            this.rdoCNever = new System.Windows.Forms.RadioButton();
-            this.rdoCQuit = new System.Windows.Forms.RadioButton();
-            this.rdoCCurrent = new System.Windows.Forms.RadioButton();
-            this.gBoxAlcohol = new System.Windows.Forms.GroupBox();
-            this.dtpAlcohol = new System.Windows.Forms.DateTimePicker();
-            this.rdoANA = new System.Windows.Forms.RadioButton();
-            this.rdoANever = new System.Windows.Forms.RadioButton();
-            this.rdoAQuit = new System.Windows.Forms.RadioButton();
-            this.rdoACurrent = new System.Windows.Forms.RadioButton();
-            this.gBoxRDrug = new System.Windows.Forms.GroupBox();
-            this.dtpRDrug = new System.Windows.Forms.DateTimePicker();
-            this.rdoRNA = new System.Windows.Forms.RadioButton();
-            this.rdoRNever = new System.Windows.Forms.RadioButton();
-            this.rdoRQuit = new System.Windows.Forms.RadioButton();
-            this.rdoRCurrent = new System.Windows.Forms.RadioButton();
-            this.gBoxCounseling = new System.Windows.Forms.GroupBox();
-            this.dtpCounseling = new System.Windows.Forms.DateTimePicker();
-            this.rdoGNA = new System.Windows.Forms.RadioButton();
-            this.rdoGNever = new System.Windows.Forms.RadioButton();
-            this.rdoGQuit = new System.Windows.Forms.RadioButton();
-            this.rdoGCurrent = new System.Windows.Forms.RadioButton();
-            this.gBoxExercise = new System.Windows.Forms.GroupBox();
-            this.dtpExercise = new System.Windows.Forms.DateTimePicker();
-            this.rdoENA = new System.Windows.Forms.RadioButton();
-            this.rdoENever = new System.Windows.Forms.RadioButton();
-            this.rdoEQuit = new System.Windows.Forms.RadioButton();
-            this.rdoECurrent = new System.Windows.Forms.RadioButton();
-            this.gBoxHazard = new System.Windows.Forms.GroupBox();
-            this.dtpHazard = new System.Windows.Forms.DateTimePicker();
-            this.rdoHNA = new System.Windows.Forms.RadioButton();
-            this.rdoHNever = new System.Windows.Forms.RadioButton();
-            this.rdoHQuit = new System.Windows.Forms.RadioButton();
-            this.rdoHCurrent = new System.Windows.Forms.RadioButton();
-            this.txtHazardousActivitiesStatus = new System.Windows.Forms.TextBox();
-            this.txtExercisePatternsStatus = new System.Windows.Forms.TextBox();
-            this.txtCounselingStatus = new System.Windows.Forms.TextBox();
-            this.txtRecreationalDrugsStatus = new System.Windows.Forms.TextBox();
-            this.txtAlcoholStatus = new System.Windows.Forms.TextBox();
-            this.txtCoffeeStatus = new System.Windows.Forms.TextBox();
-            this.txtTobaccoStatus = new System.Windows.Forms.TextBox();
-            this.dgvAllergyTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtRemark = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvAllergyTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPatient)).BeginInit();
             this.panel2.SuspendLayout();
@@ -329,6 +329,13 @@ namespace EMR_Win.UI
             this.tabLifestyle.SuspendLayout();
             this.gPanelLifeStyle.SuspendLayout();
             this.gradientPanel1.SuspendLayout();
+            this.gBoxTobacco.SuspendLayout();
+            this.gBoxCoffee.SuspendLayout();
+            this.gBoxAlcohol.SuspendLayout();
+            this.gBoxRDrug.SuspendLayout();
+            this.gBoxCounseling.SuspendLayout();
+            this.gBoxExercise.SuspendLayout();
+            this.gBoxHazard.SuspendLayout();
             this.tabAllergies.SuspendLayout();
             this.gradientPanel8.SuspendLayout();
             this.gPanelAllergy.SuspendLayout();
@@ -343,13 +350,6 @@ namespace EMR_Win.UI
             this.gPanelDocument.SuspendLayout();
             this.gPanelTop.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
-            this.gBoxTobacco.SuspendLayout();
-            this.gBoxCoffee.SuspendLayout();
-            this.gBoxAlcohol.SuspendLayout();
-            this.gBoxRDrug.SuspendLayout();
-            this.gBoxCounseling.SuspendLayout();
-            this.gBoxExercise.SuspendLayout();
-            this.gBoxHazard.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -1346,7 +1346,7 @@ namespace EMR_Win.UI
             // dgvCurMedication
             // 
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.Aquamarine;
@@ -1918,6 +1918,197 @@ namespace EMR_Win.UI
             this.gradientPanel1.Size = new System.Drawing.Size(1324, 447);
             this.gradientPanel1.TabIndex = 0;
             // 
+            // txtHazardousActivitiesStatus
+            // 
+            this.txtHazardousActivitiesStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtHazardousActivitiesStatus.Location = new System.Drawing.Point(1223, 271);
+            this.txtHazardousActivitiesStatus.Name = "txtHazardousActivitiesStatus";
+            this.txtHazardousActivitiesStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtHazardousActivitiesStatus.TabIndex = 20;
+            // 
+            // gBoxTobacco
+            // 
+            this.gBoxTobacco.Controls.Add(this.dtpTobacco);
+            this.gBoxTobacco.Controls.Add(this.rdoTNA);
+            this.gBoxTobacco.Controls.Add(this.rdoTNever);
+            this.gBoxTobacco.Controls.Add(this.rdoTQuit);
+            this.gBoxTobacco.Controls.Add(this.rdoTCurrent);
+            this.gBoxTobacco.Location = new System.Drawing.Point(595, 0);
+            this.gBoxTobacco.Name = "gBoxTobacco";
+            this.gBoxTobacco.Size = new System.Drawing.Size(605, 52);
+            this.gBoxTobacco.TabIndex = 13;
+            this.gBoxTobacco.TabStop = false;
+            // 
+            // dtpTobacco
+            // 
+            this.dtpTobacco.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpTobacco.Location = new System.Drawing.Point(232, 15);
+            this.dtpTobacco.Name = "dtpTobacco";
+            this.dtpTobacco.Size = new System.Drawing.Size(107, 31);
+            this.dtpTobacco.TabIndex = 4;
+            // 
+            // rdoTNA
+            // 
+            this.rdoTNA.AutoSize = true;
+            this.rdoTNA.Checked = true;
+            this.rdoTNA.Location = new System.Drawing.Point(499, 18);
+            this.rdoTNA.Name = "rdoTNA";
+            this.rdoTNA.Size = new System.Drawing.Size(50, 28);
+            this.rdoTNA.TabIndex = 3;
+            this.rdoTNA.TabStop = true;
+            this.rdoTNA.Text = "N/A";
+            this.rdoTNA.UseVisualStyleBackColor = true;
+            this.rdoTNA.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
+            // 
+            // rdoTNever
+            // 
+            this.rdoTNever.AutoSize = true;
+            this.rdoTNever.Location = new System.Drawing.Point(381, 18);
+            this.rdoTNever.Name = "rdoTNever";
+            this.rdoTNever.Size = new System.Drawing.Size(63, 28);
+            this.rdoTNever.TabIndex = 2;
+            this.rdoTNever.Text = "Never";
+            this.rdoTNever.UseVisualStyleBackColor = true;
+            this.rdoTNever.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
+            // 
+            // rdoTQuit
+            // 
+            this.rdoTQuit.AutoSize = true;
+            this.rdoTQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoTQuit.Name = "rdoTQuit";
+            this.rdoTQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoTQuit.TabIndex = 1;
+            this.rdoTQuit.Text = "Quit";
+            this.rdoTQuit.UseVisualStyleBackColor = true;
+            this.rdoTQuit.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
+            // 
+            // rdoTCurrent
+            // 
+            this.rdoTCurrent.AutoSize = true;
+            this.rdoTCurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoTCurrent.Name = "rdoTCurrent";
+            this.rdoTCurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoTCurrent.TabIndex = 0;
+            this.rdoTCurrent.Text = "Current";
+            this.rdoTCurrent.UseVisualStyleBackColor = true;
+            this.rdoTCurrent.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label12.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label12.Location = new System.Drawing.Point(525, 275);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(59, 24);
+            this.label12.TabIndex = 9;
+            this.label12.Text = "Status  :";
+            this.label12.UseMnemonic = false;
+            // 
+            // txtExercisePatternsStatus
+            // 
+            this.txtExercisePatternsStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtExercisePatternsStatus.Location = new System.Drawing.Point(1223, 227);
+            this.txtExercisePatternsStatus.Name = "txtExercisePatternsStatus";
+            this.txtExercisePatternsStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtExercisePatternsStatus.TabIndex = 21;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label9.Location = new System.Drawing.Point(525, 231);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(59, 24);
+            this.label9.TabIndex = 8;
+            this.label9.Text = "Status  :";
+            this.label9.UseMnemonic = false;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label10.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label10.Location = new System.Drawing.Point(525, 189);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(59, 24);
+            this.label10.TabIndex = 7;
+            this.label10.Text = "Status  :";
+            this.label10.UseMnemonic = false;
+            // 
+            // txtCounselingStatus
+            // 
+            this.txtCounselingStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtCounselingStatus.Location = new System.Drawing.Point(1223, 185);
+            this.txtCounselingStatus.Name = "txtCounselingStatus";
+            this.txtCounselingStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtCounselingStatus.TabIndex = 22;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label7.Location = new System.Drawing.Point(525, 148);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(59, 24);
+            this.label7.TabIndex = 6;
+            this.label7.Text = "Status  :";
+            this.label7.UseMnemonic = false;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label8.Location = new System.Drawing.Point(525, 106);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(59, 24);
+            this.label8.TabIndex = 5;
+            this.label8.Text = "Status  :";
+            this.label8.UseMnemonic = false;
+            // 
+            // txtRecreationalDrugsStatus
+            // 
+            this.txtRecreationalDrugsStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtRecreationalDrugsStatus.Location = new System.Drawing.Point(1223, 142);
+            this.txtRecreationalDrugsStatus.Name = "txtRecreationalDrugsStatus";
+            this.txtRecreationalDrugsStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtRecreationalDrugsStatus.TabIndex = 23;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label5.Location = new System.Drawing.Point(525, 63);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(59, 24);
+            this.label5.TabIndex = 4;
+            this.label5.Text = "Status  :";
+            this.label5.UseMnemonic = false;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Pyidaungsu", 10F);
+            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label4.Location = new System.Drawing.Point(525, 21);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(59, 24);
+            this.label4.TabIndex = 3;
+            this.label4.Text = "Status  :";
+            this.label4.UseMnemonic = false;
+            // 
+            // txtAlcoholStatus
+            // 
+            this.txtAlcoholStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtAlcoholStatus.Location = new System.Drawing.Point(1223, 102);
+            this.txtAlcoholStatus.Name = "txtAlcoholStatus";
+            this.txtAlcoholStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtAlcoholStatus.TabIndex = 24;
+            // 
             // lblOtherLife
             // 
             this.lblOtherLife.AutoSize = true;
@@ -1942,6 +2133,14 @@ namespace EMR_Win.UI
             this.lblSeatbeltUse.Text = "Seatbelt Use              :";
             this.lblSeatbeltUse.UseMnemonic = false;
             // 
+            // txtCoffeeStatus
+            // 
+            this.txtCoffeeStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtCoffeeStatus.Location = new System.Drawing.Point(1223, 59);
+            this.txtCoffeeStatus.Name = "txtCoffeeStatus";
+            this.txtCoffeeStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtCoffeeStatus.TabIndex = 25;
+            // 
             // lblCounseling
             // 
             this.lblCounseling.AutoSize = true;
@@ -1953,6 +2152,14 @@ namespace EMR_Win.UI
             this.lblCounseling.TabIndex = 1;
             this.lblCounseling.Text = "Counseling                :";
             this.lblCounseling.UseMnemonic = false;
+            // 
+            // txtTobaccoStatus
+            // 
+            this.txtTobaccoStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
+            this.txtTobaccoStatus.Location = new System.Drawing.Point(1223, 15);
+            this.txtTobaccoStatus.Name = "txtTobaccoStatus";
+            this.txtTobaccoStatus.Size = new System.Drawing.Size(31, 28);
+            this.txtTobaccoStatus.TabIndex = 26;
             // 
             // lblSleepPatterns
             // 
@@ -2118,6 +2325,408 @@ namespace EMR_Win.UI
             this.lblTobacco.Text = "Tobacco                   :";
             this.lblTobacco.UseMnemonic = false;
             // 
+            // gBoxCoffee
+            // 
+            this.gBoxCoffee.Controls.Add(this.dtpCoffee);
+            this.gBoxCoffee.Controls.Add(this.rdoCNA);
+            this.gBoxCoffee.Controls.Add(this.rdoCNever);
+            this.gBoxCoffee.Controls.Add(this.rdoCQuit);
+            this.gBoxCoffee.Controls.Add(this.rdoCCurrent);
+            this.gBoxCoffee.Location = new System.Drawing.Point(595, 43);
+            this.gBoxCoffee.Name = "gBoxCoffee";
+            this.gBoxCoffee.Size = new System.Drawing.Size(605, 52);
+            this.gBoxCoffee.TabIndex = 14;
+            this.gBoxCoffee.TabStop = false;
+            // 
+            // dtpCoffee
+            // 
+            this.dtpCoffee.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpCoffee.Location = new System.Drawing.Point(232, 15);
+            this.dtpCoffee.Name = "dtpCoffee";
+            this.dtpCoffee.Size = new System.Drawing.Size(107, 31);
+            this.dtpCoffee.TabIndex = 4;
+            // 
+            // rdoCNA
+            // 
+            this.rdoCNA.AutoSize = true;
+            this.rdoCNA.Checked = true;
+            this.rdoCNA.Location = new System.Drawing.Point(499, 18);
+            this.rdoCNA.Name = "rdoCNA";
+            this.rdoCNA.Size = new System.Drawing.Size(50, 28);
+            this.rdoCNA.TabIndex = 3;
+            this.rdoCNA.TabStop = true;
+            this.rdoCNA.Text = "N/A";
+            this.rdoCNA.UseVisualStyleBackColor = true;
+            this.rdoCNA.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
+            // 
+            // rdoCNever
+            // 
+            this.rdoCNever.AutoSize = true;
+            this.rdoCNever.Location = new System.Drawing.Point(381, 18);
+            this.rdoCNever.Name = "rdoCNever";
+            this.rdoCNever.Size = new System.Drawing.Size(63, 28);
+            this.rdoCNever.TabIndex = 2;
+            this.rdoCNever.Text = "Never";
+            this.rdoCNever.UseVisualStyleBackColor = true;
+            this.rdoCNever.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
+            // 
+            // rdoCQuit
+            // 
+            this.rdoCQuit.AutoSize = true;
+            this.rdoCQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoCQuit.Name = "rdoCQuit";
+            this.rdoCQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoCQuit.TabIndex = 1;
+            this.rdoCQuit.Text = "Quit";
+            this.rdoCQuit.UseVisualStyleBackColor = true;
+            this.rdoCQuit.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
+            // 
+            // rdoCCurrent
+            // 
+            this.rdoCCurrent.AutoSize = true;
+            this.rdoCCurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoCCurrent.Name = "rdoCCurrent";
+            this.rdoCCurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoCCurrent.TabIndex = 0;
+            this.rdoCCurrent.Text = "Current";
+            this.rdoCCurrent.UseVisualStyleBackColor = true;
+            this.rdoCCurrent.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
+            // 
+            // gBoxAlcohol
+            // 
+            this.gBoxAlcohol.Controls.Add(this.dtpAlcohol);
+            this.gBoxAlcohol.Controls.Add(this.rdoANA);
+            this.gBoxAlcohol.Controls.Add(this.rdoANever);
+            this.gBoxAlcohol.Controls.Add(this.rdoAQuit);
+            this.gBoxAlcohol.Controls.Add(this.rdoACurrent);
+            this.gBoxAlcohol.Location = new System.Drawing.Point(595, 85);
+            this.gBoxAlcohol.Name = "gBoxAlcohol";
+            this.gBoxAlcohol.Size = new System.Drawing.Size(605, 52);
+            this.gBoxAlcohol.TabIndex = 15;
+            this.gBoxAlcohol.TabStop = false;
+            // 
+            // dtpAlcohol
+            // 
+            this.dtpAlcohol.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpAlcohol.Location = new System.Drawing.Point(232, 15);
+            this.dtpAlcohol.Name = "dtpAlcohol";
+            this.dtpAlcohol.Size = new System.Drawing.Size(107, 31);
+            this.dtpAlcohol.TabIndex = 4;
+            // 
+            // rdoANA
+            // 
+            this.rdoANA.AutoSize = true;
+            this.rdoANA.Checked = true;
+            this.rdoANA.Location = new System.Drawing.Point(499, 18);
+            this.rdoANA.Name = "rdoANA";
+            this.rdoANA.Size = new System.Drawing.Size(50, 28);
+            this.rdoANA.TabIndex = 3;
+            this.rdoANA.TabStop = true;
+            this.rdoANA.Text = "N/A";
+            this.rdoANA.UseVisualStyleBackColor = true;
+            this.rdoANA.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
+            // 
+            // rdoANever
+            // 
+            this.rdoANever.AutoSize = true;
+            this.rdoANever.Location = new System.Drawing.Point(381, 18);
+            this.rdoANever.Name = "rdoANever";
+            this.rdoANever.Size = new System.Drawing.Size(63, 28);
+            this.rdoANever.TabIndex = 2;
+            this.rdoANever.Text = "Never";
+            this.rdoANever.UseVisualStyleBackColor = true;
+            this.rdoANever.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
+            // 
+            // rdoAQuit
+            // 
+            this.rdoAQuit.AutoSize = true;
+            this.rdoAQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoAQuit.Name = "rdoAQuit";
+            this.rdoAQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoAQuit.TabIndex = 1;
+            this.rdoAQuit.Text = "Quit";
+            this.rdoAQuit.UseVisualStyleBackColor = true;
+            this.rdoAQuit.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
+            // 
+            // rdoACurrent
+            // 
+            this.rdoACurrent.AutoSize = true;
+            this.rdoACurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoACurrent.Name = "rdoACurrent";
+            this.rdoACurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoACurrent.TabIndex = 0;
+            this.rdoACurrent.Text = "Current";
+            this.rdoACurrent.UseVisualStyleBackColor = true;
+            this.rdoACurrent.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
+            // 
+            // gBoxRDrug
+            // 
+            this.gBoxRDrug.Controls.Add(this.dtpRDrug);
+            this.gBoxRDrug.Controls.Add(this.rdoRNA);
+            this.gBoxRDrug.Controls.Add(this.rdoRNever);
+            this.gBoxRDrug.Controls.Add(this.rdoRQuit);
+            this.gBoxRDrug.Controls.Add(this.rdoRCurrent);
+            this.gBoxRDrug.Location = new System.Drawing.Point(595, 127);
+            this.gBoxRDrug.Name = "gBoxRDrug";
+            this.gBoxRDrug.Size = new System.Drawing.Size(605, 52);
+            this.gBoxRDrug.TabIndex = 16;
+            this.gBoxRDrug.TabStop = false;
+            // 
+            // dtpRDrug
+            // 
+            this.dtpRDrug.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpRDrug.Location = new System.Drawing.Point(232, 15);
+            this.dtpRDrug.Name = "dtpRDrug";
+            this.dtpRDrug.Size = new System.Drawing.Size(107, 31);
+            this.dtpRDrug.TabIndex = 4;
+            // 
+            // rdoRNA
+            // 
+            this.rdoRNA.AutoSize = true;
+            this.rdoRNA.Checked = true;
+            this.rdoRNA.Location = new System.Drawing.Point(499, 18);
+            this.rdoRNA.Name = "rdoRNA";
+            this.rdoRNA.Size = new System.Drawing.Size(50, 28);
+            this.rdoRNA.TabIndex = 3;
+            this.rdoRNA.TabStop = true;
+            this.rdoRNA.Text = "N/A";
+            this.rdoRNA.UseVisualStyleBackColor = true;
+            this.rdoRNA.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
+            // 
+            // rdoRNever
+            // 
+            this.rdoRNever.AutoSize = true;
+            this.rdoRNever.Location = new System.Drawing.Point(381, 18);
+            this.rdoRNever.Name = "rdoRNever";
+            this.rdoRNever.Size = new System.Drawing.Size(63, 28);
+            this.rdoRNever.TabIndex = 2;
+            this.rdoRNever.Text = "Never";
+            this.rdoRNever.UseVisualStyleBackColor = true;
+            this.rdoRNever.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
+            // 
+            // rdoRQuit
+            // 
+            this.rdoRQuit.AutoSize = true;
+            this.rdoRQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoRQuit.Name = "rdoRQuit";
+            this.rdoRQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoRQuit.TabIndex = 1;
+            this.rdoRQuit.Text = "Quit";
+            this.rdoRQuit.UseVisualStyleBackColor = true;
+            this.rdoRQuit.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
+            // 
+            // rdoRCurrent
+            // 
+            this.rdoRCurrent.AutoSize = true;
+            this.rdoRCurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoRCurrent.Name = "rdoRCurrent";
+            this.rdoRCurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoRCurrent.TabIndex = 0;
+            this.rdoRCurrent.Text = "Current";
+            this.rdoRCurrent.UseVisualStyleBackColor = true;
+            this.rdoRCurrent.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
+            // 
+            // gBoxCounseling
+            // 
+            this.gBoxCounseling.Controls.Add(this.dtpCounseling);
+            this.gBoxCounseling.Controls.Add(this.rdoGNA);
+            this.gBoxCounseling.Controls.Add(this.rdoGNever);
+            this.gBoxCounseling.Controls.Add(this.rdoGQuit);
+            this.gBoxCounseling.Controls.Add(this.rdoGCurrent);
+            this.gBoxCounseling.Location = new System.Drawing.Point(595, 169);
+            this.gBoxCounseling.Name = "gBoxCounseling";
+            this.gBoxCounseling.Size = new System.Drawing.Size(605, 52);
+            this.gBoxCounseling.TabIndex = 17;
+            this.gBoxCounseling.TabStop = false;
+            // 
+            // dtpCounseling
+            // 
+            this.dtpCounseling.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpCounseling.Location = new System.Drawing.Point(232, 15);
+            this.dtpCounseling.Name = "dtpCounseling";
+            this.dtpCounseling.Size = new System.Drawing.Size(107, 31);
+            this.dtpCounseling.TabIndex = 4;
+            // 
+            // rdoGNA
+            // 
+            this.rdoGNA.AutoSize = true;
+            this.rdoGNA.Checked = true;
+            this.rdoGNA.Location = new System.Drawing.Point(499, 18);
+            this.rdoGNA.Name = "rdoGNA";
+            this.rdoGNA.Size = new System.Drawing.Size(50, 28);
+            this.rdoGNA.TabIndex = 3;
+            this.rdoGNA.TabStop = true;
+            this.rdoGNA.Text = "N/A";
+            this.rdoGNA.UseVisualStyleBackColor = true;
+            this.rdoGNA.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
+            // 
+            // rdoGNever
+            // 
+            this.rdoGNever.AutoSize = true;
+            this.rdoGNever.Location = new System.Drawing.Point(381, 18);
+            this.rdoGNever.Name = "rdoGNever";
+            this.rdoGNever.Size = new System.Drawing.Size(63, 28);
+            this.rdoGNever.TabIndex = 2;
+            this.rdoGNever.Text = "Never";
+            this.rdoGNever.UseVisualStyleBackColor = true;
+            this.rdoGNever.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
+            // 
+            // rdoGQuit
+            // 
+            this.rdoGQuit.AutoSize = true;
+            this.rdoGQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoGQuit.Name = "rdoGQuit";
+            this.rdoGQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoGQuit.TabIndex = 1;
+            this.rdoGQuit.Text = "Quit";
+            this.rdoGQuit.UseVisualStyleBackColor = true;
+            this.rdoGQuit.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
+            // 
+            // rdoGCurrent
+            // 
+            this.rdoGCurrent.AutoSize = true;
+            this.rdoGCurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoGCurrent.Name = "rdoGCurrent";
+            this.rdoGCurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoGCurrent.TabIndex = 0;
+            this.rdoGCurrent.Text = "Current";
+            this.rdoGCurrent.UseVisualStyleBackColor = true;
+            this.rdoGCurrent.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
+            // 
+            // gBoxExercise
+            // 
+            this.gBoxExercise.Controls.Add(this.dtpExercise);
+            this.gBoxExercise.Controls.Add(this.rdoENA);
+            this.gBoxExercise.Controls.Add(this.rdoENever);
+            this.gBoxExercise.Controls.Add(this.rdoEQuit);
+            this.gBoxExercise.Controls.Add(this.rdoECurrent);
+            this.gBoxExercise.Location = new System.Drawing.Point(595, 212);
+            this.gBoxExercise.Name = "gBoxExercise";
+            this.gBoxExercise.Size = new System.Drawing.Size(605, 52);
+            this.gBoxExercise.TabIndex = 18;
+            this.gBoxExercise.TabStop = false;
+            // 
+            // dtpExercise
+            // 
+            this.dtpExercise.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpExercise.Location = new System.Drawing.Point(232, 15);
+            this.dtpExercise.Name = "dtpExercise";
+            this.dtpExercise.Size = new System.Drawing.Size(107, 31);
+            this.dtpExercise.TabIndex = 4;
+            // 
+            // rdoENA
+            // 
+            this.rdoENA.AutoSize = true;
+            this.rdoENA.Checked = true;
+            this.rdoENA.Location = new System.Drawing.Point(499, 18);
+            this.rdoENA.Name = "rdoENA";
+            this.rdoENA.Size = new System.Drawing.Size(50, 28);
+            this.rdoENA.TabIndex = 3;
+            this.rdoENA.TabStop = true;
+            this.rdoENA.Text = "N/A";
+            this.rdoENA.UseVisualStyleBackColor = true;
+            this.rdoENA.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
+            // 
+            // rdoENever
+            // 
+            this.rdoENever.AutoSize = true;
+            this.rdoENever.Location = new System.Drawing.Point(381, 18);
+            this.rdoENever.Name = "rdoENever";
+            this.rdoENever.Size = new System.Drawing.Size(63, 28);
+            this.rdoENever.TabIndex = 2;
+            this.rdoENever.Text = "Never";
+            this.rdoENever.UseVisualStyleBackColor = true;
+            this.rdoENever.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
+            // 
+            // rdoEQuit
+            // 
+            this.rdoEQuit.AutoSize = true;
+            this.rdoEQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoEQuit.Name = "rdoEQuit";
+            this.rdoEQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoEQuit.TabIndex = 1;
+            this.rdoEQuit.Text = "Quit";
+            this.rdoEQuit.UseVisualStyleBackColor = true;
+            this.rdoEQuit.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
+            // 
+            // rdoECurrent
+            // 
+            this.rdoECurrent.AutoSize = true;
+            this.rdoECurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoECurrent.Name = "rdoECurrent";
+            this.rdoECurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoECurrent.TabIndex = 0;
+            this.rdoECurrent.Text = "Current";
+            this.rdoECurrent.UseVisualStyleBackColor = true;
+            this.rdoECurrent.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
+            // 
+            // gBoxHazard
+            // 
+            this.gBoxHazard.Controls.Add(this.dtpHazard);
+            this.gBoxHazard.Controls.Add(this.rdoHNA);
+            this.gBoxHazard.Controls.Add(this.rdoHNever);
+            this.gBoxHazard.Controls.Add(this.rdoHQuit);
+            this.gBoxHazard.Controls.Add(this.rdoHCurrent);
+            this.gBoxHazard.Location = new System.Drawing.Point(595, 255);
+            this.gBoxHazard.Name = "gBoxHazard";
+            this.gBoxHazard.Size = new System.Drawing.Size(605, 52);
+            this.gBoxHazard.TabIndex = 19;
+            this.gBoxHazard.TabStop = false;
+            // 
+            // dtpHazard
+            // 
+            this.dtpHazard.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpHazard.Location = new System.Drawing.Point(232, 15);
+            this.dtpHazard.Name = "dtpHazard";
+            this.dtpHazard.Size = new System.Drawing.Size(107, 31);
+            this.dtpHazard.TabIndex = 4;
+            // 
+            // rdoHNA
+            // 
+            this.rdoHNA.AutoSize = true;
+            this.rdoHNA.Checked = true;
+            this.rdoHNA.Location = new System.Drawing.Point(499, 18);
+            this.rdoHNA.Name = "rdoHNA";
+            this.rdoHNA.Size = new System.Drawing.Size(50, 28);
+            this.rdoHNA.TabIndex = 3;
+            this.rdoHNA.TabStop = true;
+            this.rdoHNA.Text = "N/A";
+            this.rdoHNA.UseVisualStyleBackColor = true;
+            this.rdoHNA.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
+            // 
+            // rdoHNever
+            // 
+            this.rdoHNever.AutoSize = true;
+            this.rdoHNever.Location = new System.Drawing.Point(381, 18);
+            this.rdoHNever.Name = "rdoHNever";
+            this.rdoHNever.Size = new System.Drawing.Size(63, 28);
+            this.rdoHNever.TabIndex = 2;
+            this.rdoHNever.Text = "Never";
+            this.rdoHNever.UseVisualStyleBackColor = true;
+            this.rdoHNever.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
+            // 
+            // rdoHQuit
+            // 
+            this.rdoHQuit.AutoSize = true;
+            this.rdoHQuit.Location = new System.Drawing.Point(163, 18);
+            this.rdoHQuit.Name = "rdoHQuit";
+            this.rdoHQuit.Size = new System.Drawing.Size(53, 28);
+            this.rdoHQuit.TabIndex = 1;
+            this.rdoHQuit.Text = "Quit";
+            this.rdoHQuit.UseVisualStyleBackColor = true;
+            this.rdoHQuit.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
+            // 
+            // rdoHCurrent
+            // 
+            this.rdoHCurrent.AutoSize = true;
+            this.rdoHCurrent.Location = new System.Drawing.Point(51, 18);
+            this.rdoHCurrent.Name = "rdoHCurrent";
+            this.rdoHCurrent.Size = new System.Drawing.Size(74, 28);
+            this.rdoHCurrent.TabIndex = 0;
+            this.rdoHCurrent.Text = "Current";
+            this.rdoHCurrent.UseVisualStyleBackColor = true;
+            this.rdoHCurrent.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
+            // 
             // tabAllergies
             // 
             this.tabAllergies.Controls.Add(this.gradientPanel8);
@@ -2205,7 +2814,7 @@ namespace EMR_Win.UI
             // dgvAllergies
             // 
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = System.Drawing.Color.Aquamarine;
@@ -2233,6 +2842,83 @@ namespace EMR_Win.UI
             this.dgvAllergies.Size = new System.Drawing.Size(1343, 418);
             this.dgvAllergies.TabIndex = 1;
             this.dgvAllergies.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllergies_CellDoubleClick);
+            // 
+            // dgvAllergyTxtAdmissionID
+            // 
+            this.dgvAllergyTxtAdmissionID.DataPropertyName = "ADMISSION_ID";
+            this.dgvAllergyTxtAdmissionID.HeaderText = "AdmissionID";
+            this.dgvAllergyTxtAdmissionID.MinimumWidth = 6;
+            this.dgvAllergyTxtAdmissionID.Name = "dgvAllergyTxtAdmissionID";
+            this.dgvAllergyTxtAdmissionID.Visible = false;
+            this.dgvAllergyTxtAdmissionID.Width = 125;
+            // 
+            // dgvAllergyTxtPAllergyID
+            // 
+            this.dgvAllergyTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
+            this.dgvAllergyTxtPAllergyID.HeaderText = "P_Allergy_ID";
+            this.dgvAllergyTxtPAllergyID.MinimumWidth = 6;
+            this.dgvAllergyTxtPAllergyID.Name = "dgvAllergyTxtPAllergyID";
+            this.dgvAllergyTxtPAllergyID.Visible = false;
+            this.dgvAllergyTxtPAllergyID.Width = 125;
+            // 
+            // dgvAllergyTxtAllergyID
+            // 
+            this.dgvAllergyTxtAllergyID.DataPropertyName = "AllergyID";
+            this.dgvAllergyTxtAllergyID.HeaderText = "AllergyID";
+            this.dgvAllergyTxtAllergyID.MinimumWidth = 6;
+            this.dgvAllergyTxtAllergyID.Name = "dgvAllergyTxtAllergyID";
+            this.dgvAllergyTxtAllergyID.Visible = false;
+            this.dgvAllergyTxtAllergyID.Width = 125;
+            // 
+            // dgvAllergyTxtAllergy
+            // 
+            this.dgvAllergyTxtAllergy.DataPropertyName = "Allergies";
+            this.dgvAllergyTxtAllergy.HeaderText = "Allergy";
+            this.dgvAllergyTxtAllergy.MinimumWidth = 6;
+            this.dgvAllergyTxtAllergy.Name = "dgvAllergyTxtAllergy";
+            this.dgvAllergyTxtAllergy.Width = 125;
+            // 
+            // dgvAllergyTxtReaction
+            // 
+            this.dgvAllergyTxtReaction.DataPropertyName = "Reactions";
+            this.dgvAllergyTxtReaction.HeaderText = "Reactions";
+            this.dgvAllergyTxtReaction.MinimumWidth = 6;
+            this.dgvAllergyTxtReaction.Name = "dgvAllergyTxtReaction";
+            this.dgvAllergyTxtReaction.Width = 125;
+            // 
+            // dgvAllergyTxtSeverity
+            // 
+            this.dgvAllergyTxtSeverity.DataPropertyName = "SeverityName";
+            this.dgvAllergyTxtSeverity.HeaderText = "Severity";
+            this.dgvAllergyTxtSeverity.MinimumWidth = 6;
+            this.dgvAllergyTxtSeverity.Name = "dgvAllergyTxtSeverity";
+            this.dgvAllergyTxtSeverity.Width = 125;
+            // 
+            // dgvAllergyTxtRemark
+            // 
+            this.dgvAllergyTxtRemark.DataPropertyName = "Remark";
+            this.dgvAllergyTxtRemark.HeaderText = "Remark";
+            this.dgvAllergyTxtRemark.MinimumWidth = 6;
+            this.dgvAllergyTxtRemark.Name = "dgvAllergyTxtRemark";
+            this.dgvAllergyTxtRemark.Width = 125;
+            // 
+            // dgvAllergyTxtEntryDate
+            // 
+            this.dgvAllergyTxtEntryDate.DataPropertyName = "EntryDate";
+            this.dgvAllergyTxtEntryDate.HeaderText = "Date";
+            this.dgvAllergyTxtEntryDate.MinimumWidth = 6;
+            this.dgvAllergyTxtEntryDate.Name = "dgvAllergyTxtEntryDate";
+            this.dgvAllergyTxtEntryDate.Visible = false;
+            this.dgvAllergyTxtEntryDate.Width = 125;
+            // 
+            // dgvAllergyTxtEntryUser
+            // 
+            this.dgvAllergyTxtEntryUser.DataPropertyName = "EntryUserID";
+            this.dgvAllergyTxtEntryUser.HeaderText = "EntryUserID";
+            this.dgvAllergyTxtEntryUser.MinimumWidth = 6;
+            this.dgvAllergyTxtEntryUser.Name = "dgvAllergyTxtEntryUser";
+            this.dgvAllergyTxtEntryUser.Visible = false;
+            this.dgvAllergyTxtEntryUser.Width = 125;
             // 
             // tabInfections
             // 
@@ -2328,7 +3014,7 @@ namespace EMR_Win.UI
             // dgvVaccination
             // 
             dataGridViewCellStyle6.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
             dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = System.Drawing.Color.Aquamarine;
@@ -2765,692 +3451,6 @@ namespace EMR_Win.UI
             this.toolStripClose.Size = new System.Drawing.Size(143, 22);
             this.toolStripClose.Text = "Close";
             // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label4.Location = new System.Drawing.Point(525, 21);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(59, 24);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Status  :";
-            this.label4.UseMnemonic = false;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label5.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label5.Location = new System.Drawing.Point(525, 63);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(59, 24);
-            this.label5.TabIndex = 4;
-            this.label5.Text = "Status  :";
-            this.label5.UseMnemonic = false;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label7.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label7.Location = new System.Drawing.Point(525, 148);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(59, 24);
-            this.label7.TabIndex = 6;
-            this.label7.Text = "Status  :";
-            this.label7.UseMnemonic = false;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label8.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label8.Location = new System.Drawing.Point(525, 106);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(59, 24);
-            this.label8.TabIndex = 5;
-            this.label8.Text = "Status  :";
-            this.label8.UseMnemonic = false;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label9.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label9.Location = new System.Drawing.Point(525, 231);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(59, 24);
-            this.label9.TabIndex = 8;
-            this.label9.Text = "Status  :";
-            this.label9.UseMnemonic = false;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label10.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label10.Location = new System.Drawing.Point(525, 189);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(59, 24);
-            this.label10.TabIndex = 7;
-            this.label10.Text = "Status  :";
-            this.label10.UseMnemonic = false;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.label12.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label12.Location = new System.Drawing.Point(525, 275);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(59, 24);
-            this.label12.TabIndex = 9;
-            this.label12.Text = "Status  :";
-            this.label12.UseMnemonic = false;
-            // 
-            // gBoxTobacco
-            // 
-            this.gBoxTobacco.Controls.Add(this.dtpTobacco);
-            this.gBoxTobacco.Controls.Add(this.rdoTNA);
-            this.gBoxTobacco.Controls.Add(this.rdoTNever);
-            this.gBoxTobacco.Controls.Add(this.rdoTQuit);
-            this.gBoxTobacco.Controls.Add(this.rdoTCurrent);
-            this.gBoxTobacco.Location = new System.Drawing.Point(595, 0);
-            this.gBoxTobacco.Name = "gBoxTobacco";
-            this.gBoxTobacco.Size = new System.Drawing.Size(605, 52);
-            this.gBoxTobacco.TabIndex = 13;
-            this.gBoxTobacco.TabStop = false;
-            // 
-            // rdoTCurrent
-            // 
-            this.rdoTCurrent.AutoSize = true;
-            this.rdoTCurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoTCurrent.Name = "rdoTCurrent";
-            this.rdoTCurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoTCurrent.TabIndex = 0;
-            this.rdoTCurrent.Text = "Current";
-            this.rdoTCurrent.UseVisualStyleBackColor = true;
-            this.rdoTCurrent.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
-            // 
-            // rdoTQuit
-            // 
-            this.rdoTQuit.AutoSize = true;
-            this.rdoTQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoTQuit.Name = "rdoTQuit";
-            this.rdoTQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoTQuit.TabIndex = 1;
-            this.rdoTQuit.Text = "Quit";
-            this.rdoTQuit.UseVisualStyleBackColor = true;
-            this.rdoTQuit.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
-            // 
-            // rdoTNever
-            // 
-            this.rdoTNever.AutoSize = true;
-            this.rdoTNever.Location = new System.Drawing.Point(381, 18);
-            this.rdoTNever.Name = "rdoTNever";
-            this.rdoTNever.Size = new System.Drawing.Size(63, 28);
-            this.rdoTNever.TabIndex = 2;
-            this.rdoTNever.Text = "Never";
-            this.rdoTNever.UseVisualStyleBackColor = true;
-            this.rdoTNever.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
-            // 
-            // rdoTNA
-            // 
-            this.rdoTNA.AutoSize = true;
-            this.rdoTNA.Checked = true;
-            this.rdoTNA.Location = new System.Drawing.Point(499, 18);
-            this.rdoTNA.Name = "rdoTNA";
-            this.rdoTNA.Size = new System.Drawing.Size(50, 28);
-            this.rdoTNA.TabIndex = 3;
-            this.rdoTNA.TabStop = true;
-            this.rdoTNA.Text = "N/A";
-            this.rdoTNA.UseVisualStyleBackColor = true;
-            this.rdoTNA.CheckedChanged += new System.EventHandler(this.rdoTCurrent_CheckedChanged);
-            // 
-            // dtpTobacco
-            // 
-            this.dtpTobacco.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpTobacco.Location = new System.Drawing.Point(232, 15);
-            this.dtpTobacco.Name = "dtpTobacco";
-            this.dtpTobacco.Size = new System.Drawing.Size(107, 31);
-            this.dtpTobacco.TabIndex = 4;
-            // 
-            // gBoxCoffee
-            // 
-            this.gBoxCoffee.Controls.Add(this.dtpCoffee);
-            this.gBoxCoffee.Controls.Add(this.rdoCNA);
-            this.gBoxCoffee.Controls.Add(this.rdoCNever);
-            this.gBoxCoffee.Controls.Add(this.rdoCQuit);
-            this.gBoxCoffee.Controls.Add(this.rdoCCurrent);
-            this.gBoxCoffee.Location = new System.Drawing.Point(595, 43);
-            this.gBoxCoffee.Name = "gBoxCoffee";
-            this.gBoxCoffee.Size = new System.Drawing.Size(605, 52);
-            this.gBoxCoffee.TabIndex = 14;
-            this.gBoxCoffee.TabStop = false;
-            // 
-            // dtpCoffee
-            // 
-            this.dtpCoffee.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpCoffee.Location = new System.Drawing.Point(232, 15);
-            this.dtpCoffee.Name = "dtpCoffee";
-            this.dtpCoffee.Size = new System.Drawing.Size(107, 31);
-            this.dtpCoffee.TabIndex = 4;
-            // 
-            // rdoCNA
-            // 
-            this.rdoCNA.AutoSize = true;
-            this.rdoCNA.Checked = true;
-            this.rdoCNA.Location = new System.Drawing.Point(499, 18);
-            this.rdoCNA.Name = "rdoCNA";
-            this.rdoCNA.Size = new System.Drawing.Size(50, 28);
-            this.rdoCNA.TabIndex = 3;
-            this.rdoCNA.TabStop = true;
-            this.rdoCNA.Text = "N/A";
-            this.rdoCNA.UseVisualStyleBackColor = true;
-            this.rdoCNA.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
-            // 
-            // rdoCNever
-            // 
-            this.rdoCNever.AutoSize = true;
-            this.rdoCNever.Location = new System.Drawing.Point(381, 18);
-            this.rdoCNever.Name = "rdoCNever";
-            this.rdoCNever.Size = new System.Drawing.Size(63, 28);
-            this.rdoCNever.TabIndex = 2;
-            this.rdoCNever.Text = "Never";
-            this.rdoCNever.UseVisualStyleBackColor = true;
-            this.rdoCNever.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
-            // 
-            // rdoCQuit
-            // 
-            this.rdoCQuit.AutoSize = true;
-            this.rdoCQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoCQuit.Name = "rdoCQuit";
-            this.rdoCQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoCQuit.TabIndex = 1;
-            this.rdoCQuit.Text = "Quit";
-            this.rdoCQuit.UseVisualStyleBackColor = true;
-            this.rdoCQuit.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
-            // 
-            // rdoCCurrent
-            // 
-            this.rdoCCurrent.AutoSize = true;
-            this.rdoCCurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoCCurrent.Name = "rdoCCurrent";
-            this.rdoCCurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoCCurrent.TabIndex = 0;
-            this.rdoCCurrent.Text = "Current";
-            this.rdoCCurrent.UseVisualStyleBackColor = true;
-            this.rdoCCurrent.CheckedChanged += new System.EventHandler(this.rdoCCurrent_CheckedChanged);
-            // 
-            // gBoxAlcohol
-            // 
-            this.gBoxAlcohol.Controls.Add(this.dtpAlcohol);
-            this.gBoxAlcohol.Controls.Add(this.rdoANA);
-            this.gBoxAlcohol.Controls.Add(this.rdoANever);
-            this.gBoxAlcohol.Controls.Add(this.rdoAQuit);
-            this.gBoxAlcohol.Controls.Add(this.rdoACurrent);
-            this.gBoxAlcohol.Location = new System.Drawing.Point(595, 85);
-            this.gBoxAlcohol.Name = "gBoxAlcohol";
-            this.gBoxAlcohol.Size = new System.Drawing.Size(605, 52);
-            this.gBoxAlcohol.TabIndex = 15;
-            this.gBoxAlcohol.TabStop = false;
-            // 
-            // dtpAlcohol
-            // 
-            this.dtpAlcohol.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpAlcohol.Location = new System.Drawing.Point(232, 15);
-            this.dtpAlcohol.Name = "dtpAlcohol";
-            this.dtpAlcohol.Size = new System.Drawing.Size(107, 31);
-            this.dtpAlcohol.TabIndex = 4;
-            // 
-            // rdoANA
-            // 
-            this.rdoANA.AutoSize = true;
-            this.rdoANA.Checked = true;
-            this.rdoANA.Location = new System.Drawing.Point(499, 18);
-            this.rdoANA.Name = "rdoANA";
-            this.rdoANA.Size = new System.Drawing.Size(50, 28);
-            this.rdoANA.TabIndex = 3;
-            this.rdoANA.TabStop = true;
-            this.rdoANA.Text = "N/A";
-            this.rdoANA.UseVisualStyleBackColor = true;
-            this.rdoANA.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
-            // 
-            // rdoANever
-            // 
-            this.rdoANever.AutoSize = true;
-            this.rdoANever.Location = new System.Drawing.Point(381, 18);
-            this.rdoANever.Name = "rdoANever";
-            this.rdoANever.Size = new System.Drawing.Size(63, 28);
-            this.rdoANever.TabIndex = 2;
-            this.rdoANever.Text = "Never";
-            this.rdoANever.UseVisualStyleBackColor = true;
-            this.rdoANever.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
-            // 
-            // rdoAQuit
-            // 
-            this.rdoAQuit.AutoSize = true;
-            this.rdoAQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoAQuit.Name = "rdoAQuit";
-            this.rdoAQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoAQuit.TabIndex = 1;
-            this.rdoAQuit.Text = "Quit";
-            this.rdoAQuit.UseVisualStyleBackColor = true;
-            this.rdoAQuit.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
-            // 
-            // rdoACurrent
-            // 
-            this.rdoACurrent.AutoSize = true;
-            this.rdoACurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoACurrent.Name = "rdoACurrent";
-            this.rdoACurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoACurrent.TabIndex = 0;
-            this.rdoACurrent.Text = "Current";
-            this.rdoACurrent.UseVisualStyleBackColor = true;
-            this.rdoACurrent.CheckedChanged += new System.EventHandler(this.rdoACurrent_CheckedChanged);
-            // 
-            // gBoxRDrug
-            // 
-            this.gBoxRDrug.Controls.Add(this.dtpRDrug);
-            this.gBoxRDrug.Controls.Add(this.rdoRNA);
-            this.gBoxRDrug.Controls.Add(this.rdoRNever);
-            this.gBoxRDrug.Controls.Add(this.rdoRQuit);
-            this.gBoxRDrug.Controls.Add(this.rdoRCurrent);
-            this.gBoxRDrug.Location = new System.Drawing.Point(595, 127);
-            this.gBoxRDrug.Name = "gBoxRDrug";
-            this.gBoxRDrug.Size = new System.Drawing.Size(605, 52);
-            this.gBoxRDrug.TabIndex = 16;
-            this.gBoxRDrug.TabStop = false;
-            // 
-            // dtpRDrug
-            // 
-            this.dtpRDrug.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpRDrug.Location = new System.Drawing.Point(232, 15);
-            this.dtpRDrug.Name = "dtpRDrug";
-            this.dtpRDrug.Size = new System.Drawing.Size(107, 31);
-            this.dtpRDrug.TabIndex = 4;
-            // 
-            // rdoRNA
-            // 
-            this.rdoRNA.AutoSize = true;
-            this.rdoRNA.Checked = true;
-            this.rdoRNA.Location = new System.Drawing.Point(499, 18);
-            this.rdoRNA.Name = "rdoRNA";
-            this.rdoRNA.Size = new System.Drawing.Size(50, 28);
-            this.rdoRNA.TabIndex = 3;
-            this.rdoRNA.TabStop = true;
-            this.rdoRNA.Text = "N/A";
-            this.rdoRNA.UseVisualStyleBackColor = true;
-            this.rdoRNA.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
-            // 
-            // rdoRNever
-            // 
-            this.rdoRNever.AutoSize = true;
-            this.rdoRNever.Location = new System.Drawing.Point(381, 18);
-            this.rdoRNever.Name = "rdoRNever";
-            this.rdoRNever.Size = new System.Drawing.Size(63, 28);
-            this.rdoRNever.TabIndex = 2;
-            this.rdoRNever.Text = "Never";
-            this.rdoRNever.UseVisualStyleBackColor = true;
-            this.rdoRNever.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
-            // 
-            // rdoRQuit
-            // 
-            this.rdoRQuit.AutoSize = true;
-            this.rdoRQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoRQuit.Name = "rdoRQuit";
-            this.rdoRQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoRQuit.TabIndex = 1;
-            this.rdoRQuit.Text = "Quit";
-            this.rdoRQuit.UseVisualStyleBackColor = true;
-            this.rdoRQuit.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
-            // 
-            // rdoRCurrent
-            // 
-            this.rdoRCurrent.AutoSize = true;
-            this.rdoRCurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoRCurrent.Name = "rdoRCurrent";
-            this.rdoRCurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoRCurrent.TabIndex = 0;
-            this.rdoRCurrent.Text = "Current";
-            this.rdoRCurrent.UseVisualStyleBackColor = true;
-            this.rdoRCurrent.CheckedChanged += new System.EventHandler(this.rdoRCurrent_CheckedChanged);
-            // 
-            // gBoxCounseling
-            // 
-            this.gBoxCounseling.Controls.Add(this.dtpCounseling);
-            this.gBoxCounseling.Controls.Add(this.rdoGNA);
-            this.gBoxCounseling.Controls.Add(this.rdoGNever);
-            this.gBoxCounseling.Controls.Add(this.rdoGQuit);
-            this.gBoxCounseling.Controls.Add(this.rdoGCurrent);
-            this.gBoxCounseling.Location = new System.Drawing.Point(595, 169);
-            this.gBoxCounseling.Name = "gBoxCounseling";
-            this.gBoxCounseling.Size = new System.Drawing.Size(605, 52);
-            this.gBoxCounseling.TabIndex = 17;
-            this.gBoxCounseling.TabStop = false;
-            // 
-            // dtpCounseling
-            // 
-            this.dtpCounseling.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpCounseling.Location = new System.Drawing.Point(232, 15);
-            this.dtpCounseling.Name = "dtpCounseling";
-            this.dtpCounseling.Size = new System.Drawing.Size(107, 31);
-            this.dtpCounseling.TabIndex = 4;
-            // 
-            // rdoGNA
-            // 
-            this.rdoGNA.AutoSize = true;
-            this.rdoGNA.Checked = true;
-            this.rdoGNA.Location = new System.Drawing.Point(499, 18);
-            this.rdoGNA.Name = "rdoGNA";
-            this.rdoGNA.Size = new System.Drawing.Size(50, 28);
-            this.rdoGNA.TabIndex = 3;
-            this.rdoGNA.TabStop = true;
-            this.rdoGNA.Text = "N/A";
-            this.rdoGNA.UseVisualStyleBackColor = true;
-            this.rdoGNA.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
-            // 
-            // rdoGNever
-            // 
-            this.rdoGNever.AutoSize = true;
-            this.rdoGNever.Location = new System.Drawing.Point(381, 18);
-            this.rdoGNever.Name = "rdoGNever";
-            this.rdoGNever.Size = new System.Drawing.Size(63, 28);
-            this.rdoGNever.TabIndex = 2;
-            this.rdoGNever.Text = "Never";
-            this.rdoGNever.UseVisualStyleBackColor = true;
-            this.rdoGNever.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
-            // 
-            // rdoGQuit
-            // 
-            this.rdoGQuit.AutoSize = true;
-            this.rdoGQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoGQuit.Name = "rdoGQuit";
-            this.rdoGQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoGQuit.TabIndex = 1;
-            this.rdoGQuit.Text = "Quit";
-            this.rdoGQuit.UseVisualStyleBackColor = true;
-            this.rdoGQuit.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
-            // 
-            // rdoGCurrent
-            // 
-            this.rdoGCurrent.AutoSize = true;
-            this.rdoGCurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoGCurrent.Name = "rdoGCurrent";
-            this.rdoGCurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoGCurrent.TabIndex = 0;
-            this.rdoGCurrent.Text = "Current";
-            this.rdoGCurrent.UseVisualStyleBackColor = true;
-            this.rdoGCurrent.CheckedChanged += new System.EventHandler(this.rdoGCurrent_CheckedChanged);
-            // 
-            // gBoxExercise
-            // 
-            this.gBoxExercise.Controls.Add(this.dtpExercise);
-            this.gBoxExercise.Controls.Add(this.rdoENA);
-            this.gBoxExercise.Controls.Add(this.rdoENever);
-            this.gBoxExercise.Controls.Add(this.rdoEQuit);
-            this.gBoxExercise.Controls.Add(this.rdoECurrent);
-            this.gBoxExercise.Location = new System.Drawing.Point(595, 212);
-            this.gBoxExercise.Name = "gBoxExercise";
-            this.gBoxExercise.Size = new System.Drawing.Size(605, 52);
-            this.gBoxExercise.TabIndex = 18;
-            this.gBoxExercise.TabStop = false;
-            // 
-            // dtpExercise
-            // 
-            this.dtpExercise.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpExercise.Location = new System.Drawing.Point(232, 15);
-            this.dtpExercise.Name = "dtpExercise";
-            this.dtpExercise.Size = new System.Drawing.Size(107, 31);
-            this.dtpExercise.TabIndex = 4;
-            // 
-            // rdoENA
-            // 
-            this.rdoENA.AutoSize = true;
-            this.rdoENA.Checked = true;
-            this.rdoENA.Location = new System.Drawing.Point(499, 18);
-            this.rdoENA.Name = "rdoENA";
-            this.rdoENA.Size = new System.Drawing.Size(50, 28);
-            this.rdoENA.TabIndex = 3;
-            this.rdoENA.TabStop = true;
-            this.rdoENA.Text = "N/A";
-            this.rdoENA.UseVisualStyleBackColor = true;
-            this.rdoENA.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
-            // 
-            // rdoENever
-            // 
-            this.rdoENever.AutoSize = true;
-            this.rdoENever.Location = new System.Drawing.Point(381, 18);
-            this.rdoENever.Name = "rdoENever";
-            this.rdoENever.Size = new System.Drawing.Size(63, 28);
-            this.rdoENever.TabIndex = 2;
-            this.rdoENever.Text = "Never";
-            this.rdoENever.UseVisualStyleBackColor = true;
-            this.rdoENever.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
-            // 
-            // rdoEQuit
-            // 
-            this.rdoEQuit.AutoSize = true;
-            this.rdoEQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoEQuit.Name = "rdoEQuit";
-            this.rdoEQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoEQuit.TabIndex = 1;
-            this.rdoEQuit.Text = "Quit";
-            this.rdoEQuit.UseVisualStyleBackColor = true;
-            this.rdoEQuit.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
-            // 
-            // rdoECurrent
-            // 
-            this.rdoECurrent.AutoSize = true;
-            this.rdoECurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoECurrent.Name = "rdoECurrent";
-            this.rdoECurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoECurrent.TabIndex = 0;
-            this.rdoECurrent.Text = "Current";
-            this.rdoECurrent.UseVisualStyleBackColor = true;
-            this.rdoECurrent.CheckedChanged += new System.EventHandler(this.rdoECurrent_CheckedChanged);
-            // 
-            // gBoxHazard
-            // 
-            this.gBoxHazard.Controls.Add(this.dtpHazard);
-            this.gBoxHazard.Controls.Add(this.rdoHNA);
-            this.gBoxHazard.Controls.Add(this.rdoHNever);
-            this.gBoxHazard.Controls.Add(this.rdoHQuit);
-            this.gBoxHazard.Controls.Add(this.rdoHCurrent);
-            this.gBoxHazard.Location = new System.Drawing.Point(595, 255);
-            this.gBoxHazard.Name = "gBoxHazard";
-            this.gBoxHazard.Size = new System.Drawing.Size(605, 52);
-            this.gBoxHazard.TabIndex = 19;
-            this.gBoxHazard.TabStop = false;
-            // 
-            // dtpHazard
-            // 
-            this.dtpHazard.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpHazard.Location = new System.Drawing.Point(232, 15);
-            this.dtpHazard.Name = "dtpHazard";
-            this.dtpHazard.Size = new System.Drawing.Size(107, 31);
-            this.dtpHazard.TabIndex = 4;
-            // 
-            // rdoHNA
-            // 
-            this.rdoHNA.AutoSize = true;
-            this.rdoHNA.Checked = true;
-            this.rdoHNA.Location = new System.Drawing.Point(499, 18);
-            this.rdoHNA.Name = "rdoHNA";
-            this.rdoHNA.Size = new System.Drawing.Size(50, 28);
-            this.rdoHNA.TabIndex = 3;
-            this.rdoHNA.TabStop = true;
-            this.rdoHNA.Text = "N/A";
-            this.rdoHNA.UseVisualStyleBackColor = true;
-            this.rdoHNA.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
-            // 
-            // rdoHNever
-            // 
-            this.rdoHNever.AutoSize = true;
-            this.rdoHNever.Location = new System.Drawing.Point(381, 18);
-            this.rdoHNever.Name = "rdoHNever";
-            this.rdoHNever.Size = new System.Drawing.Size(63, 28);
-            this.rdoHNever.TabIndex = 2;
-            this.rdoHNever.Text = "Never";
-            this.rdoHNever.UseVisualStyleBackColor = true;
-            this.rdoHNever.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
-            // 
-            // rdoHQuit
-            // 
-            this.rdoHQuit.AutoSize = true;
-            this.rdoHQuit.Location = new System.Drawing.Point(163, 18);
-            this.rdoHQuit.Name = "rdoHQuit";
-            this.rdoHQuit.Size = new System.Drawing.Size(53, 28);
-            this.rdoHQuit.TabIndex = 1;
-            this.rdoHQuit.Text = "Quit";
-            this.rdoHQuit.UseVisualStyleBackColor = true;
-            this.rdoHQuit.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
-            // 
-            // rdoHCurrent
-            // 
-            this.rdoHCurrent.AutoSize = true;
-            this.rdoHCurrent.Location = new System.Drawing.Point(51, 18);
-            this.rdoHCurrent.Name = "rdoHCurrent";
-            this.rdoHCurrent.Size = new System.Drawing.Size(74, 28);
-            this.rdoHCurrent.TabIndex = 0;
-            this.rdoHCurrent.Text = "Current";
-            this.rdoHCurrent.UseVisualStyleBackColor = true;
-            this.rdoHCurrent.CheckedChanged += new System.EventHandler(this.rdoHCurrent_CheckedChanged);
-            // 
-            // txtHazardousActivitiesStatus
-            // 
-            this.txtHazardousActivitiesStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtHazardousActivitiesStatus.Location = new System.Drawing.Point(1223, 271);
-            this.txtHazardousActivitiesStatus.Name = "txtHazardousActivitiesStatus";
-            this.txtHazardousActivitiesStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtHazardousActivitiesStatus.TabIndex = 20;
-            // 
-            // txtExercisePatternsStatus
-            // 
-            this.txtExercisePatternsStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtExercisePatternsStatus.Location = new System.Drawing.Point(1223, 227);
-            this.txtExercisePatternsStatus.Name = "txtExercisePatternsStatus";
-            this.txtExercisePatternsStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtExercisePatternsStatus.TabIndex = 21;
-            // 
-            // txtCounselingStatus
-            // 
-            this.txtCounselingStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtCounselingStatus.Location = new System.Drawing.Point(1223, 185);
-            this.txtCounselingStatus.Name = "txtCounselingStatus";
-            this.txtCounselingStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtCounselingStatus.TabIndex = 22;
-            // 
-            // txtRecreationalDrugsStatus
-            // 
-            this.txtRecreationalDrugsStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtRecreationalDrugsStatus.Location = new System.Drawing.Point(1223, 142);
-            this.txtRecreationalDrugsStatus.Name = "txtRecreationalDrugsStatus";
-            this.txtRecreationalDrugsStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtRecreationalDrugsStatus.TabIndex = 23;
-            // 
-            // txtAlcoholStatus
-            // 
-            this.txtAlcoholStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtAlcoholStatus.Location = new System.Drawing.Point(1223, 102);
-            this.txtAlcoholStatus.Name = "txtAlcoholStatus";
-            this.txtAlcoholStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtAlcoholStatus.TabIndex = 24;
-            // 
-            // txtCoffeeStatus
-            // 
-            this.txtCoffeeStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtCoffeeStatus.Location = new System.Drawing.Point(1223, 59);
-            this.txtCoffeeStatus.Name = "txtCoffeeStatus";
-            this.txtCoffeeStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtCoffeeStatus.TabIndex = 25;
-            // 
-            // txtTobaccoStatus
-            // 
-            this.txtTobaccoStatus.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.txtTobaccoStatus.Location = new System.Drawing.Point(1223, 15);
-            this.txtTobaccoStatus.Name = "txtTobaccoStatus";
-            this.txtTobaccoStatus.Size = new System.Drawing.Size(31, 28);
-            this.txtTobaccoStatus.TabIndex = 26;
-            // 
-            // dgvAllergyTxtAdmissionID
-            // 
-            this.dgvAllergyTxtAdmissionID.DataPropertyName = "ADMISSION_ID";
-            this.dgvAllergyTxtAdmissionID.HeaderText = "AdmissionID";
-            this.dgvAllergyTxtAdmissionID.MinimumWidth = 6;
-            this.dgvAllergyTxtAdmissionID.Name = "dgvAllergyTxtAdmissionID";
-            this.dgvAllergyTxtAdmissionID.Visible = false;
-            this.dgvAllergyTxtAdmissionID.Width = 125;
-            // 
-            // dgvAllergyTxtPAllergyID
-            // 
-            this.dgvAllergyTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
-            this.dgvAllergyTxtPAllergyID.HeaderText = "P_Allergy_ID";
-            this.dgvAllergyTxtPAllergyID.MinimumWidth = 6;
-            this.dgvAllergyTxtPAllergyID.Name = "dgvAllergyTxtPAllergyID";
-            this.dgvAllergyTxtPAllergyID.Visible = false;
-            this.dgvAllergyTxtPAllergyID.Width = 125;
-            // 
-            // dgvAllergyTxtAllergyID
-            // 
-            this.dgvAllergyTxtAllergyID.DataPropertyName = "AllergyID";
-            this.dgvAllergyTxtAllergyID.HeaderText = "AllergyID";
-            this.dgvAllergyTxtAllergyID.MinimumWidth = 6;
-            this.dgvAllergyTxtAllergyID.Name = "dgvAllergyTxtAllergyID";
-            this.dgvAllergyTxtAllergyID.Visible = false;
-            this.dgvAllergyTxtAllergyID.Width = 125;
-            // 
-            // dgvAllergyTxtAllergy
-            // 
-            this.dgvAllergyTxtAllergy.DataPropertyName = "Allergies";
-            this.dgvAllergyTxtAllergy.HeaderText = "Allergy";
-            this.dgvAllergyTxtAllergy.MinimumWidth = 6;
-            this.dgvAllergyTxtAllergy.Name = "dgvAllergyTxtAllergy";
-            this.dgvAllergyTxtAllergy.Width = 125;
-            // 
-            // dgvAllergyTxtReaction
-            // 
-            this.dgvAllergyTxtReaction.DataPropertyName = "Reactions";
-            this.dgvAllergyTxtReaction.HeaderText = "Reactions";
-            this.dgvAllergyTxtReaction.MinimumWidth = 6;
-            this.dgvAllergyTxtReaction.Name = "dgvAllergyTxtReaction";
-            this.dgvAllergyTxtReaction.Width = 125;
-            // 
-            // dgvAllergyTxtSeverity
-            // 
-            this.dgvAllergyTxtSeverity.DataPropertyName = "SeverityName";
-            this.dgvAllergyTxtSeverity.HeaderText = "Severity";
-            this.dgvAllergyTxtSeverity.MinimumWidth = 6;
-            this.dgvAllergyTxtSeverity.Name = "dgvAllergyTxtSeverity";
-            this.dgvAllergyTxtSeverity.Width = 125;
-            // 
-            // dgvAllergyTxtRemark
-            // 
-            this.dgvAllergyTxtRemark.DataPropertyName = "Remark";
-            this.dgvAllergyTxtRemark.HeaderText = "Remark";
-            this.dgvAllergyTxtRemark.MinimumWidth = 6;
-            this.dgvAllergyTxtRemark.Name = "dgvAllergyTxtRemark";
-            this.dgvAllergyTxtRemark.Width = 125;
-            // 
-            // dgvAllergyTxtEntryDate
-            // 
-            this.dgvAllergyTxtEntryDate.DataPropertyName = "EntryDate";
-            this.dgvAllergyTxtEntryDate.HeaderText = "Date";
-            this.dgvAllergyTxtEntryDate.MinimumWidth = 6;
-            this.dgvAllergyTxtEntryDate.Name = "dgvAllergyTxtEntryDate";
-            this.dgvAllergyTxtEntryDate.Visible = false;
-            this.dgvAllergyTxtEntryDate.Width = 125;
-            // 
-            // dgvAllergyTxtEntryUser
-            // 
-            this.dgvAllergyTxtEntryUser.DataPropertyName = "EntryUserID";
-            this.dgvAllergyTxtEntryUser.HeaderText = "EntryUserID";
-            this.dgvAllergyTxtEntryUser.MinimumWidth = 6;
-            this.dgvAllergyTxtEntryUser.Name = "dgvAllergyTxtEntryUser";
-            this.dgvAllergyTxtEntryUser.Visible = false;
-            this.dgvAllergyTxtEntryUser.Width = 125;
-            // 
             // Registration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(5F, 17F);
@@ -3486,6 +3486,20 @@ namespace EMR_Win.UI
             this.gPanelLifeStyle.ResumeLayout(false);
             this.gradientPanel1.ResumeLayout(false);
             this.gradientPanel1.PerformLayout();
+            this.gBoxTobacco.ResumeLayout(false);
+            this.gBoxTobacco.PerformLayout();
+            this.gBoxCoffee.ResumeLayout(false);
+            this.gBoxCoffee.PerformLayout();
+            this.gBoxAlcohol.ResumeLayout(false);
+            this.gBoxAlcohol.PerformLayout();
+            this.gBoxRDrug.ResumeLayout(false);
+            this.gBoxRDrug.PerformLayout();
+            this.gBoxCounseling.ResumeLayout(false);
+            this.gBoxCounseling.PerformLayout();
+            this.gBoxExercise.ResumeLayout(false);
+            this.gBoxExercise.PerformLayout();
+            this.gBoxHazard.ResumeLayout(false);
+            this.gBoxHazard.PerformLayout();
             this.tabAllergies.ResumeLayout(false);
             this.gradientPanel8.ResumeLayout(false);
             this.gPanelAllergy.ResumeLayout(false);
@@ -3505,20 +3519,6 @@ namespace EMR_Win.UI
             this.gPanelTop.ResumeLayout(false);
             this.gPanelTop.PerformLayout();
             this.ctxMenuOptions.ResumeLayout(false);
-            this.gBoxTobacco.ResumeLayout(false);
-            this.gBoxTobacco.PerformLayout();
-            this.gBoxCoffee.ResumeLayout(false);
-            this.gBoxCoffee.PerformLayout();
-            this.gBoxAlcohol.ResumeLayout(false);
-            this.gBoxAlcohol.PerformLayout();
-            this.gBoxRDrug.ResumeLayout(false);
-            this.gBoxRDrug.PerformLayout();
-            this.gBoxCounseling.ResumeLayout(false);
-            this.gBoxCounseling.PerformLayout();
-            this.gBoxExercise.ResumeLayout(false);
-            this.gBoxExercise.PerformLayout();
-            this.gBoxHazard.ResumeLayout(false);
-            this.gBoxHazard.PerformLayout();
             this.ResumeLayout(false);
 
         }

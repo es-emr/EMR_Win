@@ -275,10 +275,7 @@ namespace EMR_Win.UI
             dtEntryTmp = UtilitySql.GetDataTable("Select * From Patient_Tmp Where User_ID = " + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp.DataSource = dtEntryTmp;
 
-            if (this.txtPatientID.Text != "")
-            {
-                Load_Detail();
-            }
+            Load_Detail();
         }
 
         private void Load_Detail()
@@ -288,7 +285,7 @@ namespace EMR_Win.UI
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvCurMedication.DataSource = bsMedicationTmp;
 
-            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID + " And rfd.PatientID=" + UtilitySystem.Sys_PatientID, 0);
+            this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID, 0);
             this.lstRiskFactor.ValueMember = "DiseaseID";
             this.lstRiskFactor.DisplayMember = "DiseaseName";
 
@@ -403,7 +400,7 @@ namespace EMR_Win.UI
             UtilitySql.ExecSql("Delete From Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into Patient_Infection_Tmp (PatientID, InfectionID, InfectionName, UserID) " +
-                                " Select " + UtilitySystem.Sys_PatientID + ", InfectionID, Name, " + UtilitySystem.Sys_UserID + " From Infection Order By Name");
+                                " Select " + UtilitySystem.Sys_PatientID + ", InfectionID, Name, " + UtilitySystem.Sys_UserID + " From Infection");
 
             UtilitySql.ExecSql("Update Patient_Infection_Tmp Set Selected=1 From Patient_Infection_Tmp tmp Join Patient_Infection pi On tmp.PatientID=pi.PatientID And tmp.InfectionID=pi.InfectionID Where tmp.UserID=" + UtilitySystem.Sys_UserID);
 
@@ -433,7 +430,7 @@ namespace EMR_Win.UI
 
             Fill_Tree();
 
-            string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + this.txtPatientID.Text);
+            string strSex = UtilitySql.fExecSql("Select Sex From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
 
             string vImgPath = "";
             if (strSex == "1")
@@ -451,13 +448,13 @@ namespace EMR_Win.UI
         {
             int vTobacco = 0, vCoffee = 0, vAlcohol = 0, vRecreationalDrugs = 0, vCounseling = 0, vExercisePatterns = 0, vHazardousActivities = 0;
             
-            vTobacco = string.IsNullOrEmpty(txtTobaccoStatus.Text) ? Convert.ToInt32(txtTobaccoStatus.Text) : 0;
-            vCoffee = string.IsNullOrEmpty(txtCoffeeStatus.Text) ? Convert.ToInt32(txtCoffeeStatus.Text) : 0;
-            vAlcohol = string.IsNullOrEmpty(txtAlcoholStatus.Text) ? Convert.ToInt32(txtAlcoholStatus.Text) : 0;
-            vRecreationalDrugs = string.IsNullOrEmpty(txtRecreationalDrugsStatus.Text) ? Convert.ToInt32(txtRecreationalDrugsStatus.Text) : 0;
-            vCounseling = string.IsNullOrEmpty(txtCounselingStatus.Text) ? Convert.ToInt32(txtCounselingStatus.Text) : 0;
-            vExercisePatterns = string.IsNullOrEmpty(txtExercisePatternsStatus.Text) ? Convert.ToInt32(txtExercisePatternsStatus.Text) : 0;
-            vHazardousActivities = string.IsNullOrEmpty(txtHazardousActivitiesStatus.Text) ? Convert.ToInt32(txtHazardousActivitiesStatus.Text) : 0;
+            vTobacco = string.IsNullOrEmpty(txtTobaccoStatus.Text) || string.IsNullOrWhiteSpace(txtTobaccoStatus.Text) ? 0 : Convert.ToInt32(txtTobaccoStatus.Text);
+            vCoffee = string.IsNullOrEmpty(txtCoffeeStatus.Text) || string.IsNullOrWhiteSpace(txtCoffeeStatus.Text) ? 0 : Convert.ToInt32(txtCoffeeStatus.Text);
+            vAlcohol = string.IsNullOrEmpty(txtAlcoholStatus.Text) || string.IsNullOrWhiteSpace(txtAlcoholStatus.Text) ? 0 : Convert.ToInt32(txtAlcoholStatus.Text);
+            vRecreationalDrugs = string.IsNullOrEmpty(txtRecreationalDrugsStatus.Text) || string.IsNullOrWhiteSpace(txtRecreationalDrugsStatus.Text) ? 0 : Convert.ToInt32(txtRecreationalDrugsStatus.Text);
+            vCounseling = string.IsNullOrEmpty(txtCounselingStatus.Text) || string.IsNullOrWhiteSpace(txtCounselingStatus.Text) ? 0 : Convert.ToInt32(txtCounselingStatus.Text);
+            vExercisePatterns = string.IsNullOrEmpty(txtExercisePatternsStatus.Text) || string.IsNullOrWhiteSpace(txtExercisePatternsStatus.Text) ? 0 : Convert.ToInt32(txtExercisePatternsStatus.Text);
+            vHazardousActivities = string.IsNullOrEmpty(txtHazardousActivitiesStatus.Text) || string.IsNullOrWhiteSpace(txtHazardousActivitiesStatus.Text) ? 0 : Convert.ToInt32(txtHazardousActivitiesStatus.Text);
 
             if (vTobacco == 1) { rdoTCurrent.Checked = true; }
             else if (vTobacco == 2) { rdoTQuit.Checked = true; }
@@ -517,7 +514,7 @@ namespace EMR_Win.UI
                 nodeParent = trvDocument.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
-                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + UtilitySystem.Sys_PatientID +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
