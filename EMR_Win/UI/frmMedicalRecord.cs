@@ -703,7 +703,7 @@ namespace EMR_Win.UI
         private void btnRegister_Click(object sender, EventArgs e)
         {
             UtilitySystem.Sys_SelectedText = txtSearchPatient.Text;
-            UtilitySystem.Sys_SelectedPatientID = Convert.ToInt64(txtSearchPatient.Text);
+            UtilitySystem.Sys_SelectedPatientID = Convert.ToInt64(txtPatientID.Text);
             UtilitySystem.Sys_SelectedRegNo = Convert.ToString(lblPatientRegNo);
             //UtilitySystem.Sys_SelectedAdmissionID = Convert.ToInt64(txtad);
             UtilitySystem.Sys_SelectedUCode = lblUCode.Text;
@@ -2059,6 +2059,56 @@ namespace EMR_Win.UI
         private void btnTrashBin_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void lblRegister_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblRegister.Font = new Font(lblRegister.Font, FontStyle.Bold);
+        }
+
+        private void lblRegister_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblRegister.Font = new Font(lblRegister.Font, FontStyle.Regular);
+        }
+
+        private void lblConsult_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblConsult.Font = new Font(lblConsult.Font, FontStyle.Bold);
+        }
+
+        private void lblConsult_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblConsult.Font = new Font(lblConsult.Font, FontStyle.Regular);
+        }
+
+        private void lblReport_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblReport.Font = new Font(lblReport.Font, FontStyle.Bold);
+        }
+
+        private void lblReport_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblReport.Font = new Font(lblReport.Font, FontStyle.Regular);
+        }
+
+        private void lblSetting_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblSetting.Font = new Font(lblSetting.Font, FontStyle.Bold);
+        }
+
+        private void lblSetting_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblSetting.Font = new Font(lblSetting.Font, FontStyle.Regular);
+        }
+
+        private void lblExit_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblExit.Font = new Font(lblExit.Font, FontStyle.Bold);
+        }
+
+        private void lblExit_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblExit.Font = new Font(lblExit.Font, FontStyle.Regular);
         }
     }
 }

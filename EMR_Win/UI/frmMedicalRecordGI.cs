@@ -860,5 +860,70 @@ namespace EMR_Win.UI
         {
             tabChange();
         }
+
+        private void btnBooking_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbHome_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbHome.Font = new Font(lbHome.Font, FontStyle.Bold);
+        }
+
+        private void lbHome_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbHome.Font = new Font(lbHome.Font, FontStyle.Regular);
+        }
+
+        private void lbRegister_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbRegister.Font = new Font(lbRegister.Font, FontStyle.Bold);
+        }
+
+        private void lbRegister_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbRegister.Font = new Font(lbRegister.Font, FontStyle.Regular);
+        }
+
+        private void lbBooking_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbBooking.Font = new Font(lbBooking.Font, FontStyle.Bold);
+        }
+
+        private void lbBooking_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbBooking.Font = new Font(lbBooking.Font, FontStyle.Bold);
+        }
+
+        private void lbSetting_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbSetting.Font = new Font(lbSetting.Font, FontStyle.Bold);
+        }
+
+        private void lbSetting_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbSetting.Font = new Font(lbSetting.Font, FontStyle.Regular);
+        }
+
+        private void lbReport_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbReport.Font = new Font(lbReport.Font, FontStyle.Bold);
+        }
+
+        private void lbReport_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbReport.Font = new Font(lbReport.Font, FontStyle.Regular);
+        }
+
+        private void lbExit_MouseDown(object sender, MouseEventArgs e)
+        {
+            lbExit.Font = new Font(lbExit.Font, FontStyle.Bold);
+        }
+
+        private void lbExit_MouseUp(object sender, MouseEventArgs e)
+        {
+            lbExit.Font = new Font(lbExit.Font, FontStyle.Regular);
+        }
     }
 }
