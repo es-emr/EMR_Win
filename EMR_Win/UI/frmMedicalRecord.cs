@@ -574,14 +574,24 @@ namespace EMR_Win.UI
                 this.lblAddress.Text = UtilitySql.fExecSql("Select Address From Patient Where PatientID=" + iPatientID);
                 //this.richTextDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_His Where ConsultID=" + iPatientID);
                 //this.richTextHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where PatientID=" + iPatientID);
-                //this.richTextPrevHistory.Text = UtilitySql.fExecSql("Select Med_His From Consult_His Where PatientID=" + iPatientID);
+
+                DataTable dtRFD = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.PatientID=" + iPatientID, 0);
+                
+                string strDName="";
+                foreach (DataRow dr in dtRFD.Rows)
+                {
+                    strDName = strDName != "" ? strDName + ", " : strDName;
+                    strDName = strDName + (dr["Name"] != DBNull.Value ? dr["Name"].ToString() : "");
+                }
+                this.richTextPrevHistory.Text = strDName;
+
                 //this.richTextTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where PatientID=" + iPatientID);
                 //this.richTextNote.Text = UtilitySql.fExecSql("Select Note From Consult_His Where PatientID=" + iPatientID);
                 //this.richTextReferTo.Text = UtilitySql.fExecSql("Select ReferTo From Consult_His Where PatientID=" + iPatientID);
 
                 this.richTextDiagnosis.Text = "";
                 this.richTextHOPI.Text = "";
-                this.richTextPrevHistory.Text = "";
+                //this.richTextPrevHistory.Text = "";
                 this.richTextTreatment.Text = "";
                 this.richTextNote.Text = "";
                 this.richTextReferTo.Text = "";
@@ -625,7 +635,7 @@ namespace EMR_Win.UI
                     UtilitySystem.Sys_ConsultID = 0;
                     UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                     Reload_Data();
-                    clearFunction();
+                    //clearFunction();
                 }
 
                 dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
@@ -1724,9 +1734,7 @@ namespace EMR_Win.UI
                     }
                 }
 
-
                 dgvVisitConsult.DataSource = consultHistory.DefaultView;
-
 
                 if (endoscopyHistory.Rows.Count > 0)
                 {
@@ -1763,20 +1771,11 @@ namespace EMR_Win.UI
                             adapter.Fill(eyeCareHistory);
 
                             dgvVisitConsult.DataSource = consultHistory.DefaultView;
-
-
-
                         }
                     }
                 }
-
             }
-
         }
-
-
-
-
 
         //private void dgvVisitConsult_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         //{
@@ -1802,7 +1801,7 @@ namespace EMR_Win.UI
         {
             this.richTextDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
             this.richTextHOPI.DataBindings.Add("Text", bsEntryTmp, "HOPI", true);
-            this.richTextPrevHistory.DataBindings.Add("Text", bsEntryTmp, "Med_His", true);
+            //this.richTextPrevHistory.DataBindings.Add("Text", bsEntryTmp, "Med_His", true);
             this.richTextNote.DataBindings.Add("Text", bsEntryTmp, "Note", true);
             this.richTextReferTo.DataBindings.Add("Text", bsEntryTmp, "ReferTo", true);
             this.richTextTreatment.DataBindings.Add("Text", bsEntryTmp, "Treatment", true);

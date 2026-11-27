@@ -287,7 +287,7 @@ namespace EMR_Win.UI
 
             this.lstRiskFactor.DataSource = UtilitySql.GetDataTable("Select rfd.DiseaseID, d.Name From Risk_Factors_Diseases_Tmp rfd Join Disease d On rfd.DiseaseID=d.DiseaseID Where rfd.UserID=" + UtilitySystem.Sys_UserID, 0);
             this.lstRiskFactor.ValueMember = "DiseaseID";
-            this.lstRiskFactor.DisplayMember = "DiseaseName";
+            this.lstRiskFactor.DisplayMember = "Name";
 
             dtRelative = UtilitySql.GetDataTable("Select * From History_Relative_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsRelative = new BindingSource();

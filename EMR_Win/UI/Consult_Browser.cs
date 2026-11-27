@@ -31,9 +31,9 @@ namespace EMR_Win.UI
             try
             {
                 // panelTop
-                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
-                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
-                panelTop.Angle = 90f;
+                panelTop.Color1 = Color.CadetBlue; //Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.Azure; //Color.FromArgb(255, 255, 255);  // #82DCD4
+                panelTop.Angle = 260f;
 
                 // panelBody
                 panelBody.Color1 = Color.Azure;
