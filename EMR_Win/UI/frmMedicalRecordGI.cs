@@ -925,5 +925,65 @@ namespace EMR_Win.UI
         {
             lbExit.Font = new Font(lbExit.Font, FontStyle.Regular);
         }
+
+        private void lbHome_MouseHover(object sender, EventArgs e)
+        {
+            lbHome.Font = new Font(lbHome.Font, FontStyle.Underline);
+        }
+
+        private void lbHome_MouseLeave(object sender, EventArgs e)
+        {
+            lbHome.Font = new Font(lbHome.Font, FontStyle.Regular);
+        }
+
+        private void lbRegister_MouseHover(object sender, EventArgs e)
+        {
+            lbRegister.Font = new Font(lbRegister.Font, FontStyle.Underline);
+        }
+
+        private void lbRegister_MouseLeave(object sender, EventArgs e)
+        {
+            lbRegister.Font = new Font(lbRegister.Font, FontStyle.Regular);
+        }
+
+        private void lbBooking_MouseHover(object sender, EventArgs e)
+        {
+            lbBooking.Font = new Font(lbBooking.Font, FontStyle.Underline);
+        }
+
+        private void lbBooking_MouseLeave(object sender, EventArgs e)
+        {
+            lbBooking.Font = new Font(lbBooking.Font, FontStyle.Regular);
+        }
+
+        private void lbReport_MouseHover(object sender, EventArgs e)
+        {
+            lbReport.Font = new Font(lbReport.Font, FontStyle.Underline);
+        }
+
+        private void lbReport_MouseLeave(object sender, EventArgs e)
+        {
+            lbReport.Font = new Font(lbReport.Font, FontStyle.Regular);
+        }
+
+        private void lbSetting_MouseHover(object sender, EventArgs e)
+        {
+            lbSetting.Font = new Font(lbSetting.Font, FontStyle.Underline);
+        }
+
+        private void lbSetting_MouseLeave(object sender, EventArgs e)
+        {
+            lbSetting.Font = new Font(lbSetting.Font, FontStyle.Regular);
+        }
+
+        private void lbExit_MouseHover(object sender, EventArgs e)
+        {
+            lbExit.Font = new Font(lbExit.Font, FontStyle.Underline);
+        }
+
+        private void lbExit_MouseLeave(object sender, EventArgs e)
+        {
+            lbExit.Font = new Font(lbExit.Font, FontStyle.Regular);
+        }
     }
 }

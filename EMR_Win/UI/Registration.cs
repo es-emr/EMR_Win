@@ -670,7 +670,7 @@ namespace EMR_Win.UI
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (this.txtPatientID.Text != "")
+            if (this.txtPatientID.Text == "")
             {
                 MessageBox.Show("Pls, select the patient first!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
@@ -1257,6 +1257,162 @@ namespace EMR_Win.UI
                 MessageBox.Show("Pls select allergy row first!");
                 return;
             }
+        }
+
+        private void lblNew_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblNew.Font = new Font(lblNew.Font, FontStyle.Bold);
+        }
+
+        private void lblNew_MouseHover(object sender, EventArgs e)
+        {
+            lblNew.Font = new Font(lblNew.Font, FontStyle.Underline);
+        }
+
+        private void lblNew_MouseLeave(object sender, EventArgs e)
+        {
+            lblNew.Font = new Font(lblNew.Font, FontStyle.Regular);
+        }
+
+        private void lblNew_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblNew.Font = new Font(lblNew.Font, FontStyle.Regular);
+        }
+
+        private void lblDelete_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblDelete.Font = new Font(lblDelete.Font, FontStyle.Bold);
+        }
+
+        private void lblDelete_MouseHover(object sender, EventArgs e)
+        {
+            lblDelete.Font = new Font(lblDelete.Font, FontStyle.Underline);
+        }
+
+        private void lblDelete_MouseLeave(object sender, EventArgs e)
+        {
+            lblDelete.Font = new Font(lblDelete.Font, FontStyle.Regular);
+        }
+
+        private void lblDelete_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblDelete.Font = new Font(lblDelete.Font, FontStyle.Regular);
+        }
+
+        private void lblPrint_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblPrint.Font = new Font(lblPrint.Font, FontStyle.Bold);
+        }
+
+        private void lblPrint_MouseHover(object sender, EventArgs e)
+        {
+            lblPrint.Font = new Font(lblPrint.Font, FontStyle.Underline);
+        }
+
+        private void lblPrint_MouseLeave(object sender, EventArgs e)
+        {
+            lblPrint.Font = new Font(lblPrint.Font, FontStyle.Regular);
+        }
+
+        private void lblPrint_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblPrint.Font = new Font(lblPrint.Font, FontStyle.Regular);
+        }
+
+        private void lblHistory_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Bold);
+        }
+
+        private void lblHistory_MouseHover(object sender, EventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Underline);
+        }
+
+        private void lblHistory_MouseLeave(object sender, EventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Regular);
+        }
+
+        private void lblHistory_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Regular);
+        }
+
+        private void lblSaveClose_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblSaveClose.Font = new Font(lblSaveClose.Font, FontStyle.Bold);
+        }
+
+        private void lblSaveClose_MouseHover(object sender, EventArgs e)
+        {
+            lblSaveClose.Font = new Font(lblSaveClose.Font, FontStyle.Underline);
+        }
+
+        private void lblSaveClose_MouseLeave(object sender, EventArgs e)
+        {
+            lblSaveClose.Font = new Font(lblSaveClose.Font, FontStyle.Regular);
+        }
+
+        private void lblSaveClose_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblSaveClose.Font = new Font(lblSaveClose.Font, FontStyle.Regular);
+        }
+
+        private void btnGender_Click(object sender, EventArgs e)
+        {
+            string strSex = cboGender.SelectedIndex > 0 ? cboGender.SelectedValue.ToString() : "2";
+
+            string vImgPath = "";
+            if (strSex == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Male.png";
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Common\Patient_Female.png";
+            }
+            this.picPatient.BackgroundImage = new Bitmap(vImgPath);
+        }
+
+        private void btnSettingVillage_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_Village();
+            frmPopup.ShowDialog();
+
+            this.cboVillage.DataSource = UtilitySql.GetDataTable("Select 0 As VillageID, '' As VillageName Union Select VillageID, VillageName From Village Order By VillageName", 0);
+            this.cboVillage.ValueMember = "VillageID";
+            this.cboVillage.DisplayMember = "VillageName";
+        }
+
+        private void btnSettingTownship_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_Township();
+            frmPopup.ShowDialog();
+
+            this.cboTownship.DataSource = UtilitySql.GetDataTable("Select 0 As TownshipID, '' As Name Union Select TownshipID, Name From Township Order By Name", 0);
+            this.cboTownship.ValueMember = "TownshipID";
+            this.cboTownship.DisplayMember = "Name";
+        }
+
+        private void btnCity_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_City();
+            frmPopup.ShowDialog();
+
+            this.cboCity.DataSource = UtilitySql.GetDataTable("Select 0 As CityID, '' As CityName Union Select CityID, CityName From City Order By CityName", 0);
+            this.cboCity.ValueMember = "CityID";
+            this.cboCity.DisplayMember = "CityName";
+        }
+
+        private void btnDoctor_Click(object sender, EventArgs e)
+        {
+            Form frmPopup = new EMR_Win.UI.Setting.Setting_Person();
+            frmPopup.ShowDialog();
+
+            this.cboDoctor.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name", 0);
+            this.cboDoctor.ValueMember = "Person_ID";
+            this.cboDoctor.DisplayMember = "Person_Name";
         }
     }
 }

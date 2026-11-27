@@ -20,6 +20,33 @@ namespace EMR_Win.UI
             InitializeComponent();
         }
 
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                panelTop.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
+                panelTop.Angle = 90f;
+
+                // panelBody
+                panelBody.Color1 = Color.Azure;
+                panelBody.Color2 = Color.CadetBlue;
+                panelBody.Angle = 90f;
+
+                // panelBottom
+                panelBottom.Color1 = Color.Azure;
+                panelBottom.Color2 = Color.CadetBlue;
+                panelBottom.Angle = 90f;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             UtilitySystem.ChkSkip = true;
@@ -28,6 +55,7 @@ namespace EMR_Win.UI
 
         private void Patient_Browser_Load(object sender, EventArgs e)
         {
+            Customize_Theme();
             Default_Load();
         }
 
@@ -61,9 +89,13 @@ namespace EMR_Win.UI
 
             UtilitySql.ExecSql("Delete From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID);
 
-            dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
-            bsPatient.DataSource = dtPatient;
-            dgvPatient.DataSource = bsPatient;
+            //dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
+            //bsPatient.DataSource = dtPatient;
+            //dgvPatient.DataSource = bsPatient;
+
+            chkAll_CheckedChanged(null, null);
+
+            btnSearch_Click(null, null);
         }
 
         private void btnSearch_Click(object sender, EventArgs e)

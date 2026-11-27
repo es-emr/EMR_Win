@@ -30,10 +30,10 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.tslb1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tslbUser = new System.Windows.Forms.ToolStripStatusLabel();
@@ -523,9 +523,9 @@ namespace EMR_Win.UI
             // 
             this.dgvDoc.AllowUserToAddRows = false;
             this.dgvDoc.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvDoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvDocTxtConsultID,
@@ -570,8 +570,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocDate
             // 
             this.dgvDocTxtDocDate.DataPropertyName = "DocDate";
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocDate.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvDocTxtDocDate.HeaderText = "Date";
             this.dgvDocTxtDocDate.MinimumWidth = 6;
             this.dgvDocTxtDocDate.Name = "dgvDocTxtDocDate";
@@ -591,8 +591,8 @@ namespace EMR_Win.UI
             // dgvDocTxtDocNo
             // 
             this.dgvDocTxtDocNo.DataPropertyName = "DocNo";
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle7;
             this.dgvDocTxtDocNo.HeaderText = "Doc No.";
             this.dgvDocTxtDocNo.MinimumWidth = 6;
             this.dgvDocTxtDocNo.Name = "dgvDocTxtDocNo";
@@ -602,8 +602,8 @@ namespace EMR_Win.UI
             // dgvDocTxtConsultant
             // 
             this.dgvDocTxtConsultant.DataPropertyName = "Consultant";
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtConsultant.DefaultCellStyle = dataGridViewCellStyle8;
             this.dgvDocTxtConsultant.HeaderText = "Consultant";
             this.dgvDocTxtConsultant.MinimumWidth = 6;
             this.dgvDocTxtConsultant.Name = "dgvDocTxtConsultant";
@@ -797,6 +797,8 @@ namespace EMR_Win.UI
             this.lbReport.Text = "Report";
             this.lbReport.Click += new System.EventHandler(this.btnReport_Click);
             this.lbReport.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbReport_MouseDown);
+            this.lbReport.MouseLeave += new System.EventHandler(this.lbReport_MouseLeave);
+            this.lbReport.MouseHover += new System.EventHandler(this.lbReport_MouseHover);
             this.lbReport.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbReport_MouseUp);
             // 
             // btnReport
@@ -828,6 +830,8 @@ namespace EMR_Win.UI
             this.lbHome.Text = "Home";
             this.lbHome.Click += new System.EventHandler(this.btnHome_Click);
             this.lbHome.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbHome_MouseDown);
+            this.lbHome.MouseLeave += new System.EventHandler(this.lbHome_MouseLeave);
+            this.lbHome.MouseHover += new System.EventHandler(this.lbHome_MouseHover);
             this.lbHome.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbHome_MouseUp);
             // 
             // btnHome
@@ -859,6 +863,8 @@ namespace EMR_Win.UI
             this.lbExit.Text = "Exit";
             this.lbExit.Click += new System.EventHandler(this.btnExit_Click);
             this.lbExit.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbExit_MouseDown);
+            this.lbExit.MouseLeave += new System.EventHandler(this.lbExit_MouseLeave);
+            this.lbExit.MouseHover += new System.EventHandler(this.lbExit_MouseHover);
             this.lbExit.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbExit_MouseUp);
             // 
             // btnExit
@@ -890,6 +896,8 @@ namespace EMR_Win.UI
             this.lbSetting.Text = "Setting";
             this.lbSetting.Click += new System.EventHandler(this.btnSetting_Click);
             this.lbSetting.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbSetting_MouseDown);
+            this.lbSetting.MouseLeave += new System.EventHandler(this.lbSetting_MouseLeave);
+            this.lbSetting.MouseHover += new System.EventHandler(this.lbSetting_MouseHover);
             this.lbSetting.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbSetting_MouseUp);
             // 
             // btnSetting
@@ -921,6 +929,8 @@ namespace EMR_Win.UI
             this.lbRegister.Text = "Register";
             this.lbRegister.Click += new System.EventHandler(this.lbRegister_Click);
             this.lbRegister.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lbRegister_MouseDown);
+            this.lbRegister.MouseLeave += new System.EventHandler(this.lbRegister_MouseLeave);
+            this.lbRegister.MouseHover += new System.EventHandler(this.lbRegister_MouseHover);
             this.lbRegister.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lbRegister_MouseUp);
             // 
             // btnRegister

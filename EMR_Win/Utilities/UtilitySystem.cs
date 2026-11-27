@@ -583,7 +583,7 @@ namespace EMR_Win
         {
             Msg_Title = "EMR";
             Sys_Title = "EMR v2";
-            LogoPath = Application.StartupPath + "\\Photo\\Logo.png";
+            LogoPath = Application.StartupPath + "\\Images\\Default_Logo.png";
             CurrentComputerName = SystemInformation.ComputerName;
 
             Sys_DateFormat_Int = 1;

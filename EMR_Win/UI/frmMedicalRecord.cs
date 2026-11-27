@@ -564,7 +564,7 @@ namespace EMR_Win.UI
                 string strAge = UtilitySql.fExecSql("Select Age From Patient Where PatientID=" + iPatientID);
                 string strUPregNo = UtilitySql.fExecSql("Select U_PREG_NO From Patient Where PatientID=" + iPatientID);
                 string strUAdmissionID = UtilitySql.fExecSql("Select ADMISSION_ID From Patient Where PatientID= " + iPatientID);
-                string strConsultID = UtilitySql.fExecSql("Select ConsultID From Visit_His Where PatientID= " + iPatientID);
+                string strConsultID = UtilitySql.fExecSql("Select Max(ConsultID) From Visit_His Where PatientID= " + iPatientID);
 
                 string strGA = strGender + " / " + strAge + " Yrs";
                 this.lblGender.Text = strGA;
@@ -572,16 +572,23 @@ namespace EMR_Win.UI
                 this.lblPatientRegNo.Text = UtilitySql.fExecSql("Select REGNO From Patient Where PatientID=" + iPatientID);
                 this.lblUCode.Text = UtilitySql.fExecSql("Select UCode From Patient Where PatientID=" + iPatientID);
                 this.lblAddress.Text = UtilitySql.fExecSql("Select Address From Patient Where PatientID=" + iPatientID);
-                this.richTextDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_His Where PatientID=" + iPatientID);
-                this.richTextHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where PatientID=" + iPatientID);
-                this.richTextTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where PatientID=" + iPatientID);
-                this.richTextNote.Text = UtilitySql.fExecSql("Select Note From Consult_His Where PatientID=" + iPatientID);
+                //this.richTextDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_His Where ConsultID=" + iPatientID);
+                //this.richTextHOPI.Text = UtilitySql.fExecSql("Select HOPI From Consult_His Where PatientID=" + iPatientID);
+                //this.richTextPrevHistory.Text = UtilitySql.fExecSql("Select Med_His From Consult_His Where PatientID=" + iPatientID);
+                //this.richTextTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where PatientID=" + iPatientID);
+                //this.richTextNote.Text = UtilitySql.fExecSql("Select Note From Consult_His Where PatientID=" + iPatientID);
+                //this.richTextReferTo.Text = UtilitySql.fExecSql("Select ReferTo From Consult_His Where PatientID=" + iPatientID);
+
+                this.richTextDiagnosis.Text = "";
+                this.richTextHOPI.Text = "";
+                this.richTextPrevHistory.Text = "";
+                this.richTextTreatment.Text = "";
+                this.richTextNote.Text = "";
+                this.richTextReferTo.Text = "";
+
                 this.txtUPregNo.Text = strUPregNo.ToString();
                 this.txtAdmissionID.Text = strUAdmissionID.ToString();
                 this.txtConsultID.Text = strConsultID.ToString();
-
-
-
 
                 //dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
                 //bsVisit.DataSource = dtVisit;
@@ -1795,7 +1802,9 @@ namespace EMR_Win.UI
         {
             this.richTextDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
             this.richTextHOPI.DataBindings.Add("Text", bsEntryTmp, "HOPI", true);
+            this.richTextPrevHistory.DataBindings.Add("Text", bsEntryTmp, "Med_His", true);
             this.richTextNote.DataBindings.Add("Text", bsEntryTmp, "Note", true);
+            this.richTextReferTo.DataBindings.Add("Text", bsEntryTmp, "ReferTo", true);
             this.richTextTreatment.DataBindings.Add("Text", bsEntryTmp, "Treatment", true);
             this.lblDDate.DataBindings.Add("Text", bsEntryTmp, "CDate", true);
             this.lblDoctorName.DataBindings.Add("Text", bsEntryTmp, "DoctorFullName", true);
@@ -2110,8 +2119,179 @@ namespace EMR_Win.UI
         {
             lblExit.Font = new Font(lblExit.Font, FontStyle.Regular);
         }
-    }
-}
 
-     
-    
+        private void lblRegister_MouseHover(object sender, EventArgs e)
+        {
+            lblRegister.Font = new Font(lblRegister.Font, FontStyle.Underline);
+        }
+
+        private void lblRegister_MouseLeave(object sender, EventArgs e)
+        {
+            lblRegister.Font = new Font(lblRegister.Font, FontStyle.Regular);
+        }
+
+        private void lblConsult_MouseHover(object sender, EventArgs e)
+        {
+            lblConsult.Font = new Font(lblConsult.Font, FontStyle.Underline);
+        }
+
+        private void lblConsult_MouseLeave(object sender, EventArgs e)
+        {
+            lblConsult.Font = new Font(lblConsult.Font, FontStyle.Regular);
+        }
+
+        private void lblReport_MouseHover(object sender, EventArgs e)
+        {
+            lblReport.Font = new Font(lblReport.Font, FontStyle.Underline);
+        }
+
+        private void lblReport_MouseLeave(object sender, EventArgs e)
+        {
+            lblReport.Font = new Font(lblReport.Font, FontStyle.Regular);
+        }
+
+        private void lblSetting_MouseHover(object sender, EventArgs e)
+        {
+            lblSetting.Font = new Font(lblSetting.Font, FontStyle.Underline);
+        }
+
+        private void lblSetting_MouseLeave(object sender, EventArgs e)
+        {
+            lblSetting.Font = new Font(lblSetting.Font, FontStyle.Regular);
+        }
+
+        private void lblExit_MouseHover(object sender, EventArgs e)
+        {
+            lblExit.Font = new Font(lblExit.Font, FontStyle.Underline);
+        }
+
+        private void lblExit_MouseLeave(object sender, EventArgs e)
+        {
+            lblExit.Font = new Font(lblExit.Font, FontStyle.Regular);
+        }
+
+        private void lblHOPI_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextHOPI.Visible = true;
+            richTextPrevHistory.Visible = false;
+            lblHOPI.BackColor = Color.MediumTurquoise;
+            lblHOPI.ForeColor = Color.Honeydew;
+            lblPrevHis.BackColor = Color.Transparent;
+            lblPrevHis.ForeColor = Color.Green;
+        }
+
+        private void lblPrevHis_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextHOPI.Visible = false;
+            richTextPrevHistory.Visible = true;
+            lblHOPI.BackColor = Color.Transparent;
+            lblHOPI.ForeColor = Color.Green;
+            lblPrevHis.BackColor = Color.MediumTurquoise;
+            lblPrevHis.ForeColor = Color.Honeydew;
+        }
+
+        private void lblNote_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextNote.Visible = true;
+            richTextReferTo.Visible = false;
+            lblNote.BackColor = Color.MediumTurquoise;
+            lblNote.ForeColor = Color.Honeydew;
+            lblReferTo.BackColor = Color.Transparent;
+            lblReferTo.ForeColor = Color.Green;
+        }
+
+        private void lblReferTo_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextNote.Visible = false;
+            richTextReferTo.Visible = true;
+            lblNote.BackColor = Color.Transparent;
+            lblNote.ForeColor = Color.Green;
+            lblReferTo.BackColor = Color.MediumTurquoise;
+            lblReferTo.ForeColor = Color.Honeydew;
+        }
+
+        private void lblHOPI_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Bold);
+        }
+
+        private void lblHOPI_MouseHover(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Underline);
+        }
+
+        private void lblHOPI_MouseLeave(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Regular);
+        }
+
+        private void lblHOPI_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Regular);
+        }
+
+        private void lblPrevHis_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblPrevHis.Font = new Font(lblPrevHis.Font, FontStyle.Bold);
+        }
+
+        private void lblPrevHis_MouseHover(object sender, EventArgs e)
+        {
+            lblPrevHis.Font = new Font(lblPrevHis.Font, FontStyle.Underline);
+        }
+
+        private void lblPrevHis_MouseLeave(object sender, EventArgs e)
+        {
+            lblPrevHis.Font = new Font(lblPrevHis.Font, FontStyle.Regular);
+        }
+
+        private void lblPrevHis_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblPrevHis.Font = new Font(lblPrevHis.Font, FontStyle.Regular);
+        }
+
+        private void lblNote_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblNote.Font = new Font(lblNote.Font, FontStyle.Bold);
+        }
+
+        private void lblNote_MouseHover(object sender, EventArgs e)
+        {
+            lblNote.Font = new Font(lblNote.Font, FontStyle.Underline);
+        }
+
+        private void lblNote_MouseLeave(object sender, EventArgs e)
+        {
+            lblNote.Font = new Font(lblNote.Font, FontStyle.Regular);
+        }
+
+        private void lblNote_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblNote.Font = new Font(lblNote.Font, FontStyle.Regular);
+        }
+
+        private void lblReferTo_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblReferTo.Font = new Font(lblReferTo.Font, FontStyle.Bold);
+        }
+
+        private void lblReferTo_MouseHover(object sender, EventArgs e)
+        {
+            lblReferTo.Font = new Font(lblReferTo.Font, FontStyle.Underline);
+        }
+
+        private void lblReferTo_MouseLeave(object sender, EventArgs e)
+        {
+            lblReferTo.Font = new Font(lblReferTo.Font, FontStyle.Regular);
+        }
+
+        private void lblReferTo_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblReferTo.Font = new Font(lblReferTo.Font, FontStyle.Regular);
+        }
+    }
+}   

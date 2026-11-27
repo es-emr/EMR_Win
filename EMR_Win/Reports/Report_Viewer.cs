@@ -30,8 +30,8 @@ namespace EMR_Win.Reports
 
             //string l_string = System.IO.Directory.GetCurrentDirectory();
             //l_string = Environment.CurrentDirectory; 
-            string logoUrl = Application.StartupPath + @"\Images\Logos\SSC-Banner.png";
-
+            string logoUrl = UtilitySystem.LogoPath;
+            
             switch (rptName)
             {
                 case "Patient_List":
