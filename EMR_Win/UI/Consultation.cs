@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data;
 
 namespace EMR_Win.UI
 {
@@ -20,6 +21,18 @@ namespace EMR_Win.UI
 
         DataTable dtAllergies;
         BindingSource bsAllergies;
+
+        DataTable dtRiskFactor;
+        BindingSource bsRiskFactor;
+
+        DataTable dtRelative;
+        BindingSource bsRelative;
+
+        DataTable dtLifeStyle;
+        BindingSource bsLifeStyle;
+
+        DataTable dtLabHis;
+        DataTable dtLabTestHis;
 
         DataTable dtVaccination;
         BindingSource bsVaccination;
@@ -45,16 +58,6 @@ namespace EMR_Win.UI
         {
             try
             {
-                // panelTop
-                //gradientPanel1.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
-                //panelTop.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
-                //panelTop.Angle = 90f;
-
-                //// panelBody
-                //panelBody.Color1 = Color.Azure;
-                //panelBody.Color2 = Color.CadetBlue;
-                //panelBody.Angle = 90f;
-
                 // gPanelTop
                 gradientHeader.Color1 = Color.FromArgb(75, 178, 249);   // #4BB2F9
                 gradientHeader.Color2 = Color.FromArgb(130, 220, 212);  // #82DCD4
@@ -84,40 +87,11 @@ namespace EMR_Win.UI
                 gradientPanelMedication.Color1 = Color.Azure;
                 gradientPanelMedication.Color2 = Color.CadetBlue;
                 gradientPanelMedication.Angle = 90f;
-
-                //gPanelHistory.Color1 = Color.Azure;
-                //gPanelHistory.Color2 = Color.CadetBlue;
-                //gPanelHistory.Angle = 90f;
-
-                //gPanelRelative.Color1 = Color.Azure;
-                //gPanelRelative.Color2 = Color.CadetBlue;
-                //gPanelRelative.Angle = 90f;
-
-                //gPanelLifeStyle.Color1 = Color.Azure;
-                //gPanelLifeStyle.Color2 = Color.CadetBlue;
-                //gPanelLifeStyle.Angle = 90f;
-
-                //gPanelAllergy.Color1 = Color.Azure;
-                //gPanelAllergy.Color2 = Color.CadetBlue;
-                //gPanelAllergy.Angle = 90f;
-
-                //gPanelInfection.Color1 = Color.Azure;
-                //gPanelInfection.Color2 = Color.CadetBlue;
-                //gPanelInfection.Angle = 90f;
-
-                //gPanelVaccination.Color1 = Color.Azure;
-                //gPanelVaccination.Color2 = Color.CadetBlue;
-                //gPanelVaccination.Angle = 90f;
-
-                //gPanelDocument.Color1 = Color.Azure;
-                //gPanelDocument.Color2 = Color.CadetBlue;
-                //gPanelDocument.Angle = 90f;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
-
         }
 
         public Consultation()
@@ -127,17 +101,12 @@ namespace EMR_Win.UI
 
             this.txtHeight.TextChanged += txtHeight_TextChanged;
             this.txtWeight.TextChanged += txtWeight_TextChanged;
-            this.cmbDoctor.SelectedIndexChanged += cmbDoctor_SelectedIndexChanged;
-
-            //this.btnAllergiesAdd.Click += btnAllergiesAdd_Click;
-            //this.btnRemoveAllergies.Click += btnRemoveAllergies_Click;
-            //this.dataGridAllergies.CellDoubleClick += dataGridAllergies_CellDoubleClick;
-
         }
 
         private void Consultation_Load(object sender, EventArgs e)
         {
             Default_Load();
+            Load_Detail();
             Bind_Data();
             Search_Patient_Info();
             Search_Visit_Info();
@@ -150,6 +119,9 @@ namespace EMR_Win.UI
             UtilitySql.FillCombo(this.cmbDoctor, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cmbConsType, "ConsultType", "Name", "Select ConsultType,Name From Consult_Type Order By Name");
             UtilitySql.FillCombo(this.cboPatientType, "PatientType", "Name", "Select PatientType,Name From Patient_Type Order By Name");
+            UtilitySql.FillCombo(this.cboLabDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillCombo(this.cboTechnician, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Order By Person_Name");
+            this.dgvLabTestResult.AutoGenerateColumns = false;
 
             dtConsultTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsConsultTmp = new BindingSource();
@@ -160,25 +132,80 @@ namespace EMR_Win.UI
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvMedication.DataSource = bsMedicationTmp;
 
-
-            //this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
-            //this.dgvTxtPAllergyID.DataPropertyName = "PAllergyID";
-            //this.dgvAllergyID.DataPropertyName = "AllergyID";
-            //this.dgvTxtAllergy.DataPropertyName = "Allergy";
-            //this.dgvTxtReaction.DataPropertyName = "Reaction";
-            //this.dgvCboSeverity.DataPropertyName = "Severity";
-            //this.dgvTxtRemark.DataPropertyName = "Remark";
-            //this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
-            //this.dgvTxtEntryUser.DataPropertyName = "EntryUser";
             this.dataGridAllergies.AutoGenerateColumns = false;
-
             bsAllergies = new BindingSource();
-
 
             Load_Allergies();
             Init_Vaccination_Grid();
 
+            this.lstRiskFactor.SelectionMode = SelectionMode.None;
+            bsRiskFactor = new BindingSource();
+            Load_Previous_History();
+
             Fill_Tree();
+        }
+
+        private int GetRowInt(DataRow row, string colName)
+        {
+            if (row == null || !row.Table.Columns.Contains(colName)) return 0;
+            object val = row[colName];
+            if (val == null || val == DBNull.Value) return 0;
+            return int.TryParse(val.ToString().Trim(), out int result) ? result : 0;
+        }
+
+        private void Ensure_Tmp_Row(DataTable dt)
+        {
+            if (dt == null || dt.Rows.Count > 0) return;
+
+            int patientID = UtilitySystem.Sys_PatientID;
+            int userID = UtilitySystem.Sys_UserID;
+            string regNo = UtilitySql.fExecSql("Select ISNULL(RegNo,'') From Patient Where PatientID=" + patientID);
+            string uCode = UtilitySql.fExecSql("Select ISNULL(UCode,'') From Patient Where PatientID=" + patientID);
+            string strAdm = UtilitySql.fExecSql("Select ISNULL(ADMISSION_ID,0) From Patient Where PatientID=" + patientID);
+            int admissionID = int.TryParse(strAdm, out int adm) ? adm : 0;
+
+            DataRow row = dt.NewRow();
+            if (dt.Columns.Contains("PatientID")) row["PatientID"] = patientID;
+            if (dt.Columns.Contains("UserID")) row["UserID"] = userID;
+            if (dt.Columns.Contains("RegNo")) row["RegNo"] = regNo;
+            if (dt.Columns.Contains("UCode")) row["UCode"] = uCode;
+            if (dt.Columns.Contains("AdmissionID")) row["AdmissionID"] = admissionID;
+            if (dt.Columns.Contains("Deleted")) row["Deleted"] = false;
+            if (dt.Columns.Contains("Edited")) row["Edited"] = false;
+            if (dt.Columns.Contains("CreateUser")) row["CreateUser"] = userID;
+            if (dt.Columns.Contains("CreateDT")) row["CreateDT"] = DateTime.Now;
+
+            dt.Rows.Add(row);
+        }
+
+        public void Load_Detail()
+        {
+            dtRelative = UtilitySql.GetDataTable("Select * From History_Relative_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            Ensure_Tmp_Row(dtRelative);
+            bsRelative = new BindingSource();
+            bsRelative.DataSource = dtRelative;
+
+            dtLifeStyle = UtilitySql.GetDataTable("Select * From History_Lifestyle_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            Ensure_Tmp_Row(dtLifeStyle);
+            bsLifeStyle = new BindingSource();
+            bsLifeStyle.DataSource = dtLifeStyle;
+        }
+
+        private void Load_Previous_History()
+        {
+            string sql =
+                "Select rfd.DiseaseID, ISNULL(d.Name, '') As DiseaseName " +
+                "From Risk_Factors_Diseases rfd " +
+                "Join Disease d On rfd.DiseaseID = d.DiseaseID " +
+                "Where rfd.PatientID=" + UtilitySystem.Sys_PatientID + " And ISNULL(rfd.Deleted, 0) = 0 " +
+                "Order By d.Name";
+
+            dtRiskFactor = UtilitySql.GetDataTable(sql, fillOptions.normal);
+            bsRiskFactor.DataSource = dtRiskFactor;
+
+            this.lstRiskFactor.DataSource = bsRiskFactor;
+            this.lstRiskFactor.DisplayMember = "DiseaseName";
+            this.lstRiskFactor.ValueMember = "DiseaseID";
         }
 
         private void Init_Vaccination_Grid()
@@ -196,6 +223,7 @@ namespace EMR_Win.UI
             dtpVaccinationGrid.Font = new Font("Pyidaungsu", 9.5F);
             dtpVaccinationGrid.Visible = false;
 
+            dtpVaccinationGrid.DropDown += (s, e) => { _isCalendarOpen = true; };
             dtpVaccinationGrid.ValueChanged += dtpVaccinationGrid_ValueChanged;
             dtpVaccinationGrid.CloseUp += dtpVaccinationGrid_CloseUp;
             dtpVaccinationGrid.Leave += (s, e) => dtpVaccinationGrid.Visible = false;
@@ -203,6 +231,7 @@ namespace EMR_Win.UI
 
             this.dgvVaccination.Controls.Add(dtpVaccinationGrid);
 
+            this.dgvVaccination.CellMouseDown -= dgvVaccination_CellMouseDown;
             this.dgvVaccination.CellMouseDown += dgvVaccination_CellMouseDown;
             this.dgvVaccination.Scroll += (s, e) => dtpVaccinationGrid.Visible = false;
             this.dgvVaccination.ColumnWidthChanged += (s, e) => dtpVaccinationGrid.Visible = false;
@@ -271,11 +300,6 @@ namespace EMR_Win.UI
                 }
             }
 
-            //foreach (TreeNode rootNode in trvDoc.Nodes)
-            //{
-            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
-            //}
-
             ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
 
             trvDoc.ExpandAll();
@@ -311,7 +335,6 @@ namespace EMR_Win.UI
 
                 if (childNode.Nodes.Count > 0)
                 {
-                    // alternate colors for the next node
                     if (nextColor == firstColor)
                         ColorNodes(childNode, secondColor, firstColor);
                     else
@@ -336,6 +359,17 @@ namespace EMR_Win.UI
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvMedication.DataSource = bsMedicationTmp;
 
+            dtRelative = UtilitySql.GetDataTable("Select * From History_Relative_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            Ensure_Tmp_Row(dtRelative);
+            bsRelative.DataSource = dtRelative;
+            bsRelative.ResetBindings(false);
+
+            dtLifeStyle = UtilitySql.GetDataTable("Select * From History_Lifestyle_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            Ensure_Tmp_Row(dtLifeStyle);
+            bsLifeStyle.DataSource = dtLifeStyle;
+            bsLifeStyle.ResetBindings(false);
+
+            Load_LifeStyle_Status_Check();
             Fill_Tree();
         }
 
@@ -350,7 +384,6 @@ namespace EMR_Win.UI
 
                 this.txtBMI.Text = bmi.ToString("0.00");
 
-                
                 if (bmi < 18.5)
                 {
                     this.txtCondition.Text = "Underweight";
@@ -374,7 +407,6 @@ namespace EMR_Win.UI
                 this.txtCondition.Text = "";
             }
 
-            
             if (this.txtBMI.DataBindings["Text"] != null)
             {
                 this.txtBMI.DataBindings["Text"].WriteValue();
@@ -412,7 +444,7 @@ namespace EMR_Win.UI
             this.txtDiastolic.DataBindings.Add("Text", bsConsultTmp, "Diastolic_blood_pressure", true);
             this.txtGCS.DataBindings.Add("Text", bsConsultTmp, "GCS", true);
 
-            //Consult
+            // Consult
             this.dtpConsultDate.DataBindings.Add("Value", bsConsultTmp, "CDate", true);
             this.dtpConsultTime.DataBindings.Add("Value", bsConsultTmp, "CTime", true);
             this.richTextBoxComplaint.DataBindings.Add("Text", bsConsultTmp, "Complaint", true);
@@ -421,15 +453,110 @@ namespace EMR_Win.UI
             this.richTextBoxDiagnosis.DataBindings.Add("Text", bsConsultTmp, "Diagnosis", true);
             this.richTextBoxFollowUp.DataBindings.Add("Text", bsConsultTmp, "Note", true);
 
-            //Investigation
+            // Investigation
             this.richTextBoxInvestigation.DataBindings.Add("Text", bsConsultTmp, "Investigation", true);
 
-            //Medication
+            // Medication
             this.dtVisitDate.DataBindings.Add("Value", bsConsultTmp, "TreatmentDate", true);
             this.dtAppointmentDate.DataBindings.Add("Value", bsConsultTmp, "AppointmentDate", true);
             this.richTextBoxTreatment.DataBindings.Add("Text", bsConsultTmp, "Treatment", true);
             this.richTextBoxSpecial.DataBindings.Add("Text", bsConsultTmp, "Instruction", true);
             this.richTextBoxRefer.DataBindings.Add("Text", bsConsultTmp, "ReferTo", true);
+
+            // Relative
+            this.txtCancer.DataBindings.Add("Text", bsRelative, "Cancer", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtDiabetes.DataBindings.Add("Text", bsRelative, "Diabetes", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtHeartProblems.DataBindings.Add("Text", bsRelative, "HeartProblems", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtEpilepsy.DataBindings.Add("Text", bsRelative, "Epilepsy", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtSuicide.DataBindings.Add("Text", bsRelative, "Suicide", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtTuberculosis.DataBindings.Add("Text", bsRelative, "Tuberculosis", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtHighBloodPressure.DataBindings.Add("Text", bsRelative, "HighBloodPressure", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtStroke.DataBindings.Add("Text", bsRelative, "Stroke", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtMentalIllness.DataBindings.Add("Text", bsRelative, "MentalIllness", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOtherRelative.DataBindings.Add("Text", bsRelative, "Other", true, DataSourceUpdateMode.OnPropertyChanged);
+
+            // LifeStyle
+            this.txtTobacco.DataBindings.Add("Text", bsLifeStyle, "TobaccoDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtCoffee.DataBindings.Add("Text", bsLifeStyle, "CoffeeDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtAlcohol.DataBindings.Add("Text", bsLifeStyle, "AlcoholDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtRecreationalDrugs.DataBindings.Add("Text", bsLifeStyle, "RecreationalDrugsDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtCounseling.DataBindings.Add("Text", bsLifeStyle, "CounselingDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtExercisePatterns.DataBindings.Add("Text", bsLifeStyle, "ExercisePatternsDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtHazardousActivities.DataBindings.Add("Text", bsLifeStyle, "HazardousActivitiesDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtSleepPatterns.DataBindings.Add("Text", bsLifeStyle, "SleepPatternsDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtSeatbeltUse.DataBindings.Add("Text", bsLifeStyle, "SeatbeltUseDesp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOtherLifeStyle.DataBindings.Add("Text", bsLifeStyle, "Other", true, DataSourceUpdateMode.OnPropertyChanged);
+
+            this.txtTobaccoStatus.DataBindings.Add("Text", bsLifeStyle, "Tobacco", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtCoffeeStatus.DataBindings.Add("Text", bsLifeStyle, "Coffee", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtAlcoholStatus.DataBindings.Add("Text", bsLifeStyle, "Alcohol", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtRecreationalDrugsStatus.DataBindings.Add("Text", bsLifeStyle, "RecreationalDrugs", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtCounselingStatus.DataBindings.Add("Text", bsLifeStyle, "Counseling", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtExercisePatternsStatus.DataBindings.Add("Text", bsLifeStyle, "ExercisePatterns", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtHazardousActivitiesStatus.DataBindings.Add("Text", bsLifeStyle, "HazardousActivities", true, DataSourceUpdateMode.OnPropertyChanged);
+
+            this.dtpTobacco.DataBindings.Add("Value", bsLifeStyle, "TobaccoQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpCoffee.DataBindings.Add("Value", bsLifeStyle, "CoffeeQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpAlcohol.DataBindings.Add("Value", bsLifeStyle, "AlcoholQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpRDrug.DataBindings.Add("Value", bsLifeStyle, "RecreationalDrugsQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpCounseling.DataBindings.Add("Value", bsLifeStyle, "CounselingQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpExercise.DataBindings.Add("Value", bsLifeStyle, "ExercisePatternsQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+            this.dtpHazard.DataBindings.Add("Value", bsLifeStyle, "HazardousActivitiesQuitDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Today);
+
+            Load_LifeStyle_Status_Check();
+        }
+
+        private void Load_LifeStyle_Status_Check()
+        {
+            if (dtLifeStyle == null || dtLifeStyle.Rows.Count == 0) return;
+
+            DataRow row = dtLifeStyle.Rows[0];
+
+            SetLifeStyleRadio(GetRowInt(row, "Tobacco"), rdoTCurrent, rdoTQuit, rdoTNever, rdoTNA);
+            SetLifeStyleRadio(GetRowInt(row, "Coffee"), rdoCCurrent, rdoCQuit, rdoCNever, rdoCNA);
+            SetLifeStyleRadio(GetRowInt(row, "Alcohol"), rdoACurrent, rdoAQuit, rdoANever, rdoANA);
+            SetLifeStyleRadio(GetRowInt(row, "RecreationalDrugs"), rdoRCurrent, rdoRQuit, rdoRNever, rdoRNA);
+            SetLifeStyleRadio(GetRowInt(row, "Counseling"), rdoGCurrent, rdoGQuit, rdoGNever, rdoGNA);
+            SetLifeStyleRadio(GetRowInt(row, "ExercisePatterns"), rdoECurrent, rdoEQuit, rdoENever, rdoENA);
+            SetLifeStyleRadio(GetRowInt(row, "HazardousActivities"), rdoHCurrent, rdoHQuit, rdoHNever, rdoHNA);
+        }
+
+        private int GetLifeStyleStatus(RadioButton rdoCur, RadioButton rdoQuit, RadioButton rdoNever, RadioButton rdoNA)
+        {
+            if (rdoCur.Checked) return 1;
+            if (rdoQuit.Checked) return 2;
+            if (rdoNever.Checked) return 3;
+            if (rdoNA.Checked) return 4;
+            return 0;
+        }
+
+        private void SetLifeStyleRadio(int status, RadioButton rdoCur, RadioButton rdoQuit, RadioButton rdoNever, RadioButton rdoNA)
+        {
+            if (status == 1) rdoCur.Checked = true;
+            else if (status == 2) rdoQuit.Checked = true;
+            else if (status == 3) rdoNever.Checked = true;
+            else rdoNA.Checked = true;
+        }
+
+        private void Sync_LifeStyle_Status()
+        {
+            if (dtLifeStyle == null || dtLifeStyle.Rows.Count == 0) return;
+
+            DataRow row = dtLifeStyle.Rows[0];
+            if (dtLifeStyle.Columns.Contains("Tobacco"))
+                row["Tobacco"] = GetLifeStyleStatus(rdoTCurrent, rdoTQuit, rdoTNever, rdoTNA);
+            if (dtLifeStyle.Columns.Contains("Coffee"))
+                row["Coffee"] = GetLifeStyleStatus(rdoCCurrent, rdoCQuit, rdoCNever, rdoCNA);
+            if (dtLifeStyle.Columns.Contains("Alcohol"))
+                row["Alcohol"] = GetLifeStyleStatus(rdoACurrent, rdoAQuit, rdoANever, rdoANA);
+            if (dtLifeStyle.Columns.Contains("RecreationalDrugs"))
+                row["RecreationalDrugs"] = GetLifeStyleStatus(rdoRCurrent, rdoRQuit, rdoRNever, rdoRNA);
+            if (dtLifeStyle.Columns.Contains("Counseling"))
+                row["Counseling"] = GetLifeStyleStatus(rdoGCurrent, rdoGQuit, rdoGNever, rdoGNA);
+            if (dtLifeStyle.Columns.Contains("ExercisePatterns"))
+                row["ExercisePatterns"] = GetLifeStyleStatus(rdoECurrent, rdoEQuit, rdoENever, rdoENA);
+            if (dtLifeStyle.Columns.Contains("HazardousActivities"))
+                row["HazardousActivities"] = GetLifeStyleStatus(rdoHCurrent, rdoHQuit, rdoHNever, rdoHNA);
         }
 
         private void Search_Patient_Info()
@@ -466,7 +593,7 @@ namespace EMR_Win.UI
             this.txtDiastolic.Text = UtilitySql.fExecSql("Select Diastolic_blood_pressure From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             this.txtGCS.Text = UtilitySql.fExecSql("Select GCS From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
-            //Consult
+            // Consult
             string strCDate = UtilitySql.fExecSql("Select CDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             string strCTime = UtilitySql.fExecSql("Select CTime From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             strCDate = strCDate != "" ? strCDate : DateTime.Today.ToString("dd/MM/yyyy");
@@ -479,10 +606,10 @@ namespace EMR_Win.UI
             this.richTextBoxDiagnosis.Text = UtilitySql.fExecSql("Select Diagnosis From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             this.richTextBoxFollowUp.Text = UtilitySql.fExecSql("Select Note From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
-            //Investigation
+            // Investigation
             this.richTextBoxInvestigation.Text = UtilitySql.fExecSql("Select Investigation From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
 
-            //Medication
+            // Medication
             string strTDate = UtilitySql.fExecSql("Select TreatmentDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             string strADate = UtilitySql.fExecSql("Select AppointmentDate From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             strTDate = strTDate != "" ? strTDate : DateTime.Today.ToString("dd/MM/yyyy");
@@ -492,8 +619,6 @@ namespace EMR_Win.UI
             this.richTextBoxTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             this.richTextBoxSpecial.Text = UtilitySql.fExecSql("Select Instruction From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
             this.richTextBoxRefer.Text = UtilitySql.fExecSql("Select ReferTo From Consult_Tmp Where UserID= " + UtilitySystem.Sys_UserID + " And ConsultID=" + this.txtConsultID.Text);
-
-            
         }
 
         private void btnNew_Click(object sender, EventArgs e)
@@ -522,7 +647,6 @@ namespace EMR_Win.UI
 
             Reload_Data();
 
-            
             this.cmbDoctor.SelectedIndex = -1;
             this.cmbConsType.SelectedIndex = -1;
             this.cboPatientType.SelectedIndex = -1;
@@ -537,20 +661,25 @@ namespace EMR_Win.UI
         {
             try
             {
-                bsConsultTmp.EndEdit();
+                this.Validate();
 
+                bsConsultTmp.EndEdit();
                 if (dtConsultTmp.Rows.Count > 0)
                 {
                     this.txtConsultID.Text = dtConsultTmp.Rows[0]["ConsultID"].ToString();
                 }
-
                 UtilitySql.SaveData("SELECT * FROM Consult_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtConsultTmp);
 
                 bsMedicationTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM Medication_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtMedicationTmp);
 
-                //bsAllergies.EndEdit();
-                //UtilitySql.SaveData("SELECT * FROM Patient_Allergy WHERE PatientID = " + UtilitySystem.Sys_PatientID, dtAllergies);
+                bsRelative.EndEdit();
+                UtilitySql.SaveData("SELECT * FROM History_Relative_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtRelative);
+
+                bsLifeStyle.EndEdit();
+                Sync_LifeStyle_Status();
+                bsLifeStyle.EndEdit();
+                UtilitySql.SaveData("SELECT * FROM History_Lifestyle_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtLifeStyle);
 
                 Save_Vaccination();
 
@@ -562,7 +691,7 @@ namespace EMR_Win.UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -610,10 +739,8 @@ namespace EMR_Win.UI
 
         private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            // Get the exact text of the clicked option
             string selectedText = e.ClickedItem.Text;
 
-            // Use a switch statement to run different code for each option
             switch (selectedText)
             {
                 case "Save":
@@ -667,10 +794,8 @@ namespace EMR_Win.UI
             {
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {
-                    
                     this.txtGCS.Text = frm.GcsScore.ToString();
 
-                    
                     if (this.txtGCS.DataBindings["Text"] != null)
                     {
                         this.txtGCS.DataBindings["Text"].WriteValue();
@@ -686,7 +811,6 @@ namespace EMR_Win.UI
 
         private void Show_Doctor_Spec()
         {
-            
             if (this.cmbDoctor.SelectedValue == null || this.cmbDoctor.SelectedValue is DataRowView)
             {
                 this.lblSpec.Text = "";
@@ -773,8 +897,6 @@ namespace EMR_Win.UI
         {
 
         }
-
-
 
         private void dgvVaccination_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
@@ -863,7 +985,6 @@ namespace EMR_Win.UI
 
         private void dtpVaccinationGrid_ValueChanged(object sender, EventArgs e)
         {
-            // Calendar ပွင့်နေတုန်း လပြောင်းရွေးနေရင် ကြိုမထည့်သေးဘဲ CloseUp မှ တစ်ခါတည်း ထည့်ခြင်း
             if (_isSettingVaccinDate || _isCalendarOpen) return;
             Apply_Vaccination_Date();
         }
@@ -974,6 +1095,131 @@ namespace EMR_Win.UI
             }
         }
 
-       
+        private void btnPrevHis_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_PatientID = string.IsNullOrEmpty(this.txtPatientID.Text)
+                ? UtilitySystem.Sys_PatientID
+                : Convert.ToInt32(this.txtPatientID.Text);
+
+            if (int.TryParse(this.txtConsultID.Text, out int consultID) && consultID > 0)
+            {
+                UtilitySystem.Sys_ConsultID = consultID;
+            }
+
+            using (Risk_Factor_Disease frm = new Risk_Factor_Disease())
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    Load_Previous_History();
+                }
+            }
+        }
+
+        private void btnSync_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string uPregNo = this.txtUPregNo.Text.Trim();
+                if (string.IsNullOrEmpty(uPregNo))
+                {
+                    uPregNo = this.lblRegNo.Text.Trim();
+                    this.txtUPregNo.Text = uPregNo;
+                }
+
+                if (string.IsNullOrEmpty(uPregNo))
+                {
+                    MessageBox.Show("Please enter U Preg No.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string safeUPregNo = uPregNo.Replace("'", "''");
+                string sql =
+                    "SELECT LAB_ID, LAB_VOU_NO, BATCH_ID, DOCTOR_ID, TECH_ID, LAB_DATE, LAB_TIME, U_PREG_NO, " +
+                    "       LAB_VOU_NO || ' (' || TO_CHAR(LAB_DATE, 'dd/MM/yyyy') || ')' AS DISPLAY_NAME " +
+                    "FROM ICARENEW.LAB_HIS " +
+                    "WHERE U_PREG_NO = '" + safeUPregNo + "' " +
+                    "  AND NVL(IS_DELETED, 0) = 0 " +
+                    "ORDER BY LAB_DATE DESC, LAB_ID DESC";
+
+                dtLabHis = UtilityOracle.GetDataTable(sql, fillOptions.normal);
+
+                this.listBoxLabResult.SelectedIndexChanged -= listBoxLabResult_SelectedIndexChanged;
+                this.listBoxLabResult.DataSource = null;
+
+                if (dtLabHis == null || dtLabHis.Rows.Count == 0)
+                {
+                    Clear_Lab_Header();
+                    this.dgvLabTestResult.DataSource = null;
+                    MessageBox.Show("No lab records found for this U Preg No.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                this.listBoxLabResult.DataSource = dtLabHis;
+                this.listBoxLabResult.DisplayMember = "DISPLAY_NAME";
+                this.listBoxLabResult.ValueMember = "LAB_ID";
+                this.listBoxLabResult.SelectedIndexChanged += listBoxLabResult_SelectedIndexChanged;
+
+                Show_Selected_Lab_Header();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void listBoxLabResult_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Show_Selected_Lab_Header();
+        }
+
+        private void Show_Selected_Lab_Header()
+        {
+            if (!(this.listBoxLabResult.SelectedItem is DataRowView drv))
+            {
+                Clear_Lab_Header();
+                return;
+            }
+
+            this.txtLabVouNo.Text = drv["LAB_VOU_NO"] == DBNull.Value ? "" : drv["LAB_VOU_NO"].ToString();
+            this.txtBatchID.Text = drv["BATCH_ID"] == DBNull.Value ? "" : drv["BATCH_ID"].ToString();
+
+            if (drv["DOCTOR_ID"] != DBNull.Value && int.TryParse(drv["DOCTOR_ID"].ToString(), out int docID))
+                this.cboLabDoctor.SelectedValue = docID;
+            else
+                this.cboLabDoctor.SelectedIndex = -1;
+
+            if (drv["TECH_ID"] != DBNull.Value && int.TryParse(drv["TECH_ID"].ToString(), out int techID))
+                this.cboTechnician.SelectedValue = techID;
+            else
+                this.cboTechnician.SelectedIndex = -1;
+
+            this.txtLabDate.Text = drv["LAB_DATE"] != DBNull.Value && DateTime.TryParse(drv["LAB_DATE"].ToString(), out DateTime labDt)
+                ? labDt.ToString("dd/MM/yyyy")
+                : "";
+
+            this.txtLabTime.Text = drv["LAB_TIME"] != DBNull.Value && DateTime.TryParse(drv["LAB_TIME"].ToString(), out DateTime labTm)
+                ? labTm.ToString("hh:mm tt")
+                : "";
+
+            if (drv["LAB_ID"] != DBNull.Value && long.TryParse(drv["LAB_ID"].ToString(), out long labID))
+            {
+                Load_Lab_Test_Detail(labID);
+            }
+        }
+
+        private void Clear_Lab_Header()
+        {
+            this.txtLabVouNo.Text = "";
+            this.txtBatchID.Text = "";
+            this.cboLabDoctor.SelectedIndex = -1;
+            this.cboTechnician.SelectedIndex = -1;
+            this.txtLabDate.Text = "";
+            this.txtLabTime.Text = "";
+        }
+
+        private void Load_Lab_Test_Detail(long labID)
+        {
+            // LAB_TEST_HIS column ပုံစံရတာနဲ့ dgvLabTestResult DataPropertyName တွေပါ တစ်ခါတည်း ချိတ်ရေးပေးပါမယ်
+        }
     }
 }
