@@ -35,12 +35,14 @@ namespace EMR_Win.UI
             this.lblPrevHis = new System.Windows.Forms.Label();
             this.gPanelLeft = new EMR_Win.Controls.GradientPanel();
             this.chkListLeft = new System.Windows.Forms.CheckedListBox();
+            this.txtExamID = new System.Windows.Forms.TextBox();
+            this.txtDiseaseID = new System.Windows.Forms.TextBox();
+            this.txtPatientID = new System.Windows.Forms.TextBox();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
             this.dgvExam = new System.Windows.Forms.DataGridView();
             this.dgvETxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvETxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtExamID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtExamName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvEChkNA = new System.Windows.Forms.DataGridViewCheckBoxColumn();
@@ -49,9 +51,6 @@ namespace EMR_Win.UI
             this.dgvETxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtNote = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvETxtRemark = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtPatientID = new System.Windows.Forms.TextBox();
-            this.txtDiseaseID = new System.Windows.Forms.TextBox();
-            this.txtExamID = new System.Windows.Forms.TextBox();
             this.gPanelTop.SuspendLayout();
             this.gPanelLeft.SuspendLayout();
             this.gPanelFill.SuspendLayout();
@@ -136,6 +135,28 @@ namespace EMR_Win.UI
             this.chkListLeft.Size = new System.Drawing.Size(300, 614);
             this.chkListLeft.TabIndex = 0;
             this.chkListLeft.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.chkListLeft_ItemCheck);
+            this.chkListLeft.SelectedIndexChanged += new System.EventHandler(this.chkListLeft_SelectedIndexChanged);
+            // 
+            // txtExamID
+            // 
+            this.txtExamID.Location = new System.Drawing.Point(159, 152);
+            this.txtExamID.Name = "txtExamID";
+            this.txtExamID.Size = new System.Drawing.Size(29, 22);
+            this.txtExamID.TabIndex = 7;
+            // 
+            // txtDiseaseID
+            // 
+            this.txtDiseaseID.Location = new System.Drawing.Point(124, 152);
+            this.txtDiseaseID.Name = "txtDiseaseID";
+            this.txtDiseaseID.Size = new System.Drawing.Size(29, 22);
+            this.txtDiseaseID.TabIndex = 6;
+            // 
+            // txtPatientID
+            // 
+            this.txtPatientID.Location = new System.Drawing.Point(89, 152);
+            this.txtPatientID.Name = "txtPatientID";
+            this.txtPatientID.Size = new System.Drawing.Size(29, 22);
+            this.txtPatientID.TabIndex = 5;
             // 
             // gPanelFill
             // 
@@ -158,7 +179,6 @@ namespace EMR_Win.UI
             this.dgvETxtPatientID,
             this.dgvETxtConsultID,
             this.dgvETxtUserID,
-            this.dgvETxtUpdated,
             this.dgvETxtExamID,
             this.dgvETxtExamName,
             this.dgvEChkNA,
@@ -174,6 +194,8 @@ namespace EMR_Win.UI
             this.dgvExam.RowTemplate.Height = 24;
             this.dgvExam.Size = new System.Drawing.Size(932, 614);
             this.dgvExam.TabIndex = 0;
+            this.dgvExam.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvExam_CellValueChanged);
+            this.dgvExam.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvExam_CurrentCellDirtyStateChanged);
             // 
             // dgvETxtPatientID
             // 
@@ -201,15 +223,6 @@ namespace EMR_Win.UI
             this.dgvETxtUserID.Name = "dgvETxtUserID";
             this.dgvETxtUserID.Visible = false;
             this.dgvETxtUserID.Width = 125;
-            // 
-            // dgvETxtUpdated
-            // 
-            this.dgvETxtUpdated.DataPropertyName = "Updated";
-            this.dgvETxtUpdated.HeaderText = "Updated";
-            this.dgvETxtUpdated.MinimumWidth = 6;
-            this.dgvETxtUpdated.Name = "dgvETxtUpdated";
-            this.dgvETxtUpdated.Visible = false;
-            this.dgvETxtUpdated.Width = 125;
             // 
             // dgvETxtExamID
             // 
@@ -276,27 +289,6 @@ namespace EMR_Win.UI
             this.dgvETxtRemark.Name = "dgvETxtRemark";
             this.dgvETxtRemark.Width = 125;
             // 
-            // txtPatientID
-            // 
-            this.txtPatientID.Location = new System.Drawing.Point(89, 152);
-            this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(29, 22);
-            this.txtPatientID.TabIndex = 5;
-            // 
-            // txtDiseaseID
-            // 
-            this.txtDiseaseID.Location = new System.Drawing.Point(124, 152);
-            this.txtDiseaseID.Name = "txtDiseaseID";
-            this.txtDiseaseID.Size = new System.Drawing.Size(29, 22);
-            this.txtDiseaseID.TabIndex = 6;
-            // 
-            // txtExamID
-            // 
-            this.txtExamID.Location = new System.Drawing.Point(159, 152);
-            this.txtExamID.Name = "txtExamID";
-            this.txtExamID.Size = new System.Drawing.Size(29, 22);
-            this.txtExamID.TabIndex = 7;
-            // 
             // Risk_Factor_Disease
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -326,10 +318,14 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblPrevHis;
         private System.Windows.Forms.CheckedListBox chkListLeft;
         private System.Windows.Forms.DataGridView dgvExam;
+        private System.Windows.Forms.Button btnSaveClose;
+        private System.Windows.Forms.Label lblSaveClose;
+        private System.Windows.Forms.TextBox txtExamID;
+        private System.Windows.Forms.TextBox txtDiseaseID;
+        private System.Windows.Forms.TextBox txtPatientID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtPatientID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtConsultID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtUserID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtUpdated;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtExamID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtExamName;
         private System.Windows.Forms.DataGridViewCheckBoxColumn dgvEChkNA;
@@ -338,10 +334,5 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtNote;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvETxtRemark;
-        private System.Windows.Forms.Button btnSaveClose;
-        private System.Windows.Forms.Label lblSaveClose;
-        private System.Windows.Forms.TextBox txtExamID;
-        private System.Windows.Forms.TextBox txtDiseaseID;
-        private System.Windows.Forms.TextBox txtPatientID;
     }
 }
