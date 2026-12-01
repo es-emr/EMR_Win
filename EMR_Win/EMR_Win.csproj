@@ -473,6 +473,12 @@
     <Compile Include="UI\frmMedicalDischargeRecord.Designer.cs">
       <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmMedicalRecordEyesCare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordEyesCare.Designer.cs">
+      <DependentUpon>frmMedicalRecordEyesCare.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmMedicalRecordDocument.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -957,6 +963,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
       <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordEyesCare.resx">
+      <DependentUpon>frmMedicalRecordEyesCare.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecordDocument.resx">
       <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>

@@ -34,12 +34,14 @@ namespace EMR_Win.UI
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             this.ctxMenuOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -86,16 +88,11 @@ namespace EMR_Win.UI
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
+            this.lblVaccination = new System.Windows.Forms.Label();
+            this.lblLifeStyle = new System.Windows.Forms.Label();
+            this.lblRelatives = new System.Windows.Forms.Label();
+            this.lblChgMetric = new System.Windows.Forms.Label();
             this.trvDoc = new System.Windows.Forms.TreeView();
-            this.dgvAllergies = new System.Windows.Forms.DataGridView();
-            this.dgvTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvCboSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblAllergies = new System.Windows.Forms.Label();
             this.dgvLabResult = new System.Windows.Forms.DataGridView();
             this.dgvLTRTxtLabID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -109,13 +106,13 @@ namespace EMR_Win.UI
             this.lblBPressure = new System.Windows.Forms.Label();
             this.lblRRate = new System.Windows.Forms.Label();
             this.lblTemp = new System.Windows.Forms.Label();
-            this.lblBloodCondition = new System.Windows.Forms.Label();
+            this.lblBMICondition = new System.Windows.Forms.Label();
             this.lblRBSData = new System.Windows.Forms.Label();
             this.lblGCSData = new System.Windows.Forms.Label();
             this.lblGCS = new System.Windows.Forms.Label();
             this.lblRBS = new System.Windows.Forms.Label();
             this.lblBMI = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.lblWeight = new System.Windows.Forms.Label();
             this.lblHeight = new System.Windows.Forms.Label();
             this.lblBloodData2 = new System.Windows.Forms.Label();
             this.lblBloodData1 = new System.Windows.Forms.Label();
@@ -154,7 +151,7 @@ namespace EMR_Win.UI
             this.lblNote = new System.Windows.Forms.Label();
             this.lblPrevHis = new System.Windows.Forms.Label();
             this.lblHOPI = new System.Windows.Forms.Label();
-            this.lblResult = new System.Windows.Forms.Label();
+            this.lblLabResult = new System.Windows.Forms.Label();
             this.lblVitals = new System.Windows.Forms.Label();
             this.lblDiagnosis = new System.Windows.Forms.Label();
             this.btnTrashBin = new System.Windows.Forms.Button();
@@ -196,6 +193,32 @@ namespace EMR_Win.UI
             this.txtUPregNo = new System.Windows.Forms.TextBox();
             this.richTextReferTo = new System.Windows.Forms.RichTextBox();
             this.richTextPrevHistory = new System.Windows.Forms.RichTextBox();
+            this.richTextRelatives = new System.Windows.Forms.RichTextBox();
+            this.richTextLifeStyle = new System.Windows.Forms.RichTextBox();
+            this.dgvAllergies = new System.Windows.Forms.DataGridView();
+            this.dgvTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtPAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAllergyID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtAllergy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtReaction = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvCboSeverity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEntryDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvTxtEntryUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccination = new System.Windows.Forms.DataGridView();
+            this.dgvVaccineTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtUCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtAdmissionID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccinationID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccinationName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtAppDateTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccinationDateTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccinator = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtVaccinationSite = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvVaccineTxtRemark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblExit = new System.Windows.Forms.Label();
@@ -214,12 +237,13 @@ namespace EMR_Win.UI
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelBody.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllergies)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLabResult)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMedication)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllergies)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVaccination)).BeginInit();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.SuspendLayout();
@@ -548,8 +572,11 @@ namespace EMR_Win.UI
             this.panelBody.AutoScroll = true;
             this.panelBody.Color1 = System.Drawing.Color.White;
             this.panelBody.Color2 = System.Drawing.Color.White;
+            this.panelBody.Controls.Add(this.lblVaccination);
+            this.panelBody.Controls.Add(this.lblLifeStyle);
+            this.panelBody.Controls.Add(this.lblRelatives);
+            this.panelBody.Controls.Add(this.lblChgMetric);
             this.panelBody.Controls.Add(this.trvDoc);
-            this.panelBody.Controls.Add(this.dgvAllergies);
             this.panelBody.Controls.Add(this.lblAllergies);
             this.panelBody.Controls.Add(this.dgvLabResult);
             this.panelBody.Controls.Add(this.panel1);
@@ -570,7 +597,7 @@ namespace EMR_Win.UI
             this.panelBody.Controls.Add(this.lblNote);
             this.panelBody.Controls.Add(this.lblPrevHis);
             this.panelBody.Controls.Add(this.lblHOPI);
-            this.panelBody.Controls.Add(this.lblResult);
+            this.panelBody.Controls.Add(this.lblLabResult);
             this.panelBody.Controls.Add(this.lblVitals);
             this.panelBody.Controls.Add(this.lblDiagnosis);
             this.panelBody.Controls.Add(this.btnTrashBin);
@@ -602,12 +629,84 @@ namespace EMR_Win.UI
             this.panelBody.Controls.Add(this.txtUPregNo);
             this.panelBody.Controls.Add(this.richTextReferTo);
             this.panelBody.Controls.Add(this.richTextPrevHistory);
+            this.panelBody.Controls.Add(this.richTextRelatives);
+            this.panelBody.Controls.Add(this.richTextLifeStyle);
+            this.panelBody.Controls.Add(this.dgvAllergies);
+            this.panelBody.Controls.Add(this.dgvVaccination);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 91);
             this.panelBody.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.panelBody.Name = "panelBody";
             this.panelBody.Size = new System.Drawing.Size(1543, 726);
             this.panelBody.TabIndex = 1;
+            // 
+            // lblVaccination
+            // 
+            this.lblVaccination.BackColor = System.Drawing.Color.Transparent;
+            this.lblVaccination.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblVaccination.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVaccination.ForeColor = System.Drawing.Color.Green;
+            this.lblVaccination.Location = new System.Drawing.Point(1240, 334);
+            this.lblVaccination.Name = "lblVaccination";
+            this.lblVaccination.Size = new System.Drawing.Size(112, 30);
+            this.lblVaccination.TabIndex = 51;
+            this.lblVaccination.Text = ">> Vaccination";
+            this.lblVaccination.Click += new System.EventHandler(this.lblVaccination_Click);
+            this.lblVaccination.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lblVaccination_MouseDown);
+            this.lblVaccination.MouseLeave += new System.EventHandler(this.lblVaccination_MouseLeave);
+            this.lblVaccination.MouseHover += new System.EventHandler(this.lblVaccination_MouseHover);
+            this.lblVaccination.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblVaccination_MouseUp);
+            // 
+            // lblLifeStyle
+            // 
+            this.lblLifeStyle.BackColor = System.Drawing.Color.Transparent;
+            this.lblLifeStyle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblLifeStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLifeStyle.ForeColor = System.Drawing.Color.Green;
+            this.lblLifeStyle.Location = new System.Drawing.Point(694, 261);
+            this.lblLifeStyle.Name = "lblLifeStyle";
+            this.lblLifeStyle.Size = new System.Drawing.Size(92, 25);
+            this.lblLifeStyle.TabIndex = 48;
+            this.lblLifeStyle.Text = ">> Life Style";
+            this.lblLifeStyle.Click += new System.EventHandler(this.lblLifeStyle_Click);
+            this.lblLifeStyle.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lblLifeStyle_MouseDown);
+            this.lblLifeStyle.MouseLeave += new System.EventHandler(this.lblLifeStyle_MouseLeave);
+            this.lblLifeStyle.MouseHover += new System.EventHandler(this.lblLifeStyle_MouseHover);
+            this.lblLifeStyle.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblLifeStyle_MouseUp);
+            // 
+            // lblRelatives
+            // 
+            this.lblRelatives.BackColor = System.Drawing.Color.Transparent;
+            this.lblRelatives.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblRelatives.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRelatives.ForeColor = System.Drawing.Color.Green;
+            this.lblRelatives.Location = new System.Drawing.Point(865, 145);
+            this.lblRelatives.Name = "lblRelatives";
+            this.lblRelatives.Size = new System.Drawing.Size(148, 27);
+            this.lblRelatives.TabIndex = 47;
+            this.lblRelatives.Text = ">> Relatives";
+            this.lblRelatives.Click += new System.EventHandler(this.lblRelatives_Click);
+            this.lblRelatives.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lblRelatives_MouseDown);
+            this.lblRelatives.MouseLeave += new System.EventHandler(this.lblRelatives_MouseLeave);
+            this.lblRelatives.MouseHover += new System.EventHandler(this.lblRelatives_MouseHover);
+            this.lblRelatives.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblRelatives_MouseUp);
+            // 
+            // lblChgMetric
+            // 
+            this.lblChgMetric.BackColor = System.Drawing.Color.Transparent;
+            this.lblChgMetric.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblChgMetric.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChgMetric.ForeColor = System.Drawing.Color.Green;
+            this.lblChgMetric.Location = new System.Drawing.Point(1438, 61);
+            this.lblChgMetric.Name = "lblChgMetric";
+            this.lblChgMetric.Size = new System.Drawing.Size(89, 27);
+            this.lblChgMetric.TabIndex = 46;
+            this.lblChgMetric.Text = ">> Feet / Lb";
+            this.lblChgMetric.Click += new System.EventHandler(this.lblChgMetric_Click);
+            this.lblChgMetric.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lblChgMetric_MouseDown);
+            this.lblChgMetric.MouseLeave += new System.EventHandler(this.lblChgMetric_MouseLeave);
+            this.lblChgMetric.MouseHover += new System.EventHandler(this.lblChgMetric_MouseHover);
+            this.lblChgMetric.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblChgMetric_MouseUp);
             // 
             // trvDoc
             // 
@@ -617,122 +716,30 @@ namespace EMR_Win.UI
             this.trvDoc.Size = new System.Drawing.Size(456, 301);
             this.trvDoc.TabIndex = 41;
             // 
-            // dgvAllergies
-            // 
-            this.dgvAllergies.AllowUserToAddRows = false;
-            this.dgvAllergies.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.dgvAllergies.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvAllergies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllergies.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dgvTxtAdmissionID,
-            this.dgvTxtPAllergyID,
-            this.dgvTxtAllergyID,
-            this.dgvTxtAllergy,
-            this.dgvTxtReaction,
-            this.dgvCboSeverity,
-            this.dgvTxtEntryDate,
-            this.dgvTxtEntryUser});
-            this.dgvAllergies.Location = new System.Drawing.Point(1053, 563);
-            this.dgvAllergies.Name = "dgvAllergies";
-            this.dgvAllergies.ReadOnly = true;
-            this.dgvAllergies.RowHeadersWidth = 51;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvAllergies.RowsDefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvAllergies.RowTemplate.Height = 24;
-            this.dgvAllergies.Size = new System.Drawing.Size(474, 151);
-            this.dgvAllergies.TabIndex = 40;
-            // 
-            // dgvTxtAdmissionID
-            // 
-            this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
-            this.dgvTxtAdmissionID.HeaderText = "AdmissionID";
-            this.dgvTxtAdmissionID.MinimumWidth = 6;
-            this.dgvTxtAdmissionID.Name = "dgvTxtAdmissionID";
-            this.dgvTxtAdmissionID.ReadOnly = true;
-            this.dgvTxtAdmissionID.Visible = false;
-            // 
-            // dgvTxtPAllergyID
-            // 
-            this.dgvTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
-            this.dgvTxtPAllergyID.HeaderText = "P_Allergy_ID";
-            this.dgvTxtPAllergyID.MinimumWidth = 6;
-            this.dgvTxtPAllergyID.Name = "dgvTxtPAllergyID";
-            this.dgvTxtPAllergyID.ReadOnly = true;
-            this.dgvTxtPAllergyID.Visible = false;
-            // 
-            // dgvTxtAllergyID
-            // 
-            this.dgvTxtAllergyID.DataPropertyName = "AllergyID";
-            this.dgvTxtAllergyID.HeaderText = "AllergyID";
-            this.dgvTxtAllergyID.MinimumWidth = 6;
-            this.dgvTxtAllergyID.Name = "dgvTxtAllergyID";
-            this.dgvTxtAllergyID.ReadOnly = true;
-            this.dgvTxtAllergyID.Visible = false;
-            // 
-            // dgvTxtAllergy
-            // 
-            this.dgvTxtAllergy.DataPropertyName = "Allergies";
-            this.dgvTxtAllergy.HeaderText = "Allergy";
-            this.dgvTxtAllergy.MinimumWidth = 6;
-            this.dgvTxtAllergy.Name = "dgvTxtAllergy";
-            this.dgvTxtAllergy.ReadOnly = true;
-            // 
-            // dgvTxtReaction
-            // 
-            this.dgvTxtReaction.DataPropertyName = "Reactions";
-            this.dgvTxtReaction.HeaderText = "Reactions";
-            this.dgvTxtReaction.MinimumWidth = 6;
-            this.dgvTxtReaction.Name = "dgvTxtReaction";
-            this.dgvTxtReaction.ReadOnly = true;
-            // 
-            // dgvCboSeverity
-            // 
-            this.dgvCboSeverity.DataPropertyName = "SeverityName";
-            this.dgvCboSeverity.HeaderText = "Severity";
-            this.dgvCboSeverity.MinimumWidth = 6;
-            this.dgvCboSeverity.Name = "dgvCboSeverity";
-            this.dgvCboSeverity.ReadOnly = true;
-            // 
-            // dgvTxtEntryDate
-            // 
-            this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
-            this.dgvTxtEntryDate.HeaderText = "Date";
-            this.dgvTxtEntryDate.MinimumWidth = 6;
-            this.dgvTxtEntryDate.Name = "dgvTxtEntryDate";
-            this.dgvTxtEntryDate.ReadOnly = true;
-            this.dgvTxtEntryDate.Visible = false;
-            // 
-            // dgvTxtEntryUser
-            // 
-            this.dgvTxtEntryUser.DataPropertyName = "EntryUserID";
-            this.dgvTxtEntryUser.HeaderText = "EntryUserID";
-            this.dgvTxtEntryUser.MinimumWidth = 6;
-            this.dgvTxtEntryUser.Name = "dgvTxtEntryUser";
-            this.dgvTxtEntryUser.ReadOnly = true;
-            this.dgvTxtEntryUser.Visible = false;
-            // 
             // lblAllergies
             // 
             this.lblAllergies.BackColor = System.Drawing.Color.Transparent;
             this.lblAllergies.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblAllergies.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAllergies.ForeColor = System.Drawing.Color.Green;
-            this.lblAllergies.Location = new System.Drawing.Point(1048, 527);
+            this.lblAllergies.Location = new System.Drawing.Point(1438, 334);
             this.lblAllergies.Name = "lblAllergies";
-            this.lblAllergies.Size = new System.Drawing.Size(112, 33);
+            this.lblAllergies.Size = new System.Drawing.Size(89, 33);
             this.lblAllergies.TabIndex = 39;
-            this.lblAllergies.Text = "Allergies";
+            this.lblAllergies.Text = ">> Allergies";
+            this.lblAllergies.Click += new System.EventHandler(this.lblAllergies_Click);
+            this.lblAllergies.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lblAllergies_MouseDown);
+            this.lblAllergies.MouseLeave += new System.EventHandler(this.lblAllergies_MouseLeave);
+            this.lblAllergies.MouseHover += new System.EventHandler(this.lblAllergies_MouseHover);
+            this.lblAllergies.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblAllergies_MouseUp);
             // 
             // dgvLabResult
             // 
             this.dgvLabResult.AllowUserToAddRows = false;
             this.dgvLabResult.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvLabResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvLabResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvLabResult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLabResult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvLTRTxtLabID,
@@ -745,10 +752,10 @@ namespace EMR_Win.UI
             this.dgvLabResult.Name = "dgvLabResult";
             this.dgvLabResult.ReadOnly = true;
             this.dgvLabResult.RowHeadersWidth = 51;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvLabResult.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvLabResult.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvLabResult.RowTemplate.Height = 24;
-            this.dgvLabResult.Size = new System.Drawing.Size(474, 144);
+            this.dgvLabResult.Size = new System.Drawing.Size(474, 348);
             this.dgvLabResult.TabIndex = 38;
             // 
             // dgvLTRTxtLabID
@@ -813,13 +820,13 @@ namespace EMR_Win.UI
             this.panel1.Controls.Add(this.lblBPressure);
             this.panel1.Controls.Add(this.lblRRate);
             this.panel1.Controls.Add(this.lblTemp);
-            this.panel1.Controls.Add(this.lblBloodCondition);
+            this.panel1.Controls.Add(this.lblBMICondition);
             this.panel1.Controls.Add(this.lblRBSData);
             this.panel1.Controls.Add(this.lblGCSData);
             this.panel1.Controls.Add(this.lblGCS);
             this.panel1.Controls.Add(this.lblRBS);
             this.panel1.Controls.Add(this.lblBMI);
-            this.panel1.Controls.Add(this.label7);
+            this.panel1.Controls.Add(this.lblWeight);
             this.panel1.Controls.Add(this.lblHeight);
             this.panel1.Controls.Add(this.lblBloodData2);
             this.panel1.Controls.Add(this.lblBloodData1);
@@ -885,15 +892,16 @@ namespace EMR_Win.UI
             this.lblTemp.TabIndex = 8;
             this.lblTemp.Text = "Temperature       :";
             // 
-            // lblBloodCondition
+            // lblBMICondition
             // 
-            this.lblBloodCondition.BackColor = System.Drawing.Color.Transparent;
-            this.lblBloodCondition.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblBloodCondition.Font = new System.Drawing.Font("Pyidaungsu", 10F);
-            this.lblBloodCondition.Location = new System.Drawing.Point(364, 146);
-            this.lblBloodCondition.Name = "lblBloodCondition";
-            this.lblBloodCondition.Size = new System.Drawing.Size(83, 26);
-            this.lblBloodCondition.TabIndex = 8;
+            this.lblBMICondition.BackColor = System.Drawing.Color.Transparent;
+            this.lblBMICondition.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblBMICondition.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBMICondition.Location = new System.Drawing.Point(347, 146);
+            this.lblBMICondition.Name = "lblBMICondition";
+            this.lblBMICondition.Size = new System.Drawing.Size(100, 26);
+            this.lblBMICondition.TabIndex = 8;
+            this.lblBMICondition.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lblRBSData
             // 
@@ -951,17 +959,17 @@ namespace EMR_Win.UI
             this.lblBMI.TabIndex = 8;
             this.lblBMI.Text = "BMI                :";
             // 
-            // label7
+            // lblWeight
             // 
-            this.label7.AutoSize = true;
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.label7.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(247, 56);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(101, 26);
-            this.label7.TabIndex = 8;
-            this.label7.Text = "Weight ( kg ) :";
+            this.lblWeight.AutoSize = true;
+            this.lblWeight.BackColor = System.Drawing.Color.Transparent;
+            this.lblWeight.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblWeight.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWeight.Location = new System.Drawing.Point(247, 56);
+            this.lblWeight.Name = "lblWeight";
+            this.lblWeight.Size = new System.Drawing.Size(103, 26);
+            this.lblWeight.TabIndex = 8;
+            this.lblWeight.Text = "Weight ( Kg ) :";
             // 
             // lblHeight
             // 
@@ -971,9 +979,9 @@ namespace EMR_Win.UI
             this.lblHeight.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeight.Location = new System.Drawing.Point(247, 12);
             this.lblHeight.Name = "lblHeight";
-            this.lblHeight.Size = new System.Drawing.Size(103, 26);
+            this.lblHeight.Size = new System.Drawing.Size(105, 26);
             this.lblHeight.TabIndex = 8;
-            this.lblHeight.Text = "Height ( cm ) :";
+            this.lblHeight.Text = "Height ( Cm ) :";
             // 
             // lblBloodData2
             // 
@@ -1125,7 +1133,7 @@ namespace EMR_Win.UI
             this.lblDocStart.BackColor = System.Drawing.Color.Transparent;
             this.lblDocStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblDocStart.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDocStart.Location = new System.Drawing.Point(1341, 10);
+            this.lblDocStart.Location = new System.Drawing.Point(1304, 10);
             this.lblDocStart.Name = "lblDocStart";
             this.lblDocStart.Size = new System.Drawing.Size(17, 26);
             this.lblDocStart.TabIndex = 35;
@@ -1150,7 +1158,7 @@ namespace EMR_Win.UI
             this.lblInfection.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblInfection.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold);
             this.lblInfection.ForeColor = System.Drawing.Color.Maroon;
-            this.lblInfection.Location = new System.Drawing.Point(1342, 60);
+            this.lblInfection.Location = new System.Drawing.Point(1305, 63);
             this.lblInfection.Name = "lblInfection";
             this.lblInfection.Size = new System.Drawing.Size(76, 24);
             this.lblInfection.TabIndex = 34;
@@ -1184,9 +1192,9 @@ namespace EMR_Win.UI
             // 
             this.dgvMedication.AllowUserToAddRows = false;
             this.dgvMedication.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dvgMedTxtAdmissionID,
@@ -1202,8 +1210,8 @@ namespace EMR_Win.UI
             this.dgvMedication.Name = "dgvMedication";
             this.dgvMedication.ReadOnly = true;
             this.dgvMedication.RowHeadersWidth = 51;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.RowsDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.RowsDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvMedication.RowTemplate.Height = 24;
             this.dgvMedication.Size = new System.Drawing.Size(485, 152);
             this.dgvMedication.TabIndex = 33;
@@ -1211,8 +1219,8 @@ namespace EMR_Win.UI
             // dvgMedTxtAdmissionID
             // 
             this.dvgMedTxtAdmissionID.DataPropertyName = "AdmissionID";
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dvgMedTxtAdmissionID.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dvgMedTxtAdmissionID.DefaultCellStyle = dataGridViewCellStyle4;
             this.dvgMedTxtAdmissionID.HeaderText = "AdmissionID";
             this.dvgMedTxtAdmissionID.MinimumWidth = 6;
             this.dvgMedTxtAdmissionID.Name = "dvgMedTxtAdmissionID";
@@ -1366,7 +1374,7 @@ namespace EMR_Win.UI
             this.lblReferTo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblReferTo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReferTo.ForeColor = System.Drawing.Color.Green;
-            this.lblReferTo.Location = new System.Drawing.Point(694, 261);
+            this.lblReferTo.Location = new System.Drawing.Point(865, 261);
             this.lblReferTo.Name = "lblReferTo";
             this.lblReferTo.Size = new System.Drawing.Size(92, 25);
             this.lblReferTo.TabIndex = 27;
@@ -1428,17 +1436,18 @@ namespace EMR_Win.UI
             this.lblHOPI.MouseHover += new System.EventHandler(this.lblHOPI_MouseHover);
             this.lblHOPI.MouseUp += new System.Windows.Forms.MouseEventHandler(this.lblHOPI_MouseUp);
             // 
-            // lblResult
+            // lblLabResult
             // 
-            this.lblResult.BackColor = System.Drawing.Color.Transparent;
-            this.lblResult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblResult.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResult.ForeColor = System.Drawing.Color.Green;
-            this.lblResult.Location = new System.Drawing.Point(1048, 334);
-            this.lblResult.Name = "lblResult";
-            this.lblResult.Size = new System.Drawing.Size(112, 30);
-            this.lblResult.TabIndex = 25;
-            this.lblResult.Text = "Lab Result";
+            this.lblLabResult.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.lblLabResult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblLabResult.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLabResult.ForeColor = System.Drawing.Color.Honeydew;
+            this.lblLabResult.Location = new System.Drawing.Point(1048, 334);
+            this.lblLabResult.Name = "lblLabResult";
+            this.lblLabResult.Size = new System.Drawing.Size(112, 30);
+            this.lblLabResult.TabIndex = 25;
+            this.lblLabResult.Text = ">> Lab Result";
+            this.lblLabResult.Click += new System.EventHandler(this.lblLabResult_Click);
             // 
             // lblVitals
             // 
@@ -1539,9 +1548,9 @@ namespace EMR_Win.UI
             // 
             this.dgvVisitConsult.AllowUserToAddRows = false;
             this.dgvVisitConsult.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
             this.dgvVisitConsult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVisitConsult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgVisitTxtConsultID,
@@ -1558,8 +1567,8 @@ namespace EMR_Win.UI
             this.dgvVisitConsult.Name = "dgvVisitConsult";
             this.dgvVisitConsult.ReadOnly = true;
             this.dgvVisitConsult.RowHeadersWidth = 51;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVisitConsult.RowsDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVisitConsult.RowsDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvVisitConsult.RowTemplate.Height = 24;
             this.dgvVisitConsult.Size = new System.Drawing.Size(459, 178);
             this.dgvVisitConsult.TabIndex = 19;
@@ -1800,7 +1809,7 @@ namespace EMR_Win.UI
             this.lblVitalDate.BackColor = System.Drawing.Color.Transparent;
             this.lblVitalDate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblVitalDate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVitalDate.Location = new System.Drawing.Point(1223, 64);
+            this.lblVitalDate.Location = new System.Drawing.Point(1223, 61);
             this.lblVitalDate.Name = "lblVitalDate";
             this.lblVitalDate.Size = new System.Drawing.Size(76, 26);
             this.lblVitalDate.TabIndex = 8;
@@ -1812,7 +1821,7 @@ namespace EMR_Win.UI
             this.lblvit.BackColor = System.Drawing.Color.Transparent;
             this.lblvit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblvit.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblvit.Location = new System.Drawing.Point(1149, 64);
+            this.lblvit.Location = new System.Drawing.Point(1148, 61);
             this.lblvit.Name = "lblvit";
             this.lblvit.Size = new System.Drawing.Size(50, 26);
             this.lblvit.TabIndex = 8;
@@ -1824,7 +1833,7 @@ namespace EMR_Win.UI
             this.lblSpecialist.BackColor = System.Drawing.Color.Transparent;
             this.lblSpecialist.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblSpecialist.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSpecialist.Location = new System.Drawing.Point(1360, 14);
+            this.lblSpecialist.Location = new System.Drawing.Point(1327, 12);
             this.lblSpecialist.Name = "lblSpecialist";
             this.lblSpecialist.Size = new System.Drawing.Size(73, 26);
             this.lblSpecialist.TabIndex = 8;
@@ -1882,14 +1891,14 @@ namespace EMR_Win.UI
             // 
             // txtPatientID
             // 
-            this.txtPatientID.Location = new System.Drawing.Point(103, 90);
+            this.txtPatientID.Location = new System.Drawing.Point(103, 79);
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(17, 33);
             this.txtPatientID.TabIndex = 43;
             // 
             // txtConsultID
             // 
-            this.txtConsultID.Location = new System.Drawing.Point(80, 90);
+            this.txtConsultID.Location = new System.Drawing.Point(80, 79);
             this.txtConsultID.Name = "txtConsultID";
             this.txtConsultID.Size = new System.Drawing.Size(17, 33);
             this.txtConsultID.TabIndex = 42;
@@ -1929,6 +1938,298 @@ namespace EMR_Win.UI
             this.richTextPrevHistory.TabIndex = 44;
             this.richTextPrevHistory.Text = "";
             this.richTextPrevHistory.Visible = false;
+            // 
+            // richTextRelatives
+            // 
+            this.richTextRelatives.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.richTextRelatives.Location = new System.Drawing.Point(528, 172);
+            this.richTextRelatives.Name = "richTextRelatives";
+            this.richTextRelatives.ReadOnly = true;
+            this.richTextRelatives.Size = new System.Drawing.Size(485, 86);
+            this.richTextRelatives.TabIndex = 49;
+            this.richTextRelatives.Text = "";
+            this.richTextRelatives.Visible = false;
+            // 
+            // richTextLifeStyle
+            // 
+            this.richTextLifeStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.richTextLifeStyle.Location = new System.Drawing.Point(528, 291);
+            this.richTextLifeStyle.Name = "richTextLifeStyle";
+            this.richTextLifeStyle.ReadOnly = true;
+            this.richTextLifeStyle.Size = new System.Drawing.Size(485, 102);
+            this.richTextLifeStyle.TabIndex = 50;
+            this.richTextLifeStyle.Text = "";
+            this.richTextLifeStyle.Visible = false;
+            // 
+            // dgvAllergies
+            // 
+            this.dgvAllergies.AllowUserToAddRows = false;
+            this.dgvAllergies.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle8;
+            this.dgvAllergies.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAllergies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAllergies.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvTxtAdmissionID,
+            this.dgvTxtPAllergyID,
+            this.dgvTxtAllergyID,
+            this.dgvTxtAllergy,
+            this.dgvTxtReaction,
+            this.dgvCboSeverity,
+            this.dgvTxtEntryDate,
+            this.dgvTxtEntryUser});
+            this.dgvAllergies.Location = new System.Drawing.Point(1053, 370);
+            this.dgvAllergies.Name = "dgvAllergies";
+            this.dgvAllergies.ReadOnly = true;
+            this.dgvAllergies.RowHeadersWidth = 51;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAllergies.RowsDefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvAllergies.RowTemplate.Height = 24;
+            this.dgvAllergies.Size = new System.Drawing.Size(474, 348);
+            this.dgvAllergies.TabIndex = 40;
+            this.dgvAllergies.Visible = false;
+            // 
+            // dgvTxtAdmissionID
+            // 
+            this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
+            this.dgvTxtAdmissionID.HeaderText = "AdmissionID";
+            this.dgvTxtAdmissionID.MinimumWidth = 6;
+            this.dgvTxtAdmissionID.Name = "dgvTxtAdmissionID";
+            this.dgvTxtAdmissionID.ReadOnly = true;
+            this.dgvTxtAdmissionID.Visible = false;
+            // 
+            // dgvTxtPAllergyID
+            // 
+            this.dgvTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
+            this.dgvTxtPAllergyID.HeaderText = "P_Allergy_ID";
+            this.dgvTxtPAllergyID.MinimumWidth = 6;
+            this.dgvTxtPAllergyID.Name = "dgvTxtPAllergyID";
+            this.dgvTxtPAllergyID.ReadOnly = true;
+            this.dgvTxtPAllergyID.Visible = false;
+            // 
+            // dgvTxtAllergyID
+            // 
+            this.dgvTxtAllergyID.DataPropertyName = "AllergyID";
+            this.dgvTxtAllergyID.HeaderText = "AllergyID";
+            this.dgvTxtAllergyID.MinimumWidth = 6;
+            this.dgvTxtAllergyID.Name = "dgvTxtAllergyID";
+            this.dgvTxtAllergyID.ReadOnly = true;
+            this.dgvTxtAllergyID.Visible = false;
+            // 
+            // dgvTxtAllergy
+            // 
+            this.dgvTxtAllergy.DataPropertyName = "Allergies";
+            this.dgvTxtAllergy.HeaderText = "Allergy";
+            this.dgvTxtAllergy.MinimumWidth = 6;
+            this.dgvTxtAllergy.Name = "dgvTxtAllergy";
+            this.dgvTxtAllergy.ReadOnly = true;
+            // 
+            // dgvTxtReaction
+            // 
+            this.dgvTxtReaction.DataPropertyName = "Reactions";
+            this.dgvTxtReaction.HeaderText = "Reactions";
+            this.dgvTxtReaction.MinimumWidth = 6;
+            this.dgvTxtReaction.Name = "dgvTxtReaction";
+            this.dgvTxtReaction.ReadOnly = true;
+            // 
+            // dgvCboSeverity
+            // 
+            this.dgvCboSeverity.DataPropertyName = "SeverityName";
+            this.dgvCboSeverity.HeaderText = "Severity";
+            this.dgvCboSeverity.MinimumWidth = 6;
+            this.dgvCboSeverity.Name = "dgvCboSeverity";
+            this.dgvCboSeverity.ReadOnly = true;
+            // 
+            // dgvTxtEntryDate
+            // 
+            this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
+            this.dgvTxtEntryDate.HeaderText = "Date";
+            this.dgvTxtEntryDate.MinimumWidth = 6;
+            this.dgvTxtEntryDate.Name = "dgvTxtEntryDate";
+            this.dgvTxtEntryDate.ReadOnly = true;
+            this.dgvTxtEntryDate.Visible = false;
+            // 
+            // dgvTxtEntryUser
+            // 
+            this.dgvTxtEntryUser.DataPropertyName = "EntryUserID";
+            this.dgvTxtEntryUser.HeaderText = "EntryUserID";
+            this.dgvTxtEntryUser.MinimumWidth = 6;
+            this.dgvTxtEntryUser.Name = "dgvTxtEntryUser";
+            this.dgvTxtEntryUser.ReadOnly = true;
+            this.dgvTxtEntryUser.Visible = false;
+            // 
+            // dgvVaccination
+            // 
+            this.dgvVaccination.AllowUserToAddRows = false;
+            this.dgvVaccination.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvVaccination.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVaccination.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvVaccineTxtPatientID,
+            this.dgvVaccineTxtRegNo,
+            this.dgvVaccineTxtUCode,
+            this.dgvVaccineTxtAdmissionID,
+            this.dgvVaccineTxtVaccinationID,
+            this.dgvVaccineTxtUserID,
+            this.dgvVaccineTxtUpdated,
+            this.dgvVaccineTxtVaccinationName,
+            this.dgvVaccineTxtVaccineName,
+            this.dgvVaccineTxtAppDateTime,
+            this.dgvVaccineTxtVaccinationDateTime,
+            this.dgvVaccineTxtVaccinator,
+            this.dgvVaccineTxtVaccinationSite,
+            this.dgvVaccineTxtRemark});
+            this.dgvVaccination.Location = new System.Drawing.Point(1052, 370);
+            this.dgvVaccination.Name = "dgvVaccination";
+            this.dgvVaccination.ReadOnly = true;
+            this.dgvVaccination.RowHeadersWidth = 51;
+            this.dgvVaccination.RowTemplate.Height = 24;
+            this.dgvVaccination.Size = new System.Drawing.Size(475, 348);
+            this.dgvVaccination.TabIndex = 52;
+            // 
+            // dgvVaccineTxtPatientID
+            // 
+            this.dgvVaccineTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvVaccineTxtPatientID.HeaderText = "PatientID";
+            this.dgvVaccineTxtPatientID.MinimumWidth = 6;
+            this.dgvVaccineTxtPatientID.Name = "dgvVaccineTxtPatientID";
+            this.dgvVaccineTxtPatientID.ReadOnly = true;
+            this.dgvVaccineTxtPatientID.Visible = false;
+            this.dgvVaccineTxtPatientID.Width = 125;
+            // 
+            // dgvVaccineTxtRegNo
+            // 
+            this.dgvVaccineTxtRegNo.DataPropertyName = "RegNo";
+            this.dgvVaccineTxtRegNo.HeaderText = "RegNo";
+            this.dgvVaccineTxtRegNo.MinimumWidth = 6;
+            this.dgvVaccineTxtRegNo.Name = "dgvVaccineTxtRegNo";
+            this.dgvVaccineTxtRegNo.ReadOnly = true;
+            this.dgvVaccineTxtRegNo.Visible = false;
+            this.dgvVaccineTxtRegNo.Width = 125;
+            // 
+            // dgvVaccineTxtUCode
+            // 
+            this.dgvVaccineTxtUCode.DataPropertyName = "UCode";
+            this.dgvVaccineTxtUCode.HeaderText = "UCode";
+            this.dgvVaccineTxtUCode.MinimumWidth = 6;
+            this.dgvVaccineTxtUCode.Name = "dgvVaccineTxtUCode";
+            this.dgvVaccineTxtUCode.ReadOnly = true;
+            this.dgvVaccineTxtUCode.Visible = false;
+            this.dgvVaccineTxtUCode.Width = 125;
+            // 
+            // dgvVaccineTxtAdmissionID
+            // 
+            this.dgvVaccineTxtAdmissionID.DataPropertyName = "AdmissionID";
+            this.dgvVaccineTxtAdmissionID.HeaderText = "AdmissionID";
+            this.dgvVaccineTxtAdmissionID.MinimumWidth = 6;
+            this.dgvVaccineTxtAdmissionID.Name = "dgvVaccineTxtAdmissionID";
+            this.dgvVaccineTxtAdmissionID.ReadOnly = true;
+            this.dgvVaccineTxtAdmissionID.Visible = false;
+            this.dgvVaccineTxtAdmissionID.Width = 125;
+            // 
+            // dgvVaccineTxtVaccinationID
+            // 
+            this.dgvVaccineTxtVaccinationID.DataPropertyName = "VaccinationID";
+            this.dgvVaccineTxtVaccinationID.HeaderText = "VaccinationID";
+            this.dgvVaccineTxtVaccinationID.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccinationID.Name = "dgvVaccineTxtVaccinationID";
+            this.dgvVaccineTxtVaccinationID.ReadOnly = true;
+            this.dgvVaccineTxtVaccinationID.Visible = false;
+            this.dgvVaccineTxtVaccinationID.Width = 125;
+            // 
+            // dgvVaccineTxtUserID
+            // 
+            this.dgvVaccineTxtUserID.DataPropertyName = "UserID";
+            this.dgvVaccineTxtUserID.HeaderText = "UserID";
+            this.dgvVaccineTxtUserID.MinimumWidth = 6;
+            this.dgvVaccineTxtUserID.Name = "dgvVaccineTxtUserID";
+            this.dgvVaccineTxtUserID.ReadOnly = true;
+            this.dgvVaccineTxtUserID.Visible = false;
+            this.dgvVaccineTxtUserID.Width = 125;
+            // 
+            // dgvVaccineTxtUpdated
+            // 
+            this.dgvVaccineTxtUpdated.DataPropertyName = "Updated";
+            this.dgvVaccineTxtUpdated.HeaderText = "Updated";
+            this.dgvVaccineTxtUpdated.MinimumWidth = 6;
+            this.dgvVaccineTxtUpdated.Name = "dgvVaccineTxtUpdated";
+            this.dgvVaccineTxtUpdated.ReadOnly = true;
+            this.dgvVaccineTxtUpdated.Visible = false;
+            this.dgvVaccineTxtUpdated.Width = 125;
+            // 
+            // dgvVaccineTxtVaccinationName
+            // 
+            this.dgvVaccineTxtVaccinationName.DataPropertyName = "VaccinationName";
+            this.dgvVaccineTxtVaccinationName.HeaderText = "Vaccination";
+            this.dgvVaccineTxtVaccinationName.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccinationName.Name = "dgvVaccineTxtVaccinationName";
+            this.dgvVaccineTxtVaccinationName.ReadOnly = true;
+            this.dgvVaccineTxtVaccinationName.Width = 125;
+            // 
+            // dgvVaccineTxtVaccineName
+            // 
+            this.dgvVaccineTxtVaccineName.DataPropertyName = "VaccineName";
+            this.dgvVaccineTxtVaccineName.HeaderText = "Vaccine Name";
+            this.dgvVaccineTxtVaccineName.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccineName.Name = "dgvVaccineTxtVaccineName";
+            this.dgvVaccineTxtVaccineName.ReadOnly = true;
+            this.dgvVaccineTxtVaccineName.Width = 125;
+            // 
+            // dgvVaccineTxtAppDateTime
+            // 
+            this.dgvVaccineTxtAppDateTime.DataPropertyName = "AppointmentDateTime";
+            this.dgvVaccineTxtAppDateTime.HeaderText = "Appointment Date";
+            this.dgvVaccineTxtAppDateTime.MinimumWidth = 6;
+            this.dgvVaccineTxtAppDateTime.Name = "dgvVaccineTxtAppDateTime";
+            this.dgvVaccineTxtAppDateTime.ReadOnly = true;
+            this.dgvVaccineTxtAppDateTime.Width = 125;
+            // 
+            // dgvVaccineTxtVaccinationDateTime
+            // 
+            this.dgvVaccineTxtVaccinationDateTime.DataPropertyName = "VaccinationDateTime";
+            this.dgvVaccineTxtVaccinationDateTime.HeaderText = "Vaccination Date";
+            this.dgvVaccineTxtVaccinationDateTime.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccinationDateTime.Name = "dgvVaccineTxtVaccinationDateTime";
+            this.dgvVaccineTxtVaccinationDateTime.ReadOnly = true;
+            this.dgvVaccineTxtVaccinationDateTime.Width = 125;
+            // 
+            // dgvVaccineTxtVaccinator
+            // 
+            this.dgvVaccineTxtVaccinator.DataPropertyName = "Vaccinator";
+            this.dgvVaccineTxtVaccinator.HeaderText = "Vaccinator";
+            this.dgvVaccineTxtVaccinator.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccinator.Name = "dgvVaccineTxtVaccinator";
+            this.dgvVaccineTxtVaccinator.ReadOnly = true;
+            this.dgvVaccineTxtVaccinator.Width = 125;
+            // 
+            // dgvVaccineTxtVaccinationSite
+            // 
+            this.dgvVaccineTxtVaccinationSite.DataPropertyName = "VaccinationSite";
+            this.dgvVaccineTxtVaccinationSite.HeaderText = "Vaccination Site";
+            this.dgvVaccineTxtVaccinationSite.MinimumWidth = 6;
+            this.dgvVaccineTxtVaccinationSite.Name = "dgvVaccineTxtVaccinationSite";
+            this.dgvVaccineTxtVaccinationSite.ReadOnly = true;
+            this.dgvVaccineTxtVaccinationSite.Width = 125;
+            // 
+            // dgvVaccineTxtRemark
+            // 
+            this.dgvVaccineTxtRemark.DataPropertyName = "Remark";
+            this.dgvVaccineTxtRemark.HeaderText = "Remark";
+            this.dgvVaccineTxtRemark.MinimumWidth = 6;
+            this.dgvVaccineTxtRemark.Name = "dgvVaccineTxtRemark";
+            this.dgvVaccineTxtRemark.ReadOnly = true;
+            this.dgvVaccineTxtRemark.Width = 125;
             // 
             // panelTop
             // 
@@ -2192,13 +2493,14 @@ namespace EMR_Win.UI
             this.settingMenuStrip.ResumeLayout(false);
             this.panelBody.ResumeLayout(false);
             this.panelBody.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvAllergies)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLabResult)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMedication)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVisitConsult)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picPatientImg)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllergies)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVaccination)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
@@ -2261,19 +2563,19 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblRRate;
         private System.Windows.Forms.Label lblTemp;
         private System.Windows.Forms.Label lblBMI;
-        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label lblWeight;
         private System.Windows.Forms.Label lblHeight;
         private System.Windows.Forms.Label lblPulse;
         private System.Windows.Forms.Label lblBStart;
         private System.Windows.Forms.Label lblBPressure;
         private System.Windows.Forms.Label lblBMedium;
         private System.Windows.Forms.Label lblBEnd;
-        private System.Windows.Forms.Label lblBloodCondition;
+        private System.Windows.Forms.Label lblBMICondition;
         private System.Windows.Forms.Label lblRBS;
         private System.Windows.Forms.Label lblRBSData;
         private System.Windows.Forms.Label lblGCSData;
         private System.Windows.Forms.Label lblGCS;
-        private System.Windows.Forms.Label lblResult;
+        private System.Windows.Forms.Label lblLabResult;
         private System.Windows.Forms.DataGridView dgvLabResult;
         private System.Windows.Forms.Label lblAllergies;
         private System.Windows.Forms.DataGridView dgvAllergies;
@@ -2379,5 +2681,26 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryUser;
         private System.Windows.Forms.RichTextBox richTextReferTo;
         private System.Windows.Forms.RichTextBox richTextPrevHistory;
+        private System.Windows.Forms.Label lblChgMetric;
+        private System.Windows.Forms.Label lblRelatives;
+        private System.Windows.Forms.Label lblLifeStyle;
+        private System.Windows.Forms.RichTextBox richTextRelatives;
+        private System.Windows.Forms.RichTextBox richTextLifeStyle;
+        private System.Windows.Forms.Label lblVaccination;
+        private System.Windows.Forms.DataGridView dgvVaccination;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtPatientID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRegNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAdmissionID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUserID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUpdated;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccineName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAppDateTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationDateTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinator;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationSite;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRemark;
     }
 }

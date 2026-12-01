@@ -28,6 +28,9 @@ namespace EMR_Win.UI
         BindingSource bsLabResult;
         DataTable dtLabResult;
 
+        BindingSource bsVaccination;
+        DataTable dtVaccination;
+
         BindingSource bsAllergies;
         DataTable dtAllergies;
 
@@ -87,6 +90,7 @@ namespace EMR_Win.UI
 
             this.dgvVisitConsult.AutoGenerateColumns = false;
             this.dgvMedication.AutoGenerateColumns = false;
+            this.dgvVaccination.AutoGenerateColumns = false;
             this.dgvAllergies.AutoGenerateColumns = false;
             this.dgvLabResult.AutoGenerateColumns = false;
 
@@ -121,6 +125,13 @@ namespace EMR_Win.UI
             dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
             bsMedication.DataSource = dtMedication;
             dgvMedication.DataSource = bsMedication;
+
+            bsVaccination = new BindingSource();
+            dtVaccination = new DataTable();
+
+            dtVaccination = UtilitySql.GetDataTable("Select * From Vaccination Where PatientID=" + iPatientID + " Order By VaccinationDateTime Desc", fillOptions.normal);
+            bsVaccination.DataSource = dtVaccination;
+            dgvVaccination.DataSource = bsVaccination;
 
             bsAllergies = new BindingSource();
             dtAllergies = new DataTable();
@@ -167,6 +178,8 @@ namespace EMR_Win.UI
 
             dtEntryTmp = UtilitySql.GetDataTable(sqlConsultTmp, fillOptions.normal);
             bsEntryTmp.DataSource = dtEntryTmp;
+
+            Load_BMI_Condition();
         }
 
         private void Load_Setting()
@@ -585,6 +598,80 @@ namespace EMR_Win.UI
                 }
                 this.richTextPrevHistory.Text = strDName;
 
+                DataTable dtRelatives = UtilitySql.GetDataTable("Select Cancer, Tuberculosis, Diabetes, HighBloodPressure, HeartProblems, Stroke, Epilepsy, MentalIllness, Suicide, Other From History_Relative Where PatientID=" + iPatientID, 0);
+
+                string strRelatives = "";
+                foreach (DataRow dr in dtRelatives.Rows)
+                {
+                    if (dr["Cancer"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Cancer: " + dr["Cancer"].ToString();
+                    }
+                    if (dr["Tuberculosis"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Tuberculosis: " + dr["Tuberculosis"].ToString();
+                    }
+                    if (dr["Diabetes"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Diabetes: " + dr["Diabetes"].ToString();
+                    }
+                    if (dr["HighBloodPressure"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "High Blood Pressure: " + dr["HighBloodPressure"].ToString();
+                    }
+                    if (dr["HeartProblems"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Heart Problems: " + dr["HeartProblems"].ToString();
+                    }
+                    if (dr["Stroke"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Stroke: " + dr["Stroke"].ToString();
+                    }
+                    if (dr["Epilepsy"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Epilepsy: " + dr["Epilepsy"].ToString();
+                    }
+                    if (dr["MentalIllness"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Mental Illness: " + dr["MentalIllness"].ToString();
+                    }
+                    if (dr["Suicide"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Suicide: " + dr["Suicide"].ToString();
+                    }
+                    if (dr["Other"] != DBNull.Value)
+                    {
+                        strRelatives = strRelatives != "" ? strRelatives + ", " : "";
+                        strRelatives = "Other: " + dr["Other"].ToString();
+                    }
+                }
+                this.richTextRelatives.Text = strRelatives;
+
+                DataTable dtLife = UtilitySql.GetDataTable("Select Status_Name From (Select Case When Tobacco=1 Then 'Tobacco : Current' When Tobacco=2 Then 'Tobacco : Quit (' + TobaccoQuitDate + ')' When Tobacco=3 Then 'Tobacco: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When Coffee=1 Then 'Coffee : Current' When Coffee=2 Then 'Coffee : Quit (' + CoffeeQuitDate + ')' When Coffee=3 Then 'Coffee: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When Alcohol=1 Then 'Alchol : Current' When Alcohol=2 Then 'Alcohol : Quit (' + AlcoholQuitDate + ')' When Alcohol=3 Then 'Alcohol: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When RecreationalDrugs=1 Then 'Recreational Drugs : Current' When RecreationalDrugs=2 Then 'Recreational Drugs : Quit (' + RecreationalDrugsQuitDate + ')' When RecreationalDrugs=3 Then 'Recreational Drugs: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When Counseling=1 Then 'Counseling : Current' When Counseling=2 Then 'Counseling : Quit (' + CounselingQuitDate + ')' When Counseling=3 Then 'Counseling: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When ExercisePatterns=1 Then 'Exercise Patterns : Current' When ExercisePatterns=2 Then 'Exercise Patterns : Quit (' + ExercisePatternsQuitDate + ')' When ExercisePatterns=3 Then 'Exercise Patterns: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                                                        " Union Select Case When HazardousActivities=1 Then 'Hazardous Activities : Current' When HazardousActivities=2 Then 'Hazardous Activities : Quit (' + HazardousActivitiesQuitDate + ')' When HazardousActivities=3 Then 'HazardousActivities: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID + ")Tmp Where Status_Name is not null", 0);
+
+                string strLife = "";
+                foreach (DataRow dr in dtLife.Rows)
+                {
+                    strLife = strLife != "" ? strLife + ", " : "";
+                    strLife = strLife + dr["Status_Name"].ToString();
+                }
+                this.richTextLifeStyle.Text = strLife;
+
                 //this.richTextTreatment.Text = UtilitySql.fExecSql("Select Treatment From Consult_His Where PatientID=" + iPatientID);
                 //this.richTextNote.Text = UtilitySql.fExecSql("Select Note From Consult_His Where PatientID=" + iPatientID);
                 //this.richTextReferTo.Text = UtilitySql.fExecSql("Select ReferTo From Consult_His Where PatientID=" + iPatientID);
@@ -644,6 +731,10 @@ namespace EMR_Win.UI
                 dgvMedication.Invalidate();
                 dgvMedication.Refresh();
 
+                dtVaccination = UtilitySql.GetDataTable("Select * From Vaccination Where PatientID=" + UtilitySystem.Sys_PatientID + " Order By VaccinationDateTime Desc", fillOptions.normal);
+                bsVaccination.DataSource = dtVaccination;
+                dgvVaccination.DataSource = bsVaccination;
+
                 dtAllergies = UtilitySql.GetDataTable(
                                 "Select pa.*, ISNULL(s.SeverityName, '') As SeverityName " +
                                 "From Patient_Allergy pa " +
@@ -662,12 +753,48 @@ namespace EMR_Win.UI
                 dgvLabResult.Refresh();
 
                 Fill_Tree();
+
+                Load_BMI_Condition();
             }
             else
             {
-                MessageBox.Show("Text box is empty");
+                MessageBox.Show("Patient Not Found!");
             }
 
+        }
+
+        private void Load_BMI_Condition()
+        {
+            string strHeight = "", strWeight = "", strBMI = "", strBMICondition = "";
+            decimal dHeight = 0, dWeight = 0, dBMI = 0;
+
+            if (bsEntryTmp.Count == 0)
+            {
+                strHeight = UtilitySql.fExecSql("Select Height From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                dHeight = strHeight == "" ? 0 : Convert.ToDecimal(strHeight);
+                lblHeightData.Text = strHeight;
+                strWeight = UtilitySql.fExecSql("Select Body_Weight From Patient Where PatientID=" + UtilitySystem.Sys_PatientID);
+                dWeight = strWeight == "" ? 0 : Convert.ToDecimal(strWeight);
+                lblWeightData.Text = strWeight;
+                strBMI = UtilitySql.fExecSql("Select dbo.Calculate_BMI(" + dHeight + ", " + dWeight + ")");
+                dBMI = strBMI == "" ? Convert.ToDecimal(strBMI) : 0;
+                lblBMIData.Text = strBMI;
+                strBMICondition = UtilitySql.fExecSql("Select dbo.Calculate_BMI_Condition(" + dHeight + ", " + dWeight + ")");
+                lblBMICondition.Text = strBMICondition;
+            }
+
+            if (lblBMICondition.Text.Contains("Over"))
+            {
+                lblBMICondition.ForeColor = Color.DarkRed;
+            }
+            else if (lblBMICondition.Text.Contains("Under"))
+            {
+                lblBMICondition.ForeColor = Color.DarkBlue;
+            }
+            else
+            {
+                lblBMICondition.ForeColor = Color.DarkGreen;
+            }
         }
 
         private void dgvVisitConsult_SelectionChanged(object sender, EventArgs e)
@@ -1043,7 +1170,7 @@ namespace EMR_Win.UI
             this.lblBMIData.Text = null;
             this.lblBloodData1.Text = null;
             this.lblBloodData2.Text = null;
-            this.lblBloodCondition.Text = null;
+            this.lblBMICondition.Text = null;
             this.lblRBSData.Text = null;
             this.lblGCSData.Text = null;
 
@@ -1818,7 +1945,7 @@ namespace EMR_Win.UI
             this.lblBMIData.DataBindings.Add("Text", bsEntryTmp, "BMI", true);
             this.lblBloodData1.DataBindings.Add("Text", bsEntryTmp, "Diastolic_blood_pressure", true);
             this.lblBloodData2.DataBindings.Add("Text", bsEntryTmp, "Systolic_blood_pressure", true);
-            this.lblBloodCondition.DataBindings.Add("Text", bsEntryTmp, "Condition", true);
+            this.lblBMICondition.DataBindings.Add("Text", bsEntryTmp, "Condition", true);
             this.lblRBSData.DataBindings.Add("Text", bsEntryTmp, "RBS", true);
             this.lblGCSData.DataBindings.Add("Text", bsEntryTmp, "GCS", true);
         }
@@ -2174,10 +2301,13 @@ namespace EMR_Win.UI
             btnPatientSearch.Focus();
             richTextHOPI.Visible = true;
             richTextPrevHistory.Visible = false;
+            richTextRelatives.Visible = false;
             lblHOPI.BackColor = Color.MediumTurquoise;
             lblHOPI.ForeColor = Color.Honeydew;
             lblPrevHis.BackColor = Color.Transparent;
             lblPrevHis.ForeColor = Color.Green;
+            lblRelatives.BackColor = Color.Transparent;
+            lblRelatives.ForeColor = Color.Green;
         }
 
         private void lblPrevHis_Click(object sender, EventArgs e)
@@ -2185,19 +2315,53 @@ namespace EMR_Win.UI
             btnPatientSearch.Focus();
             richTextHOPI.Visible = false;
             richTextPrevHistory.Visible = true;
+            richTextRelatives.Visible = false;
             lblHOPI.BackColor = Color.Transparent;
             lblHOPI.ForeColor = Color.Green;
             lblPrevHis.BackColor = Color.MediumTurquoise;
             lblPrevHis.ForeColor = Color.Honeydew;
+            lblRelatives.BackColor = Color.Transparent;
+            lblRelatives.ForeColor = Color.Green;
+        }
+
+        private void lblRelatives_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextHOPI.Visible = false;
+            richTextPrevHistory.Visible = false;
+            richTextRelatives.Visible = true;
+            lblHOPI.BackColor = Color.Transparent;
+            lblHOPI.ForeColor = Color.Green;
+            lblPrevHis.BackColor = Color.Transparent;
+            lblPrevHis.ForeColor = Color.Green;
+            lblRelatives.BackColor = Color.MediumTurquoise;
+            lblRelatives.ForeColor = Color.Honeydew;
         }
 
         private void lblNote_Click(object sender, EventArgs e)
         {
             btnPatientSearch.Focus();
             richTextNote.Visible = true;
+            richTextLifeStyle.Visible = false;
             richTextReferTo.Visible = false;
             lblNote.BackColor = Color.MediumTurquoise;
             lblNote.ForeColor = Color.Honeydew;
+            lblLifeStyle.BackColor = Color.Transparent;
+            lblLifeStyle.ForeColor = Color.Green;
+            lblReferTo.BackColor = Color.Transparent;
+            lblReferTo.ForeColor = Color.Green;
+        }
+
+        private void lblLifeStyle_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            richTextNote.Visible = false;
+            richTextLifeStyle.Visible = true;
+            richTextReferTo.Visible = false;
+            lblNote.BackColor = Color.Transparent;
+            lblNote.ForeColor = Color.Green;
+            lblLifeStyle.BackColor = Color.MediumTurquoise;
+            lblLifeStyle.ForeColor = Color.Honeydew;
             lblReferTo.BackColor = Color.Transparent;
             lblReferTo.ForeColor = Color.Green;
         }
@@ -2206,9 +2370,12 @@ namespace EMR_Win.UI
         {
             btnPatientSearch.Focus();
             richTextNote.Visible = false;
+            richTextLifeStyle.Visible = false;
             richTextReferTo.Visible = true;
             lblNote.BackColor = Color.Transparent;
             lblNote.ForeColor = Color.Green;
+            lblLifeStyle.BackColor = Color.Transparent;
+            lblLifeStyle.ForeColor = Color.Green;
             lblReferTo.BackColor = Color.MediumTurquoise;
             lblReferTo.ForeColor = Color.Honeydew;
         }
@@ -2291,6 +2458,192 @@ namespace EMR_Win.UI
         private void lblReferTo_MouseUp(object sender, MouseEventArgs e)
         {
             lblReferTo.Font = new Font(lblReferTo.Font, FontStyle.Regular);
+        }
+
+        private void lblChgMetric_Click(object sender, EventArgs e)
+        {
+            string safeHeight = "", strFeet = "", strInches = "", safeWeight = "";
+
+            if (lblChgMetric.Text == ">> Feet / Lb")
+            {
+                lblHeight.Text = "Height ( Feet ) :";
+
+                safeHeight = lblHeightData.Text != "" && !(lblHeightData.Text.Contains("x")) ? lblHeightData.Text.Replace("'", "''") : "0";
+                lblHeightData.Text = UtilitySql.fExecSql(
+                    "SELECT dbo.fn_CmToFeetInches(" + safeHeight + ", 1)");
+
+                lblWeight.Text = "Weight ( Lb ) :";
+                safeWeight = lblWeightData.Text != "" && !(lblWeightData.Text.Contains("x")) ? lblWeightData.Text : "0";
+                lblWeightData.Text = UtilitySql.fExecSql(
+                    "SELECT CAST(dbo.fn_KgToPounds(" + safeWeight + ", 2) As Decimal(5,2))");
+
+                lblChgMetric.Text = ">> Cm / Kg";
+            }
+            else
+            {
+                lblHeight.Text = "Height ( Cm ) :";
+
+                safeHeight = lblHeightData.Text != "" && !(lblHeightData.Text.Contains("x")) ? lblHeightData.Text.Replace("'", "''") : "0";
+                strFeet = UtilitySql.fExecSql(
+                    "SELECT p.Feet FROM (VALUES('" + safeHeight + "')) AS v(DescriptionText) " +
+                    "CROSS APPLY dbo.fn_ParseFeetInchesDescription(v.DescriptionText) AS p");
+
+                strInches = UtilitySql.fExecSql(
+                    "SELECT p.Inches FROM (VALUES('" + safeHeight + "')) AS v(DescriptionText) " +
+                    "CROSS APPLY dbo.fn_ParseFeetInchesDescription(v.DescriptionText) AS p");
+
+                lblHeightData.Text = UtilitySql.fExecSql(
+                    "SELECT CAST(dbo.fn_FeetInchesToCm(" + strFeet + ", " + strInches + ", 2) As Decimal(5,2))");
+
+                lblWeight.Text = "Weight ( Kg ) :";
+                safeWeight = lblWeightData.Text != "" && !(lblWeightData.Text.Contains("x")) ? lblWeightData.Text : "0";
+                lblWeightData.Text = UtilitySql.fExecSql(
+                    "SELECT CAST(dbo.fn_PoundsToKg(" + safeWeight + ", 2) As Decimal(5,2))");
+
+                lblChgMetric.Text = ">> Feet / Lb";
+            }
+        }
+
+        private void lblChgMetric_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblChgMetric.Font = new Font(lblChgMetric.Font, FontStyle.Bold);
+        }
+
+        private void lblChgMetric_MouseHover(object sender, EventArgs e)
+        {
+            lblChgMetric.Font = new Font(lblChgMetric.Font, FontStyle.Underline);
+        }
+
+        private void lblChgMetric_MouseLeave(object sender, EventArgs e)
+        {
+            lblChgMetric.Font = new Font(lblChgMetric.Font, FontStyle.Regular);
+        }
+
+        private void lblChgMetric_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblChgMetric.Font = new Font(lblChgMetric.Font, FontStyle.Regular);
+        }
+
+        private void lblRelatives_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblRelatives.Font = new Font(lblRelatives.Font, FontStyle.Bold);
+        }
+
+        private void lblRelatives_MouseHover(object sender, EventArgs e)
+        {
+            lblRelatives.Font = new Font(lblRelatives.Font, FontStyle.Underline);
+        }
+
+        private void lblRelatives_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblRelatives.Font = new Font(lblRelatives.Font, FontStyle.Regular);
+        }
+
+        private void lblRelatives_MouseLeave(object sender, EventArgs e)
+        {
+            lblRelatives.Font = new Font(lblRelatives.Font, FontStyle.Regular);
+        }
+
+        private void lblLifeStyle_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblLifeStyle.Font = new Font(lblLifeStyle.Font, FontStyle.Bold);
+        }
+
+        private void lblLifeStyle_MouseHover(object sender, EventArgs e)
+        {
+            lblLifeStyle.Font = new Font(lblLifeStyle.Font, FontStyle.Underline);
+        }
+
+        private void lblLifeStyle_MouseLeave(object sender, EventArgs e)
+        {
+            lblLifeStyle.Font = new Font(lblLifeStyle.Font, FontStyle.Regular);
+        }
+
+        private void lblLifeStyle_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblLifeStyle.Font = new Font(lblLifeStyle.Font, FontStyle.Regular);
+        }
+
+        private void lblLabResult_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            dgvLabResult.Visible = true;
+            dgvVaccination.Visible = false;
+            dgvAllergies.Visible = false;
+            lblLabResult.BackColor = Color.MediumTurquoise;
+            lblLabResult.ForeColor = Color.Honeydew;
+            lblVaccination.BackColor = Color.Transparent;
+            lblVaccination.ForeColor = Color.Green;
+            lblAllergies.BackColor = Color.Transparent;
+            lblAllergies.ForeColor = Color.Green;
+        }
+
+        private void lblVaccination_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            dgvLabResult.Visible = false;
+            dgvVaccination.Visible = true;
+            dgvAllergies.Visible = false;
+            lblLabResult.BackColor = Color.Transparent;
+            lblLabResult.ForeColor = Color.Green;
+            lblVaccination.BackColor = Color.MediumTurquoise;
+            lblVaccination.ForeColor = Color.Honeydew;
+            lblAllergies.BackColor = Color.Transparent;
+            lblAllergies.ForeColor = Color.Green;
+        }
+
+        private void lblAllergies_Click(object sender, EventArgs e)
+        {
+            btnPatientSearch.Focus();
+            dgvLabResult.Visible = false;
+            dgvVaccination.Visible = false;
+            dgvAllergies.Visible = true;
+            lblLabResult.BackColor = Color.Transparent;
+            lblLabResult.ForeColor = Color.Green;
+            lblVaccination.BackColor = Color.Transparent;
+            lblVaccination.ForeColor = Color.Green;
+            lblAllergies.BackColor = Color.MediumTurquoise;
+            lblAllergies.ForeColor = Color.Honeydew;
+        }
+
+        private void lblVaccination_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblVaccination.Font = new Font(lblVaccination.Font, FontStyle.Bold);
+        }
+
+        private void lblVaccination_MouseHover(object sender, EventArgs e)
+        {
+            lblVaccination.Font = new Font(lblVaccination.Font, FontStyle.Underline);
+        }
+
+        private void lblVaccination_MouseLeave(object sender, EventArgs e)
+        {
+            lblVaccination.Font = new Font(lblVaccination.Font, FontStyle.Regular);
+        }
+
+        private void lblVaccination_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblVaccination.Font = new Font(lblVaccination.Font, FontStyle.Regular);
+        }
+
+        private void lblAllergies_MouseDown(object sender, MouseEventArgs e)
+        {
+            lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Bold);
+        }
+
+        private void lblAllergies_MouseHover(object sender, EventArgs e)
+        {
+            lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Underline);
+        }
+
+        private void lblAllergies_MouseLeave(object sender, EventArgs e)
+        {
+            lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Regular);
+        }
+
+        private void lblAllergies_MouseUp(object sender, MouseEventArgs e)
+        {
+            lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Regular);
         }
     }
 }   
