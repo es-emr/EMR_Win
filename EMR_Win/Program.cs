@@ -57,6 +57,10 @@ namespace EMR_Win
             {
                 mainForm = new EMR_Win.UI.frmHome();
             }
+            else if (departmentID == 4)
+            {
+                mainForm = new EMR_Win.UI.frmMedicalRecordEyesCare();
+            }
             else
             {
                 mainForm = new EMR_Win.UI.frmMedicalRecord();

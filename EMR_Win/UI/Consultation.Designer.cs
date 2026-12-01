@@ -117,7 +117,6 @@ namespace EMR_Win.UI
             this.lblEditInfection = new System.Windows.Forms.Label();
             this.tabVacci = new System.Windows.Forms.TabPage();
             this.btnRemoveVaccin = new System.Windows.Forms.Button();
-            this.btnAddVaccin = new System.Windows.Forms.Button();
             this.dgvVaccination = new System.Windows.Forms.DataGridView();
             this.dgvVaccineTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvVaccineTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -1120,6 +1119,7 @@ namespace EMR_Win.UI
             this.btnRemoveAllergies.Size = new System.Drawing.Size(47, 34);
             this.btnRemoveAllergies.TabIndex = 2;
             this.btnRemoveAllergies.UseVisualStyleBackColor = true;
+            this.btnRemoveAllergies.Click += new System.EventHandler(this.btnRemoveAllergies_Click);
             // 
             // btnAllergiesAdd
             // 
@@ -1133,9 +1133,12 @@ namespace EMR_Win.UI
             this.btnAllergiesAdd.Size = new System.Drawing.Size(47, 34);
             this.btnAllergiesAdd.TabIndex = 2;
             this.btnAllergiesAdd.UseVisualStyleBackColor = true;
+            this.btnAllergiesAdd.Click += new System.EventHandler(this.btnAllergiesAdd_Click);
             // 
             // dataGridAllergies
             // 
+            this.dataGridAllergies.AllowUserToAddRows = false;
+            this.dataGridAllergies.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dataGridAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
@@ -1162,68 +1165,88 @@ namespace EMR_Win.UI
             this.dataGridAllergies.Location = new System.Drawing.Point(31, 82);
             this.dataGridAllergies.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridAllergies.Name = "dataGridAllergies";
+            this.dataGridAllergies.ReadOnly = true;
             this.dataGridAllergies.RowHeadersWidth = 51;
             this.dataGridAllergies.RowTemplate.Height = 24;
             this.dataGridAllergies.Size = new System.Drawing.Size(768, 248);
             this.dataGridAllergies.TabIndex = 1;
+            this.dataGridAllergies.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridAllergies_CellDoubleClick);
             // 
             // dgvTxtAdmissionID
             // 
+            this.dgvTxtAdmissionID.DataPropertyName = "AdmissionID";
             this.dgvTxtAdmissionID.HeaderText = "AdmissionID";
             this.dgvTxtAdmissionID.MinimumWidth = 6;
             this.dgvTxtAdmissionID.Name = "dgvTxtAdmissionID";
+            this.dgvTxtAdmissionID.ReadOnly = true;
             this.dgvTxtAdmissionID.Visible = false;
             // 
             // dgvTxtPAllergyID
             // 
+            this.dgvTxtPAllergyID.DataPropertyName = "P_Allergy_ID";
             this.dgvTxtPAllergyID.HeaderText = "P_Allergy_ID";
             this.dgvTxtPAllergyID.MinimumWidth = 6;
             this.dgvTxtPAllergyID.Name = "dgvTxtPAllergyID";
+            this.dgvTxtPAllergyID.ReadOnly = true;
             this.dgvTxtPAllergyID.Visible = false;
             // 
             // dgvAllergyID
             // 
+            this.dgvAllergyID.DataPropertyName = "AllergyID";
             this.dgvAllergyID.HeaderText = "AllergyID";
             this.dgvAllergyID.MinimumWidth = 6;
             this.dgvAllergyID.Name = "dgvAllergyID";
+            this.dgvAllergyID.ReadOnly = true;
             this.dgvAllergyID.Visible = false;
             // 
             // dgvTxtAllergy
             // 
+            this.dgvTxtAllergy.DataPropertyName = "Allergies";
             this.dgvTxtAllergy.HeaderText = "Allergy";
             this.dgvTxtAllergy.MinimumWidth = 6;
             this.dgvTxtAllergy.Name = "dgvTxtAllergy";
+            this.dgvTxtAllergy.ReadOnly = true;
             // 
             // dgvTxtReaction
             // 
+            this.dgvTxtReaction.DataPropertyName = "Reactions";
             this.dgvTxtReaction.HeaderText = "Reactions";
             this.dgvTxtReaction.MinimumWidth = 6;
             this.dgvTxtReaction.Name = "dgvTxtReaction";
+            this.dgvTxtReaction.ReadOnly = true;
             // 
             // dgvCboSeverity
             // 
+            this.dgvCboSeverity.DataPropertyName = "SeverityName";
             this.dgvCboSeverity.HeaderText = "Severity";
             this.dgvCboSeverity.MinimumWidth = 6;
             this.dgvCboSeverity.Name = "dgvCboSeverity";
+            this.dgvCboSeverity.ReadOnly = true;
             // 
             // dgvTxtRemark
             // 
+            this.dgvTxtRemark.DataPropertyName = "Remark";
             this.dgvTxtRemark.HeaderText = "Remark";
             this.dgvTxtRemark.MinimumWidth = 6;
             this.dgvTxtRemark.Name = "dgvTxtRemark";
+            this.dgvTxtRemark.ReadOnly = true;
             // 
             // dgvTxtEntryDate
             // 
+            this.dgvTxtEntryDate.DataPropertyName = "EntryDate";
             this.dgvTxtEntryDate.HeaderText = "Date";
             this.dgvTxtEntryDate.MinimumWidth = 6;
             this.dgvTxtEntryDate.Name = "dgvTxtEntryDate";
+            this.dgvTxtEntryDate.ReadOnly = true;
             this.dgvTxtEntryDate.Visible = false;
             // 
             // dgvTxtEntryUser
             // 
+            this.dgvTxtEntryUser.DataPropertyName = "EntryUserID";
             this.dgvTxtEntryUser.HeaderText = "EntryUserID";
             this.dgvTxtEntryUser.MinimumWidth = 6;
             this.dgvTxtEntryUser.Name = "dgvTxtEntryUser";
+            this.dgvTxtEntryUser.ReadOnly = true;
             this.dgvTxtEntryUser.Visible = false;
             // 
             // label10
@@ -1303,6 +1326,7 @@ namespace EMR_Win.UI
             this.btnEditInfection.Size = new System.Drawing.Size(47, 34);
             this.btnEditInfection.TabIndex = 2;
             this.btnEditInfection.UseVisualStyleBackColor = true;
+            this.btnEditInfection.Click += new System.EventHandler(this.btnEditInfection_Click);
             // 
             // lblEditInfection
             // 
@@ -1318,7 +1342,6 @@ namespace EMR_Win.UI
             // tabVacci
             // 
             this.tabVacci.Controls.Add(this.btnRemoveVaccin);
-            this.tabVacci.Controls.Add(this.btnAddVaccin);
             this.tabVacci.Controls.Add(this.dgvVaccination);
             this.tabVacci.Controls.Add(this.label12);
             this.tabVacci.Location = new System.Drawing.Point(4, 39);
@@ -1341,19 +1364,7 @@ namespace EMR_Win.UI
             this.btnRemoveVaccin.Size = new System.Drawing.Size(47, 34);
             this.btnRemoveVaccin.TabIndex = 2;
             this.btnRemoveVaccin.UseVisualStyleBackColor = true;
-            // 
-            // btnAddVaccin
-            // 
-            this.btnAddVaccin.BackgroundImage = global::EMR_Win.Properties.Resources.Plus;
-            this.btnAddVaccin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnAddVaccin.FlatAppearance.BorderSize = 0;
-            this.btnAddVaccin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddVaccin.Location = new System.Drawing.Point(647, 36);
-            this.btnAddVaccin.Margin = new System.Windows.Forms.Padding(4);
-            this.btnAddVaccin.Name = "btnAddVaccin";
-            this.btnAddVaccin.Size = new System.Drawing.Size(47, 34);
-            this.btnAddVaccin.TabIndex = 2;
-            this.btnAddVaccin.UseVisualStyleBackColor = true;
+            this.btnRemoveVaccin.Click += new System.EventHandler(this.btnRemoveVaccin_Click);
             // 
             // dgvVaccination
             // 
@@ -1388,11 +1399,13 @@ namespace EMR_Win.UI
             this.dgvVaccination.Name = "dgvVaccination";
             this.dgvVaccination.RowHeadersWidth = 51;
             this.dgvVaccination.RowTemplate.Height = 24;
-            this.dgvVaccination.Size = new System.Drawing.Size(789, 282);
+            this.dgvVaccination.Size = new System.Drawing.Size(789, 235);
             this.dgvVaccination.TabIndex = 1;
+            this.dgvVaccination.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvVaccination_CellMouseDown);
             // 
             // dgvVaccineTxtPatientID
             // 
+            this.dgvVaccineTxtPatientID.DataPropertyName = "PatientID";
             this.dgvVaccineTxtPatientID.HeaderText = "PatientID";
             this.dgvVaccineTxtPatientID.MinimumWidth = 6;
             this.dgvVaccineTxtPatientID.Name = "dgvVaccineTxtPatientID";
@@ -1400,6 +1413,7 @@ namespace EMR_Win.UI
             // 
             // dgvVaccineTxtRegNo
             // 
+            this.dgvVaccineTxtRegNo.DataPropertyName = "RegNo";
             this.dgvVaccineTxtRegNo.HeaderText = "RegNo";
             this.dgvVaccineTxtRegNo.MinimumWidth = 6;
             this.dgvVaccineTxtRegNo.Name = "dgvVaccineTxtRegNo";
@@ -1407,6 +1421,7 @@ namespace EMR_Win.UI
             // 
             // dgvVaccineTxtUCode
             // 
+            this.dgvVaccineTxtUCode.DataPropertyName = "UCode";
             this.dgvVaccineTxtUCode.HeaderText = "UCode";
             this.dgvVaccineTxtUCode.MinimumWidth = 6;
             this.dgvVaccineTxtUCode.Name = "dgvVaccineTxtUCode";
@@ -1414,6 +1429,7 @@ namespace EMR_Win.UI
             // 
             // dgvVaccineTxtAdmissionID
             // 
+            this.dgvVaccineTxtAdmissionID.DataPropertyName = "AdmissionID";
             this.dgvVaccineTxtAdmissionID.HeaderText = "AdmissionID";
             this.dgvVaccineTxtAdmissionID.MinimumWidth = 6;
             this.dgvVaccineTxtAdmissionID.Name = "dgvVaccineTxtAdmissionID";
@@ -1421,6 +1437,7 @@ namespace EMR_Win.UI
             // 
             // dgvVaccineTxtVaccinationID
             // 
+            this.dgvVaccineTxtVaccinationID.DataPropertyName = "VaccinationID";
             this.dgvVaccineTxtVaccinationID.HeaderText = "VaccinationID";
             this.dgvVaccineTxtVaccinationID.MinimumWidth = 6;
             this.dgvVaccineTxtVaccinationID.Name = "dgvVaccineTxtVaccinationID";
@@ -1428,42 +1445,49 @@ namespace EMR_Win.UI
             // 
             // dgvVaccineTxtVaccinationName
             // 
+            this.dgvVaccineTxtVaccinationName.DataPropertyName = "VaccinationName";
             this.dgvVaccineTxtVaccinationName.HeaderText = "Vaccination";
             this.dgvVaccineTxtVaccinationName.MinimumWidth = 6;
             this.dgvVaccineTxtVaccinationName.Name = "dgvVaccineTxtVaccinationName";
             // 
             // dgvVaccineTxtVaccineName
             // 
+            this.dgvVaccineTxtVaccineName.DataPropertyName = "VaccineName";
             this.dgvVaccineTxtVaccineName.HeaderText = "Vaccine Name";
             this.dgvVaccineTxtVaccineName.MinimumWidth = 6;
             this.dgvVaccineTxtVaccineName.Name = "dgvVaccineTxtVaccineName";
             // 
             // dgvVaccineTxtAppDateTime
             // 
+            this.dgvVaccineTxtAppDateTime.DataPropertyName = "AppointmentDateTime";
             this.dgvVaccineTxtAppDateTime.HeaderText = "Appointment Date";
             this.dgvVaccineTxtAppDateTime.MinimumWidth = 6;
             this.dgvVaccineTxtAppDateTime.Name = "dgvVaccineTxtAppDateTime";
             // 
             // dgvVaccineTxtVaccinationDateTime
             // 
+            this.dgvVaccineTxtVaccinationDateTime.DataPropertyName = "VaccinationDateTime";
             this.dgvVaccineTxtVaccinationDateTime.HeaderText = "Vaccination Date";
             this.dgvVaccineTxtVaccinationDateTime.MinimumWidth = 6;
             this.dgvVaccineTxtVaccinationDateTime.Name = "dgvVaccineTxtVaccinationDateTime";
             // 
             // dgvVaccineTxtVaccinator
             // 
+            this.dgvVaccineTxtVaccinator.DataPropertyName = "Vaccinator";
             this.dgvVaccineTxtVaccinator.HeaderText = "Vaccinator";
             this.dgvVaccineTxtVaccinator.MinimumWidth = 6;
             this.dgvVaccineTxtVaccinator.Name = "dgvVaccineTxtVaccinator";
             // 
             // dgvVaccineTxtVaccinationSite
             // 
+            this.dgvVaccineTxtVaccinationSite.DataPropertyName = "VaccinationSite";
             this.dgvVaccineTxtVaccinationSite.HeaderText = "Vaccination Site";
             this.dgvVaccineTxtVaccinationSite.MinimumWidth = 6;
             this.dgvVaccineTxtVaccinationSite.Name = "dgvVaccineTxtVaccinationSite";
             // 
             // dgvVaccineTxtRemark
             // 
+            this.dgvVaccineTxtRemark.DataPropertyName = "Remark";
             this.dgvVaccineTxtRemark.HeaderText = "Remark";
             this.dgvVaccineTxtRemark.MinimumWidth = 6;
             this.dgvVaccineTxtRemark.Name = "dgvVaccineTxtRemark";
@@ -3545,59 +3569,8 @@ namespace EMR_Win.UI
             // richTextBoxTreatment
             // 
             this.richTextBoxTreatment.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.richTextBoxTreatment.Location = new System.Drawing.Point(114, 78);
-            this.richTextBoxTreatment.Margin = new System.Windows.Forms.Padding(4);
-            this.richTextBoxTreatment.Name = "richTextBoxTreatment";
-            this.richTextBoxTreatment.Size = new System.Drawing.Size(1335, 159);
-            this.richTextBoxTreatment.TabIndex = 3;
-            this.richTextBoxTreatment.Text = "";
-            // 
-            // dtAppointmentDate
-            // 
-            this.dtAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.dtAppointmentDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtAppointmentDate.Location = new System.Drawing.Point(1190, 24);
-            this.dtAppointmentDate.Margin = new System.Windows.Forms.Padding(4);
-            this.dtAppointmentDate.Name = "dtAppointmentDate";
-            this.dtAppointmentDate.Size = new System.Drawing.Size(256, 33);
-            this.dtAppointmentDate.TabIndex = 2;
-            // 
-            // dtVisitDate
-            // 
-            this.dtVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
-            this.dtVisitDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtVisitDate.Location = new System.Drawing.Point(337, 21);
-            this.dtVisitDate.Margin = new System.Windows.Forms.Padding(4);
-            this.dtVisitDate.Name = "dtVisitDate";
-            this.dtVisitDate.Size = new System.Drawing.Size(256, 33);
-            this.dtVisitDate.TabIndex = 2;
-            // 
-            // lblAppointmentDate
-            // 
-            this.lblAppointmentDate.AutoSize = true;
-            this.lblAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAppointmentDate.Location = new System.Drawing.Point(1023, 26);
-            this.lblAppointmentDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblAppointmentDate.Name = "lblAppointmentDate";
-            this.lblAppointmentDate.Size = new System.Drawing.Size(131, 26);
-            this.lblAppointmentDate.TabIndex = 1;
-            this.lblAppointmentDate.Text = "-Appointment Date";
-            // 
-            // lblVisitDate
-            // 
-            this.lblVisitDate.AutoSize = true;
-            this.lblVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVisitDate.Location = new System.Drawing.Point(247, 24);
-            this.lblVisitDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblVisitDate.Name = "lblVisitDate";
-            this.lblVisitDate.Size = new System.Drawing.Size(63, 26);
-            this.lblVisitDate.TabIndex = 1;
-            this.lblVisitDate.Text = "-visit on";
-            // 
-            // richTextBoxTreatment
-            // 
-            this.richTextBoxTreatment.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.richTextBoxTreatment.Location = new System.Drawing.Point(89, 75);
+            this.richTextBoxTreatment.Margin = new System.Windows.Forms.Padding(4);
             this.richTextBoxTreatment.Name = "richTextBoxTreatment";
             this.richTextBoxTreatment.Size = new System.Drawing.Size(1382, 118);
             this.richTextBoxTreatment.TabIndex = 3;
@@ -3608,8 +3581,9 @@ namespace EMR_Win.UI
             this.dtAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dtAppointmentDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtAppointmentDate.Location = new System.Drawing.Point(1264, 23);
+            this.dtAppointmentDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtAppointmentDate.Name = "dtAppointmentDate";
-            this.dtAppointmentDate.Size = new System.Drawing.Size(200, 28);
+            this.dtAppointmentDate.Size = new System.Drawing.Size(200, 33);
             this.dtAppointmentDate.TabIndex = 2;
             // 
             // dtVisitDate
@@ -3617,8 +3591,9 @@ namespace EMR_Win.UI
             this.dtVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F);
             this.dtVisitDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtVisitDate.Location = new System.Drawing.Point(261, 23);
+            this.dtVisitDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtVisitDate.Name = "dtVisitDate";
-            this.dtVisitDate.Size = new System.Drawing.Size(200, 28);
+            this.dtVisitDate.Size = new System.Drawing.Size(200, 33);
             this.dtVisitDate.TabIndex = 2;
             // 
             // lblAppointmentDate
@@ -3626,8 +3601,9 @@ namespace EMR_Win.UI
             this.lblAppointmentDate.AutoSize = true;
             this.lblAppointmentDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAppointmentDate.Location = new System.Drawing.Point(1127, 28);
+            this.lblAppointmentDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAppointmentDate.Name = "lblAppointmentDate";
-            this.lblAppointmentDate.Size = new System.Drawing.Size(110, 21);
+            this.lblAppointmentDate.Size = new System.Drawing.Size(131, 26);
             this.lblAppointmentDate.TabIndex = 1;
             this.lblAppointmentDate.Text = "-Appointment Date";
             // 
@@ -3636,8 +3612,9 @@ namespace EMR_Win.UI
             this.lblVisitDate.AutoSize = true;
             this.lblVisitDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVisitDate.Location = new System.Drawing.Point(192, 28);
+            this.lblVisitDate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVisitDate.Name = "lblVisitDate";
-            this.lblVisitDate.Size = new System.Drawing.Size(53, 21);
+            this.lblVisitDate.Size = new System.Drawing.Size(63, 26);
             this.lblVisitDate.TabIndex = 1;
             this.lblVisitDate.Text = "-visit on";
             // 
@@ -3869,7 +3846,7 @@ namespace EMR_Win.UI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(1582, 886);
+            this.ClientSize = new System.Drawing.Size(1603, 886);
             this.Controls.Add(this.gradientHeader);
             this.Controls.Add(this.gradientPanel1);
             this.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -3992,15 +3969,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Button btnRemoveAllergies;
         private System.Windows.Forms.Button btnAllergiesAdd;
         private System.Windows.Forms.DataGridView dataGridAllergies;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAdmissionID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtPAllergyID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvAllergyID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergy;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReaction;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvCboSeverity;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtRemark;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryUser;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label lblUniqueCode;
         private System.Windows.Forms.TabPage tabInfection;
@@ -4010,20 +3978,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblEditInfection;
         private System.Windows.Forms.TabPage tabVacci;
         private System.Windows.Forms.Button btnRemoveVaccin;
-        private System.Windows.Forms.Button btnAddVaccin;
         private System.Windows.Forms.DataGridView dgvVaccination;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtPatientID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRegNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAdmissionID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccineName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAppDateTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationDateTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinator;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationSite;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRemark;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.TabPage tabDoc;
         private System.Windows.Forms.TreeView trvDoc;
@@ -4227,5 +4182,26 @@ namespace EMR_Win.UI
         private Controls.GradientPanel gradientPanelInvest;
         private Controls.GradientPanel gradientPanelDoc;
         private Controls.GradientPanel gradientPanelMedication;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAdmissionID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtPAllergyID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvAllergyID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtAllergy;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtReaction;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvCboSeverity;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtRemark;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtEntryUser;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtPatientID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRegNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAdmissionID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccineName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtAppDateTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationDateTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinator;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtVaccinationSite;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRemark;
     }
 }
