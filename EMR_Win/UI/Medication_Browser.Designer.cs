@@ -29,10 +29,9 @@ namespace EMR_Win.UI
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
             this.lblClose = new System.Windows.Forms.Label();
             this.lblAdd = new System.Windows.Forms.Label();
@@ -42,6 +41,21 @@ namespace EMR_Win.UI
             this.gPanelBody = new EMR_Win.Controls.GradientPanel();
             this.pBFill = new System.Windows.Forms.Panel();
             this.dgvMedication = new System.Windows.Forms.DataGridView();
+            this.colMedicineID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMedicineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colChemicalName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colGenericName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colBrandName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCountryName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colBd = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colNumOfDay = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOd = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.txtMedicineID = new System.Windows.Forms.TextBox();
+            this.txtMedicineType = new System.Windows.Forms.TextBox();
             this.pBTop = new System.Windows.Forms.Panel();
             this.lblCode = new System.Windows.Forms.Label();
             this.lblDes = new System.Windows.Forms.Label();
@@ -73,21 +87,6 @@ namespace EMR_Win.UI
             this.lblGenericName = new System.Windows.Forms.Label();
             this.lblChemicalName = new System.Windows.Forms.Label();
             this.lblMedDesp = new System.Windows.Forms.Label();
-            this.txtMedicineID = new System.Windows.Forms.TextBox();
-            this.txtMedicineType = new System.Windows.Forms.TextBox();
-            this.colMedicineID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colMedicineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colChemicalName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colGenericName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colBrandName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCountryName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTypeName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colBd = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colNumOfDay = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colOd = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gPanelHeader.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.pBFill.SuspendLayout();
@@ -119,7 +118,7 @@ namespace EMR_Win.UI
             this.lblClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblClose.Location = new System.Drawing.Point(1053, 31);
             this.lblClose.Name = "lblClose";
-            this.lblClose.Size = new System.Drawing.Size(49, 27);
+            this.lblClose.Size = new System.Drawing.Size(60, 35);
             this.lblClose.TabIndex = 2;
             this.lblClose.Text = "Close";
             // 
@@ -130,7 +129,7 @@ namespace EMR_Win.UI
             this.lblAdd.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdd.Location = new System.Drawing.Point(918, 31);
             this.lblAdd.Name = "lblAdd";
-            this.lblAdd.Size = new System.Drawing.Size(39, 27);
+            this.lblAdd.Size = new System.Drawing.Size(48, 35);
             this.lblAdd.TabIndex = 2;
             this.lblAdd.Text = "Add";
             // 
@@ -167,7 +166,7 @@ namespace EMR_Win.UI
             this.lblMedBrowser.Font = new System.Drawing.Font("Pyidaungsu", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMedBrowser.Location = new System.Drawing.Point(26, 26);
             this.lblMedBrowser.Name = "lblMedBrowser";
-            this.lblMedBrowser.Size = new System.Drawing.Size(183, 35);
+            this.lblMedBrowser.Size = new System.Drawing.Size(229, 43);
             this.lblMedBrowser.TabIndex = 0;
             this.lblMedBrowser.Text = "Medication Browser";
             // 
@@ -198,17 +197,19 @@ namespace EMR_Win.UI
             // 
             // dgvMedication
             // 
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvMedication.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvMedication.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.Transparent;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMedication.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvMedication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMedication.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMedicineID,
@@ -224,25 +225,132 @@ namespace EMR_Win.UI
             this.colBd,
             this.colNumOfDay,
             this.colOd});
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvMedication.DefaultCellStyle = dataGridViewCellStyle11;
             this.dgvMedication.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvMedication.Location = new System.Drawing.Point(0, 0);
             this.dgvMedication.Name = "dgvMedication";
             this.dgvMedication.RowHeadersWidth = 51;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvMedication.RowsDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvMedication.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvMedication.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvMedication.RowTemplate.Height = 24;
             this.dgvMedication.Size = new System.Drawing.Size(1210, 509);
             this.dgvMedication.TabIndex = 6;
             this.dgvMedication.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMedication_CellClick);
+            this.dgvMedication.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMedication_CellDoubleClick);
+            // 
+            // colMedicineID
+            // 
+            this.colMedicineID.DataPropertyName = "Medicine_ID";
+            this.colMedicineID.HeaderText = "MedicineID";
+            this.colMedicineID.MinimumWidth = 6;
+            this.colMedicineID.Name = "colMedicineID";
+            this.colMedicineID.Visible = false;
+            // 
+            // colCode
+            // 
+            this.colCode.DataPropertyName = "Code";
+            this.colCode.HeaderText = "Code";
+            this.colCode.MinimumWidth = 6;
+            this.colCode.Name = "colCode";
+            // 
+            // colMedicineName
+            // 
+            this.colMedicineName.DataPropertyName = "Medicine_Name";
+            this.colMedicineName.HeaderText = "Medicine Name";
+            this.colMedicineName.MinimumWidth = 6;
+            this.colMedicineName.Name = "colMedicineName";
+            // 
+            // colChemicalName
+            // 
+            this.colChemicalName.DataPropertyName = "Chemical_Name";
+            this.colChemicalName.HeaderText = "Chemical Name";
+            this.colChemicalName.MinimumWidth = 6;
+            this.colChemicalName.Name = "colChemicalName";
+            // 
+            // colGenericName
+            // 
+            this.colGenericName.DataPropertyName = "Generic_Name";
+            this.colGenericName.HeaderText = "Generic Name";
+            this.colGenericName.MinimumWidth = 6;
+            this.colGenericName.Name = "colGenericName";
+            // 
+            // colBrandName
+            // 
+            this.colBrandName.DataPropertyName = "Brand_Name";
+            this.colBrandName.HeaderText = "Brand";
+            this.colBrandName.MinimumWidth = 6;
+            this.colBrandName.Name = "colBrandName";
+            // 
+            // colCountryName
+            // 
+            this.colCountryName.DataPropertyName = "Country_Name";
+            this.colCountryName.HeaderText = "Country";
+            this.colCountryName.MinimumWidth = 6;
+            this.colCountryName.Name = "colCountryName";
+            // 
+            // colTypeID
+            // 
+            this.colTypeID.DataPropertyName = "Type_ID";
+            this.colTypeID.HeaderText = "TypeID";
+            this.colTypeID.MinimumWidth = 6;
+            this.colTypeID.Name = "colTypeID";
+            this.colTypeID.Visible = false;
+            // 
+            // colTypeName
+            // 
+            this.colTypeName.DataPropertyName = "Type_Name";
+            this.colTypeName.HeaderText = "Type";
+            this.colTypeName.MinimumWidth = 6;
+            this.colTypeName.Name = "colTypeName";
+            // 
+            // colActive
+            // 
+            this.colActive.DataPropertyName = "Active";
+            this.colActive.HeaderText = "Active";
+            this.colActive.MinimumWidth = 6;
+            this.colActive.Name = "colActive";
+            this.colActive.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.colActive.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // colBd
+            // 
+            this.colBd.DataPropertyName = "Def_Bd";
+            this.colBd.HeaderText = "Def. Bd";
+            this.colBd.MinimumWidth = 6;
+            this.colBd.Name = "colBd";
+            this.colBd.Visible = false;
+            // 
+            // colNumOfDay
+            // 
+            this.colNumOfDay.DataPropertyName = "Def_NumOfDay";
+            this.colNumOfDay.HeaderText = "Def. Day";
+            this.colNumOfDay.MinimumWidth = 6;
+            this.colNumOfDay.Name = "colNumOfDay";
+            this.colNumOfDay.Visible = false;
+            // 
+            // colOd
+            // 
+            this.colOd.DataPropertyName = "Def_Od";
+            this.colOd.HeaderText = "Def. Od";
+            this.colOd.MinimumWidth = 6;
+            this.colOd.Name = "colOd";
+            this.colOd.Visible = false;
+            // 
+            // txtMedicineID
+            // 
+            this.txtMedicineID.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMedicineID.Location = new System.Drawing.Point(233, 167);
+            this.txtMedicineID.Name = "txtMedicineID";
+            this.txtMedicineID.Size = new System.Drawing.Size(40, 36);
+            this.txtMedicineID.TabIndex = 5;
+            // 
+            // txtMedicineType
+            // 
+            this.txtMedicineType.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMedicineType.Location = new System.Drawing.Point(580, 136);
+            this.txtMedicineType.Name = "txtMedicineType";
+            this.txtMedicineType.Size = new System.Drawing.Size(29, 36);
+            this.txtMedicineType.TabIndex = 5;
             // 
             // pBTop
             // 
@@ -272,7 +380,7 @@ namespace EMR_Win.UI
             this.lblCode.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCode.Location = new System.Drawing.Point(36, 17);
             this.lblCode.Name = "lblCode";
-            this.lblCode.Size = new System.Drawing.Size(48, 24);
+            this.lblCode.Size = new System.Drawing.Size(58, 30);
             this.lblCode.TabIndex = 2;
             this.lblCode.Text = "Code :";
             // 
@@ -283,7 +391,7 @@ namespace EMR_Win.UI
             this.lblDes.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDes.Location = new System.Drawing.Point(188, 17);
             this.lblDes.Name = "lblDes";
-            this.lblDes.Size = new System.Drawing.Size(85, 24);
+            this.lblDes.Size = new System.Drawing.Size(102, 30);
             this.lblDes.TabIndex = 2;
             this.lblDes.Text = "Description :";
             // 
@@ -294,7 +402,7 @@ namespace EMR_Win.UI
             this.lblDose.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDose.Location = new System.Drawing.Point(410, 17);
             this.lblDose.Name = "lblDose";
-            this.lblDose.Size = new System.Drawing.Size(47, 24);
+            this.lblDose.Size = new System.Drawing.Size(56, 30);
             this.lblDose.TabIndex = 2;
             this.lblDose.Text = "Dose :";
             // 
@@ -305,7 +413,7 @@ namespace EMR_Win.UI
             this.cboFUnit.IntegralHeight = false;
             this.cboFUnit.Location = new System.Drawing.Point(651, 44);
             this.cboFUnit.Name = "cboFUnit";
-            this.cboFUnit.Size = new System.Drawing.Size(47, 30);
+            this.cboFUnit.Size = new System.Drawing.Size(47, 38);
             this.cboFUnit.TabIndex = 4;
             // 
             // lblFreq
@@ -315,7 +423,7 @@ namespace EMR_Win.UI
             this.lblFreq.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFreq.Location = new System.Drawing.Point(576, 17);
             this.lblFreq.Name = "lblFreq";
-            this.lblFreq.Size = new System.Drawing.Size(80, 24);
+            this.lblFreq.Size = new System.Drawing.Size(95, 30);
             this.lblFreq.TabIndex = 2;
             this.lblFreq.Text = "Frequency :";
             // 
@@ -324,7 +432,7 @@ namespace EMR_Win.UI
             this.txtSpecification.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSpecification.Location = new System.Drawing.Point(978, 44);
             this.txtSpecification.Name = "txtSpecification";
-            this.txtSpecification.Size = new System.Drawing.Size(185, 30);
+            this.txtSpecification.Size = new System.Drawing.Size(185, 36);
             this.txtSpecification.TabIndex = 3;
             // 
             // lblNumOfDay
@@ -334,7 +442,7 @@ namespace EMR_Win.UI
             this.lblNumOfDay.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNumOfDay.Location = new System.Drawing.Point(777, 17);
             this.lblNumOfDay.Name = "lblNumOfDay";
-            this.lblNumOfDay.Size = new System.Drawing.Size(90, 24);
+            this.lblNumOfDay.Size = new System.Drawing.Size(109, 30);
             this.lblNumOfDay.TabIndex = 2;
             this.lblNumOfDay.Text = "Num Of Day :";
             // 
@@ -343,7 +451,7 @@ namespace EMR_Win.UI
             this.txtNumOfDay.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNumOfDay.Location = new System.Drawing.Point(781, 44);
             this.txtNumOfDay.Name = "txtNumOfDay";
-            this.txtNumOfDay.Size = new System.Drawing.Size(131, 30);
+            this.txtNumOfDay.Size = new System.Drawing.Size(131, 36);
             this.txtNumOfDay.TabIndex = 3;
             // 
             // label6
@@ -353,7 +461,7 @@ namespace EMR_Win.UI
             this.label6.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(974, 17);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(92, 24);
+            this.label6.Size = new System.Drawing.Size(114, 30);
             this.label6.TabIndex = 2;
             this.label6.Text = "Specification :";
             // 
@@ -362,7 +470,7 @@ namespace EMR_Win.UI
             this.txtFreq.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFreq.Location = new System.Drawing.Point(580, 44);
             this.txtFreq.Name = "txtFreq";
-            this.txtFreq.Size = new System.Drawing.Size(65, 30);
+            this.txtFreq.Size = new System.Drawing.Size(65, 36);
             this.txtFreq.TabIndex = 3;
             // 
             // txtCode
@@ -370,7 +478,7 @@ namespace EMR_Win.UI
             this.txtCode.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCode.Location = new System.Drawing.Point(31, 44);
             this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(128, 30);
+            this.txtCode.Size = new System.Drawing.Size(128, 36);
             this.txtCode.TabIndex = 3;
             // 
             // txtDose
@@ -378,7 +486,7 @@ namespace EMR_Win.UI
             this.txtDose.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDose.Location = new System.Drawing.Point(414, 44);
             this.txtDose.Name = "txtDose";
-            this.txtDose.Size = new System.Drawing.Size(126, 30);
+            this.txtDose.Size = new System.Drawing.Size(126, 36);
             this.txtDose.TabIndex = 3;
             // 
             // txtDesp
@@ -386,7 +494,7 @@ namespace EMR_Win.UI
             this.txtDesp.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDesp.Location = new System.Drawing.Point(192, 44);
             this.txtDesp.Name = "txtDesp";
-            this.txtDesp.Size = new System.Drawing.Size(191, 30);
+            this.txtDesp.Size = new System.Drawing.Size(191, 36);
             this.txtDesp.TabIndex = 3;
             // 
             // pBLeft
@@ -423,7 +531,7 @@ namespace EMR_Win.UI
             this.cmbType.FormattingEnabled = true;
             this.cmbType.Location = new System.Drawing.Point(41, 440);
             this.cmbType.Name = "cmbType";
-            this.cmbType.Size = new System.Drawing.Size(261, 29);
+            this.cmbType.Size = new System.Drawing.Size(261, 34);
             this.cmbType.TabIndex = 5;
             // 
             // cmbCountry
@@ -432,7 +540,7 @@ namespace EMR_Win.UI
             this.cmbCountry.FormattingEnabled = true;
             this.cmbCountry.Location = new System.Drawing.Point(41, 378);
             this.cmbCountry.Name = "cmbCountry";
-            this.cmbCountry.Size = new System.Drawing.Size(261, 29);
+            this.cmbCountry.Size = new System.Drawing.Size(261, 34);
             this.cmbCountry.TabIndex = 5;
             // 
             // cmbBrand
@@ -441,7 +549,7 @@ namespace EMR_Win.UI
             this.cmbBrand.FormattingEnabled = true;
             this.cmbBrand.Location = new System.Drawing.Point(41, 320);
             this.cmbBrand.Name = "cmbBrand";
-            this.cmbBrand.Size = new System.Drawing.Size(261, 29);
+            this.cmbBrand.Size = new System.Drawing.Size(261, 34);
             this.cmbBrand.TabIndex = 5;
             // 
             // cmbGeneric
@@ -450,7 +558,7 @@ namespace EMR_Win.UI
             this.cmbGeneric.FormattingEnabled = true;
             this.cmbGeneric.Location = new System.Drawing.Point(41, 261);
             this.cmbGeneric.Name = "cmbGeneric";
-            this.cmbGeneric.Size = new System.Drawing.Size(261, 29);
+            this.cmbGeneric.Size = new System.Drawing.Size(261, 34);
             this.cmbGeneric.TabIndex = 5;
             // 
             // cmbChemical
@@ -459,7 +567,7 @@ namespace EMR_Win.UI
             this.cmbChemical.FormattingEnabled = true;
             this.cmbChemical.Location = new System.Drawing.Point(41, 195);
             this.cmbChemical.Name = "cmbChemical";
-            this.cmbChemical.Size = new System.Drawing.Size(261, 29);
+            this.cmbChemical.Size = new System.Drawing.Size(261, 34);
             this.cmbChemical.TabIndex = 5;
             // 
             // btnRefresh
@@ -499,7 +607,7 @@ namespace EMR_Win.UI
             this.chkActive.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkActive.Location = new System.Drawing.Point(42, 47);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(61, 26);
+            this.chkActive.Size = new System.Drawing.Size(78, 34);
             this.chkActive.TabIndex = 3;
             this.chkActive.Text = "Active";
             this.chkActive.UseVisualStyleBackColor = false;
@@ -511,7 +619,7 @@ namespace EMR_Win.UI
             this.lblFilter.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFilter.Location = new System.Drawing.Point(11, 10);
             this.lblFilter.Name = "lblFilter";
-            this.lblFilter.Size = new System.Drawing.Size(135, 26);
+            this.lblFilter.Size = new System.Drawing.Size(172, 33);
             this.lblFilter.TabIndex = 2;
             this.lblFilter.Text = "Code Search Filter :";
             // 
@@ -522,7 +630,7 @@ namespace EMR_Win.UI
             this.lblType.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblType.Location = new System.Drawing.Point(36, 409);
             this.lblType.Name = "lblType";
-            this.lblType.Size = new System.Drawing.Size(47, 24);
+            this.lblType.Size = new System.Drawing.Size(56, 30);
             this.lblType.TabIndex = 2;
             this.lblType.Text = "Type :";
             // 
@@ -533,7 +641,7 @@ namespace EMR_Win.UI
             this.lblCountry.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCountry.Location = new System.Drawing.Point(36, 353);
             this.lblCountry.Name = "lblCountry";
-            this.lblCountry.Size = new System.Drawing.Size(66, 24);
+            this.lblCountry.Size = new System.Drawing.Size(79, 30);
             this.lblCountry.TabIndex = 2;
             this.lblCountry.Text = "Country :";
             // 
@@ -544,7 +652,7 @@ namespace EMR_Win.UI
             this.lblBrandName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblBrandName.Location = new System.Drawing.Point(36, 295);
             this.lblBrandName.Name = "lblBrandName";
-            this.lblBrandName.Size = new System.Drawing.Size(92, 24);
+            this.lblBrandName.Size = new System.Drawing.Size(112, 30);
             this.lblBrandName.TabIndex = 2;
             this.lblBrandName.Text = "Brand Name :";
             // 
@@ -553,7 +661,7 @@ namespace EMR_Win.UI
             this.txtMedDesc.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMedDesc.Location = new System.Drawing.Point(41, 128);
             this.txtMedDesc.Name = "txtMedDesc";
-            this.txtMedDesc.Size = new System.Drawing.Size(261, 30);
+            this.txtMedDesc.Size = new System.Drawing.Size(261, 36);
             this.txtMedDesc.TabIndex = 3;
             // 
             // lblGenericName
@@ -563,7 +671,7 @@ namespace EMR_Win.UI
             this.lblGenericName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblGenericName.Location = new System.Drawing.Point(36, 236);
             this.lblGenericName.Name = "lblGenericName";
-            this.lblGenericName.Size = new System.Drawing.Size(101, 24);
+            this.lblGenericName.Size = new System.Drawing.Size(122, 30);
             this.lblGenericName.TabIndex = 2;
             this.lblGenericName.Text = "Generic Name :";
             // 
@@ -574,7 +682,7 @@ namespace EMR_Win.UI
             this.lblChemicalName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChemicalName.Location = new System.Drawing.Point(36, 167);
             this.lblChemicalName.Name = "lblChemicalName";
-            this.lblChemicalName.Size = new System.Drawing.Size(111, 24);
+            this.lblChemicalName.Size = new System.Drawing.Size(135, 30);
             this.lblChemicalName.TabIndex = 2;
             this.lblChemicalName.Text = "Chemical Name :";
             // 
@@ -585,138 +693,13 @@ namespace EMR_Win.UI
             this.lblMedDesp.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMedDesp.Location = new System.Drawing.Point(36, 96);
             this.lblMedDesp.Name = "lblMedDesp";
-            this.lblMedDesp.Size = new System.Drawing.Size(198, 24);
+            this.lblMedDesp.Size = new System.Drawing.Size(238, 30);
             this.lblMedDesp.TabIndex = 2;
             this.lblMedDesp.Text = "Medicine Name ( Description ) :";
             // 
-            // txtMedicineID
-            // 
-            this.txtMedicineID.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMedicineID.Location = new System.Drawing.Point(233, 167);
-            this.txtMedicineID.Name = "txtMedicineID";
-            this.txtMedicineID.Size = new System.Drawing.Size(40, 30);
-            this.txtMedicineID.TabIndex = 5;
-            // 
-            // txtMedicineType
-            // 
-            this.txtMedicineType.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMedicineType.Location = new System.Drawing.Point(580, 136);
-            this.txtMedicineType.Name = "txtMedicineType";
-            this.txtMedicineType.Size = new System.Drawing.Size(29, 30);
-            this.txtMedicineType.TabIndex = 5;
-            // 
-            // colMedicineID
-            // 
-            this.colMedicineID.DataPropertyName = "Medicine_ID";
-            this.colMedicineID.HeaderText = "MedicineID";
-            this.colMedicineID.MinimumWidth = 6;
-            this.colMedicineID.Name = "colMedicineID";
-            this.colMedicineID.Visible = false;
-            this.colMedicineID.Width = 125;
-            // 
-            // colCode
-            // 
-            this.colCode.DataPropertyName = "Code";
-            this.colCode.HeaderText = "Code";
-            this.colCode.MinimumWidth = 6;
-            this.colCode.Name = "colCode";
-            this.colCode.Width = 125;
-            // 
-            // colMedicineName
-            // 
-            this.colMedicineName.DataPropertyName = "Medicine_Name";
-            this.colMedicineName.HeaderText = "Medicine Name";
-            this.colMedicineName.MinimumWidth = 6;
-            this.colMedicineName.Name = "colMedicineName";
-            this.colMedicineName.Width = 125;
-            // 
-            // colChemicalName
-            // 
-            this.colChemicalName.DataPropertyName = "Chemical_Name";
-            this.colChemicalName.HeaderText = "Chemical Name";
-            this.colChemicalName.MinimumWidth = 6;
-            this.colChemicalName.Name = "colChemicalName";
-            this.colChemicalName.Width = 125;
-            // 
-            // colGenericName
-            // 
-            this.colGenericName.DataPropertyName = "Generic_Name";
-            this.colGenericName.HeaderText = "Generic Name";
-            this.colGenericName.MinimumWidth = 6;
-            this.colGenericName.Name = "colGenericName";
-            this.colGenericName.Width = 125;
-            // 
-            // colBrandName
-            // 
-            this.colBrandName.DataPropertyName = "Brand_Name";
-            this.colBrandName.HeaderText = "Brand";
-            this.colBrandName.MinimumWidth = 6;
-            this.colBrandName.Name = "colBrandName";
-            this.colBrandName.Width = 125;
-            // 
-            // colCountryName
-            // 
-            this.colCountryName.DataPropertyName = "Country_Name";
-            this.colCountryName.HeaderText = "Country";
-            this.colCountryName.MinimumWidth = 6;
-            this.colCountryName.Name = "colCountryName";
-            this.colCountryName.Width = 125;
-            // 
-            // colTypeID
-            // 
-            this.colTypeID.DataPropertyName = "Type_ID";
-            this.colTypeID.HeaderText = "TypeID";
-            this.colTypeID.Name = "colTypeID";
-            this.colTypeID.Visible = false;
-            // 
-            // colTypeName
-            // 
-            this.colTypeName.DataPropertyName = "Type_Name";
-            this.colTypeName.HeaderText = "Type";
-            this.colTypeName.MinimumWidth = 6;
-            this.colTypeName.Name = "colTypeName";
-            this.colTypeName.Width = 125;
-            // 
-            // colActive
-            // 
-            this.colActive.DataPropertyName = "Active";
-            this.colActive.HeaderText = "Active";
-            this.colActive.MinimumWidth = 6;
-            this.colActive.Name = "colActive";
-            this.colActive.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.colActive.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.colActive.Width = 125;
-            // 
-            // colBd
-            // 
-            this.colBd.DataPropertyName = "Def_Bd";
-            this.colBd.HeaderText = "Def. Bd";
-            this.colBd.MinimumWidth = 6;
-            this.colBd.Name = "colBd";
-            this.colBd.Visible = false;
-            this.colBd.Width = 125;
-            // 
-            // colNumOfDay
-            // 
-            this.colNumOfDay.DataPropertyName = "Def_NumOfDay";
-            this.colNumOfDay.HeaderText = "Def. Day";
-            this.colNumOfDay.MinimumWidth = 6;
-            this.colNumOfDay.Name = "colNumOfDay";
-            this.colNumOfDay.Visible = false;
-            this.colNumOfDay.Width = 125;
-            // 
-            // colOd
-            // 
-            this.colOd.DataPropertyName = "Def_Od";
-            this.colOd.HeaderText = "Def. Od";
-            this.colOd.MinimumWidth = 6;
-            this.colOd.Name = "colOd";
-            this.colOd.Visible = false;
-            this.colOd.Width = 125;
-            // 
             // Medication_Browser
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 31F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 40F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1529, 703);
             this.Controls.Add(this.gPanelBody);
