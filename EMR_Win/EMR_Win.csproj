@@ -389,6 +389,12 @@
     <Compile Include="UI\AutoCrop_Padding_Setting.Designer.cs">
       <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\ConsultationEyesCare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ConsultationEyesCare.Designer.cs">
+      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Consultation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -934,6 +940,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\AutoCrop_Padding_Setting.resx">
       <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ConsultationEyesCare.resx">
+      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Consultation.resx">
       <DependentUpon>Consultation.cs</DependentUpon>
