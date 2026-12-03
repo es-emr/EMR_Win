@@ -585,7 +585,7 @@ namespace EMR_Win.UI
                 //dgvVisitConsult.Refresh();
 
                 dtVisit = UtilitySql.GetDataTable(
-                                    "Select * From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0 Order By ConsultID Asc",
+                                    "Select * From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And DeptID=" + UtilitySystem.Sys_DeptID + " And isnull(Deleted,0)=0 Order By ConsultID Asc",
                                     fillOptions.normal);
                 bsVisit.DataSource = dtVisit;
                 dgvVisitConsult.DataSource = bsVisit;
@@ -997,7 +997,7 @@ namespace EMR_Win.UI
 
             this.lblVisualOD.Text = null;
             this.lblVisualOS.Text = null;
-            this.lblVisualPH1.Text = null;
+            this.lblIOPODName.Text = null;
             this.lblVisualPH2.Text = null;
             this.lblIOPOD.Text = null;
             this.lblIOPOS.Text = null;
@@ -1878,8 +1878,8 @@ namespace EMR_Win.UI
                 UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
                 UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-                UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
-                                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, DeptID, BranchID, UserID, Updated) " +
+                                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_UserID + ", 1)");
             }
             else
             {
@@ -1889,7 +1889,7 @@ namespace EMR_Win.UI
             UtilitySystem.Sys_PatientID = Convert.ToInt32(this.txtPatientID.Text);
             UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
 
-            Consultation window = new Consultation();
+            ConsultationEyesCare window = new ConsultationEyesCare();
             window.ShowDialog();
 
             Search_Patient(UtilitySystem.Sys_PatientID);
@@ -1921,7 +1921,7 @@ namespace EMR_Win.UI
 
             UtilitySql.AppendProcedure("Consult_EditInsert", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
 
-            Consultation window = new Consultation();
+            ConsultationEyesCare window = new ConsultationEyesCare();
             window.ShowDialog();
 
         }
