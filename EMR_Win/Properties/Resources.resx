@@ -619,6 +619,30 @@
   <data name="System_Setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Common\System_Setting.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="tooth_canine_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_canine_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_canine_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_canine_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_incisor_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_incisor_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_incisor_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_incisor_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_molar_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_molar_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_molar_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_molar_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_premolar_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_premolar_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_premolar_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_premolar_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Township" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Setting\Township.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

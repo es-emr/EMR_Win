@@ -16,6 +16,8 @@ namespace EMR_Win.UI
         DataTable dtDocument;
         BindingSource bsBooking;
         DataTable dtBooking;
+        BindingSource bsPatient;
+        DataTable dtPatient;
 
         public frmHome()
         {
@@ -61,11 +63,15 @@ namespace EMR_Win.UI
 
             this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
 
-            this.dtpStartDate.Value = DateTime.Today;
-            this.dtpEndDate.Value = DateTime.Today;
-
-            //this.chkAll.Checked = false;
-            //chkAll_CheckedChanged(null, null);
+            if (chkAll.Checked)
+            {
+                chkAll_CheckedChanged(null, null);
+            }
+            else
+            {
+                this.dtpStartDate.Value = DateTime.Today;
+                this.dtpEndDate.Value = DateTime.Today;
+            }
 
             this.lblTitle.Text = "Electronic Medical Record (" + UtilitySql.fExecSql("Select Short From Department Where DeptID=" + UtilitySystem.Sys_DeptID) + ")";
 
@@ -86,26 +92,79 @@ namespace EMR_Win.UI
             this.cboFilTownship.DisplayMember = "Name";
 
             this.dgvDocument.AutoGenerateColumns = false;
+            this.dgvPatient.AutoGenerateColumns = false;
 
-            bsDocument = new BindingSource();
-            dtDocument = new DataTable();
+            btnSearch.Focus();
 
-            dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
-            bsDocument.DataSource = dtDocument;
-            dgvDocument.DataSource = bsDocument;
+            if (UtilitySystem.Sys_DeptID == 2)
+            {
+                groupBoxStatus.Visible = true;
 
-            this.dgvBooking.AutoGenerateColumns = false;
+                dgvPatient.Visible = false;
+                dgvDocument.Visible = true;
 
-            bsBooking = new BindingSource();
-            dtBooking = new DataTable();
+                bsDocument = new BindingSource();
+                dtDocument = new DataTable();
 
-            dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
-            bsBooking.DataSource = dtBooking;
-            dgvBooking.DataSource = bsBooking;
+                dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                bsDocument.DataSource = dtDocument;
+                dgvDocument.DataSource = bsDocument;
 
-            UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.fExecSql("Delete From PD_MedicalDischargeRecord_Tmp where UserID= " + UtilitySystem.Sys_UserID);
-            UtilitySql.fExecSql("Delete From PD_MDR_Detail_Tmp where UserID= " + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                UtilitySql.fExecSql("Delete From PD_MedicalDischargeRecord_Tmp where UserID= " + UtilitySystem.Sys_UserID);
+                UtilitySql.fExecSql("Delete From PD_MDR_Detail_Tmp where UserID= " + UtilitySystem.Sys_UserID);
+            }
+            else if (UtilitySystem.Sys_DeptID == 6)
+            {
+                groupBoxStatus.Visible = false;
+
+                this.lbICDCode.Visible = false;
+                this.txtFilICDCode.Visible = false;
+
+                this.lbName.Left = dtpEndDate.Left;
+                this.txtFilPatientName.Left = dtpEndDate.Left;
+                this.txtFilPatientName.Width = this.txtFilPatientName.Width + 110;
+
+                dgvPatient.Visible = false;
+                dgvDocument.Visible = true;
+
+                bsDocument = new BindingSource();
+                dtDocument = new DataTable();
+
+                dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                bsDocument.DataSource = dtDocument;
+                dgvDocument.DataSource = bsDocument;
+            }
+            else
+            {
+                groupBoxStatus.Visible = false;
+
+                this.lbICDCode.Visible = false;
+                this.txtFilICDCode.Visible = false;
+
+                this.lbName.Left = dtpEndDate.Left;
+                this.txtFilPatientName.Left = dtpEndDate.Left;
+                this.txtFilPatientName.Width = this.txtFilPatientName.Width + 110;
+
+                dgvPatient.Visible = true;
+                dgvDocument.Visible = false;
+
+                bsPatient = new BindingSource();
+                dtPatient = new DataTable();
+
+                dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
+                bsPatient.DataSource = dtPatient;
+                dgvPatient.DataSource = bsPatient;
+
+                //this.dgvBooking.AutoGenerateColumns = false;
+
+                //bsBooking = new BindingSource();
+                //dtBooking = new DataTable();
+
+                //dtBooking = UtilitySql.GetDataTable("Select * From Booking_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Appoint_Date, BranchID, DeptID, Book_ID", fillOptions.normal);
+                //bsBooking.DataSource = dtBooking;
+                //dgvBooking.DataSource = bsBooking;
+            }
 
             if (UtilitySystem.Sys_UserGroup== 3)
             {
@@ -474,13 +533,28 @@ namespace EMR_Win.UI
                 vStatus = -9;
             }
 
-            UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vAdmissionNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
+            if ((UtilitySystem.Sys_DeptID == 2) || (UtilitySystem.Sys_DeptID == 6))
+            {
+                UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vAdmissionNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
-            dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
-            bsDocument.DataSource = dtDocument;
-            dgvDocument.DataSource = bsDocument;
-            dgvDocument.Invalidate();
-            dgvDocument.Refresh();
+                dtDocument = UtilitySql.GetDataTable("Select * From PD_All_List_Tmp Where UserID = " + UtilitySystem.Sys_UserID + " Order By DocDate, DocNo", fillOptions.normal);
+                bsDocument.DataSource = dtDocument;
+                dgvDocument.DataSource = bsDocument;
+                dgvDocument.Invalidate();
+                dgvDocument.Refresh();
+            }
+            else
+            {
+                //vFather, vNRC, vStateDivision, vTownship, vICDCode, vStatus
+                //UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd,vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, UtilitySystem.Sys_DeptID, vFather, vNRC, vStateDivision, vTownship, vICDCode);
+                UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, -9, vFather, vNRC, vStateDivision, vTownship, vICDCode);
+
+                dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
+                bsPatient.DataSource = dtPatient;
+                dgvPatient.DataSource = bsPatient;
+                dgvPatient.Invalidate();
+                dgvPatient.Refresh();
+            }
             
         }
 
@@ -492,10 +566,27 @@ namespace EMR_Win.UI
 
             if (!UtilitySystem.ChkSkip)
             {
-                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument();
-                frmMain.Show();
-                frmMain.Focus();
-                this.Hide();
+                if (UtilitySystem.Sys_DeptID == 5)
+                {
+                    Form frmMain = new EMR_Win.UI.frmMedicalRecordDental();
+                    frmMain.Show();
+                    frmMain.Focus();
+                    this.Hide();
+                }
+                else if (UtilitySystem.Sys_DeptID == 2)
+                {
+                    Form frmMain = new EMR_Win.UI.frmMedicalRecordDocumentSSC();
+                    frmMain.Show();
+                    frmMain.Focus();
+                    this.Hide();
+                }
+                else
+                {
+                    Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument();
+                    frmMain.Show();
+                    frmMain.Focus();
+                    this.Hide();
+                }
             }
         }
 
@@ -512,21 +603,29 @@ namespace EMR_Win.UI
             string strDocTypeID = this.dgvDocument[2, e.RowIndex].Value.ToString();
             int iDocTypeID = strDocTypeID != "" ? Convert.ToInt32(strDocTypeID) : 0;
 
-            UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
-
-            if (strDocTypeID == "106")
-            {
-                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", iConsultID, iDocID, UtilitySystem.Sys_UserID);
-            }
-
             string strPatientID = this.dgvDocument[3, e.RowIndex].Value.ToString();
             strPatientID = strPatientID != "" ? strPatientID : "0";
             int iPatientID = Convert.ToInt32(strPatientID);
 
-            this.Hide();
-            Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument(iPatientID, iConsultID, iDocID, iDocTypeID);
-            frmMain.Show();
+            if (strDocTypeID == "106")
+            {
+                UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
+                UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID = " + UtilitySystem.Sys_UserID);
+
+                UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", iConsultID, iDocID, UtilitySystem.Sys_UserID);
+
+                this.Hide();
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocumentSSC(iPatientID, iConsultID, iDocID, iDocTypeID);
+                frmMain.Show();
+            }
+            else
+            {
+                UtilitySql.AppendProcedure("PD_EditInsert", iConsultID, iDocID, UtilitySystem.Sys_UserID);
+
+                this.Hide();
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument(iPatientID, iConsultID, iDocID, iDocTypeID);
+                frmMain.Show();
+            }
         }
 
         private void btnHome_Click(object sender, EventArgs e)
@@ -694,6 +793,33 @@ namespace EMR_Win.UI
         private void lbTownship_DoubleClick(object sender, EventArgs e)
         {
             this.cboFilTownship.Text = "";
+        }
+
+        private void dgvPatient_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            string strPatientID = this.dgvPatient[0, e.RowIndex].Value.ToString();
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+            UtilitySystem.Sys_PatientID = iPatientID;
+            UtilitySystem.Sys_SelectedPatientID = iPatientID;
+
+            string strConsultID = UtilitySql.fExecSql("Select Max(ConsultID) From Consult_His Where PatientID=" + iPatientID);
+            int iConsultID = strConsultID != "" ? Convert.ToInt32(strConsultID) : 0;
+
+            UtilitySystem.Sys_ConsultID = iConsultID;
+
+            this.Hide();
+
+            if (UtilitySystem.Sys_DeptID == 5)
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDental(iPatientID, iConsultID);
+                frmMain.Show();
+            }
+            else
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecord(iPatientID);
+                frmMain.Show();
+            }
         }
     }
 }

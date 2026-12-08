@@ -21,6 +21,7 @@ namespace EMR_Win.UI
     public partial class frmMedicalDischargeRecord : Form
     {
         frmMedicalRecordDocument _parent;
+        frmMedicalRecordDocumentSSC _parentSSC;
 
         private EMR_Win.Controls.GradientPanel gradientPanelTab1;
 
@@ -75,6 +76,12 @@ namespace EMR_Win.UI
         {
             InitializeComponent();
             _parent = parent;
+        }
+
+        public frmMedicalDischargeRecord(frmMedicalRecordDocumentSSC parent)
+        {
+            InitializeComponent();
+            _parentSSC = parent;
         }
 
         protected override CreateParams CreateParams
@@ -1188,7 +1195,14 @@ namespace EMR_Win.UI
 
                 UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-                _parent.Load_Patient_Document();
+                if (_parent.IsAccessible)
+                {
+                    _parent.Fill_Tree();
+                }
+                else
+                {
+                    _parentSSC.Load_Patient_Document();
+                }
 
                 this.Invalidate();
 
@@ -1739,7 +1753,14 @@ namespace EMR_Win.UI
 
                 this.txtDocID.Text = "0";
 
-                _parent.Load_Patient_Document();
+                if (_parent.IsAccessible)
+                {
+                    _parent.Fill_Tree();
+                }
+                else
+                {
+                    _parentSSC.Load_Patient_Document();
+                }
 
                 Reload_Data();
             }
