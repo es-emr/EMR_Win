@@ -122,14 +122,25 @@ namespace EMR_Win.UI
             bsMedication = new BindingSource();
             dtMedication = new DataTable();
 
-            dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID=" + iPatientID + " And isnull(Deleted,0)=0", fillOptions.normal);
+            string sqlMedication =
+                    "Select med.*, " +
+                    "ISNULL(m.Medicine_Name, '') As Medicine, " +
+                    "ISNULL(t.Type_Name, '') As Type " +
+                    "From Medication med " +
+                    "Left Join Medicine m On med.MedicineID = m.Medicine_ID " +
+                    "Left Join Medicine_Type t On med.Medicine_Type_ID = t.Type_id " +
+                    "Where med.PatientID=" + iPatientID + " And ISNULL(med.Deleted, 0)=0";
+
+            dtMedication = UtilitySql.GetDataTable(sqlMedication, fillOptions.normal);
             bsMedication.DataSource = dtMedication;
             dgvMedication.DataSource = bsMedication;
 
             bsVaccination = new BindingSource();
             dtVaccination = new DataTable();
 
-            dtVaccination = UtilitySql.GetDataTable("Select * From Vaccination Where PatientID=" + iPatientID + " Order By VaccinationDateTime Desc", fillOptions.normal);
+            dtVaccination = UtilitySql.GetDataTable(
+                                "Select * From Vaccination Where PatientID=" + iPatientID + " And isnull(Deleted, 0)=0 Order By VaccinationDateTime Desc",
+                                fillOptions.normal);
             bsVaccination.DataSource = dtVaccination;
             dgvVaccination.DataSource = bsVaccination;
 
@@ -531,7 +542,8 @@ namespace EMR_Win.UI
         {
             if ((this.txtSearchPatient.Text != "0") && (this.txtSearchPatient.Text != ""))
             {
-                txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + txtSearchPatient.Text + "'");
+                string regNo = txtSearchPatient.Text.Trim().Replace("'", "''");
+                txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Patient Where RegNo='" + regNo + "'");
                 txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
                 UtilitySystem.Sys_PatientID = Convert.ToInt32(txtPatientID.Text);
                 UtilitySystem.Sys_SelectedRegNo = txtSearchPatient.Text;
@@ -656,13 +668,16 @@ namespace EMR_Win.UI
                 }
                 this.richTextRelatives.Text = strRelatives;
 
-                DataTable dtLife = UtilitySql.GetDataTable("Select Status_Name From (Select Case When Tobacco=1 Then 'Tobacco : Current' When Tobacco=2 Then 'Tobacco : Quit (' + TobaccoQuitDate + ')' When Tobacco=3 Then 'Tobacco: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When Coffee=1 Then 'Coffee : Current' When Coffee=2 Then 'Coffee : Quit (' + CoffeeQuitDate + ')' When Coffee=3 Then 'Coffee: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When Alcohol=1 Then 'Alchol : Current' When Alcohol=2 Then 'Alcohol : Quit (' + AlcoholQuitDate + ')' When Alcohol=3 Then 'Alcohol: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When RecreationalDrugs=1 Then 'Recreational Drugs : Current' When RecreationalDrugs=2 Then 'Recreational Drugs : Quit (' + RecreationalDrugsQuitDate + ')' When RecreationalDrugs=3 Then 'Recreational Drugs: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When Counseling=1 Then 'Counseling : Current' When Counseling=2 Then 'Counseling : Quit (' + CounselingQuitDate + ')' When Counseling=3 Then 'Counseling: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When ExercisePatterns=1 Then 'Exercise Patterns : Current' When ExercisePatterns=2 Then 'Exercise Patterns : Quit (' + ExercisePatternsQuitDate + ')' When ExercisePatterns=3 Then 'Exercise Patterns: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
-                                                        " Union Select Case When HazardousActivities=1 Then 'Hazardous Activities : Current' When HazardousActivities=2 Then 'Hazardous Activities : Quit (' + HazardousActivitiesQuitDate + ')' When HazardousActivities=3 Then 'HazardousActivities: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID + ")Tmp Where Status_Name is not null", 0);
+                DataTable dtLife = UtilitySql.GetDataTable(
+                         "Select Status_Name From (" +
+                         "Select Case When Tobacco=1 Then 'Tobacco : Current' When Tobacco=2 Then 'Tobacco : Quit (' + ISNULL(CONVERT(varchar(10), TobaccoQuitDate, 103), '') + ')' When Tobacco=3 Then 'Tobacco: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When Coffee=1 Then 'Coffee : Current' When Coffee=2 Then 'Coffee : Quit (' + ISNULL(CONVERT(varchar(10), CoffeeQuitDate, 103), '') + ')' When Coffee=3 Then 'Coffee: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When Alcohol=1 Then 'Alcohol : Current' When Alcohol=2 Then 'Alcohol : Quit (' + ISNULL(CONVERT(varchar(10), AlcoholQuitDate, 103), '') + ')' When Alcohol=3 Then 'Alcohol: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When RecreationalDrugs=1 Then 'Recreational Drugs : Current' When RecreationalDrugs=2 Then 'Recreational Drugs : Quit (' + ISNULL(CONVERT(varchar(10), RecreationalDrugsQuitDate, 103), '') + ')' When RecreationalDrugs=3 Then 'Recreational Drugs: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When Counseling=1 Then 'Counseling : Current' When Counseling=2 Then 'Counseling : Quit (' + ISNULL(CONVERT(varchar(10), CounselingQuitDate, 103), '') + ')' When Counseling=3 Then 'Counseling: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When ExercisePatterns=1 Then 'Exercise Patterns : Current' When ExercisePatterns=2 Then 'Exercise Patterns : Quit (' + ISNULL(CONVERT(varchar(10), ExercisePatternsQuitDate, 103), '') + ')' When ExercisePatterns=3 Then 'Exercise Patterns: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         " Union Select Case When HazardousActivities=1 Then 'Hazardous Activities : Current' When HazardousActivities=2 Then 'Hazardous Activities : Quit (' + ISNULL(CONVERT(varchar(10), HazardousActivitiesQuitDate, 103), '') + ')' When HazardousActivities=3 Then 'HazardousActivities: Never' Else Null End As Status_Name From History_LifeStyle Where PatientID=" + iPatientID +
+                         ") Tmp Where Status_Name is not null", 0);
 
                 string strLife = "";
                 foreach (DataRow dr in dtLife.Rows)
@@ -725,13 +740,40 @@ namespace EMR_Win.UI
                     //clearFunction();
                 }
 
-                dtMedication = UtilitySql.GetDataTable("Select * From Medication Where PatientID= " + UtilitySystem.Sys_PatientID, fillOptions.normal);
+                string sqlMedication =
+                        "Select med.*, " +
+                        "ISNULL(m.Medicine_Name, '') As Medicine, " +
+                        "ISNULL(t.Type_Name, '') As Type " +
+                        "From Medication med " +
+                        "Left Join Medicine m On med.MedicineID = m.Medicine_ID " +
+                        "Left Join Medicine_Type t On med.Medicine_Type_ID = t.Type_id " +
+                        "Where med.PatientID=" + UtilitySystem.Sys_PatientID + " And ISNULL(med.Deleted, 0)=0";
+
+                dtMedication = UtilitySql.GetDataTable(sqlMedication, fillOptions.normal);
                 bsMedication.DataSource = dtMedication;
                 dgvMedication.DataSource = bsMedication;
                 dgvMedication.Invalidate();
                 dgvMedication.Refresh();
 
-                dtVaccination = UtilitySql.GetDataTable("Select * From Vaccination Where PatientID=" + UtilitySystem.Sys_PatientID + " Order By VaccinationDateTime Desc", fillOptions.normal);
+                DataTable dtInf = UtilitySql.GetDataTable(
+                    "Select i.Name From Patient_Infection pi " +
+                    "Join Infection i On pi.InfectionID = i.InfectionID " +
+                    "Where pi.PatientID=" + iPatientID + " And isnull(pi.Deleted, 0) = 0", 0);
+
+                string strInf = "";
+                foreach (DataRow dr in dtInf.Rows)
+                {
+                    string name = dr["Name"] != DBNull.Value ? dr["Name"].ToString().Trim() : "";
+                    if (!string.IsNullOrEmpty(name))
+                    {
+                        strInf = strInf != "" ? strInf + ", " + name : name;
+                    }
+                }
+                this.lblInfection.Text = "Infection:(" + strInf + ")";
+
+                dtVaccination = UtilitySql.GetDataTable(
+                                    "Select * From Vaccination Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted, 0)=0 Order By VaccinationDateTime Desc",
+                                    fillOptions.normal);
                 bsVaccination.DataSource = dtVaccination;
                 dgvVaccination.DataSource = bsVaccination;
 
@@ -2053,6 +2095,8 @@ namespace EMR_Win.UI
             Consultation window = new Consultation();
             window.ShowDialog();
 
+            Search_Patient(UtilitySystem.Sys_PatientID);
+
         }
 
         private void btnPatientRegister_Click(object sender, EventArgs e)
@@ -2644,6 +2688,11 @@ namespace EMR_Win.UI
         private void lblAllergies_MouseUp(object sender, MouseEventArgs e)
         {
             lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Regular);
+        }
+
+        private void panelTop_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }   
