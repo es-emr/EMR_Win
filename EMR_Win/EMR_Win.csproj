@@ -407,6 +407,12 @@
     <Compile Include="UI\Consult_Browser.Designer.cs">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmDentalExamEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmDentalExamEntry.Designer.cs">
+      <DependentUpon>frmDentalExamEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmGCS.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -490,6 +496,18 @@
     </Compile>
     <Compile Include="UI\frmMedicalDischargeRecord.Designer.cs">
       <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDental.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDental.Designer.cs">
+      <DependentUpon>frmMedicalRecordDental.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDocumentSSC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicalRecordDocumentSSC.Designer.cs">
+      <DependentUpon>frmMedicalRecordDocumentSSC.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmMedicalRecordEyesCare.cs">
       <SubType>Form</SubType>
@@ -799,11 +817,43 @@
     <None Include="Resources\delete-bin-red-small.png" />
     <None Include="Resources\delete-bin-red.png" />
     <Content Include="Images\Common\book-scan-czur.png" />
+    <Content Include="Images\Dental\tooth_canine_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_canine_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_incisor_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_incisor_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_molar_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_molar_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_premolar_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_premolar_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\ScannedImages\default-image.jpg" />
     <None Include="Resources\default-image.jpg" />
     <None Include="Resources\camera.png" />
     <None Include="Resources\book-scan-czur.png" />
     <Content Include="Resources\down-arrow-2.png" />
+    <None Include="Resources\tooth_premolar_upper.png" />
+    <None Include="Resources\tooth_canine_lower.png" />
+    <None Include="Resources\tooth_canine_upper.png" />
+    <None Include="Resources\tooth_incisor_lower.png" />
+    <None Include="Resources\tooth_incisor_upper.png" />
+    <None Include="Resources\tooth_molar_lower.png" />
+    <None Include="Resources\tooth_molar_upper.png" />
+    <None Include="Resources\tooth_premolar_lower.png" />
     <Content Include="Resources\up-arrow-2.png" />
     <None Include="packages.config" />
     <None Include="Resources\TrashBinRedGrid.png" />
@@ -950,6 +1000,9 @@
     <EmbeddedResource Include="UI\Consult_Browser.resx">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmDentalExamEntry.resx">
+      <DependentUpon>frmDentalExamEntry.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmICDCodeFilter.resx">
       <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
     </EmbeddedResource>
@@ -985,6 +1038,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
       <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordDental.resx">
+      <DependentUpon>frmMedicalRecordDental.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicalRecordDocumentSSC.resx">
+      <DependentUpon>frmMedicalRecordDocumentSSC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecordEyesCare.resx">
       <DependentUpon>frmMedicalRecordEyesCare.cs</DependentUpon>

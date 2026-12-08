@@ -53,7 +53,7 @@ namespace EMR_Win
             {
                 mainForm = new EMR_Win.UI.frmHomeGI();
             }
-            else if (departmentID == 2)
+            else if ((departmentID == 2) || (departmentID == 5) || (departmentID == 6))
             {
                 mainForm = new EMR_Win.UI.frmHome();
             }

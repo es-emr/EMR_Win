@@ -47,6 +47,11 @@ namespace EMR_Win.UI
             InitializeComponent();
         }
 
+        public frmMedicalRecord(int iPatientID)
+        {
+            InitializeComponent();
+        }
+
         public void Customize_Theme()
         {
             try
@@ -83,10 +88,15 @@ namespace EMR_Win.UI
             DateTime dtFrom, dtTo;
             dtFrom = DateTime.Today;
             dtTo = DateTime.Today.AddDays(1);
-            Int64 iPatientID = 0;
+            Int64 iPatientID = UtilitySystem.Sys_PatientID;
 
-            this.txtPatientID.Text = "0";
-            this.txtConsultID.Text = "0";
+            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+            this.txtConsultID.Text = UtilitySystem.Sys_ConsultID.ToString();
+
+            if (iPatientID > 0)
+            {
+                txtSearchPatient.Text = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + this.txtPatientID.Text);
+            }
 
             this.dgvVisitConsult.AutoGenerateColumns = false;
             this.dgvMedication.AutoGenerateColumns = false;
@@ -2690,7 +2700,7 @@ namespace EMR_Win.UI
             lblAllergies.Font = new Font(lblAllergies.Font, FontStyle.Regular);
         }
 
-        private void panelTop_Paint(object sender, PaintEventArgs e)
+        private void btnPrint_Click(object sender, EventArgs e)
         {
 
         }
