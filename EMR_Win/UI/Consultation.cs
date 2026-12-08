@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data;
+
 
 namespace EMR_Win.UI
 {
@@ -33,6 +33,15 @@ namespace EMR_Win.UI
 
         DataTable dtLabHis;
         DataTable dtLabTestHis;
+
+        DataTable dtCurMedication;
+        BindingSource bsCurMedication;
+
+        DataTable dtPInfection;
+        BindingSource bsPInfection;
+
+        DataTable dtDocument;
+        BindingSource bsDocument;
 
         DataTable dtVaccination;
         BindingSource bsVaccination;
@@ -121,16 +130,13 @@ namespace EMR_Win.UI
             UtilitySql.FillCombo(this.cboPatientType, "PatientType", "Name", "Select PatientType,Name From Patient_Type Order By Name");
             UtilitySql.FillCombo(this.cboLabDoctor, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cboTechnician, "Person_ID", "Person_Name", "Select Person_ID, Person_Name From Person Order By Person_Name");
-            this.dgvLabTestResult.AutoGenerateColumns = false;
+
 
             dtConsultTmp = UtilitySql.GetDataTable("Select * From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsConsultTmp = new BindingSource();
             bsConsultTmp.DataSource = dtConsultTmp;
 
-            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsMedicationTmp = new BindingSource();
-            bsMedicationTmp.DataSource = dtMedicationTmp;
-            dgvMedication.DataSource = bsMedicationTmp;
+            Init_Medication_Grids();
 
             this.dataGridAllergies.AutoGenerateColumns = false;
             bsAllergies = new BindingSource();
@@ -189,6 +195,60 @@ namespace EMR_Win.UI
             Ensure_Tmp_Row(dtLifeStyle);
             bsLifeStyle = new BindingSource();
             bsLifeStyle.DataSource = dtLifeStyle;
+
+            UtilitySql.ExecSql("Delete From Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID);
+
+            UtilitySql.ExecSql(
+                "Insert Into Patient_Infection_Tmp (PatientID, InfectionID, InfectionName, Selected, Deleted, CreateUser, CreateDT, UserID) " +
+                "Select " + UtilitySystem.Sys_PatientID + ", InfectionID, Name, 0, 0, " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_UserID + " From Infection");
+
+            UtilitySql.ExecSql(
+                "Update tmp Set Selected=1 " +
+                "From Patient_Infection_Tmp tmp " +
+                "Join Patient_Infection pi On tmp.PatientID=pi.PatientID And tmp.InfectionID=pi.InfectionID " +
+                "Where tmp.UserID=" + UtilitySystem.Sys_UserID + " And isnull(pi.Deleted,0)=0");
+
+            dtPInfection = UtilitySql.GetDataTable("SELECT * FROM Patient_Infection_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID + " Order By InfectionName", fillOptions.normal);
+
+            if (bsPInfection == null)
+            {
+                bsPInfection = new BindingSource();
+            }
+            bsPInfection.DataSource = dtPInfection;
+
+            this.chkLstInfection.ItemCheck -= chkLstInfection_ItemCheck;
+            this.chkLstInfection.DataSource = bsPInfection;
+            this.chkLstInfection.DisplayMember = "InfectionName";
+            this.chkLstInfection.ValueMember = "InfectionID";
+
+            for (int i = 0; i < dtPInfection.Rows.Count; i++)
+            {
+                object val = dtPInfection.Rows[i]["Selected"];
+                bool isChecked = val != DBNull.Value && Convert.ToInt32(val) == 1;
+                this.chkLstInfection.SetItemChecked(i, isChecked);
+            }
+            this.chkLstInfection.ItemCheck += chkLstInfection_ItemCheck;
+        }
+
+        private void Save_Infection()
+        {
+            int patientID = UtilitySystem.Sys_PatientID;
+            int userID = UtilitySystem.Sys_UserID;
+
+            UtilitySql.ExecSql(
+                "Update Patient_Infection_Tmp Set Selected = 0, PatientID = " + patientID +
+                " Where UserID = " + userID);
+
+            foreach (object item in this.chkLstInfection.CheckedItems)
+            {
+                if (item is DataRowView rowView)
+                {
+                    int infectionId = Convert.ToInt32(rowView["InfectionID"]);
+                    UtilitySql.ExecSql(
+                        "Update Patient_Infection_Tmp Set Selected = 1, Deleted = 0 " +
+                        "Where InfectionID = " + infectionId + " And UserID = " + userID);
+                }
+            }
         }
 
         private void Load_Previous_History()
@@ -244,7 +304,9 @@ namespace EMR_Win.UI
         private void Load_Vaccination()
         {
             dtVaccination = UtilitySql.GetDataTable(
-                "Select * From Vaccination Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0 Order By AutoID",
+                "Select * From Vaccination_Tmp Where UserID=" + UtilitySystem.Sys_UserID +
+                " And PatientID=" + UtilitySystem.Sys_PatientID +
+                " And isnull(Deleted,0)=0 Order By AutoID",
                 fillOptions.normal);
             bsVaccination.DataSource = dtVaccination;
             this.dgvVaccination.DataSource = bsVaccination;
@@ -272,27 +334,30 @@ namespace EMR_Win.UI
 
         private void Fill_Tree()
         {
+            this.trvDocument.Nodes.Clear();
             this.trvDoc.Nodes.Clear();
             string vKey, vText;
 
             vKey = "root";
             vText = "Patient Documents";
 
-            TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+            TreeNode nodeParent = trvDocument.Nodes.Add(vKey, vText);
+            TreeNode nodeParent1 = trvDoc.Nodes.Add(vKey, vText);
 
             dtTreeParent = new DataTable();
             dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
 
             dtTreeChild = new DataTable();
 
-            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+            TreeNode nodeSummray = trvDocument.Nodes.Add("p-0", "Summary Form");
+            TreeNode nodeSummray1 = trvDoc.Nodes.Add("p-0", "Summary Form");
 
             foreach (DataRow parent in dtTreeParent.Rows)
             {
-                nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+                nodeParent = trvDocument.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
-                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + UtilitySystem.Sys_PatientID +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
@@ -300,8 +365,29 @@ namespace EMR_Win.UI
                 }
             }
 
+            foreach (DataRow parent in dtTreeParent.Rows)
+            {
+                nodeParent1 = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+
+                dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + UtilitySystem.Sys_PatientID +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent1.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                }
+            }
+
+            //foreach (TreeNode rootNode in trvDoc.Nodes)
+            //{
+            //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
+            //}
+
             ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
 
+            ColorNodes(nodeSummray1, Color.MediumVioletRed, Color.DodgerBlue);
+
+            trvDocument.ExpandAll();
             trvDoc.ExpandAll();
         }
 
@@ -335,6 +421,7 @@ namespace EMR_Win.UI
 
                 if (childNode.Nodes.Count > 0)
                 {
+                    // alternate colors for the next node
                     if (nextColor == firstColor)
                         ColorNodes(childNode, secondColor, firstColor);
                     else
@@ -355,9 +442,10 @@ namespace EMR_Win.UI
                 UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
             }
 
-            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsMedicationTmp.DataSource = dtMedicationTmp;
-            dgvMedication.DataSource = bsMedicationTmp;
+            // --- ဒီနေရာကို ပြင်ပါ ---
+            Load_Medication();
+            Load_CurMedication();
+            // -----------------------
 
             dtRelative = UtilitySql.GetDataTable("Select * From History_Relative_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             Ensure_Tmp_Row(dtRelative);
@@ -372,6 +460,8 @@ namespace EMR_Win.UI
             Load_LifeStyle_Status_Check();
             Fill_Tree();
         }
+
+        
 
         private void Calculate_BMI()
         {
@@ -639,7 +729,8 @@ namespace EMR_Win.UI
             vNewID = Int32.Parse(param[1].ToString());
 
             UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-            UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            
+            UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(ConsultID, 0) <> 0");
 
             UtilitySql.ExecSql(
                 "Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
@@ -682,7 +773,8 @@ namespace EMR_Win.UI
                 UtilitySql.SaveData("SELECT * FROM History_Lifestyle_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtLifeStyle);
 
                 Save_Vaccination();
-
+                Save_CurMedication();
+                Save_Infection();
                 UtilitySql.AppendProcedure("Consult_Confirm", this.txtConsultID.Text, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
@@ -710,7 +802,8 @@ namespace EMR_Win.UI
                 vNewID = Int32.Parse(param[1].ToString());
 
                 UtilitySql.ExecSql("Delete From Consult_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
-                UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+                
+                UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(ConsultID, 0) <> 0");
 
                 UtilitySql.ExecSql("Insert Into Consult_Tmp (ConsultID, ConsultNo, CDate, CTime, PatientID, UserID, Updated) " +
                                 " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
@@ -731,7 +824,7 @@ namespace EMR_Win.UI
             frm.ShowDialog();
             if (!UtilitySystem.ChkSkip)
             {
-                UtilitySql.AppendProcedure("Consult_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("Patient_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
                 Reload_Data();
                 UtilitySystem.ChkSkip = true;
             }
@@ -767,10 +860,7 @@ namespace EMR_Win.UI
 
         }
 
-        private void dgvLabTestResult_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
 
-        }
 
         private void btnDocScan_Click(object sender, EventArgs e)
         {
@@ -1050,6 +1140,7 @@ namespace EMR_Win.UI
                     continue;
                 }
 
+                if (row["UserID"] == DBNull.Value) row["UserID"] = UtilitySystem.Sys_UserID;
                 if (row["PatientID"] == DBNull.Value) row["PatientID"] = patientID;
                 if (row["RegNo"] == DBNull.Value) row["RegNo"] = regNo;
                 if (row["UCode"] == DBNull.Value) row["UCode"] = uCode;
@@ -1059,8 +1150,9 @@ namespace EMR_Win.UI
             }
 
             UtilitySql.SaveData(
-                "SELECT * FROM Vaccination WHERE PatientID = " + patientID + " AND isnull(Deleted,0)=0",
-                dtVaccination);
+                    "SELECT * FROM Vaccination_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID +
+                    " AND PatientID = " + patientID + " AND isnull(Deleted,0)=0",
+                    dtVaccination);
 
             Load_Vaccination();
         }
@@ -1082,8 +1174,8 @@ namespace EMR_Win.UI
                 {
                     int autoID = Convert.ToInt32(drv["AutoID"]);
                     UtilitySql.ExecSql(
-                        "Update Vaccination Set Deleted=1, DeleteDT=getdate(), DeleteUser=" + UtilitySystem.Sys_UserID +
-                        " Where AutoID=" + autoID);
+                            "Update Vaccination_Tmp Set Deleted=1, DeleteDT=getdate(), DeleteUser=" + UtilitySystem.Sys_UserID +
+                            " Where AutoID=" + autoID);
 
                     drv.Row.Delete();
                     drv.Row.AcceptChanges();
@@ -1113,6 +1205,13 @@ namespace EMR_Win.UI
                     Load_Previous_History();
                 }
             }
+        }
+
+        private string GetRowStr(DataRowView drv, string colName)
+        {
+            if (drv == null || !drv.Row.Table.Columns.Contains(colName)) return "";
+            object val = drv[colName];
+            return (val == null || val == DBNull.Value) ? "" : val.ToString();
         }
 
         private void btnSync_Click(object sender, EventArgs e)
@@ -1149,7 +1248,8 @@ namespace EMR_Win.UI
                 if (dtLabHis == null || dtLabHis.Rows.Count == 0)
                 {
                     Clear_Lab_Header();
-                    this.dgvLabTestResult.DataSource = null;
+                    Clear_Lab_Detail(true);
+                    this.listBoxLabResult.SelectedIndexChanged += listBoxLabResult_SelectedIndexChanged;
                     MessageBox.Show("No lab records found for this U Preg No.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
@@ -1177,18 +1277,19 @@ namespace EMR_Win.UI
             if (!(this.listBoxLabResult.SelectedItem is DataRowView drv))
             {
                 Clear_Lab_Header();
+                Clear_Lab_Detail(true);
                 return;
             }
 
-            this.txtLabVouNo.Text = drv["LAB_VOU_NO"] == DBNull.Value ? "" : drv["LAB_VOU_NO"].ToString();
-            this.txtBatchID.Text = drv["BATCH_ID"] == DBNull.Value ? "" : drv["BATCH_ID"].ToString();
+            this.txtLabVouNo.Text = GetRowStr(drv, "LAB_VOU_NO");
+            this.txtBatchID.Text = GetRowStr(drv, "BATCH_ID");
 
-            if (drv["DOCTOR_ID"] != DBNull.Value && int.TryParse(drv["DOCTOR_ID"].ToString(), out int docID))
+            if (int.TryParse(GetRowStr(drv, "DOCTOR_ID"), out int docID))
                 this.cboLabDoctor.SelectedValue = docID;
             else
                 this.cboLabDoctor.SelectedIndex = -1;
 
-            if (drv["TECH_ID"] != DBNull.Value && int.TryParse(drv["TECH_ID"].ToString(), out int techID))
+            if (int.TryParse(GetRowStr(drv, "TECH_ID"), out int techID))
                 this.cboTechnician.SelectedValue = techID;
             else
                 this.cboTechnician.SelectedIndex = -1;
@@ -1201,10 +1302,53 @@ namespace EMR_Win.UI
                 ? labTm.ToString("hh:mm tt")
                 : "";
 
-            if (drv["LAB_ID"] != DBNull.Value && long.TryParse(drv["LAB_ID"].ToString(), out long labID))
+            if (long.TryParse(GetRowStr(drv, "LAB_ID"), out long labID))
             {
                 Load_Lab_Test_Detail(labID);
             }
+            else
+            {
+                Clear_Lab_Detail(true);
+            }
+        }
+
+        private void Load_Lab_Test_Detail(long labID)
+        {
+            string sql =
+                "SELECT r.TRAN_ID, r.LAB_ID, r.LAB_TEST_CODE, " +
+                "       NVL(t.LAB_TEST_DESP, TO_CHAR(r.LAB_TEST_CODE)) AS LAB_TEST_DESP, " +
+                "       r.RESULT_CODE, " +
+                "       NVL(c.PRINTED_TEXT, TO_CHAR(r.RESULT_CODE)) AS PRINTED_TEXT, " +
+                "       c.UNIT, c.NORMAL, c.HEADING, c.SR, " +
+                "       r.RESULT, r.REF_RANGE, r.RUNIT, r.REMARK, r.METHOD " +
+                "FROM ICARENEW.LAB_TEST_RESULT_HIS r " +
+                "LEFT JOIN ICARENEW.LAB_TEST_CODE t " +
+                "       ON r.LAB_TEST_CODE = t.LAB_TEST_CODE " +
+                "LEFT JOIN ICARENEW.LAB_TEST_RESULT_CODE c " +
+                "       ON r.LAB_TEST_CODE = c.LAB_TEST_CODE " +
+                "      AND r.RESULT_CODE = c.RESULT_CODE " +
+                "WHERE r.LAB_ID = " + labID + " " +
+                "ORDER BY r.LAB_TEST_CODE, c.SR, r.TRAN_ID";
+
+            dtLabTestHis = UtilityOracle.GetDataTable(sql, fillOptions.normal);
+
+            if (dtLabTestHis == null || dtLabTestHis.Rows.Count == 0)
+            {
+                Clear_Lab_Detail(true);
+                return;
+            }
+
+
+            DataTable dtTests = dtLabTestHis.DefaultView.ToTable(true, "LAB_TEST_CODE", "LAB_TEST_DESP");
+
+            this.cboLabTestCode.SelectedIndexChanged -= cboLabTestCode_SelectedIndexChanged;
+            this.cboLabTestCode.DataSource = null;
+            this.cboLabTestCode.DisplayMember = "LAB_TEST_DESP";
+            this.cboLabTestCode.ValueMember = "LAB_TEST_CODE";
+            this.cboLabTestCode.DataSource = dtTests;
+            this.cboLabTestCode.SelectedIndexChanged += cboLabTestCode_SelectedIndexChanged;
+
+            Bind_Lab_Result_Codes();
         }
 
         private void Clear_Lab_Header()
@@ -1217,9 +1361,330 @@ namespace EMR_Win.UI
             this.txtLabTime.Text = "";
         }
 
-        private void Load_Lab_Test_Detail(long labID)
+
+
+        private void cboLabTestCode_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // LAB_TEST_HIS column ပုံစံရတာနဲ့ dgvLabTestResult DataPropertyName တွေပါ တစ်ခါတည်း ချိတ်ရေးပေးပါမယ်
+            Bind_Lab_Result_Codes();
+        }
+
+        private void Bind_Lab_Result_Codes()
+        {
+            if (dtLabTestHis == null || !(this.cboLabTestCode.SelectedItem is DataRowView selectedTest))
+            {
+                Clear_Lab_Detail(false);
+                return;
+            }
+
+            string testCode = GetRowStr(selectedTest, "LAB_TEST_CODE");
+
+            DataTable dtResults = dtLabTestHis.Clone();
+            foreach (DataRow row in dtLabTestHis.Rows)
+            {
+                if ((row["LAB_TEST_CODE"]?.ToString() ?? "") == testCode)
+                {
+                    dtResults.ImportRow(row);
+                }
+            }
+
+            this.cboResultCode.SelectedIndexChanged -= cboResultCode_SelectedIndexChanged;
+            this.cboResultCode.DataSource = null;
+            this.cboResultCode.DisplayMember = "PRINTED_TEXT";
+            this.cboResultCode.ValueMember = "RESULT_CODE";
+            this.cboResultCode.DataSource = dtResults;
+            this.cboResultCode.SelectedIndexChanged += cboResultCode_SelectedIndexChanged;
+
+            Show_Selected_Lab_Detail();
+        }
+
+        private void cboResultCode_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Show_Selected_Lab_Detail();
+        }
+
+        private void Show_Selected_Lab_Detail()
+        {
+            if (!(this.cboResultCode.SelectedItem is DataRowView drv))
+            {
+                Clear_Lab_Detail(false);
+                return;
+            }
+
+            this.txtUnit.Text = GetRowStr(drv, "UNIT");
+            this.txtLabNormal.Text = GetRowStr(drv, "NORMAL");
+            this.txtHeading.Text = GetRowStr(drv, "HEADING");
+            this.txtResult.Text = GetRowStr(drv, "RESULT");
+            this.txtRUnit.Text = GetRowStr(drv, "RUNIT");
+            this.txtLabRefRange.Text = GetRowStr(drv, "REF_RANGE");
+            this.txtRemark.Text = GetRowStr(drv, "REMARK");
+            this.txtMethod.Text = GetRowStr(drv, "METHOD");
+        }
+
+
+
+        private void Clear_Lab_Detail(bool clearTestCombo)
+        {
+            if (clearTestCombo)
+            {
+                this.cboLabTestCode.SelectedIndexChanged -= cboLabTestCode_SelectedIndexChanged;
+                this.cboLabTestCode.DataSource = null;
+                this.cboLabTestCode.Items.Clear();
+                this.cboLabTestCode.SelectedIndexChanged += cboLabTestCode_SelectedIndexChanged;
+            }
+
+            this.cboResultCode.SelectedIndexChanged -= cboResultCode_SelectedIndexChanged;
+            this.cboResultCode.DataSource = null;
+            this.cboResultCode.Items.Clear();
+            this.cboResultCode.SelectedIndexChanged += cboResultCode_SelectedIndexChanged;
+
+            this.txtUnit.Text = "";
+            this.txtLabNormal.Text = "";
+            this.txtHeading.Text = "";
+            this.txtResult.Text = "";
+            this.txtRUnit.Text = "";
+            this.txtLabRefRange.Text = "";
+            this.txtRemark.Text = "";
+            this.txtMethod.Text = "";
+        }
+
+        private void Init_Lab_Controls()
+        {
+
+
+            this.cboLabTestCode.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboResultCode.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+
+        private void Load_Medication()
+        {
+            string sql =
+                "Select mt.*, ISNULL(m.Medicine_Name, '') As Medicine_Name, ISNULL(t.Type_Name, '') As Type_Name " +
+                "From Medication_Tmp mt " +
+                "Left Join Medicine m On mt.MedicineID = m.Medicine_ID " +
+                "Left Join Medicine_Type t On mt.Medicine_Type_ID = t.Type_id " +
+                "Where mt.UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(mt.ConsultID, 0) <> 0 And ISNULL(mt.Deleted, 0)=0 " +
+                "Order By mt.AutoID";
+
+            dtMedicationTmp = UtilitySql.GetDataTable(sql, fillOptions.normal);
+            bsMedicationTmp.DataSource = dtMedicationTmp;
+            this.dgvMedication.DataSource = bsMedicationTmp;
+        }
+
+        private void Load_CurMedication()
+        {
+            int patientID = UtilitySystem.Sys_PatientID;
+            int userID = UtilitySystem.Sys_UserID;
+            int consultID = int.TryParse(this.txtConsultID.Text, out int cId) && cId > 0
+                ? cId
+                : UtilitySystem.Sys_ConsultID;
+
+            
+            string excludeCurrentConsult = consultID > 0
+                ? " And ISNULL(med.ConsultID, 0) <> " + consultID
+                : "";
+
+            string sql =
+               
+                "Select mt.AdmissionID, mt.ConsultID, mt.MedicationID, mt.Dose, mt.Frequency, mt.Frequency_Unit, mt.NumOfDay, " +
+                "ISNULL(m.Medicine_Name, '') As Medicine_Name, ISNULL(t.Type_Name, '') As Type_Name " +
+                "From Medication_Tmp mt " +
+                "Left Join Medicine m On mt.MedicineID = m.Medicine_ID " +
+                "Left Join Medicine_Type t On mt.Medicine_Type_ID = t.Type_id " +
+                "Where mt.UserID=" + userID + " And mt.PatientID=" + patientID + " And ISNULL(mt.ConsultID, 0) = 0 And ISNULL(mt.Deleted, 0)=0 " +
+                "Union All " +
+                
+                "Select med.AdmissionID, med.ConsultID, med.MedicationID, med.Dose, med.Frequency, med.Frequency_Unit, med.NumOfDay, " +
+                "ISNULL(m.Medicine_Name, '') As Medicine_Name, ISNULL(t.Type_Name, '') As Type_Name " +
+                "From Medication med " +
+                "Left Join Medicine m On med.MedicineID = m.Medicine_ID " +
+                "Left Join Medicine_Type t On med.Medicine_Type_ID = t.Type_id " +
+                "Where med.PatientID=" + patientID + excludeCurrentConsult + " And ISNULL(med.Deleted, 0)=0 " +
+               
+                "And Not Exists (" +
+                    "Select 1 From Medication_Tmp mt " +
+                    "Where mt.UserID=" + userID + " And mt.PatientID=" + patientID +
+                    " And ISNULL(mt.ConsultID, 0) = 0 And ISNULL(med.ConsultID, 0) = 0 " +
+                    " And mt.MedicationID = med.MedicationID And ISNULL(mt.Deleted, 0)=0" +
+                ") " +
+                "Order By ConsultID Desc, MedicationID Asc";
+
+            dtCurMedication = UtilitySql.GetDataTable(sql, fillOptions.normal);
+            bsCurMedication.DataSource = dtCurMedication;
+            this.dgvCurMedication.DataSource = bsCurMedication;
+        }
+
+        private void Load_CurMedication_To_Tmp()
+        {
+            int patientID = UtilitySystem.Sys_PatientID;
+            int userID = UtilitySystem.Sys_UserID;
+
+            // လက်ရှိ user ရဲ့ ConsultID = 0 အဟောင်းတွေကို ရှင်း
+            UtilitySql.ExecSql(
+                "Delete From Medication_Tmp Where UserID=" + userID + " And ISNULL(ConsultID, 0)=0");
+
+            // dbo.Medication ထဲက Current Medication (ConsultID = 0) တွေကို Medication_Tmp ထဲ ပြန်ကူးထည့်
+            string sqlInsert =
+                "Insert Into Medication_Tmp " +
+                "(AdmissionID, Code, ConsultID, Desp, Dose, Frequency, Frequency_Unit, MedicationID, MedicineID, NumOfDay, PatientID, RegNo, Specification, Medicine_Type_ID, Medicine_Type_Name, Deleted, UserID) " +
+                "Select AdmissionID, Code, 0, Desp, Dose, Frequency, Frequency_Unit, MedicationID, MedicineID, NumOfDay, PatientID, RegNo, Specification, Medicine_Type_ID, Null, 0, " + userID + " " +
+                "From Medication " +
+                "Where PatientID=" + patientID + " And ISNULL(ConsultID, 0)=0 And ISNULL(Deleted, 0)=0";
+
+            UtilitySql.ExecSql(sqlInsert);
+        }
+
+        private void Save_CurMedication()
+        {
+            int patientID = UtilitySystem.Sys_PatientID;
+            int userID = UtilitySystem.Sys_UserID;
+
+            // dbo.Medication ထဲက ဒီ Patient ရဲ့ Current Medication အဟောင်းကို ဖျက်
+            UtilitySql.ExecSql(
+                "Delete From Medication Where PatientID=" + patientID + " And ISNULL(ConsultID, 0)=0");
+
+            // Medication_Tmp ထဲက Current Medication (ConsultID = 0) တွေကို dbo.Medication ထဲ သိမ်း
+            string sqlSave =
+                "Insert Into Medication " +
+                "(AdmissionID, Code, ConsultID, Desp, Dose, Frequency, Frequency_Unit, MedicationID, MedicineID, NumOfDay, PatientID, RegNo, Specification, Medicine_Type_ID, Deleted) " +
+                "Select AdmissionID, Code, 0, Desp, Dose, Frequency, Frequency_Unit, MedicationID, MedicineID, NumOfDay, PatientID, RegNo, Specification, Medicine_Type_ID, ISNULL(Deleted, 0) " +
+                "From Medication_Tmp " +
+                "Where UserID=" + userID + " And PatientID=" + patientID + " And ISNULL(ConsultID, 0)=0 And ISNULL(Deleted, 0)=0";
+
+            UtilitySql.ExecSql(sqlSave);
+        }
+
+
+
+        private void btnRemoveCurMed_Click(object sender, EventArgs e)
+        {
+            if (this.dgvCurMedication.CurrentRow == null || this.dgvCurMedication.CurrentRow.IsNewRow) return;
+
+            string strMedID = this.dgvCurMedication.CurrentRow.Cells["dgvMedHisTxtMedicationID"].Value?.ToString() ?? "";
+            if (!int.TryParse(strMedID, out int medicationID) || medicationID <= 0) return;
+
+            if (MessageBox.Show("Are you sure to remove this current medication?", UtilitySystem.Msg_Title,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql(
+                    "Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(ConsultID, 0)=0 And MedicationID=" + medicationID);
+                Load_CurMedication();
+            }
+        }
+
+        private void btnAddCurMed_Click(object sender, EventArgs e)
+        {
+            int patientID = int.TryParse(this.txtPatientID.Text, out int pId) && pId > 0 ? pId : UtilitySystem.Sys_PatientID;
+
+            using (Medication_Browser frm = new Medication_Browser(patientID, 0))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    Load_CurMedication();
+                }
+            }
+        }
+
+        private void btnRemoveMedication_Click(object sender, EventArgs e)
+        {
+            if (this.dgvMedication.CurrentRow == null || this.dgvMedication.CurrentRow.IsNewRow) return;
+
+            string strMedID = this.dgvMedication.CurrentRow.Cells["dgvMedTxtMedicationID"].Value?.ToString() ?? "";
+            if (!int.TryParse(strMedID, out int medicationID) || medicationID <= 0) return;
+
+            if (MessageBox.Show("Are you sure to remove this medication?", UtilitySystem.Msg_Title,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql(
+                    "Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And MedicationID=" + medicationID);
+                Load_Medication();
+            }
+        }
+
+        private void btnAddMedication_Click(object sender, EventArgs e)
+        {
+            int patientID = int.TryParse(this.txtPatientID.Text, out int pId) && pId > 0 ? pId : UtilitySystem.Sys_PatientID;
+            int consultID = int.TryParse(this.txtConsultID.Text, out int cId) && cId > 0 ? cId : UtilitySystem.Sys_ConsultID;
+
+            if (consultID <= 0)
+            {
+                MessageBox.Show("Please create or select a consultation first.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (Medication_Browser frm = new Medication_Browser(patientID, consultID))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    Load_Medication();
+                }
+            }
+        }
+
+        private void Init_Medication_Grids()
+        {
+            // Consultation Medication Grid
+            this.dgvMedication.AutoGenerateColumns = false;
+            this.dgvMedication.ReadOnly = true;
+            this.dgvMedication.AllowUserToAddRows = false;
+            this.dgvMedication.AllowUserToDeleteRows = false;
+            this.dgvMedication.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            this.dgvMedTxtAdmissionID.DataPropertyName = "AdmissionID";
+            this.dgvMedTxtConsultID.DataPropertyName = "ConsultID";
+            this.dgvMedTxtMedicationID.DataPropertyName = "MedicationID";
+            this.dgvMedCboMedicine.DataPropertyName = "Medicine_Name";
+            this.dgvMedTxtCode.DataPropertyName = "Code";
+            this.dgvMedTxtDesp.DataPropertyName = "Desp";
+            this.dgvMedTxtDose.DataPropertyName = "Dose";
+            this.dgvMedTxtFrequency.DataPropertyName = "Frequency";
+            this.dgvMedTxtFrequencyUnit.DataPropertyName = "Frequency_Unit";
+            this.dgvMedTxtNumOfDay.DataPropertyName = "NumOfDay";
+            this.dgvMedCboType.DataPropertyName = "Type_Name";
+            this.dgvMedTxtSpecification.DataPropertyName = "Specification";
+
+            bsMedicationTmp = new BindingSource();
+            Load_Medication();
+
+            // Current Medication Grid (ConsultID = 0)
+            this.dgvCurMedication.AutoGenerateColumns = false;
+            this.dgvCurMedication.ReadOnly = true;
+            this.dgvCurMedication.AllowUserToAddRows = false;
+            this.dgvCurMedication.AllowUserToDeleteRows = false;
+            this.dgvCurMedication.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            this.dgvMedHisTxtAdmissionID.DataPropertyName = "AdmissionID";
+            this.dgvMedHisTxtConsultID.DataPropertyName = "ConsultID";
+            this.dgvMedHisTxtMedicationID.DataPropertyName = "MedicationID";
+            this.dgvMedHisCboMedicine.DataPropertyName = "Medicine_Name";
+            this.dgvMedHisTxtDose.DataPropertyName = "Dose";
+            this.dgvMedHisTxtFrequency.DataPropertyName = "Frequency";
+            this.dgvMedHisTxtFrequencyUnit.DataPropertyName = "Frequency_Unit";
+            this.dgvMedHisTxtNumOfDay.DataPropertyName = "NumOfDay";
+            this.dgvMedHisCboType.DataPropertyName = "Type_Name";
+
+            bsCurMedication = new BindingSource();
+            Load_CurMedication_To_Tmp();
+            Load_CurMedication();
+        }
+
+        private void chkLstInfection_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= this.chkLstInfection.Items.Count)
+            {
+                return;
+            }
+
+            if (this.chkLstInfection.Items[e.Index] is DataRowView rowView)
+            {
+                int infectionId = Convert.ToInt32(rowView["InfectionID"]);
+                int isSelected = (e.NewValue == CheckState.Checked) ? 1 : 0;
+
+                string sql = "Update Patient_Infection_Tmp Set Selected = " + isSelected +
+                             " Where InfectionID = " + infectionId +
+                             " And UserID = " + UtilitySystem.Sys_UserID;
+
+                UtilitySql.ExecSql(sql);
+            }
         }
     }
 }
