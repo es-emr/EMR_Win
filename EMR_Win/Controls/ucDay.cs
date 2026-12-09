@@ -9,154 +9,68 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
+using EMR_Win.UI;
 
 namespace EMR_Win
 {
     public partial class ucDay : UserControl
     {
-        //frmHome _parent;
+        frmAppointmentCalendar _parent;
         string _day, date, weekday;
 
-        //public ucDay(frmHome parent, string day)
-        //{
-        //    InitializeComponent();
-        //    this._parent = parent;
+        public ucDay(frmAppointmentCalendar parent, string day)
+        {
+            InitializeComponent();
+            this._parent = parent;
 
-        //    _day = day;
-        //    label1.Text = day;
-        //    checkBox1.Hide();
-        //    //date = frmHome._month + "/" + _day + "/" + frmHome._year;
-        //    string monthName = new DateTimeFormatInfo().GetMonthName(frmHome._month);
-        //    date = _day + "-" + monthName +  "-" + frmHome._year;
+            _day = day;
+            label1.Text = day;
 
-        //    string strToday = DateTime.Today.ToString("d-MMMM-yyyy");
-        //    if (date==strToday)
-        //    {
-        //        label1.Font = new Font(label1.Font, FontStyle.Bold);
-        //        panel1.BackColor = Color.FromArgb(213, 222, 230);
-        //        lbTID.ForeColor = Color.FromArgb(213, 222, 230);
-        //        lbRID.ForeColor = Color.FromArgb(213, 222, 230);
-        //    }
-        //    else
-        //    {
-        //        lbTID.ForeColor = Color.White;
-        //        lbRID.ForeColor = Color.White;
-        //    }
+            //date = frmHome._month + "/" + _day + "/" + frmHome._year;
+            string monthName = new DateTimeFormatInfo().GetMonthName(frmAppointmentCalendar._month);
+            date = _day + "-" + monthName + "-" + frmAppointmentCalendar._year;
+            label1.Tag = date;
 
-        //    if (day == "")
-        //    {
-        //        lbTInfo.Text = "";
-        //        lbRInfo.Text = "";
-        //        return;
-        //    }
-        //    else if (day == "11")
-        //    {
-        //        lbTInfo.Text = "";
-        //        lbRInfo.Text = "";
-        //    }
+            string strToday = DateTime.Today.ToString("d-MMMM-yyyy");
+            if (date == strToday)
+            {
+                label1.Font = new Font(label1.Font, FontStyle.Bold);
+                panel1.BackColor = Color.FromArgb(213, 222, 230);
+            }
 
-        //    //TInfo
-        //    string strTID="", strRID="", strTInfo="", strRInfo="";
-        //    int TID = 0, RoundID = 0, TRound = 0, TmpR = 0;
-        //    DateTime Start_Date, End_Date;
+            //App Info            
+            DateTime Start_Date, End_Date;
 
-        //    //if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From (Select TID From Tournament Where ClubID=" + UtilitySystem.Sys_DeptID + " And '" + date + "' Between Start_Date And End_Date " +
-        //    //    "Union Select t.TID From Tournament t Join Tournament_Round tr On t.TID=tr.TID Where tr.ClubID=" + UtilitySystem.Sys_DeptID + " And '" + date + "' Between t.Start_Date And t.End_Date)Tmp")) > 0)
+            lstPatient.Items.Clear();
 
-        //    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Tournament t Join Tournament_Round tr On t.TID=tr.TID Where (tr.ClubID=" + UtilitySystem.Sys_DeptID + " Or " + UtilitySystem.Sys_DeptID + "=0) And tr.TDate='" + date + "' ")) > 0)
-        //    {
-        //        //DataTable dtTournament = UtilitySql.GetDataTable("Select TID, Short, Total_Round, Start_Date, End_Date, Finished From ( " +
-        //        //                                            " Select TID, Short, Total_Round, Start_Date, End_Date, Finished From Tournament Where ClubID=" + UtilitySystem.Sys_DeptID + " And '" + date + "' Between Start_Date And End_Date " +
-        //        //                                            " Union Select t.TID, t.Short, t.Total_Round, t.Start_Date, t.End_Date, t.Finished From Tournament t Join Tournament_Round tr On t.TID=tr.TID Where tr.ClubID=" + UtilitySystem.Sys_DeptID + " And '" + date + "' Between t.Start_Date And t.End_Date) Tmp ", fillOptions.normal);
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Appointment Where DoctorID=" + UtilitySystem.Sys_DoctorID + " And AppDate='" + date + "' ")) > 0)
+            {
+                DataTable dtAppointment = UtilitySql.GetDataTable("Select AppID, PatientID, PatientName, RegNo From Appointment_View Where DoctorID=" + UtilitySystem.Sys_DoctorID + " And AppDate = '" + date + "' ", fillOptions.normal);
 
-        //        DataTable dtTournament = UtilitySql.GetDataTable("Select t.TID, t.Short, t.Total_Round, tr.TDate, tr.RoundID, t.Finished From Tournament t Join Tournament_Round tr On t.TID=tr.TID Where (tr.ClubID=" + UtilitySystem.Sys_DeptID + " Or " + UtilitySystem.Sys_DeptID + "=0) And tr.TDate = '" + date + "' ", fillOptions.normal);
-
-        //        foreach (DataRow dr in dtTournament.Rows)
-        //        {
-        //            strTInfo += dr[1].ToString() + ", ";
-
-        //            TID = dr[0] != null ? Convert.ToInt32(dr[0]) : 0;
-        //            strTID += TID.ToString() + ", ";
-
-        //            TRound = dr[2] != null ? Convert.ToInt32(dr[2]) : 0;
-        //            if (TRound > 1)
-        //            {
-        //                Start_Date = dr[3] != null ? Convert.ToDateTime(dr[3]) : Convert.ToDateTime("1-Jan-2000");
-        //                End_Date = dr[3] != null ? Convert.ToDateTime(dr[3]) : Convert.ToDateTime("1-Jan-2000");
-        //                //TmpR = Convert.ToInt32((Convert.ToDateTime(date) - Start_Date).TotalDays) + 1;
-        //                TmpR = Convert.ToInt32(dr["RoundID"].ToString());
-        //                strRInfo += "Round " + TmpR + ", ";
-
-        //                RoundID = TmpR;
-        //                strRID += RoundID.ToString() + ", ";
-        //            }
-        //            else
-        //            {
-        //                if (dtTournament.Rows.Count > 1)
-        //                {
-        //                    strRInfo += "Round 1, ";
-        //                    RoundID = 1;
-        //                    strRID += RoundID.ToString() + ", ";
-        //                }
-        //                else
-        //                {
-        //                    RoundID = 1;
-        //                    strRID = RoundID.ToString();
-        //                }
-        //            }
-
-        //            if (dr[4] != null)
-        //            {
-        //                if (Convert.ToBoolean(dr[4]) == true)
-        //                {
-        //                    //lbTInfo.ForeColor = Color.Crimson;
-        //                    //lbTInfo.ForeColor = Color.DarkOliveGreen;
-        //                    lbTInfo.ForeColor = Color.FromArgb(7, 84, 124);
-        //                }
-        //            }
-        //        }
-        //    }
-
-        //    if (strTID.Contains(","))
-        //    {
-        //        lbTID.Text = strTID.Substring(0, strTID.Length - 2);
-        //    }
-        //    else
-        //    {
-        //        lbTID.Text = strTID;
-        //    }
-
-        //    if (strTInfo != "")
-        //    {
-        //        lbTInfo.Text = strTInfo.Substring(0, strTInfo.Length - 2);
-        //    }
-        //    else
-        //    {
-        //        lbTInfo.Text = "";
-        //    }
-
-        //    if (strRID.Contains(","))
-        //    {
-        //        lbRID.Text = strRID.Substring(0, strRID.Length - 2);
-        //    }
-        //    else
-        //    {
-        //        lbRID.Text = strRID;
-        //    }
-
-        //    if (strRInfo != "")
-        //    {
-        //        lbRInfo.Text = strRInfo.Substring(0, strRInfo.Length - 2);
-        //    }
-        //    else
-        //    {
-        //        lbRInfo.Text = "";
-        //    }
-        //}
+                foreach (DataRow dr in dtAppointment.Rows)
+                {
+                    ListViewItem item = new ListViewItem();
+                    item.Tag = dr[0];
+                    item.Text = dr[2].ToString();
+                    lstPatient.Items.Add(item);
+                }
+            }
+        }
 
         private void ucDay_Load(object sender, EventArgs e)
         {
             sundays();
+        }
+
+        private void lstPatient_DoubleClick(object sender, EventArgs e)
+        {
+            if (lstPatient.Items.Count == 0 && lstPatient.SelectedValue == null)
+            {
+                return;
+            }
+
+            int AppID = Convert.ToInt32(lstPatient.SelectedValue.ToString());
+            _parent.Load_Entry(AppID);
         }
 
         private void sundays()
@@ -179,25 +93,14 @@ namespace EMR_Win
             { }
         }
 
-        private void panel1_Click(object sender, EventArgs e)
-        {
-            if (checkBox1.Checked == false)
-            {
-                checkBox1.Checked = true;
-                this.BackColor = Color.FromArgb(255, 150, 79);
-            }
-            else
-            {
-                checkBox1.Checked = false;
-                this.BackColor = Color.White;
-            }
-        }
-
         private void panel1_DoubleClick(object sender, EventArgs e)
         {
             try
             {
-                
+                if (lstPatient.Items.Count == 0)
+                {
+                    MessageBox.Show("No Data!", UtilitySystem.Msg_Title);
+                }
             }
             catch (Exception ex)
             {
