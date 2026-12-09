@@ -198,6 +198,9 @@ namespace EMR_Win.UI
             dtpEExpDate.CustomFormat = "dd/MM/yyyy";
             dtpERegDate.CustomFormat = "dd/MM/yyyy";
             dtpETranDate.CustomFormat = "dd/MM/yyyy";
+
+            string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\SearchBlueRoundCorner.jpg";
+            this.btnPatientSearch.BackgroundImage = new Bitmap(vImgPath);
         }
 
         private void btnPatientSearch_Click(object sender, EventArgs e)
@@ -300,8 +303,12 @@ namespace EMR_Win.UI
                     this.dtpERegDate.Value = dtTmp;
                 }
 
-                this.cboEDoctor.SelectedValue = UtilitySql.fExecSql("Select Doctor_ID From Patient Where PatientID=" + this.txtPatientID.Text);
-                this.cboEProcedure.SelectedValue = UtilitySql.fExecSql("Select Procedure_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+                string strDoctor = UtilitySql.fExecSql("Select Doctor_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+                strDoctor = strDoctor != "" ? strDoctor : "-1";
+                this.cboEDoctor.SelectedValue = Convert.ToInt32(strDoctor);
+                string strProcedure = UtilitySql.fExecSql("Select Procedure_ID From Patient Where PatientID=" + this.txtPatientID.Text);
+                strProcedure = strProcedure != "" ? strProcedure : "-1";
+                this.cboEProcedure.SelectedValue = Convert.ToInt32(strProcedure);
 
                 string strDisDate = UtilitySql.fExecSql("Select DIS_DATE From Patient Where PatientID=" + this.txtPatientID.Text);
                 if (strDisDate != "")
@@ -653,6 +660,22 @@ namespace EMR_Win.UI
                 string vName = UtilitySql.fExecSql("Select Patient_Name From Patient Where PatientID=" + this.txtPatientID.Text);
                 MessageBox.Show("There is patient name with '" + vName + "' already exist!");
                 return;
+            }
+        }
+
+        private void txtERegNo_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnPatientSearch_Click(null, null);
+            }
+        }
+
+        private void txtEAdmNo_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnPatientSearch_Click(null, null);
             }
         }
     }

@@ -998,6 +998,20 @@ namespace EMR_Win
             set { _Sys_SelectedUCode = value; }
         }
 
+        private static Int32 _Sys_SelectedGenderID;
+        public static Int32 Sys_SelectedGenderID
+        {
+            get { return _Sys_SelectedGenderID; }
+            set { _Sys_SelectedGenderID = value; }
+        }
+
+        private static String _Sys_SelectedGender;
+        public static String Sys_SelectedGender
+        {
+            get { return _Sys_SelectedGender; }
+            set { _Sys_SelectedGender = value; }
+        }
+
         private static Int64 _Sys_SelectedConsultID;
         public static Int64 Sys_SelectedConsultID
         {
@@ -1024,6 +1038,20 @@ namespace EMR_Win
         {
             get { return _Sys_SelectedID; }
             set { _Sys_SelectedID = value; }
+        }
+
+        private static Int32 _Sys_SelectedDocID;
+        public static Int32 Sys_SelectedDocID
+        {
+            get { return _Sys_SelectedDocID; }
+            set { _Sys_SelectedDocID = value; }
+        }
+
+        private static Int32 _Sys_SelectedDocTypeID;
+        public static Int32 Sys_SelectedDocTypeID
+        {
+            get { return _Sys_SelectedDocTypeID; }
+            set { _Sys_SelectedDocTypeID = value; }
         }
 
         private static Int32 _Sys_Top;
