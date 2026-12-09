@@ -407,6 +407,18 @@
     <Compile Include="UI\Consult_Browser.Designer.cs">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmAppointmentCalendar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmAppointmentCalendar.designer.cs">
+      <DependentUpon>frmAppointmentCalendar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmAppointmentEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmAppointmentEntry.Designer.cs">
+      <DependentUpon>frmAppointmentEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmDentalExamEntry.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -532,6 +544,12 @@
     </Compile>
     <Compile Include="UI\frmMedicalRecord.Designer.cs">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\frmMedicationEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmMedicationEntry.Designer.cs">
+      <DependentUpon>frmMedicationEntry.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmPatientSummaryForm.cs">
       <SubType>Form</SubType>
@@ -1006,6 +1024,12 @@
     <EmbeddedResource Include="UI\Consult_Browser.resx">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmAppointmentCalendar.resx">
+      <DependentUpon>frmAppointmentCalendar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmAppointmentEntry.resx">
+      <DependentUpon>frmAppointmentEntry.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmDentalExamEntry.resx">
       <DependentUpon>frmDentalExamEntry.cs</DependentUpon>
     </EmbeddedResource>
@@ -1062,6 +1086,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmMedicalRecord.resx">
       <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\frmMedicationEntry.resx">
+      <DependentUpon>frmMedicationEntry.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
       <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>

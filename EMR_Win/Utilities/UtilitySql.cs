@@ -294,6 +294,21 @@ namespace EMR_Win
             }
         }
 
+        private DataTable ExecuteDataTable(string sql, params SqlParameter[] parameters)
+        {
+            var dt = new DataTable();
+            using (var conn = new SqlConnection(Sql_CnnStr))
+            using (var cmd = new SqlCommand(sql, conn))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                if (parameters != null && parameters.Length > 0)
+                    cmd.Parameters.AddRange(parameters);
+
+                da.Fill(dt);
+            }
+            return dt;
+        }
+
         public static ArrayList GetReaderArray(string vSql)
         {
             SqlCmd = new SqlCommand();

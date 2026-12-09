@@ -201,6 +201,20 @@ namespace EMR_Win
             set { _Sys_BranchID = value; }
         }
 
+        public static int _Sys_DoctorID;
+        public static int Sys_DoctorID
+        {
+            get { return _Sys_DoctorID; }
+            set { _Sys_DoctorID = value; }
+        }
+
+        public static string _Sys_DoctorName;
+        public static string Sys_DoctorName
+        {
+            get { return _Sys_DoctorName; }
+            set { _Sys_DoctorName = value; }
+        }
+
         public static int _Sys_PatientID;
         public static int Sys_PatientID
         {

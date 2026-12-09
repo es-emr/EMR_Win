@@ -81,6 +81,8 @@ namespace EMR_Win.UI
 
         private void Default_Load()
         {
+            lblStatusUser.Text = $"User: {UtilitySystem.Sys_UserName}";
+
             this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
 
             Load_Setting();
@@ -798,9 +800,42 @@ namespace EMR_Win.UI
             lbExit.Font = new Font(lbExit.Font, FontStyle.Regular);
         }
 
+        public void Load_Appointment_Entry(int AppID)
+        {
+            UtilitySystem.Sys_SelectedID = AppID;
+            txtPatientID.Text = UtilitySql.fExecSql("Select PatientID From Appointment Where AppID=" + AppID);
+
+            foreach (Form children in this.MdiChildren)
+            {
+                children.Close();
+            }
+
+            string strPatientID = txtPatientID.Text;
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+
+            Form ChildForm = new frmAppointmentEntry(this);
+            ChildForm.MdiParent = this;
+            ChildForm.Dock = DockStyle.Fill;
+            ChildForm.Show();
+            ChildForm.WindowState = FormWindowState.Maximized;
+        }
+
         private void btnAppointment_Click(object sender, EventArgs e)
         {
+            foreach (Form children in this.MdiChildren)
+            {
+                children.Close();
+            }
 
+            string strPatientID = txtPatientID.Text;
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+            Form ChildForm = new frmAppointmentCalendar(this);
+            ChildForm.MdiParent = this;
+            ChildForm.Dock = DockStyle.Fill;
+            ChildForm.Show();
+            ChildForm.WindowState = FormWindowState.Maximized;
         }
 
         private void lbAppointment_Click(object sender, EventArgs e)

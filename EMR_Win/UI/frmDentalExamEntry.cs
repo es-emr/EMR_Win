@@ -36,8 +36,42 @@ namespace EMR_Win.UI
         // Selection & Status BackColors
         private readonly Color _selectionFillColor = Color.FromArgb(147, 197, 253);   // Clear selection BackColor
         private readonly Color _completedFillColor = Color.FromArgb(198, 246, 213);   // Done / Completed
-        private readonly Color _plannedFillColor = Color.FromArgb(254, 240, 185);     // Plan / Planned
+        
         private readonly Color _recommendedFillColor = Color.FromArgb(219, 234, 254); // Rec / Recommended
+
+        private readonly Color _plannedFillColor = Color.FromArgb(250, 204, 21);     // Bright Yellow for Planned
+
+        private readonly Dictionary<string, string> _toothStatuses = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        public void Customize_Theme()
+        {
+            try
+            {
+                pnlHeader.Color1 = Color.CadetBlue;
+                pnlHeader.Color2 = Color.Azure;
+                pnlHeader.Angle = 260f;
+
+                pnlChartArea.Color1 = Color.Azure;
+                pnlChartArea.Color2 = Color.CadetBlue;
+                pnlChartArea.Angle = 90f;
+
+                pnlEntryArea.Color1 = Color.Azure;
+                pnlEntryArea.Color2 = Color.CadetBlue;
+                pnlEntryArea.Angle = 90f;
+
+                pnlGridArea.Color1 = Color.Azure;
+                pnlGridArea.Color2 = Color.CadetBlue;
+                pnlGridArea.Angle = 90f;
+
+                pnlClinicalNotes.Color1 = Color.Azure;
+                pnlClinicalNotes.Color2 = Color.CadetBlue;
+                pnlClinicalNotes.Angle = 90f;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+        }
 
         public frmDentalExamEntry(frmMedicalRecordDental parent)
         {
@@ -150,7 +184,16 @@ namespace EMR_Win.UI
 
         private void frmDentalExamEntry_Load(object sender, EventArgs e)
         {
+            Customize_Theme();
             Reload_Data();
+        }
+
+        private void LoadPatientInfo()
+        {
+            if (UtilitySystem.Sys_PatientID > 0)
+                _patientId = UtilitySystem.Sys_PatientID;
+
+            lblPatientInfo.Text = "PATIENT: " + UtilitySystem.Sys_PatientName + " | ID: " + UtilitySystem.Sys_SelectedRegNo + " | Sex: " + UtilitySystem.Sys_SelectedGender;
         }
 
         private void Reload_Data()
@@ -167,11 +210,25 @@ namespace EMR_Win.UI
             }
             else
             {
+                pnlChartArea.Enabled = true;
+                pnlEntryArea.Enabled = true;
+                pnlGridArea.Enabled = true;
+                pnlClinicalNotes.Enabled = true;
+
                 LayoutArchTeeth();
                 InitItemsTable();
                 LoadLookups();
                 LoadDoctors();
                 LoadPatientAndHistory();
+
+                if (_examId <= 0 && _consultId > 0)
+                {
+                    string foundExamId = UtilitySql.fExecSql(
+                        "SELECT TOP 1 ExamId FROM Dental_Exam WHERE ConsultID = " + _consultId + " ORDER BY ExamId DESC"
+                    );
+                    if (int.TryParse(foundExamId, out int parsedExamId) && parsedExamId > 0)
+                        _examId = parsedExamId;
+                }
 
                 if (_examId > 0)
                 {
@@ -184,11 +241,6 @@ namespace EMR_Win.UI
                     cboItemStatus.SelectedIndex = -1;
                 }
             }
-        }
-
-        private void LoadPatientInfo()
-        {
-            lblPatientInfo.Text = "PATIENT: " + UtilitySystem.Sys_PatientName + " | ID: " + UtilitySystem.Sys_SelectedRegNo + " | Sex: " + UtilitySystem.Sys_SelectedGender;
         }
 
         private void LoadVisitInfo()
@@ -301,6 +353,10 @@ namespace EMR_Win.UI
             foreach (Button b in _toothButtons)
             {
                 b.Click -= ToothButton_Click;
+                if (b.BackgroundImage != null && b.BackgroundImage != GetToothResourceImage(true, true, 0, 1))
+                {
+                    // Disposed safely below if needed
+                }
                 b.Dispose();
             }
             _toothButtons.Clear();
@@ -322,7 +378,7 @@ namespace EMR_Win.UI
             int rightX = Math.Min(w - btnSize - labelW - 8, (w / 2) + 38);
             int centerX = (w - btnSize) / 2;
 
-            // Upper arch: top margin for 8-Occlusal label
+            // Upper arch
             int upperTopY = labelH + 12;
             int upperBottomY = (h / 2) - btnSize - 24;
             int upperCount = upperLeft.Length;
@@ -340,7 +396,7 @@ namespace EMR_Win.UI
                 AddToothWithSideLabel(upperRight[i], xR, y, btnSize, labelW, labelH, placeLabelLeft: false, isUpperArch: true, index: (upperCount * 2) - 1 - i, total: upperCount * 2);
             }
 
-            // Lower arch: bottom margin for 25-Occlusal label
+            // Lower arch
             int lowerTopY = (h / 2) + 24;
             int lowerBottomY = h - btnSize - labelH - 22;
             int lowerCount = lowerLeft.Length;
@@ -361,6 +417,10 @@ namespace EMR_Win.UI
 
         private void AddToothWithSideLabel(string toothCode, int x, int y, int btnSize, int labelW, int labelH, bool placeLabelLeft, bool isUpperArch, int index, int total)
         {
+            Image baseImg = GetToothResourceImage(isUpperArch, placeLabelLeft, index, total);
+            float tiltAngle = GetArchTiltAngle(isUpperArch, placeLabelLeft, index, total);
+            Image angledImg = RotateToothImage(baseImg, tiltAngle) ?? baseImg;
+
             Button btn = new Button
             {
                 Text = string.Empty,
@@ -369,7 +429,7 @@ namespace EMR_Win.UI
                 Width = btnSize,
                 Height = btnSize,
                 BackColor = Color.Transparent,
-                BackgroundImage = GetToothResourceImage(isUpperArch, index, total),
+                BackgroundImage = angledImg,
                 BackgroundImageLayout = ImageLayout.Zoom,
                 FlatStyle = FlatStyle.Flat,
                 Cursor = Cursors.Hand,
@@ -402,7 +462,6 @@ namespace EMR_Win.UI
             }
             else
             {
-                // Place every left tooth's label directly to its left, and every right tooth's label directly to its right
                 lblX = placeLabelLeft
                     ? Math.Max(2, x - labelW - 4)
                     : Math.Min(pnlArchCanvas.ClientSize.Width - labelW - 2, x + btnSize + 4);
@@ -427,59 +486,169 @@ namespace EMR_Win.UI
             pnlArchCanvas.Controls.Add(lbl);
         }
 
-        private Image GetToothResourceImage(bool isUpper, int index, int total)
+        private float GetArchTiltAngle(bool isUpper, bool placeLabelLeft, int index, int total)
         {
-            double half = (total - 1) / 2.0;
-            double distFromCenter = Math.Abs(index - half);
-            double ratio = half > 0 ? distFromCenter / half : 0;
+            int half = Math.Max(1, total / 2);
+            int posFromCenter = placeLabelLeft
+                ? Math.Max(0, (half - 1) - index)
+                : Math.Max(0, index - half);
 
-            if (ratio <= 0.25)
-                return isUpper ? Properties.Resources.tooth_incisor_upper : Properties.Resources.tooth_incisor_lower;
-            if (ratio <= 0.42)
-                return isUpper ? Properties.Resources.tooth_canine_upper : Properties.Resources.tooth_canine_lower;
-            if (ratio <= 0.68)
-                return isUpper ? Properties.Resources.tooth_premolar_upper : Properties.Resources.tooth_premolar_lower;
+            double ratio = half > 1 ? (double)posFromCenter / (half - 1) : 0;
+            float maxAngle = 68f;
+            float mag = (float)(Math.Pow(ratio, 0.85) * maxAngle);
 
-            return isUpper ? Properties.Resources.tooth_molar_upper : Properties.Resources.tooth_molar_lower;
+            if (isUpper)
+                return placeLabelLeft ? -mag : mag;
+            else
+                return placeLabelLeft ? mag : -mag;
+        }
+
+        private Image RotateToothImage(Image src, float angleDegrees)
+        {
+            if (src == null) return null;
+
+            Bitmap bmp = new Bitmap(src.Width, src.Height);
+            bmp.SetResolution(src.HorizontalResolution, src.VerticalResolution);
+
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+
+                g.TranslateTransform(bmp.Width / 2f, bmp.Height / 2f);
+                g.RotateTransform(angleDegrees);
+                g.TranslateTransform(-bmp.Width / 2f, -bmp.Height / 2f);
+
+                g.DrawImage(src, 0, 0, src.Width, src.Height);
+            }
+
+            return bmp;
+        }
+
+        private Image GetToothResourceImage(bool isUpper, bool placeLabelLeft, int index, int total)
+        {
+            int half = Math.Max(1, total / 2);
+            int posFromCenter = placeLabelLeft
+                ? Math.Max(0, (half - 1) - index)
+                : Math.Max(0, index - half);
+
+            double ratio = half > 1 ? (double)posFromCenter / (half - 1) : 0;
+
+            string kind;
+            if (ratio <= 0.18)
+                kind = "incisor";
+            else if (ratio <= 0.36)
+                kind = "canine";
+            else if (ratio <= 0.65)
+                kind = "premolar";
+            else
+                kind = "molar";
+
+            return CreateProceduralToothImage(kind, 64);
+        }
+
+        private Image CreateProceduralToothImage(string kind, int size)
+        {
+            Bitmap bmp = new Bitmap(size, size);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.Clear(Color.Transparent);
+
+                using (SolidBrush fillBrush = new SolidBrush(Color.FromArgb(248, 250, 252)))
+                using (Pen borderPen = new Pen(Color.FromArgb(30, 41, 59), 4.5f))   // #1E293B
+                using (Pen groovePen = new Pen(Color.FromArgb(71, 85, 105), 2.8f))  // #475569
+                {
+                    borderPen.LineJoin = System.Drawing.Drawing2D.LineJoin.Round;
+                    int pad = 6;
+                    int w = size - (pad * 2);
+                    int h = size - (pad * 2);
+                    int cx = size / 2;
+                    int cy = size / 2;
+
+                    if (kind == "molar")
+                    {
+                        g.FillRectangle(fillBrush, pad, pad + 2, w, h - 4);
+                        g.DrawRectangle(borderPen, pad, pad + 2, w, h - 4);
+                        g.DrawLine(groovePen, cx - 11, cy, cx + 11, cy);
+                        g.DrawLine(groovePen, cx, cy - 10, cx, cy + 10);
+                    }
+                    else if (kind == "premolar")
+                    {
+                        g.FillEllipse(fillBrush, pad + 2, pad + 1, w - 4, h - 2);
+                        g.DrawEllipse(borderPen, pad + 2, pad + 1, w - 4, h - 2);
+                        g.DrawLine(groovePen, cx - 8, cy, cx + 8, cy);
+                    }
+                    else if (kind == "canine")
+                    {
+                        Point[] pts =
+                        {
+                            new Point(cx, pad + 1),
+                            new Point(size - pad - 2, cy - 3),
+                            new Point(size - pad - 5, size - pad - 1),
+                            new Point(pad + 5, size - pad - 1),
+                            new Point(pad + 2, cy - 3)
+                        };
+                        g.FillPolygon(fillBrush, pts);
+                        g.DrawPolygon(borderPen, pts);
+                        g.DrawLine(groovePen, cx, cy - 6, cx, cy + 8);
+                    }
+                    else // incisor
+                    {
+                        g.FillRectangle(fillBrush, pad + 4, pad, w - 8, h);
+                        g.DrawRectangle(borderPen, pad + 4, pad, w - 8, h);
+                        g.DrawLine(groovePen, cx - 6, cy, cx + 6, cy);
+                    }
+                }
+            }
+            return bmp;
         }
 
         private void ToothButton_Click(object sender, EventArgs e)
         {
-            Button clicked = sender as Button;
-            if (clicked == null) return;
+            if (!(sender is Button btn) || !(btn.Tag is string toothCode))
+                return;
 
-            string code = clicked.Tag.ToString();
-            bool ctrlPressed = (Control.ModifierKeys & Keys.Control) == Keys.Control;
-
-            if (ctrlPressed)
+            bool multiSelect = (ModifierKeys & Keys.Control) == Keys.Control;
+            if (!multiSelect)
             {
-                if (_selectedTeeth.Contains(code))
-                    _selectedTeeth.Remove(code);
-                else
-                    _selectedTeeth.Add(code);
+                bool alreadyOnlySelected = _selectedTeeth.Count == 1 &&
+                    _selectedTeeth.Any(t => string.Equals(t, toothCode, StringComparison.OrdinalIgnoreCase));
+
+                _selectedTeeth.Clear();
+                if (!alreadyOnlySelected)
+                    _selectedTeeth.Add(toothCode);
             }
             else
             {
-                _selectedTeeth.Clear();
-                _selectedTeeth.Add(code);
+                int existingIdx = _selectedTeeth.FindIndex(t => string.Equals(t, toothCode, StringComparison.OrdinalIgnoreCase));
+                if (existingIdx >= 0)
+                    _selectedTeeth.RemoveAt(existingIdx);
+                else
+                    _selectedTeeth.Add(toothCode);
             }
 
-            _editingRow = null;
             txtToothCode.Text = string.Join(", ", _selectedTeeth);
-            RefreshToothChartHighlights();
-            txtSurfaces.Focus();
+            RefreshToothVisualStates();
         }
 
-        private void RefreshToothChartHighlights()
+        public void SetToothStatusColor(string toothCode, string status)
         {
-            foreach (Button btn in _toothButtons)
-                ResetToothStyle(btn);
+            if (string.IsNullOrWhiteSpace(toothCode)) return;
 
-            foreach (KeyValuePair<string, Label> kvp in _toothLabels)
-            {
-                kvp.Value.Text = kvp.Key + "-Occlusal";
-                kvp.Value.ForeColor = Color.FromArgb(55, 65, 81);
-            }
+            if (string.IsNullOrWhiteSpace(status))
+                _toothStatuses.Remove(toothCode);
+            else
+                _toothStatuses[toothCode] = status.Trim();
+
+            RefreshToothVisualStates();
+        }
+
+        private void RefreshToothVisualStates()
+        {
+            Dictionary<string, (string Status, string Surf)> itemMap =
+                new Dictionary<string, (string Status, string Surf)>(StringComparer.OrdinalIgnoreCase);
 
             if (_dtExamItems != null)
             {
@@ -487,43 +656,84 @@ namespace EMR_Win.UI
                 {
                     if (row.RowState == DataRowState.Deleted) continue;
 
-                    string tooth = row["ToothCode"]?.ToString().Trim();
-                    string surf = row["Surfaces"]?.ToString().Trim();
-                    string status = row["ItemStatus"]?.ToString().Trim() ?? "";
-                    if (string.IsNullOrEmpty(tooth)) continue;
+                    string tCode = row["ToothCode"]?.ToString().Trim();
+                    if (string.IsNullOrEmpty(tCode)) continue;
 
-                    Button target = FindToothButton(tooth);
-                    if (target == null) continue;
+                    string tSurf = row["Surfaces"]?.ToString().Trim() ?? "";
+                    string tStatus = row["ItemStatus"]?.ToString().Trim() ?? "";
+                    itemMap[tCode] = (tStatus, tSurf);
+                }
+            }
 
+            foreach (Button btn in _toothButtons)
+            {
+                string code = btn.Tag as string;
+                if (string.IsNullOrEmpty(code)) continue;
+
+                bool isSelected = _selectedTeeth.Any(t => string.Equals(t, code, StringComparison.OrdinalIgnoreCase));
+
+                string status = "";
+                string surf = "";
+
+                if (itemMap.TryGetValue(code, out var info))
+                {
+                    status = info.Status;
+                    surf = info.Surf;
+                }
+                else
+                {
+                    _toothStatuses.TryGetValue(code, out status);
+                }
+
+                Color btnBack = Color.Transparent;
+                Color lblColor = Color.FromArgb(55, 65, 81);
+                string lblText = !string.IsNullOrEmpty(surf) ? $"{code}-{surf}" : $"{code}-Occlusal";
+
+                if (!string.IsNullOrEmpty(status))
+                {
                     if (status.Equals("Completed", StringComparison.OrdinalIgnoreCase) || status.Equals("Done", StringComparison.OrdinalIgnoreCase))
-                        target.BackColor = _completedFillColor;
-                    else if (status.Equals("Planned", StringComparison.OrdinalIgnoreCase) || status.Equals("Plan", StringComparison.OrdinalIgnoreCase))
-                        target.BackColor = _plannedFillColor;
-                    else
-                        target.BackColor = _recommendedFillColor;
-
-                    if (_toothLabels.TryGetValue(tooth, out Label lbl))
                     {
-                        string detailTag = !string.IsNullOrEmpty(surf) ? surf : "Occlusal";
-                        lbl.Text = $"{tooth}-{detailTag}";
-                        lbl.ForeColor = Color.Black;
+                        btnBack = _completedFillColor;
+                        lblColor = Color.FromArgb(21, 128, 61);
+                    }
+                    else if (status.Equals("Planned", StringComparison.OrdinalIgnoreCase) || status.Equals("Plan", StringComparison.OrdinalIgnoreCase))
+                    {
+                        btnBack = _plannedFillColor;
+                        lblColor = Color.FromArgb(133, 77, 14);
+                    }
+                    else if (status.Equals("Recommended", StringComparison.OrdinalIgnoreCase) || status.Equals("Rec", StringComparison.OrdinalIgnoreCase))
+                    {
+                        btnBack = _recommendedFillColor;
+                        lblColor = Color.FromArgb(29, 78, 216);
                     }
                 }
-            }
 
-            // Apply selection BackColor after status BackColor so active selection is clearly visible
-            foreach (string code in _selectedTeeth)
-            {
-                Button selBtn = FindToothButton(code);
-                if (selBtn != null)
+                btn.BackColor = btnBack;
+
+                if (isSelected)
                 {
-                    selBtn.BackColor = _selectionFillColor;
+                    btn.BackColor = _selectionFillColor;
+                    lblColor = Color.FromArgb(30, 64, 175);
+                    btn.FlatAppearance.BorderColor = Color.FromArgb(37, 99, 235);
+                    btn.FlatAppearance.BorderSize = 1;
                 }
-                if (_toothLabels.TryGetValue(code, out Label selLbl))
+                else
                 {
-                    selLbl.ForeColor = Color.DodgerBlue;
+                    btn.FlatAppearance.BorderSize = 0;
+                    btn.FlatAppearance.BorderColor = Color.Empty;
+                }
+
+                if (_toothLabels.TryGetValue(code, out Label lbl))
+                {
+                    lbl.Text = lblText;
+                    lbl.ForeColor = lblColor;
                 }
             }
+        }
+
+        private void RefreshToothChartHighlights()
+        {
+            RefreshToothVisualStates();
         }
 
         private void ResetToothStyle(Button btn)
@@ -968,15 +1178,21 @@ namespace EMR_Win.UI
 
         private void btnPrescription_Click(object sender, EventArgs e)
         {
-            // Example: open your existing prescription form passing _patientId, _consultId, _doctorId
-            // var frmRx = new frmPrescriptionEntry(_patientId, _consultId, _doctorId);
-            // frmRx.ShowDialog();
-            MessageBox.Show(
-                $"Ready to open Prescription for PatientId={_patientId}, consultId={_consultId}, DoctorId={_doctorId}.",
-                "Prescription",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            int patId = _patientId > 0 ? _patientId : UtilitySystem.Sys_PatientID;
+            int consId = _consultId > 0 ? _consultId : UtilitySystem.Sys_ConsultID;
+            int docId = _doctorId;
+
+            if (cboDoctor.SelectedValue != null && int.TryParse(cboDoctor.SelectedValue.ToString(), out int selectedDocId) && selectedDocId > 0)
+                docId = selectedDocId;
+
+            if (patId <= 0 || consId <= 0)
+            {
+                MessageBox.Show("Please select a valid patient and visit first.", "Prescription", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var frmRx = new frmMedicationEntry(patId, consId);
+            frmRx.ShowDialog(this);
         }
 
         private void SaveExamData(string status)
@@ -984,6 +1200,8 @@ namespace EMR_Win.UI
             if (cboDoctor.SelectedValue != null && int.TryParse(cboDoctor.SelectedValue.ToString(), out int docId))
                 _doctorId = docId;
 
+            int patId = _patientId > 0 ? _patientId : UtilitySystem.Sys_PatientID;
+            int consId = _consultId > 0 ? _consultId : UtilitySystem.Sys_ConsultID;
             string cc = txtChiefComplaint.Text.Trim().Replace("'", "''");
             string findings = txtClinicalFindings.Text.Trim().Replace("'", "''");
             string examDt = dtpExamDate.Value.ToString("yyyy-MM-dd HH:mm:ss");
@@ -991,8 +1209,8 @@ namespace EMR_Win.UI
             if (_examId == 0)
             {
                 string insSql =
-                    "INSERT INTO Dental_Exam (PatientId, ConsultID, PatientID, DoctorId, ExamDate, ChiefComplaint, ClinicalFindings, Status) " +
-                    $"VALUES ({_patientId}, {_consultId}, {_doctorId}, '{examDt}', N'{cc}', N'{findings}', '{status}'); " +
+                    "INSERT INTO Dental_Exam (PatientId, ConsultID, DoctorId, ExamDate, ChiefComplaint, ClinicalFindings, Status) " +
+                    $"VALUES ({patId}, {consId}, {_doctorId}, '{examDt}', N'{cc}', N'{findings}', '{status}'); " +
                     "SELECT SCOPE_IDENTITY();";
 
                 string newIdStr = UtilitySql.fExecSql(insSql);
@@ -1002,6 +1220,8 @@ namespace EMR_Win.UI
             {
                 string updSql =
                     "UPDATE Dental_Exam SET " +
+                    $"PatientId = {patId}, " +
+                    $"ConsultID = {consId}, " +
                     $"DoctorId = {_doctorId}, " +
                     $"ExamDate = '{examDt}', " +
                     $"ChiefComplaint = N'{cc}', " +
@@ -1028,7 +1248,7 @@ namespace EMR_Win.UI
 
                 string itemSql =
                     "INSERT INTO Dental_ExamItem (ExamId, ConsultID, PatientID, ToothCode, Surfaces, DiagnosisCode, ProcedureCode, ProcedureName, ItemStatus, Fee, Notes) " +
-                    $"VALUES ({_examId}, {UtilitySystem.Sys_ConsultID}, {UtilitySystem.Sys_PatientID}, '{tooth}', '{surf}', '{diag}', '{pCode}', N'{pName}', '{iStatus}', {fee}, N'{notes}')";
+                    $"VALUES ({_examId}, {consId}, {patId}, '{tooth}', '{surf}', '{diag}', '{pCode}', N'{pName}', '{iStatus}', {fee}, N'{notes}')";
 
                 UtilitySql.ExecSql(itemSql);
             }
@@ -1078,7 +1298,7 @@ namespace EMR_Win.UI
 
         private void btnNewVisit_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to clear this entry and create new visit?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (MessageBox.Show("Are you sure to clear this entry and create new visit?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
             {
                 return;
             }
