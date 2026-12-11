@@ -16,6 +16,9 @@ namespace EMR_Win.UI
     {
         frmMedicalRecordDental _parent;
         public static int _year, _month;
+
+        private DataTable _dtAppointments;
+
         public frmAppointmentCalendar()
         {
             InitializeComponent();
@@ -82,9 +85,16 @@ namespace EMR_Win.UI
             this.cboDoctor.SelectedValue = UtilitySystem.Sys_DoctorID;
             this.cboDoctor.SelectedValue = -1;
 
+            UtilitySql.FillDgvCombo(DoctorID, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillDgvCombo(DentalDiagID, "DentalDiagID", "DiagName", "Select DentalDiagID, isnull(DiagCode,'DEF') + ' - ' + DiagName As DiagName From Dental_Diagnosis_Master Order By DiagCode");
+            UtilitySql.FillDgvCombo(DentalProcID, "DentalProcID", "ProcName", "Select DentalProcID, isnull(ProcCode,'DEF') + ' - ' + isnull(ProcName,'') As ProcName From Dental_Procedure_Master Order By ProcCode");
+
             Customize_Theme();
 
             showDays(DateTime.Now.Month, DateTime.Now.Year);
+
+            dgvAppointments.AutoGenerateColumns = false;
+            LoadAppointmentsGrid();
         }
 
         private void btnNext_Click(object sender, EventArgs e)
@@ -96,6 +106,7 @@ namespace EMR_Win.UI
                 _year += 1;
             }
             showDays(_month, _year);
+            LoadAppointmentsGrid();
         }
 
         private void btnPrev_Click(object sender, EventArgs e)
@@ -107,6 +118,7 @@ namespace EMR_Win.UI
                 _year -= 1;
             }
             showDays(_month, _year);
+            LoadAppointmentsGrid();
         }
 
         private void showDays(int month, int year)
@@ -144,6 +156,48 @@ namespace EMR_Win.UI
             _year = DateTime.Today.Year;
 
             showDays(_month, _year);
+            LoadAppointmentsGrid();
+        }
+
+        private void LoadAppointmentsGrid()
+        {
+            //grpSchedule.Text = $"Scheduled Appointments - Date: {dtpAppDate.Value:dd/MM/yyyy}";
+
+            int filterDoctorId = (cboDoctor.SelectedValue != null && int.TryParse(cboDoctor.SelectedValue.ToString(), out int docId))
+                ? docId : 0;
+
+            //object branchParam = (cboBranch.SelectedValue != null && cboBranch.SelectedValue != DBNull.Value)
+            //    ? cboBranch.SelectedValue : DBNull.Value;
+
+            DateTime FDate = UtilitySystem.Get_StartDate(_month, _year);
+            DateTime TDate = UtilitySystem.Get_EndDate(_month, _year);
+
+            _dtAppointments = UtilitySql.GetDataTable($@"
+                SELECT * FROM Appointment_View
+                WHERE (CAST(AppDate AS date) Between '{FDate}' And '{FDate}')
+                  AND ({filterDoctorId} = 0 OR DoctorID = {filterDoctorId})
+                ORDER BY AppTime ASC, AppID ASC;", fillOptions.normal);
+
+            ApplyGridSearchFilter();
+        }
+
+        private void ApplyGridSearchFilter()
+        {
+            if (_dtAppointments == null) return;
+
+            DataView dv = _dtAppointments.DefaultView;
+            string keyword = txtSearch.Text.Trim().Replace("'", "''");
+
+            if (string.IsNullOrEmpty(keyword))
+            {
+                dv.RowFilter = string.Empty;
+            }
+            else
+            {
+                dv.RowFilter = $"RegNo LIKE '%{keyword}%' OR PatientName LIKE '%{keyword}%' OR ContactNo LIKE '%{keyword}%' OR DoctorName LIKE '%{keyword}%'";
+            }
+
+            dgvAppointments.DataSource = dv;
         }
 
         public void Load_Entry(int AppID)
@@ -170,6 +224,85 @@ namespace EMR_Win.UI
             }
 
             showDays(_month, _year);
+        }
+
+        private void rdoByCalendar_CheckedChanged(object sender, EventArgs e)
+        {
+            Set_Form();
+        }
+
+        private void rdoByList_CheckedChanged(object sender, EventArgs e)
+        {
+            Set_Form();
+        }
+
+        private void Set_Form()
+        {
+            if (rdoByCalendar.Checked)
+            {
+                panelByCalendar.Visible = true;
+                panelByCalendar.Focus();
+                panelByList.Visible = false;
+            }
+            else
+            {
+                panelByList.Visible = true;
+                panelByList.Focus();
+                panelByCalendar.Visible = false;
+            }
+        }
+
+        private void dgvAppointments_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                UtilitySystem.Sys_SelectedID = 0;
+                UtilitySystem.Sys_PatientID = 0;
+                UtilitySystem.Sys_SelectedPatientID = 0;
+                UtilitySystem.Sys_SelectedRegNo = "";
+            }
+            else
+            {
+                DataGridViewRow row = dgvAppointments.Rows[e.RowIndex];
+                UtilitySystem.Sys_SelectedID = Convert.ToInt32(row.Cells["colAppID"].Value);
+
+                object pidObj = row.Cells["colPatientID"].Value;
+                if (pidObj != null && pidObj != DBNull.Value)
+                {
+                    UtilitySystem.Sys_PatientID = Convert.ToInt32(row.Cells["colPatientID"].Value);
+                    UtilitySystem.Sys_SelectedPatientID = UtilitySystem.Sys_PatientID;
+                }
+                else
+                {
+                    UtilitySystem.Sys_PatientID = 0;
+                    UtilitySystem.Sys_SelectedPatientID = 0;
+                }
+
+                UtilitySystem.Sys_SelectedRegNo = row.Cells["colRegNo"].Value?.ToString() ?? string.Empty;
+            }
+
+            Load_Entry(UtilitySystem.Sys_SelectedID);
+        }
+
+        private void btnAddAppointment_Click(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedID = 0;
+            UtilitySystem.Sys_PatientID = 0;
+            UtilitySystem.Sys_SelectedPatientID = 0;
+            UtilitySystem.Sys_SelectedRegNo = "";
+            Load_Entry(UtilitySystem.Sys_SelectedID);
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            LoadAppointmentsGrid();
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            cboDoctor.SelectedIndex = -1;
+            txtSearch.Text = string.Empty;
+            LoadAppointmentsGrid();
         }
 
         private void setFormLocation(Form form, Screen screen)

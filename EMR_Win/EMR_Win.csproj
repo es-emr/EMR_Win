@@ -632,6 +632,18 @@
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Diagnosis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Diagnosis.designer.cs">
+      <DependentUpon>Setting_Diagnosis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Procedure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Procedure.designer.cs">
+      <DependentUpon>Setting_Dental_Procedure.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Generics.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -727,6 +739,12 @@
     </Compile>
     <Compile Include="UI\Setting\Setting_Nation.designer.cs">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Diagnosis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Diagnosis.designer.cs">
+      <DependentUpon>Setting_Dental_Diagnosis.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Special.cs">
       <SubType>Form</SubType>
@@ -1146,6 +1164,12 @@
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Diagnosis.resx">
+      <DependentUpon>Setting_Diagnosis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Dental_Procedure.resx">
+      <DependentUpon>Setting_Dental_Procedure.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Generics.resx">
       <DependentUpon>Setting_Generics.cs</DependentUpon>
     </EmbeddedResource>
@@ -1193,6 +1217,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Nation.resx">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Dental_Diagnosis.resx">
+      <DependentUpon>Setting_Dental_Diagnosis.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Special.resx">
       <DependentUpon>Setting_Special.cs</DependentUpon>

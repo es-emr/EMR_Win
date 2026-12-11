@@ -15,6 +15,7 @@ namespace EMR_Win.UI
 
         private int? _editingAppId = null;
         private DataTable _dtAppointments;
+        private BindingSource _bsAppointments;
 
         public frmAppointmentEntry()
         {
@@ -47,13 +48,39 @@ namespace EMR_Win.UI
 
         private void frmAppointmentEntry_Load(object sender, EventArgs e)
         {
+            dtpFrom.Value = DateTime.Today;
+            dtpTo.Value = DateTime.Today;
+
             Customize_Theme();
             LoadBranches();
             LoadDepartments();
             LoadDoctors();
             LoadFilterDoctors();
             ResetForm();
+
+            dgvAppointments.AutoGenerateColumns = false;
+
+            Reload_List();
+
+            cboDiagnosis.SelectedIndex = -1;
+            cboProcedure.SelectedIndex = -1;
+
             LoadAppointmentsGrid();
+
+            if (UtilitySystem.Sys_SelectedID > 0)
+            {
+                Load_Entry(UtilitySystem.Sys_SelectedID);
+            }
+        }
+
+        private void Reload_List()
+        {
+            UtilitySql.FillCombo(cboDiagnosis, "DentalDiagID", "DiagName", "Select DentalDiagID, isnull(DiagCode,'DEF') + ' - ' + DiagName As DiagName From Dental_Diagnosis_Master Order By DiagCode");
+            UtilitySql.FillCombo(cboProcedure, "DentalProcID", "ProcName", "Select DentalProcID, isnull(ProcCode,'DEF') + ' - ' + isnull(ProcName,'') As ProcName From Dental_Procedure_Master Order By ProcCode");
+
+            UtilitySql.FillDgvCombo(DoctorID, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
+            UtilitySql.FillDgvCombo(DentalDiagID, "DentalDiagID", "DiagName", "Select DentalDiagID, isnull(DiagCode,'DEF') + ' - ' + DiagName As DiagName From Dental_Diagnosis_Master Order By DiagCode");
+            UtilitySql.FillDgvCombo(DentalProcID, "DentalProcID", "ProcName", "Select DentalProcID, isnull(ProcCode,'DEF') + ' - ' + isnull(ProcName,'') As ProcName From Dental_Procedure_Master Order By ProcCode");
         }
 
         #region Master Data Loaders (Adjust table/column names to match your DB)
@@ -81,7 +108,7 @@ namespace EMR_Win.UI
 
             DataRow allRow = dt.NewRow();
             allRow["DeptID"] = DBNull.Value;
-            allRow["DeptName"] = "-- Select Department --";
+            allRow["Name"] = "-- Select Department --";
             dt.Rows.InsertAt(allRow, 0);
 
             cboDept.DisplayMember = "Name";
@@ -127,7 +154,7 @@ namespace EMR_Win.UI
 
         private void LoadAppointmentsGrid()
         {
-            grpSchedule.Text = $"Scheduled Appointments - Date: {dtpAppDate.Value:dd/MM/yyyy}";
+            //grpSchedule.Text = $"Scheduled Appointments - Date: {dtpAppDate.Value:dd/MM/yyyy}";
 
             int filterDoctorId = (cboFilterDoctor.SelectedValue != null && int.TryParse(cboFilterDoctor.SelectedValue.ToString(), out int docId))
                 ? docId : 0;
@@ -135,11 +162,12 @@ namespace EMR_Win.UI
             object branchParam = (cboBranch.SelectedValue != null && cboBranch.SelectedValue != DBNull.Value)
                 ? cboBranch.SelectedValue : DBNull.Value;
 
-            DateTime appDate = dtpAppDate.Value.Date;
+            DateTime FDate = dtpFrom.Value.Date;
+            DateTime TDate = dtpTo.Value.Date;
 
             _dtAppointments = UtilitySql.GetDataTable($@"
                 SELECT * FROM Appointment_View
-                WHERE CAST(AppDate AS date) = '{appDate}'
+                WHERE (CAST(AppDate AS date) Between '{FDate}' And '{FDate}')
                   AND ({filterDoctorId} = 0 OR DoctorID = {filterDoctorId})
                 ORDER BY AppTime ASC, AppID ASC;", fillOptions.normal);
 
@@ -162,7 +190,11 @@ namespace EMR_Win.UI
                 dv.RowFilter = $"RegNo LIKE '%{keyword}%' OR PatientName LIKE '%{keyword}%' OR ContactNo LIKE '%{keyword}%' OR DoctorName LIKE '%{keyword}%'";
             }
 
-            dgvAppointments.DataSource = dv;
+            _bsAppointments = new BindingSource();
+            _bsAppointments.DataSource = dv;
+            
+            dgvAppointments.AutoGenerateColumns = false;
+            dgvAppointments.DataSource = _bsAppointments;
         }
 
         private void LookupPatientByRegNo(string regNo)
@@ -236,7 +268,9 @@ namespace EMR_Win.UI
 
                 string regNo = string.IsNullOrWhiteSpace(txtRegNo.Text) ? "" : txtRegNo.Text.Trim();
                 string patientName = txtPatientName.Text.Trim();
+                int dentalDiagId = cboDiagnosis.SelectedIndex >= 0 ? Convert.ToInt32(cboDiagnosis.SelectedValue) : 0;
                 string diagCode = string.IsNullOrWhiteSpace(txtDiagCode.Text) ? "" : txtDiagCode.Text.Trim();
+                int dentalProcId = cboProcedure.SelectedIndex >= 0 ? Convert.ToInt32(cboProcedure.SelectedValue) : 0;
                 string procCode = string.IsNullOrWhiteSpace(txtProcCode.Text) ? "" : txtProcCode.Text.Trim();
                 string contactNo = string.IsNullOrWhiteSpace(txtContactNo.Text) ? "" : txtContactNo.Text.Trim();
                 string contactEmail = string.IsNullOrWhiteSpace(txtContactEmail.Text) ? "" : txtContactEmail.Text.Trim();
@@ -247,14 +281,14 @@ namespace EMR_Win.UI
                 INSERT INTO dbo.Appointment
                 (
                     AppID, PatientID, RegNo, PatientName, DoctorID,
-                    AppDate, AppTime, DiagCode, ProcCode,
+                    AppDate, AppTime, DentalDiagId, DiagCode, DentalProcId, ProcCode,
                     ContactNo, ContactEmail, Remark,
                     DeptID, BranchID, EditUserID, EditDateTime
                 )
                 VALUES
                 (
                     {appId}, {patientId}, '{regNo}', N'{patientName}', {doctorId},
-                    '{appDate}', '{appTime}', '{diagCode}', '{procCode}',
+                    '{appDate}', '{appTime}', {dentalDiagId}, '{diagCode}', {dentalProcId}, '{procCode}',
                     '{contactNo}', '{contactEmail}', N'{remark}',
                     {deptId}, {branchId}, {UtilitySystem.Sys_UserID}, '{EditDateTime}'
                 )");
@@ -300,7 +334,9 @@ namespace EMR_Win.UI
 
             string regNo = string.IsNullOrWhiteSpace(txtRegNo.Text) ? "" : txtRegNo.Text.Trim();
             string patientName = txtPatientName.Text.Trim();
+            int dentalDiagId = cboDiagnosis.SelectedIndex >= 0 ? Convert.ToInt32(cboDiagnosis.SelectedValue) : 0;
             string diagCode = string.IsNullOrWhiteSpace(txtDiagCode.Text) ? "" : txtDiagCode.Text.Trim();
+            int dentalProcId = cboProcedure.SelectedIndex >= 0 ? Convert.ToInt32(cboProcedure.SelectedValue) : 0;
             string procCode = string.IsNullOrWhiteSpace(txtProcCode.Text) ? "" : txtProcCode.Text.Trim();
             string contactNo = string.IsNullOrWhiteSpace(txtContactNo.Text) ? "" : txtContactNo.Text.Trim();
             string contactEmail = string.IsNullOrWhiteSpace(txtContactEmail.Text) ? "" : txtContactEmail.Text.Trim();
@@ -318,7 +354,9 @@ namespace EMR_Win.UI
                     DoctorID     = {doctorId},
                     AppDate      = '{appDate}',
                     AppTime      = '{appTime}',
+                    DentalDiagID = '{dentalDiagId}',
                     DiagCode     = '{diagCode}',
+                    ProcDiagID   = '{dentalProcId}',
                     ProcCode     = '{procCode}',
                     ContactNo    = '{contactNo}',
                     ContactEmail = '{contactEmail}',
@@ -495,8 +533,54 @@ namespace EMR_Win.UI
                 dtpAppTime.Value = Convert.ToDateTime(row.Cells["colAppTime"].Value);
 
             txtDiagCode.Text = row.Cells["colDiagCode"].Value?.ToString() ?? string.Empty;
+            txtDiagCode_TextChanged(null, null);
             txtProcCode.Text = row.Cells["colProcCode"].Value?.ToString() ?? string.Empty;
+            txtProcCode_TextChanged(null, null);
             txtRemark.Text = row.Cells["colRemark"].Value?.ToString() ?? string.Empty;
+
+            SetButtonStates(isEditMode: true);
+            _parent.lblStatusReady.Text = $"Editing AppID: {_editingAppId.Value}";
+        }
+
+        private void Load_Entry(int appId)
+        {
+            _editingAppId = appId;
+            txtAppID.Text = _editingAppId.Value.ToString();
+
+            DataTable dtEntry = UtilitySql.GetDataTable("Select * From Appointment Where AppID=" + appId, fillOptions.normal);
+            foreach(DataRow dr in dtEntry.Rows)
+            {
+                object pidObj = dr["PatientID"];
+                if (pidObj != null && pidObj != DBNull.Value)
+                {
+                    chkWalkIn.Checked = false;
+                    txtPatientID.Text = pidObj.ToString();
+                }
+                else
+                {
+                    chkWalkIn.Checked = true;
+                    txtPatientID.Clear();
+                }
+
+                txtRegNo.Text = dr["RegNo"] != DBNull.Value ? dr["RegNo"].ToString() : string.Empty;
+                txtPatientName.Text = dr["PatientName"] != DBNull.Value ? dr["PatientName"].ToString() : string.Empty;
+                txtContactNo.Text = dr["ContactNo"] != DBNull.Value ? dr["ContactNo"].ToString() : string.Empty;
+                txtContactEmail.Text = dr["ContactEmail"] != DBNull.Value ? dr["ContactEmail"].ToString() : string.Empty;
+
+                cboDept.SelectedValue = dr["DeptID"] != DBNull.Value ? Convert.ToInt32(dr["DeptID"]) : UtilitySystem.Sys_DeptID;
+
+                cboDoctor.SelectedValue = dr["DoctorID"] != DBNull.Value ? Convert.ToInt32(dr["DoctorID"]) : 0;
+
+                dtpAppDate.Value = dr["AppDate"] != DBNull.Value ? Convert.ToDateTime(dr["AppDate"]) : DateTime.Today;
+
+                dtpAppTime.Value = dr["AppTime"] != DBNull.Value ? Convert.ToDateTime(dr["AppTime"]) : DateTime.Now;
+
+                txtDiagCode.Text = dr["DiagCode"] != DBNull.Value ? dr["DiagCode"].ToString() : string.Empty;
+                txtDiagCode_TextChanged(null, null);
+                txtProcCode.Text = dr["ProcCode"] != DBNull.Value ? dr["ProcCode"].ToString() : string.Empty;
+                txtProcCode_TextChanged(null, null);
+                txtRemark.Text = dr["Remark"] != DBNull.Value ? dr["Remark"].ToString() : string.Empty;
+            }
 
             SetButtonStates(isEditMode: true);
             _parent.lblStatusReady.Text = $"Editing AppID: {_editingAppId.Value}";
@@ -564,14 +648,16 @@ namespace EMR_Win.UI
 
         private void btnLookupDiag_Click(object sender, EventArgs e)
         {
-            // Hook your Diagnosis lookup dialog here
-            MessageBox.Show("Open Diagnosis Code lookup dialog.", "Diagnosis Lookup", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Form frmSetup = new EMR_Win.UI.Setting.Setting_Dental_Diagnosis();
+            frmSetup.ShowDialog();
+            Reload_List();
         }
 
         private void btnLookupProc_Click(object sender, EventArgs e)
         {
-            // Hook your Procedure lookup dialog here
-            MessageBox.Show("Open Procedure Code lookup dialog.", "Procedure Lookup", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Form frmSetup = new EMR_Win.UI.Setting.Setting_Dental_Procedure();
+            frmSetup.ShowDialog();
+            Reload_List();
         }
 
         private void btnPrintSlip_Click(object sender, EventArgs e)
@@ -587,7 +673,6 @@ namespace EMR_Win.UI
 
         private void btnNew_Click(object sender, EventArgs e) => ResetForm();
         private void btnClear_Click(object sender, EventArgs e) => ResetForm();
-        private void btnClose_Click(object sender, EventArgs e) => this.Close();
 
         private void frmAppointmentEntry_KeyDown(object sender, KeyEventArgs e)
         {
@@ -602,5 +687,19 @@ namespace EMR_Win.UI
         }
 
         #endregion
+
+        private void txtDiagCode_TextChanged(object sender, EventArgs e)
+        {
+            string strTmp = UtilitySql.fExecSql("Select DentalDiagID From Dental_Diagnosis_Master Where DiagCode='" + txtDiagCode.Text + "'");
+            strTmp = strTmp != "" ? strTmp : "0";
+            cboDiagnosis.SelectedValue = Convert.ToInt32(strTmp);
+        }
+
+        private void txtProcCode_TextChanged(object sender, EventArgs e)
+        {
+            string strTmp = UtilitySql.fExecSql("Select DentalProcID From Dental_Procedure_Master Where ProcCode='" + txtProcCode.Text + "'");
+            strTmp = strTmp != "" ? strTmp : "0";
+            cboDiagnosis.SelectedValue = Convert.ToInt32(strTmp);
+        }
     }
 }

@@ -828,6 +828,9 @@ namespace EMR_Win.UI
                 children.Close();
             }
 
+            panelLeft.Width = 0;
+            panelLeft.Visible = false;
+
             string strPatientID = txtPatientID.Text;
             strPatientID = strPatientID != "" ? strPatientID : "0";
             int iPatientID = Convert.ToInt32(strPatientID);

@@ -64,13 +64,16 @@ namespace EMR_Win
 
         private void lstPatient_DoubleClick(object sender, EventArgs e)
         {
-            if (lstPatient.Items.Count == 0 && lstPatient.SelectedValue == null)
+            if (lstPatient.Items.Count > 0 && lstPatient.SelectedValue != null)
             {
-                return;
+                //return;
+                int AppID = Convert.ToInt32(lstPatient.SelectedValue.ToString());
+                _parent.Load_Entry(AppID);
             }
-
-            int AppID = Convert.ToInt32(lstPatient.SelectedValue.ToString());
-            _parent.Load_Entry(AppID);
+            else
+            {
+                _parent.Load_Entry(0);
+            }
         }
 
         private void sundays()
@@ -97,9 +100,19 @@ namespace EMR_Win
         {
             try
             {
-                if (lstPatient.Items.Count == 0)
+                //if (lstPatient.Items.Count == 0)
+                //{
+                //    MessageBox.Show("No Data!", UtilitySystem.Msg_Title);
+                //}
+                if (lstPatient.Items.Count > 0 && lstPatient.SelectedValue != null)
                 {
-                    MessageBox.Show("No Data!", UtilitySystem.Msg_Title);
+                    //return;
+                    int AppID = Convert.ToInt32(lstPatient.SelectedValue.ToString());
+                    _parent.Load_Entry(AppID);
+                }
+                else
+                {
+                    _parent.Load_Entry(0);
                 }
             }
             catch (Exception ex)

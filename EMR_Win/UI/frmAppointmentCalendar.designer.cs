@@ -30,6 +30,8 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.lbSunday = new System.Windows.Forms.Label();
             this.lbMonday = new System.Windows.Forms.Label();
@@ -45,17 +47,43 @@ namespace EMR_Win.UI
             this.rdoByList = new System.Windows.Forms.RadioButton();
             this.rdoByCalendar = new System.Windows.Forms.RadioButton();
             this.panelBody = new System.Windows.Forms.Panel();
+            this.panelByCalendar = new System.Windows.Forms.Panel();
             this.panelBodyFill = new System.Windows.Forms.Panel();
             this.panelBodyTop = new System.Windows.Forms.Panel();
+            this.panelByList = new System.Windows.Forms.Panel();
+            this.lblAdd = new System.Windows.Forms.Label();
+            this.lblFilterClear = new System.Windows.Forms.Label();
+            this.lblFilterSearch = new System.Windows.Forms.Label();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.btnAddAppointment = new System.Windows.Forms.Button();
+            this.lblSearch = new System.Windows.Forms.Label();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.dgvAppointments = new System.Windows.Forms.DataGridView();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.label1 = new System.Windows.Forms.Label();
             this.pnlTopFilter = new System.Windows.Forms.Panel();
             this.lbGolfClub = new System.Windows.Forms.Label();
             this.cboDoctor = new System.Windows.Forms.ComboBox();
+            this.AppID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AppTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PatientName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DoctorID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.DentalDiagID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.DentalProcID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.ContactNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ContactEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelTop.SuspendLayout();
             this.panelBody.SuspendLayout();
+            this.panelByCalendar.SuspendLayout();
             this.panelBodyFill.SuspendLayout();
             this.panelBodyTop.SuspendLayout();
+            this.panelByList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).BeginInit();
             this.pnlTopFilter.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -199,6 +227,7 @@ namespace EMR_Win.UI
             this.rdoByList.TabStop = true;
             this.rdoByList.Text = "By List";
             this.rdoByList.UseVisualStyleBackColor = true;
+            this.rdoByList.CheckedChanged += new System.EventHandler(this.rdoByList_CheckedChanged);
             // 
             // rdoByCalendar
             // 
@@ -212,16 +241,27 @@ namespace EMR_Win.UI
             this.rdoByCalendar.TabStop = true;
             this.rdoByCalendar.Text = "By Calendar";
             this.rdoByCalendar.UseVisualStyleBackColor = true;
+            this.rdoByCalendar.CheckedChanged += new System.EventHandler(this.rdoByCalendar_CheckedChanged);
             // 
             // panelBody
             // 
-            this.panelBody.Controls.Add(this.panelBodyFill);
-            this.panelBody.Controls.Add(this.panelBodyTop);
+            this.panelBody.Controls.Add(this.panelByCalendar);
+            this.panelBody.Controls.Add(this.panelByList);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 112);
             this.panelBody.Name = "panelBody";
             this.panelBody.Size = new System.Drawing.Size(1564, 823);
             this.panelBody.TabIndex = 16;
+            // 
+            // panelByCalendar
+            // 
+            this.panelByCalendar.Controls.Add(this.panelBodyFill);
+            this.panelByCalendar.Controls.Add(this.panelBodyTop);
+            this.panelByCalendar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelByCalendar.Location = new System.Drawing.Point(0, 0);
+            this.panelByCalendar.Name = "panelByCalendar";
+            this.panelByCalendar.Size = new System.Drawing.Size(1564, 823);
+            this.panelByCalendar.TabIndex = 128;
             // 
             // panelBodyFill
             // 
@@ -247,6 +287,154 @@ namespace EMR_Win.UI
             this.panelBodyTop.Name = "panelBodyTop";
             this.panelBodyTop.Size = new System.Drawing.Size(1564, 22);
             this.panelBodyTop.TabIndex = 8;
+            // 
+            // panelByList
+            // 
+            this.panelByList.Controls.Add(this.lblAdd);
+            this.panelByList.Controls.Add(this.lblFilterClear);
+            this.panelByList.Controls.Add(this.lblFilterSearch);
+            this.panelByList.Controls.Add(this.btnClear);
+            this.panelByList.Controls.Add(this.btnSearch);
+            this.panelByList.Controls.Add(this.btnAddAppointment);
+            this.panelByList.Controls.Add(this.lblSearch);
+            this.panelByList.Controls.Add(this.txtSearch);
+            this.panelByList.Controls.Add(this.dgvAppointments);
+            this.panelByList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelByList.Location = new System.Drawing.Point(0, 0);
+            this.panelByList.Name = "panelByList";
+            this.panelByList.Size = new System.Drawing.Size(1564, 823);
+            this.panelByList.TabIndex = 129;
+            this.panelByList.Visible = false;
+            // 
+            // lblAdd
+            // 
+            this.lblAdd.AutoSize = true;
+            this.lblAdd.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAdd.Location = new System.Drawing.Point(1167, 49);
+            this.lblAdd.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAdd.Name = "lblAdd";
+            this.lblAdd.Size = new System.Drawing.Size(36, 26);
+            this.lblAdd.TabIndex = 20;
+            this.lblAdd.Text = "Add";
+            this.lblAdd.Click += new System.EventHandler(this.btnAddAppointment_Click);
+            // 
+            // lblFilterClear
+            // 
+            this.lblFilterClear.AutoSize = true;
+            this.lblFilterClear.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFilterClear.Location = new System.Drawing.Point(889, 49);
+            this.lblFilterClear.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFilterClear.Name = "lblFilterClear";
+            this.lblFilterClear.Size = new System.Drawing.Size(45, 26);
+            this.lblFilterClear.TabIndex = 19;
+            this.lblFilterClear.Text = "Clear";
+            this.lblFilterClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
+            // lblFilterSearch
+            // 
+            this.lblFilterSearch.AutoSize = true;
+            this.lblFilterSearch.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFilterSearch.Location = new System.Drawing.Point(776, 49);
+            this.lblFilterSearch.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFilterSearch.Name = "lblFilterSearch";
+            this.lblFilterSearch.Size = new System.Drawing.Size(55, 26);
+            this.lblFilterSearch.TabIndex = 18;
+            this.lblFilterSearch.Text = "Search";
+            this.lblFilterSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            // 
+            // btnClear
+            // 
+            this.btnClear.BackgroundImage = global::EMR_Win.Properties.Resources.Clear_Filter_Icon;
+            this.btnClear.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClear.Location = new System.Drawing.Point(842, 43);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(40, 37);
+            this.btnClear.TabIndex = 17;
+            this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackgroundImage = global::EMR_Win.Properties.Resources.SearchBlueRoundCorner;
+            this.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSearch.Location = new System.Drawing.Point(731, 43);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(40, 37);
+            this.btnSearch.TabIndex = 16;
+            this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            // 
+            // btnAddAppointment
+            // 
+            this.btnAddAppointment.BackgroundImage = global::EMR_Win.Properties.Resources.AddForm;
+            this.btnAddAppointment.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnAddAppointment.Location = new System.Drawing.Point(1120, 43);
+            this.btnAddAppointment.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
+            this.btnAddAppointment.Name = "btnAddAppointment";
+            this.btnAddAppointment.Size = new System.Drawing.Size(40, 37);
+            this.btnAddAppointment.TabIndex = 15;
+            this.btnAddAppointment.UseVisualStyleBackColor = true;
+            this.btnAddAppointment.Click += new System.EventHandler(this.btnAddAppointment_Click);
+            // 
+            // lblSearch
+            // 
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSearch.Location = new System.Drawing.Point(368, 50);
+            this.lblSearch.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(75, 26);
+            this.lblSearch.TabIndex = 4;
+            this.lblSearch.Text = "Keyword :";
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearch.Location = new System.Drawing.Point(435, 43);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(276, 33);
+            this.txtSearch.TabIndex = 5;
+            // 
+            // dgvAppointments
+            // 
+            this.dgvAppointments.AllowUserToAddRows = false;
+            this.dgvAppointments.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAppointments.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvAppointments.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvAppointments.BackgroundColor = System.Drawing.Color.White;
+            this.dgvAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAppointments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.AppID,
+            this.PatientID,
+            this.AppDate,
+            this.AppTime,
+            this.RegNo,
+            this.PatientName,
+            this.DoctorID,
+            this.DentalDiagID,
+            this.DentalProcID,
+            this.ContactNo,
+            this.ContactEmail,
+            this.Remark});
+            this.dgvAppointments.Location = new System.Drawing.Point(20, 103);
+            this.dgvAppointments.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.dgvAppointments.MultiSelect = false;
+            this.dgvAppointments.Name = "dgvAppointments";
+            this.dgvAppointments.ReadOnly = true;
+            this.dgvAppointments.RowHeadersVisible = false;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAppointments.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvAppointments.Size = new System.Drawing.Size(1175, 714);
+            this.dgvAppointments.TabIndex = 6;
+            this.dgvAppointments.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAppointments_CellDoubleClick);
             // 
             // label1
             // 
@@ -283,7 +471,6 @@ namespace EMR_Win.UI
             this.lbGolfClub.TabIndex = 22;
             this.lbGolfClub.Text = "Doctor";
             this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbGolfClub.Visible = false;
             // 
             // cboDoctor
             // 
@@ -302,8 +489,96 @@ namespace EMR_Win.UI
             this.cboDoctor.Name = "cboDoctor";
             this.cboDoctor.Size = new System.Drawing.Size(277, 35);
             this.cboDoctor.TabIndex = 21;
-            this.cboDoctor.Visible = false;
             this.cboDoctor.SelectedValueChanged += new System.EventHandler(this.cboDoctor_SelectedValueChanged);
+            // 
+            // AppID
+            // 
+            this.AppID.DataPropertyName = "AppID";
+            this.AppID.HeaderText = "AppID";
+            this.AppID.Name = "AppID";
+            this.AppID.ReadOnly = true;
+            this.AppID.Visible = false;
+            // 
+            // PatientID
+            // 
+            this.PatientID.DataPropertyName = "PatientID";
+            this.PatientID.HeaderText = "PatientID";
+            this.PatientID.Name = "PatientID";
+            this.PatientID.ReadOnly = true;
+            this.PatientID.Visible = false;
+            // 
+            // AppDate
+            // 
+            this.AppDate.DataPropertyName = "AppDate";
+            this.AppDate.HeaderText = "Date";
+            this.AppDate.Name = "AppDate";
+            this.AppDate.ReadOnly = true;
+            // 
+            // AppTime
+            // 
+            this.AppTime.DataPropertyName = "AppTime";
+            this.AppTime.HeaderText = "Time";
+            this.AppTime.Name = "AppTime";
+            this.AppTime.ReadOnly = true;
+            // 
+            // RegNo
+            // 
+            this.RegNo.DataPropertyName = "RegNo";
+            this.RegNo.HeaderText = "Reg No.";
+            this.RegNo.Name = "RegNo";
+            this.RegNo.ReadOnly = true;
+            // 
+            // PatientName
+            // 
+            this.PatientName.DataPropertyName = "PatientName";
+            this.PatientName.HeaderText = "Name";
+            this.PatientName.Name = "PatientName";
+            this.PatientName.ReadOnly = true;
+            // 
+            // DoctorID
+            // 
+            this.DoctorID.DataPropertyName = "DoctorID";
+            this.DoctorID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DoctorID.HeaderText = "Doctor";
+            this.DoctorID.Name = "DoctorID";
+            this.DoctorID.ReadOnly = true;
+            // 
+            // DentalDiagID
+            // 
+            this.DentalDiagID.DataPropertyName = "DentalDiagID";
+            this.DentalDiagID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DentalDiagID.HeaderText = "Diagnosis";
+            this.DentalDiagID.Name = "DentalDiagID";
+            this.DentalDiagID.ReadOnly = true;
+            // 
+            // DentalProcID
+            // 
+            this.DentalProcID.DataPropertyName = "DentalProcID";
+            this.DentalProcID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DentalProcID.HeaderText = "Procedure";
+            this.DentalProcID.Name = "DentalProcID";
+            this.DentalProcID.ReadOnly = true;
+            // 
+            // ContactNo
+            // 
+            this.ContactNo.DataPropertyName = "ContactNo";
+            this.ContactNo.HeaderText = "Phone";
+            this.ContactNo.Name = "ContactNo";
+            this.ContactNo.ReadOnly = true;
+            // 
+            // ContactEmail
+            // 
+            this.ContactEmail.DataPropertyName = "ContactEmail";
+            this.ContactEmail.HeaderText = "Email";
+            this.ContactEmail.Name = "ContactEmail";
+            this.ContactEmail.ReadOnly = true;
+            // 
+            // Remark
+            // 
+            this.Remark.DataPropertyName = "Remark";
+            this.Remark.HeaderText = "Remark";
+            this.Remark.Name = "Remark";
+            this.Remark.ReadOnly = true;
             // 
             // frmAppointmentCalendar
             // 
@@ -322,9 +597,13 @@ namespace EMR_Win.UI
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             this.panelBody.ResumeLayout(false);
+            this.panelByCalendar.ResumeLayout(false);
             this.panelBodyFill.ResumeLayout(false);
             this.panelBodyTop.ResumeLayout(false);
             this.panelBodyTop.PerformLayout();
+            this.panelByList.ResumeLayout(false);
+            this.panelByList.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAppointments)).EndInit();
             this.pnlTopFilter.ResumeLayout(false);
             this.pnlTopFilter.PerformLayout();
             this.ResumeLayout(false);
@@ -355,5 +634,28 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.RadioButton rdoByList;
         private System.Windows.Forms.RadioButton rdoByCalendar;
+        private System.Windows.Forms.Panel panelByCalendar;
+        private System.Windows.Forms.Panel panelByList;
+        private System.Windows.Forms.Label lblSearch;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.DataGridView dgvAppointments;
+        private System.Windows.Forms.Button btnAddAppointment;
+        private System.Windows.Forms.Label lblAdd;
+        private System.Windows.Forms.Label lblFilterClear;
+        private System.Windows.Forms.Label lblFilterSearch;
+        private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AppID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PatientID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AppDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AppTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RegNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PatientName;
+        private System.Windows.Forms.DataGridViewComboBoxColumn DoctorID;
+        private System.Windows.Forms.DataGridViewComboBoxColumn DentalDiagID;
+        private System.Windows.Forms.DataGridViewComboBoxColumn DentalProcID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ContactNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ContactEmail;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Remark;
     }
 }

@@ -808,6 +808,16 @@ namespace EMR_Win
             }
         }
 
+        public static DateTime Get_StartDate(int iMonth, int iYear)
+        {
+            return new DateTime(iYear, iMonth, 1);
+        }
+
+        public static DateTime Get_EndDate(int iMonth, int iYear)
+        {
+            return new DateTime(iYear, iMonth, DateTime.DaysInMonth(iYear, iMonth));
+        }
+
         public static int GetID()
         {
             int vID;
