@@ -43,7 +43,7 @@ namespace EMR_Win
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(1, 1);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(198, 198);
+            this.panel1.Size = new System.Drawing.Size(148, 148);
             this.panel1.TabIndex = 0;
             this.panel1.DoubleClick += new System.EventHandler(this.panel1_DoubleClick);
             // 
@@ -54,9 +54,9 @@ namespace EMR_Win
             this.lstPatient.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(84)))), ((int)(((byte)(124)))));
             this.lstPatient.FormattingEnabled = true;
             this.lstPatient.ItemHeight = 26;
-            this.lstPatient.Location = new System.Drawing.Point(16, 11);
+            this.lstPatient.Location = new System.Drawing.Point(3, 11);
             this.lstPatient.Name = "lstPatient";
-            this.lstPatient.Size = new System.Drawing.Size(129, 182);
+            this.lstPatient.Size = new System.Drawing.Size(103, 130);
             this.lstPatient.TabIndex = 1;
             this.lstPatient.DoubleClick += new System.EventHandler(this.lstPatient_DoubleClick);
             // 
@@ -65,7 +65,7 @@ namespace EMR_Win
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(151, 11);
+            this.label1.Location = new System.Drawing.Point(103, 11);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(33, 33);
             this.label1.TabIndex = 0;
@@ -81,7 +81,6 @@ namespace EMR_Win
             this.Font = new System.Drawing.Font("Pyidaungsu", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "ucDay";
             this.Padding = new System.Windows.Forms.Padding(1);
-            this.Size = new System.Drawing.Size(200, 200);
             this.Load += new System.EventHandler(this.ucDay_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

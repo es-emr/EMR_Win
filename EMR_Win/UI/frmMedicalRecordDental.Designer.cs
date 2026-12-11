@@ -770,7 +770,7 @@ namespace EMR_Win.UI
             // btnAppointment
             // 
             this.btnAppointment.BackColor = System.Drawing.Color.Transparent;
-            this.btnAppointment.BackgroundImage = global::EMR_Win.Properties.Resources.RosterGroup;
+            this.btnAppointment.BackgroundImage = global::EMR_Win.Properties.Resources.Appointment;
             this.btnAppointment.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAppointment.FlatAppearance.BorderSize = 0;
             this.btnAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

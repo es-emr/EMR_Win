@@ -195,19 +195,26 @@
   <ItemGroup>
     <Compile Include="Controls\GradientPanel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
-    <Compile Include="Controls\ImageSlider.cs" />
+    <Compile Include="Controls\ImageSlider.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
     <Compile Include="Controls\MyPanel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\TransparentLabel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\ucDay.cs">
       <SubType>UserControl</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DC_Summary_COD.cs">
       <DependentUpon>CR_Rpt_DC_Summary_COD.rpt</DependentUpon>
@@ -389,17 +396,17 @@
     <Compile Include="UI\AutoCrop_Padding_Setting.Designer.cs">
       <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\ConsultationEyesCare.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\ConsultationEyesCare.Designer.cs">
-      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\Consultation.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Consultation.Designer.cs">
       <DependentUpon>Consultation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ConsultationEyesCare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\ConsultationEyesCare.Designer.cs">
+      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Consult_Browser.cs">
       <SubType>Form</SubType>
@@ -871,6 +878,12 @@
     <Content Include="Images\Dental\tooth_premolar_upper.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\MainButton\Appointment.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Appointment2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\ScannedImages\default-image.jpg" />
     <None Include="Resources\default-image.jpg" />
     <None Include="Resources\camera.png" />
@@ -893,6 +906,7 @@
     <None Include="Resources\Excel_Icon.png" />
     <EmbeddedResource Include="Controls\ucDay.resx">
       <DependentUpon>ucDay.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -1021,11 +1035,11 @@
     <EmbeddedResource Include="UI\AutoCrop_Padding_Setting.resx">
       <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\ConsultationEyesCare.resx">
-      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UI\Consultation.resx">
       <DependentUpon>Consultation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ConsultationEyesCare.resx">
+      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Consult_Browser.resx">
       <DependentUpon>Consult_Browser.cs</DependentUpon>

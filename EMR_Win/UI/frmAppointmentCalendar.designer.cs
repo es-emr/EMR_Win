@@ -64,7 +64,7 @@ namespace EMR_Win.UI
             this.flowLayoutPanel1.Location = new System.Drawing.Point(20, 0);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(1146, 516);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1094, 786);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // lbSunday
@@ -72,7 +72,7 @@ namespace EMR_Win.UI
             this.lbSunday.AutoSize = true;
             this.lbSunday.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.lbSunday.ForeColor = System.Drawing.Color.Crimson;
-            this.lbSunday.Location = new System.Drawing.Point(70, 0);
+            this.lbSunday.Location = new System.Drawing.Point(67, 0);
             this.lbSunday.Name = "lbSunday";
             this.lbSunday.Size = new System.Drawing.Size(63, 27);
             this.lbSunday.TabIndex = 1;
@@ -82,7 +82,7 @@ namespace EMR_Win.UI
             // 
             this.lbMonday.AutoSize = true;
             this.lbMonday.Font = new System.Drawing.Font("Pyidaungsu", 12F);
-            this.lbMonday.Location = new System.Drawing.Point(224, 0);
+            this.lbMonday.Location = new System.Drawing.Point(218, 0);
             this.lbMonday.Name = "lbMonday";
             this.lbMonday.Size = new System.Drawing.Size(66, 27);
             this.lbMonday.TabIndex = 2;
@@ -92,7 +92,7 @@ namespace EMR_Win.UI
             // 
             this.lbTuesday.AutoSize = true;
             this.lbTuesday.Font = new System.Drawing.Font("Pyidaungsu", 12F);
-            this.lbTuesday.Location = new System.Drawing.Point(381, 0);
+            this.lbTuesday.Location = new System.Drawing.Point(379, 0);
             this.lbTuesday.Name = "lbTuesday";
             this.lbTuesday.Size = new System.Drawing.Size(69, 27);
             this.lbTuesday.TabIndex = 3;
@@ -102,7 +102,7 @@ namespace EMR_Win.UI
             // 
             this.lbFriday.AutoSize = true;
             this.lbFriday.Font = new System.Drawing.Font("Pyidaungsu", 12F);
-            this.lbFriday.Location = new System.Drawing.Point(861, 0);
+            this.lbFriday.Location = new System.Drawing.Point(851, 0);
             this.lbFriday.Name = "lbFriday";
             this.lbFriday.Size = new System.Drawing.Size(54, 27);
             this.lbFriday.TabIndex = 6;
@@ -112,7 +112,7 @@ namespace EMR_Win.UI
             // 
             this.lbThursday.AutoSize = true;
             this.lbThursday.Font = new System.Drawing.Font("Pyidaungsu", 12F);
-            this.lbThursday.Location = new System.Drawing.Point(694, 0);
+            this.lbThursday.Location = new System.Drawing.Point(684, 0);
             this.lbThursday.Name = "lbThursday";
             this.lbThursday.Size = new System.Drawing.Size(76, 27);
             this.lbThursday.TabIndex = 5;
@@ -122,7 +122,7 @@ namespace EMR_Win.UI
             // 
             this.lbWednesday.AutoSize = true;
             this.lbWednesday.Font = new System.Drawing.Font("Pyidaungsu", 12F);
-            this.lbWednesday.Location = new System.Drawing.Point(531, 0);
+            this.lbWednesday.Location = new System.Drawing.Point(529, 0);
             this.lbWednesday.Name = "lbWednesday";
             this.lbWednesday.Size = new System.Drawing.Size(90, 27);
             this.lbWednesday.TabIndex = 4;
@@ -133,7 +133,7 @@ namespace EMR_Win.UI
             this.lbSaturday.AutoSize = true;
             this.lbSaturday.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.lbSaturday.ForeColor = System.Drawing.Color.Crimson;
-            this.lbSaturday.Location = new System.Drawing.Point(1015, 0);
+            this.lbSaturday.Location = new System.Drawing.Point(993, 0);
             this.lbSaturday.Name = "lbSaturday";
             this.lbSaturday.Size = new System.Drawing.Size(73, 27);
             this.lbSaturday.TabIndex = 7;
@@ -185,13 +185,13 @@ namespace EMR_Win.UI
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 65);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1166, 47);
+            this.panelTop.Size = new System.Drawing.Size(1564, 47);
             this.panelTop.TabIndex = 15;
             // 
             // rdoByList
             // 
             this.rdoByList.AutoSize = true;
-            this.rdoByList.Location = new System.Drawing.Point(1019, 8);
+            this.rdoByList.Location = new System.Drawing.Point(1040, 9);
             this.rdoByList.Margin = new System.Windows.Forms.Padding(0);
             this.rdoByList.Name = "rdoByList";
             this.rdoByList.Size = new System.Drawing.Size(74, 31);
@@ -204,7 +204,7 @@ namespace EMR_Win.UI
             // 
             this.rdoByCalendar.AutoSize = true;
             this.rdoByCalendar.Checked = true;
-            this.rdoByCalendar.Location = new System.Drawing.Point(866, 8);
+            this.rdoByCalendar.Location = new System.Drawing.Point(887, 9);
             this.rdoByCalendar.Margin = new System.Windows.Forms.Padding(0);
             this.rdoByCalendar.Name = "rdoByCalendar";
             this.rdoByCalendar.Size = new System.Drawing.Size(111, 31);
@@ -220,7 +220,7 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 112);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1166, 538);
+            this.panelBody.Size = new System.Drawing.Size(1564, 823);
             this.panelBody.TabIndex = 16;
             // 
             // panelBodyFill
@@ -230,7 +230,7 @@ namespace EMR_Win.UI
             this.panelBodyFill.Location = new System.Drawing.Point(0, 22);
             this.panelBodyFill.Name = "panelBodyFill";
             this.panelBodyFill.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
-            this.panelBodyFill.Size = new System.Drawing.Size(1166, 516);
+            this.panelBodyFill.Size = new System.Drawing.Size(1564, 801);
             this.panelBodyFill.TabIndex = 9;
             // 
             // panelBodyTop
@@ -245,7 +245,7 @@ namespace EMR_Win.UI
             this.panelBodyTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelBodyTop.Location = new System.Drawing.Point(0, 0);
             this.panelBodyTop.Name = "panelBodyTop";
-            this.panelBodyTop.Size = new System.Drawing.Size(1166, 22);
+            this.panelBodyTop.Size = new System.Drawing.Size(1564, 22);
             this.panelBodyTop.TabIndex = 8;
             // 
             // label1
@@ -268,7 +268,7 @@ namespace EMR_Win.UI
             this.pnlTopFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTopFilter.Location = new System.Drawing.Point(0, 0);
             this.pnlTopFilter.Name = "pnlTopFilter";
-            this.pnlTopFilter.Size = new System.Drawing.Size(1166, 65);
+            this.pnlTopFilter.Size = new System.Drawing.Size(1564, 65);
             this.pnlTopFilter.TabIndex = 17;
             // 
             // lbGolfClub
@@ -310,7 +310,7 @@ namespace EMR_Win.UI
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1166, 650);
+            this.ClientSize = new System.Drawing.Size(1564, 935);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.pnlTopFilter);

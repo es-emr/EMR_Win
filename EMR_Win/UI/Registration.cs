@@ -173,6 +173,12 @@ namespace EMR_Win.UI
             this.dgvMedHisCboMedicine.ValueMember = "Medicine_ID";
             this.dgvMedHisCboMedicine.DisplayMember = "Medicine_Name";
 
+            this.dgvMedHisCboFrequencyUnit.DataSource = UtilitySql.GetDataTable(
+                                        "Select FUnit_ID, ISNULL(FUnit_Name, '') As FUnit_Name From Frequency_Unit Where ISNULL(Active, 1) <> 0 Order By FUnit_ID",
+                                        fillOptions.normal);
+            this.dgvMedHisCboFrequencyUnit.ValueMember = "FUnit_ID";
+            this.dgvMedHisCboFrequencyUnit.DisplayMember = "FUnit_Name";
+
             this.dgvMedHisCboType.DataSource = UtilitySql.GetDataTable("Select 0 As Type_ID, '' As Type_Name Union Select Type_ID, Type_Name From Medicine_Type Order By Type_Name", 0);
             this.dgvMedHisCboType.ValueMember = "Type_ID";
             this.dgvMedHisCboType.DisplayMember = "Type_Name";
@@ -281,7 +287,7 @@ namespace EMR_Win.UI
 
         private void Load_Detail()
         {
-            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By RegDate, Code", fillOptions.normal);
             bsMedicationTmp = new BindingSource();
             bsMedicationTmp.DataSource = dtMedicationTmp;
             dgvCurMedication.DataSource = bsMedicationTmp;
@@ -731,7 +737,7 @@ namespace EMR_Win.UI
             //Code
             if (e.ColumnIndex == 6)
             {
-                if (dgvCurMedication[6, vRowIndex].Value.ToString() == "")
+                if (dgvCurMedication[6, vRowIndex].Value != DBNull.Value)
                 {
                     string vCode = dgvCurMedication[6, vRowIndex].Value.ToString();
                     int vMedicineID = Convert.ToInt32(UtilitySql.fExecSql("Select Medicine_ID From Medicine Where Code='" + vCode + "'"));
@@ -739,10 +745,10 @@ namespace EMR_Win.UI
                 }
             }
 
-            //Code
+            //MedicineID
             if (e.ColumnIndex == 7)
             {
-                if (dgvCurMedication[7, vRowIndex].Value.ToString() != "")
+                if (dgvCurMedication[7, vRowIndex].Value != DBNull.Value)
                 {
                     int vMedicineID = Convert.ToInt32(dgvCurMedication[7, vRowIndex].Value.ToString());
                     Get_Medicine_Info(vRowIndex, vMedicineID);
@@ -774,6 +780,10 @@ namespace EMR_Win.UI
             //Updated
             if (dgvCurMedication[5, vRowIndex].Value == DBNull.Value)
                 dgvCurMedication[5, vRowIndex].Value = 1;
+
+            //RegDate
+            if (dgvCurMedication[15, vRowIndex].Value == DBNull.Value)
+                dgvCurMedication[15, vRowIndex].Value = dtpRegDate.Value.ToString("dd/MMM/yyyy");
         }
 
         private void Get_Medicine_Info(int vRowIndex, int vMedicineID)
@@ -784,7 +794,7 @@ namespace EMR_Win.UI
             string vFUnit = UtilitySql.fExecSql("Select Def_Frequency_Unit From Medicine Where Medicine_ID=" + vMedicineID);
             string vDay = UtilitySql.fExecSql("Select Def_NumOfDay From Medicine Where Medicine_ID=" + vMedicineID);
             string vSpecification = UtilitySql.fExecSql("Select Def_Specification From Medicine Where Medicine_ID=" + vMedicineID);
-            string vType = UtilitySql.fExecSql("Select Type From Medicine Where Medicine_ID=" + vMedicineID);
+            string vType = UtilitySql.fExecSql("Select Type_ID From Medicine Where Medicine_ID=" + vMedicineID);
 
             //Code
             if (dgvCurMedication[6, vRowIndex].Value == DBNull.Value)
@@ -891,8 +901,16 @@ namespace EMR_Win.UI
 
         private void dgvCurMedication_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            Form frmPoupup = new Medication_Browser();
+            UtilitySystem.Sys_PatientID = txtPatientID.Text != "" ? Convert.ToInt32(txtPatientID.Text) : 0;
+            UtilitySystem.Sys_ConsultID = 0;
+            UtilitySystem.Sys_SelectedID = 0;
+
+            Form frmPoupup = new Medication_Browser(UtilitySystem.Sys_PatientID, UtilitySystem.Sys_ConsultID, UtilitySystem.Sys_SelectedID);
             frmPoupup.ShowDialog();
+
+            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By RegDate, Code", fillOptions.normal);
+            bsMedicationTmp.DataSource = dtMedicationTmp;
+            dgvCurMedication.DataSource = bsMedicationTmp;
         }
 
         private void dgvAllergies_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -978,16 +996,6 @@ namespace EMR_Win.UI
             }
         }
 
-        private void btnAddMed_Click(object sender, EventArgs e)
-        {
-            Form frmPoupup = new Medication_Browser();
-            frmPoupup.ShowDialog();
-
-            dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsMedicationTmp.DataSource = dtMedicationTmp;
-            dgvCurMedication.DataSource = bsMedicationTmp;
-        }
-
         private void btnRemoveMed_Click(object sender, EventArgs e)
         {
             var vMedicationID = dgvCurMedication.CurrentRow.Cells["dgvMedHisTxtMedicationID"].Value != DBNull.Value ? dgvCurMedication.CurrentRow.Cells["dgvMedHisTxtMedicationID"].Value.ToString() : "0";
@@ -997,7 +1005,7 @@ namespace EMR_Win.UI
                 {
                     UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And MedicationID=" + vMedicationID);
 
-                    dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                    dtMedicationTmp = UtilitySql.GetDataTable("Select * From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " Order By RegDate, Code", fillOptions.normal);
                     //bsMedicationTmp = new BindingSource();
                     bsMedicationTmp.DataSource = dtMedicationTmp;
                     dgvCurMedication.DataSource = bsMedicationTmp;

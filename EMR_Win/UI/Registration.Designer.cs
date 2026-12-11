@@ -38,7 +38,6 @@ namespace EMR_Win.UI
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnDoctor = new System.Windows.Forms.Button();
             this.cboDoctor = new System.Windows.Forms.ComboBox();
@@ -139,11 +138,11 @@ namespace EMR_Win.UI
             this.dgvMedHisCboMedicine = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dgvMedHisTxtDose = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvMedHisTxtFrequency = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvMedHisTxtFrequencyUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvMedHisCboFrequencyUnit = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dgvMedHisTxtNumOfDay = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvMedHisTxtSpecification = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvMedHisCboType = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.btnAddMed = new System.Windows.Forms.Button();
+            this.colHisRegDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabPrevHis = new System.Windows.Forms.TabPage();
             this.gPanelHistory = new EMR_Win.Controls.GradientPanel();
             this.btnRiskFactorDelete = new System.Windows.Forms.Button();
@@ -1348,7 +1347,6 @@ namespace EMR_Win.UI
             this.gPanelMedication.Controls.Add(this.btnRemoveMed);
             this.gPanelMedication.Controls.Add(this.lblCurMed);
             this.gPanelMedication.Controls.Add(this.dgvCurMedication);
-            this.gPanelMedication.Controls.Add(this.btnAddMed);
             this.gPanelMedication.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gPanelMedication.Location = new System.Drawing.Point(3, 3);
             this.gPanelMedication.Name = "gPanelMedication";
@@ -1381,12 +1379,13 @@ namespace EMR_Win.UI
             // 
             // dgvCurMedication
             // 
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Aquamarine;
+            this.dgvCurMedication.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvCurMedication.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -1404,14 +1403,15 @@ namespace EMR_Win.UI
             this.dgvMedHisCboMedicine,
             this.dgvMedHisTxtDose,
             this.dgvMedHisTxtFrequency,
-            this.dgvMedHisTxtFrequencyUnit,
+            this.dgvMedHisCboFrequencyUnit,
             this.dgvMedHisTxtNumOfDay,
             this.dgvMedHisTxtSpecification,
-            this.dgvMedHisCboType});
+            this.dgvMedHisCboType,
+            this.colHisRegDate});
             this.dgvCurMedication.Location = new System.Drawing.Point(43, 80);
             this.dgvCurMedication.Name = "dgvCurMedication";
             this.dgvCurMedication.RowHeadersWidth = 51;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvCurMedication.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvCurMedication.RowTemplate.Height = 24;
             this.dgvCurMedication.Size = new System.Drawing.Size(1429, 406);
@@ -1510,14 +1510,15 @@ namespace EMR_Win.UI
             this.dgvMedHisTxtFrequency.Name = "dgvMedHisTxtFrequency";
             this.dgvMedHisTxtFrequency.Width = 125;
             // 
-            // dgvMedHisTxtFrequencyUnit
+            // dgvMedHisCboFrequencyUnit
             // 
-            this.dgvMedHisTxtFrequencyUnit.DataPropertyName = "Frequency_Unit";
-            this.dgvMedHisTxtFrequencyUnit.HeaderText = "F Unit";
-            this.dgvMedHisTxtFrequencyUnit.MinimumWidth = 6;
-            this.dgvMedHisTxtFrequencyUnit.Name = "dgvMedHisTxtFrequencyUnit";
-            this.dgvMedHisTxtFrequencyUnit.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvMedHisTxtFrequencyUnit.Width = 125;
+            this.dgvMedHisCboFrequencyUnit.DataPropertyName = "FUnitID";
+            this.dgvMedHisCboFrequencyUnit.HeaderText = "F Unit";
+            this.dgvMedHisCboFrequencyUnit.MinimumWidth = 6;
+            this.dgvMedHisCboFrequencyUnit.Name = "dgvMedHisCboFrequencyUnit";
+            this.dgvMedHisCboFrequencyUnit.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvMedHisCboFrequencyUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dgvMedHisCboFrequencyUnit.Width = 125;
             // 
             // dgvMedHisTxtNumOfDay
             // 
@@ -1545,18 +1546,12 @@ namespace EMR_Win.UI
             this.dgvMedHisCboType.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.dgvMedHisCboType.Width = 125;
             // 
-            // btnAddMed
+            // colHisRegDate
             // 
-            this.btnAddMed.BackgroundImage = global::EMR_Win.Properties.Resources.Plus;
-            this.btnAddMed.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnAddMed.FlatAppearance.BorderSize = 0;
-            this.btnAddMed.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddMed.Location = new System.Drawing.Point(942, 32);
-            this.btnAddMed.Name = "btnAddMed";
-            this.btnAddMed.Size = new System.Drawing.Size(43, 31);
-            this.btnAddMed.TabIndex = 7;
-            this.btnAddMed.UseVisualStyleBackColor = true;
-            this.btnAddMed.Click += new System.EventHandler(this.btnAddMed_Click);
+            this.colHisRegDate.DataPropertyName = "RegDate";
+            this.colHisRegDate.HeaderText = "Reg Date";
+            this.colHisRegDate.Name = "colHisRegDate";
+            this.colHisRegDate.Width = 150;
             // 
             // tabPrevHis
             // 
@@ -2851,12 +2846,12 @@ namespace EMR_Win.UI
             // 
             this.dgvAllergies.AllowUserToAddRows = false;
             this.dgvAllergies.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Aquamarine;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAllergies.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = System.Drawing.Color.Transparent;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -2873,14 +2868,6 @@ namespace EMR_Win.UI
             this.dgvAllergyTxtRemark,
             this.dgvAllergyTxtEntryDate,
             this.dgvAllergyTxtEntryUser});
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvAllergies.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvAllergies.Location = new System.Drawing.Point(57, 78);
             this.dgvAllergies.Name = "dgvAllergies";
             this.dgvAllergies.ReadOnly = true;
@@ -3070,17 +3057,17 @@ namespace EMR_Win.UI
             // 
             // dgvVaccination
             // 
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvVaccination.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.Aquamarine;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvVaccination.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvVaccination.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVaccination.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvVaccineTxtPatientID,
@@ -3779,20 +3766,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ComboBox cboNN;
         private System.Windows.Forms.ComboBox cboNTsp;
         private System.Windows.Forms.ComboBox cboNDiv;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtAdmissionID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtPatientID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtConsultID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtMedicationID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtUserID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtUpdated;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtCode;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgvMedHisCboMedicine;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtDose;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtFrequency;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtFrequencyUnit;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtNumOfDay;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtSpecification;
-        private System.Windows.Forms.DataGridViewComboBoxColumn dgvMedHisCboType;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtPatientID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtRegNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvVaccineTxtUCode;
@@ -3815,7 +3788,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem toolStripSaveClose;
         private System.Windows.Forms.ToolStripMenuItem toolStripClose;
         private System.Windows.Forms.Button btnRemoveMed;
-        private System.Windows.Forms.Button btnAddMed;
         private System.Windows.Forms.CheckedListBox chkLstInfection;
         private System.Windows.Forms.GroupBox gBoxTobacco;
         private System.Windows.Forms.DateTimePicker dtpTobacco;
@@ -3884,5 +3856,20 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvAllergyTxtEntryUser;
         private System.Windows.Forms.Button btnGender;
         private System.Windows.Forms.Button btnDoctor;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtAdmissionID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtPatientID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtConsultID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtMedicationID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtUserID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtUpdated;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtCode;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvMedHisCboMedicine;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtDose;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtFrequency;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvMedHisCboFrequencyUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtNumOfDay;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvMedHisTxtSpecification;
+        private System.Windows.Forms.DataGridViewComboBoxColumn dgvMedHisCboType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colHisRegDate;
     }
 }

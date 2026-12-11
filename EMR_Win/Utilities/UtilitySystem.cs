@@ -1047,8 +1047,8 @@ namespace EMR_Win
             set { _Sys_SelectedText = value; }
         }
 
-        private static Int64 _Sys_SelectedID;
-        public static Int64 Sys_SelectedID
+        private static Int32 _Sys_SelectedID;
+        public static Int32 Sys_SelectedID
         {
             get { return _Sys_SelectedID; }
             set { _Sys_SelectedID = value; }

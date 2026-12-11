@@ -87,6 +87,8 @@ namespace EMR_Win.UI
             this.lblGenericName = new System.Windows.Forms.Label();
             this.lblChemicalName = new System.Windows.Forms.Label();
             this.lblMedDesp = new System.Windows.Forms.Label();
+            this.txtMedCode = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.gPanelHeader.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.pBFill.SuspendLayout();
@@ -118,7 +120,7 @@ namespace EMR_Win.UI
             this.lblClose.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblClose.Location = new System.Drawing.Point(1053, 31);
             this.lblClose.Name = "lblClose";
-            this.lblClose.Size = new System.Drawing.Size(60, 35);
+            this.lblClose.Size = new System.Drawing.Size(49, 27);
             this.lblClose.TabIndex = 2;
             this.lblClose.Text = "Close";
             // 
@@ -129,7 +131,7 @@ namespace EMR_Win.UI
             this.lblAdd.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdd.Location = new System.Drawing.Point(918, 31);
             this.lblAdd.Name = "lblAdd";
-            this.lblAdd.Size = new System.Drawing.Size(48, 35);
+            this.lblAdd.Size = new System.Drawing.Size(39, 27);
             this.lblAdd.TabIndex = 2;
             this.lblAdd.Text = "Add";
             // 
@@ -166,7 +168,7 @@ namespace EMR_Win.UI
             this.lblMedBrowser.Font = new System.Drawing.Font("Pyidaungsu", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMedBrowser.Location = new System.Drawing.Point(26, 26);
             this.lblMedBrowser.Name = "lblMedBrowser";
-            this.lblMedBrowser.Size = new System.Drawing.Size(229, 43);
+            this.lblMedBrowser.Size = new System.Drawing.Size(183, 35);
             this.lblMedBrowser.TabIndex = 0;
             this.lblMedBrowser.Text = "Medication Browser";
             // 
@@ -341,7 +343,7 @@ namespace EMR_Win.UI
             this.txtMedicineID.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMedicineID.Location = new System.Drawing.Point(233, 167);
             this.txtMedicineID.Name = "txtMedicineID";
-            this.txtMedicineID.Size = new System.Drawing.Size(40, 36);
+            this.txtMedicineID.Size = new System.Drawing.Size(40, 30);
             this.txtMedicineID.TabIndex = 5;
             // 
             // txtMedicineType
@@ -349,7 +351,7 @@ namespace EMR_Win.UI
             this.txtMedicineType.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMedicineType.Location = new System.Drawing.Point(580, 136);
             this.txtMedicineType.Name = "txtMedicineType";
-            this.txtMedicineType.Size = new System.Drawing.Size(29, 36);
+            this.txtMedicineType.Size = new System.Drawing.Size(29, 30);
             this.txtMedicineType.TabIndex = 5;
             // 
             // pBTop
@@ -380,7 +382,7 @@ namespace EMR_Win.UI
             this.lblCode.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCode.Location = new System.Drawing.Point(36, 17);
             this.lblCode.Name = "lblCode";
-            this.lblCode.Size = new System.Drawing.Size(58, 30);
+            this.lblCode.Size = new System.Drawing.Size(48, 24);
             this.lblCode.TabIndex = 2;
             this.lblCode.Text = "Code :";
             // 
@@ -391,7 +393,7 @@ namespace EMR_Win.UI
             this.lblDes.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDes.Location = new System.Drawing.Point(188, 17);
             this.lblDes.Name = "lblDes";
-            this.lblDes.Size = new System.Drawing.Size(102, 30);
+            this.lblDes.Size = new System.Drawing.Size(85, 24);
             this.lblDes.TabIndex = 2;
             this.lblDes.Text = "Description :";
             // 
@@ -402,7 +404,7 @@ namespace EMR_Win.UI
             this.lblDose.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDose.Location = new System.Drawing.Point(410, 17);
             this.lblDose.Name = "lblDose";
-            this.lblDose.Size = new System.Drawing.Size(56, 30);
+            this.lblDose.Size = new System.Drawing.Size(47, 24);
             this.lblDose.TabIndex = 2;
             this.lblDose.Text = "Dose :";
             // 
@@ -413,7 +415,7 @@ namespace EMR_Win.UI
             this.cboFUnit.IntegralHeight = false;
             this.cboFUnit.Location = new System.Drawing.Point(651, 44);
             this.cboFUnit.Name = "cboFUnit";
-            this.cboFUnit.Size = new System.Drawing.Size(47, 38);
+            this.cboFUnit.Size = new System.Drawing.Size(47, 30);
             this.cboFUnit.TabIndex = 4;
             // 
             // lblFreq
@@ -423,7 +425,7 @@ namespace EMR_Win.UI
             this.lblFreq.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFreq.Location = new System.Drawing.Point(576, 17);
             this.lblFreq.Name = "lblFreq";
-            this.lblFreq.Size = new System.Drawing.Size(95, 30);
+            this.lblFreq.Size = new System.Drawing.Size(80, 24);
             this.lblFreq.TabIndex = 2;
             this.lblFreq.Text = "Frequency :";
             // 
@@ -432,7 +434,7 @@ namespace EMR_Win.UI
             this.txtSpecification.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSpecification.Location = new System.Drawing.Point(978, 44);
             this.txtSpecification.Name = "txtSpecification";
-            this.txtSpecification.Size = new System.Drawing.Size(185, 36);
+            this.txtSpecification.Size = new System.Drawing.Size(185, 30);
             this.txtSpecification.TabIndex = 3;
             // 
             // lblNumOfDay
@@ -442,7 +444,7 @@ namespace EMR_Win.UI
             this.lblNumOfDay.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNumOfDay.Location = new System.Drawing.Point(777, 17);
             this.lblNumOfDay.Name = "lblNumOfDay";
-            this.lblNumOfDay.Size = new System.Drawing.Size(109, 30);
+            this.lblNumOfDay.Size = new System.Drawing.Size(90, 24);
             this.lblNumOfDay.TabIndex = 2;
             this.lblNumOfDay.Text = "Num Of Day :";
             // 
@@ -451,7 +453,7 @@ namespace EMR_Win.UI
             this.txtNumOfDay.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNumOfDay.Location = new System.Drawing.Point(781, 44);
             this.txtNumOfDay.Name = "txtNumOfDay";
-            this.txtNumOfDay.Size = new System.Drawing.Size(131, 36);
+            this.txtNumOfDay.Size = new System.Drawing.Size(131, 30);
             this.txtNumOfDay.TabIndex = 3;
             // 
             // label6
@@ -461,7 +463,7 @@ namespace EMR_Win.UI
             this.label6.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(974, 17);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(114, 30);
+            this.label6.Size = new System.Drawing.Size(92, 24);
             this.label6.TabIndex = 2;
             this.label6.Text = "Specification :";
             // 
@@ -470,7 +472,7 @@ namespace EMR_Win.UI
             this.txtFreq.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFreq.Location = new System.Drawing.Point(580, 44);
             this.txtFreq.Name = "txtFreq";
-            this.txtFreq.Size = new System.Drawing.Size(65, 36);
+            this.txtFreq.Size = new System.Drawing.Size(65, 30);
             this.txtFreq.TabIndex = 3;
             // 
             // txtCode
@@ -478,7 +480,7 @@ namespace EMR_Win.UI
             this.txtCode.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCode.Location = new System.Drawing.Point(31, 44);
             this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(128, 36);
+            this.txtCode.Size = new System.Drawing.Size(128, 30);
             this.txtCode.TabIndex = 3;
             // 
             // txtDose
@@ -486,7 +488,7 @@ namespace EMR_Win.UI
             this.txtDose.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDose.Location = new System.Drawing.Point(414, 44);
             this.txtDose.Name = "txtDose";
-            this.txtDose.Size = new System.Drawing.Size(126, 36);
+            this.txtDose.Size = new System.Drawing.Size(126, 30);
             this.txtDose.TabIndex = 3;
             // 
             // txtDesp
@@ -494,7 +496,7 @@ namespace EMR_Win.UI
             this.txtDesp.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDesp.Location = new System.Drawing.Point(192, 44);
             this.txtDesp.Name = "txtDesp";
-            this.txtDesp.Size = new System.Drawing.Size(191, 36);
+            this.txtDesp.Size = new System.Drawing.Size(191, 30);
             this.txtDesp.TabIndex = 3;
             // 
             // pBLeft
@@ -503,6 +505,8 @@ namespace EMR_Win.UI
             this.pBLeft.AutoScroll = true;
             this.pBLeft.Color1 = System.Drawing.Color.White;
             this.pBLeft.Color2 = System.Drawing.Color.White;
+            this.pBLeft.Controls.Add(this.txtMedCode);
+            this.pBLeft.Controls.Add(this.label1);
             this.pBLeft.Controls.Add(this.cmbType);
             this.pBLeft.Controls.Add(this.cmbCountry);
             this.pBLeft.Controls.Add(this.cmbBrand);
@@ -529,45 +533,45 @@ namespace EMR_Win.UI
             // 
             this.cmbType.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbType.FormattingEnabled = true;
-            this.cmbType.Location = new System.Drawing.Point(41, 440);
+            this.cmbType.Location = new System.Drawing.Point(42, 511);
             this.cmbType.Name = "cmbType";
-            this.cmbType.Size = new System.Drawing.Size(261, 34);
+            this.cmbType.Size = new System.Drawing.Size(261, 29);
             this.cmbType.TabIndex = 5;
             // 
             // cmbCountry
             // 
             this.cmbCountry.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbCountry.FormattingEnabled = true;
-            this.cmbCountry.Location = new System.Drawing.Point(41, 378);
+            this.cmbCountry.Location = new System.Drawing.Point(42, 449);
             this.cmbCountry.Name = "cmbCountry";
-            this.cmbCountry.Size = new System.Drawing.Size(261, 34);
+            this.cmbCountry.Size = new System.Drawing.Size(261, 29);
             this.cmbCountry.TabIndex = 5;
             // 
             // cmbBrand
             // 
             this.cmbBrand.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbBrand.FormattingEnabled = true;
-            this.cmbBrand.Location = new System.Drawing.Point(41, 320);
+            this.cmbBrand.Location = new System.Drawing.Point(42, 391);
             this.cmbBrand.Name = "cmbBrand";
-            this.cmbBrand.Size = new System.Drawing.Size(261, 34);
+            this.cmbBrand.Size = new System.Drawing.Size(261, 29);
             this.cmbBrand.TabIndex = 5;
             // 
             // cmbGeneric
             // 
             this.cmbGeneric.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbGeneric.FormattingEnabled = true;
-            this.cmbGeneric.Location = new System.Drawing.Point(41, 261);
+            this.cmbGeneric.Location = new System.Drawing.Point(42, 332);
             this.cmbGeneric.Name = "cmbGeneric";
-            this.cmbGeneric.Size = new System.Drawing.Size(261, 34);
+            this.cmbGeneric.Size = new System.Drawing.Size(261, 29);
             this.cmbGeneric.TabIndex = 5;
             // 
             // cmbChemical
             // 
             this.cmbChemical.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbChemical.FormattingEnabled = true;
-            this.cmbChemical.Location = new System.Drawing.Point(41, 195);
+            this.cmbChemical.Location = new System.Drawing.Point(42, 266);
             this.cmbChemical.Name = "cmbChemical";
-            this.cmbChemical.Size = new System.Drawing.Size(261, 34);
+            this.cmbChemical.Size = new System.Drawing.Size(261, 29);
             this.cmbChemical.TabIndex = 5;
             // 
             // btnRefresh
@@ -607,7 +611,7 @@ namespace EMR_Win.UI
             this.chkActive.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkActive.Location = new System.Drawing.Point(42, 47);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Size = new System.Drawing.Size(78, 34);
+            this.chkActive.Size = new System.Drawing.Size(61, 26);
             this.chkActive.TabIndex = 3;
             this.chkActive.Text = "Active";
             this.chkActive.UseVisualStyleBackColor = false;
@@ -619,7 +623,7 @@ namespace EMR_Win.UI
             this.lblFilter.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFilter.Location = new System.Drawing.Point(11, 10);
             this.lblFilter.Name = "lblFilter";
-            this.lblFilter.Size = new System.Drawing.Size(172, 33);
+            this.lblFilter.Size = new System.Drawing.Size(135, 26);
             this.lblFilter.TabIndex = 2;
             this.lblFilter.Text = "Code Search Filter :";
             // 
@@ -628,9 +632,9 @@ namespace EMR_Win.UI
             this.lblType.AutoSize = true;
             this.lblType.BackColor = System.Drawing.Color.Transparent;
             this.lblType.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblType.Location = new System.Drawing.Point(36, 409);
+            this.lblType.Location = new System.Drawing.Point(37, 480);
             this.lblType.Name = "lblType";
-            this.lblType.Size = new System.Drawing.Size(56, 30);
+            this.lblType.Size = new System.Drawing.Size(47, 24);
             this.lblType.TabIndex = 2;
             this.lblType.Text = "Type :";
             // 
@@ -639,9 +643,9 @@ namespace EMR_Win.UI
             this.lblCountry.AutoSize = true;
             this.lblCountry.BackColor = System.Drawing.Color.Transparent;
             this.lblCountry.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCountry.Location = new System.Drawing.Point(36, 353);
+            this.lblCountry.Location = new System.Drawing.Point(37, 424);
             this.lblCountry.Name = "lblCountry";
-            this.lblCountry.Size = new System.Drawing.Size(79, 30);
+            this.lblCountry.Size = new System.Drawing.Size(66, 24);
             this.lblCountry.TabIndex = 2;
             this.lblCountry.Text = "Country :";
             // 
@@ -650,18 +654,18 @@ namespace EMR_Win.UI
             this.lblBrandName.AutoSize = true;
             this.lblBrandName.BackColor = System.Drawing.Color.Transparent;
             this.lblBrandName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBrandName.Location = new System.Drawing.Point(36, 295);
+            this.lblBrandName.Location = new System.Drawing.Point(37, 366);
             this.lblBrandName.Name = "lblBrandName";
-            this.lblBrandName.Size = new System.Drawing.Size(112, 30);
+            this.lblBrandName.Size = new System.Drawing.Size(92, 24);
             this.lblBrandName.TabIndex = 2;
             this.lblBrandName.Text = "Brand Name :";
             // 
             // txtMedDesc
             // 
             this.txtMedDesc.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMedDesc.Location = new System.Drawing.Point(41, 128);
+            this.txtMedDesc.Location = new System.Drawing.Point(42, 199);
             this.txtMedDesc.Name = "txtMedDesc";
-            this.txtMedDesc.Size = new System.Drawing.Size(261, 36);
+            this.txtMedDesc.Size = new System.Drawing.Size(261, 30);
             this.txtMedDesc.TabIndex = 3;
             // 
             // lblGenericName
@@ -669,9 +673,9 @@ namespace EMR_Win.UI
             this.lblGenericName.AutoSize = true;
             this.lblGenericName.BackColor = System.Drawing.Color.Transparent;
             this.lblGenericName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGenericName.Location = new System.Drawing.Point(36, 236);
+            this.lblGenericName.Location = new System.Drawing.Point(37, 307);
             this.lblGenericName.Name = "lblGenericName";
-            this.lblGenericName.Size = new System.Drawing.Size(122, 30);
+            this.lblGenericName.Size = new System.Drawing.Size(101, 24);
             this.lblGenericName.TabIndex = 2;
             this.lblGenericName.Text = "Generic Name :";
             // 
@@ -680,9 +684,9 @@ namespace EMR_Win.UI
             this.lblChemicalName.AutoSize = true;
             this.lblChemicalName.BackColor = System.Drawing.Color.Transparent;
             this.lblChemicalName.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChemicalName.Location = new System.Drawing.Point(36, 167);
+            this.lblChemicalName.Location = new System.Drawing.Point(37, 238);
             this.lblChemicalName.Name = "lblChemicalName";
-            this.lblChemicalName.Size = new System.Drawing.Size(135, 30);
+            this.lblChemicalName.Size = new System.Drawing.Size(111, 24);
             this.lblChemicalName.TabIndex = 2;
             this.lblChemicalName.Text = "Chemical Name :";
             // 
@@ -691,15 +695,34 @@ namespace EMR_Win.UI
             this.lblMedDesp.AutoSize = true;
             this.lblMedDesp.BackColor = System.Drawing.Color.Transparent;
             this.lblMedDesp.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMedDesp.Location = new System.Drawing.Point(36, 96);
+            this.lblMedDesp.Location = new System.Drawing.Point(37, 167);
             this.lblMedDesp.Name = "lblMedDesp";
-            this.lblMedDesp.Size = new System.Drawing.Size(238, 30);
+            this.lblMedDesp.Size = new System.Drawing.Size(198, 24);
             this.lblMedDesp.TabIndex = 2;
             this.lblMedDesp.Text = "Medicine Name ( Description ) :";
             // 
+            // txtMedCode
+            // 
+            this.txtMedCode.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMedCode.Location = new System.Drawing.Point(41, 129);
+            this.txtMedCode.Name = "txtMedCode";
+            this.txtMedCode.Size = new System.Drawing.Size(261, 30);
+            this.txtMedCode.TabIndex = 7;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(36, 97);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(104, 24);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "Medicine Code :";
+            // 
             // Medication_Browser
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 40F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 31F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1529, 703);
             this.Controls.Add(this.gPanelBody);
@@ -780,5 +803,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn colBd;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNumOfDay;
         private System.Windows.Forms.DataGridViewTextBoxColumn colOd;
+        private System.Windows.Forms.TextBox txtMedCode;
+        private System.Windows.Forms.Label label1;
     }
 }
