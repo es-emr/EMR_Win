@@ -3394,11 +3394,11 @@
             // 
             // richTextBoxInvestigation
             // 
-            this.richTextBoxInvestigation.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.richTextBoxInvestigation.Location = new System.Drawing.Point(64, 73);
+            this.richTextBoxInvestigation.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.richTextBoxInvestigation.Location = new System.Drawing.Point(45, 73);
             this.richTextBoxInvestigation.Margin = new System.Windows.Forms.Padding(4);
             this.richTextBoxInvestigation.Name = "richTextBoxInvestigation";
-            this.richTextBoxInvestigation.Size = new System.Drawing.Size(1253, 516);
+            this.richTextBoxInvestigation.Size = new System.Drawing.Size(1272, 516);
             this.richTextBoxInvestigation.TabIndex = 1;
             this.richTextBoxInvestigation.Text = "";
             // 

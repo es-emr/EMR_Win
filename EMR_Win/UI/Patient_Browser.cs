@@ -111,7 +111,7 @@ namespace EMR_Win.UI
             string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";
             string vDept = (this.cboFilDepartment.Text.Trim() != "") ? this.cboFilDepartment.Text.Trim() : "-9";
             
-            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, vDept, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, -9, UtilitySystem.Sys_UserID, vDept, "", "", -9, -9, "");
 
             dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
             bsPatient.DataSource = dtPatient;
