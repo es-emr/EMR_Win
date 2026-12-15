@@ -174,7 +174,7 @@ namespace EMR_Win.UI
 
             _dtAppointments = UtilitySql.GetDataTable($@"
                 SELECT * FROM Appointment_View
-                WHERE (CAST(AppDate AS date) Between '{FDate}' And '{FDate}')
+                WHERE (CAST(AppDate AS date) Between '{FDate.ToString("dd-MMM-yyyy")}' And '{TDate.ToString("dd-MMM-yyyy")}')
                   AND ({filterDoctorId} = 0 OR DoctorID = {filterDoctorId})
                 ORDER BY AppTime ASC, AppID ASC;", fillOptions.normal);
 

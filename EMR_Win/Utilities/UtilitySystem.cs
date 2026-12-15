@@ -320,11 +320,67 @@ namespace EMR_Win
             set { _Sys_SelectedValue = value; }
         }
 
+        public static DateTime _Sys_StartDate;
+        public static DateTime Sys_StartDate
+        {
+            get { return _Sys_StartDate; }
+            set { _Sys_StartDate = value; }
+        }
+
+        public static DateTime _Sys_EndDate;
+        public static DateTime Sys_EndDate
+        {
+            get { return _Sys_EndDate; }
+            set { _Sys_EndDate = value; }
+        }
+
+        public static Int32 _Sys_ExtendCount;
+        public static Int32 Sys_ExtendCount
+        {
+            get { return _Sys_ExtendCount; }
+            set { _Sys_ExtendCount = value; }
+        }
+
+        public static bool _Sys_Registered;
+        public static bool Sys_Registered
+        {
+            get { return _Sys_Registered; }
+            set { _Sys_Registered = value; }
+        }
+
+        public static string _Sys_ProgPWD;
+        public static string Sys_ProgPWD
+        {
+            get { return _Sys_ProgPWD; }
+            set { _Sys_ProgPWD = value; }
+        }
+
+        public static string _Sys_ScanFolderPath;
+        public static string Sys_ScanFolderPath
+        {
+            get { return _Sys_ScanFolderPath; }
+            set { _Sys_ScanFolderPath = value; }
+        }
+
+        public static string _Sys_RecordingFolderPath;
+        public static string Sys_RecordingFolderPath
+        {
+            get { return _Sys_RecordingFolderPath; }
+            set { _Sys_RecordingFolderPath = value; }
+        }
+
         public static bool _Sys_AutoLink_iCare;
         public static bool Sys_AutoLink_iCare
         {
             get { return _Sys_AutoLink_iCare; }
             set { _Sys_AutoLink_iCare = value; }
+        }
+
+        public static bool _Sys_AutoLink_HL7;
+        public static bool Sys_AutoLink_HL7
+        {
+            get { return _Sys_AutoLink_HL7; }
+            set { _Sys_AutoLink_HL7 = value; }
         }
 
         #endregion
@@ -719,6 +775,25 @@ namespace EMR_Win
             }
 
             LogoPath = Application.StartupPath + "\\Images\\Logos\\" + strImgName;
+
+            string strTmp = UtilitySql.fExecSql("Select StartDate From System_Setting");
+            Sys_StartDate = string.IsNullOrEmpty(strTmp) ? DateTime.Today : Convert.ToDateTime(strTmp);
+            strTmp = UtilitySql.fExecSql("Select EndDate From System_Setting");
+            Sys_EndDate = string.IsNullOrEmpty(strTmp) ? DateTime.Today : Convert.ToDateTime(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ExtendCount From System_Setting");
+            Sys_ExtendCount = string.IsNullOrEmpty(strTmp) ? 0 : Convert.ToInt32(strTmp);
+            strTmp = UtilitySql.fExecSql("Select Registered From System_Setting");
+            Sys_Registered = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ProgrammerPWD From System_Setting");
+            Sys_ProgPWD = string.IsNullOrEmpty(strTmp) ? "KK" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ScanFolderPath From System_Setting");
+            Sys_ScanFolderPath = string.IsNullOrEmpty(strTmp) ? Application.StartupPath + "\\Images\\ScannedImages\\" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select RecordingFolderPath From System_Setting");
+            Sys_RecordingFolderPath = string.IsNullOrEmpty(strTmp) ? Application.StartupPath + "\\Recordings\\" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select AutoLinkiCare From System_Setting");
+            Sys_AutoLink_iCare = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
+            strTmp = UtilitySql.fExecSql("Select AutoLinkHL7 From System_Setting");
+            Sys_AutoLink_HL7 = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
         }
 
         public static bool Registration_Check()
@@ -1043,8 +1118,8 @@ namespace EMR_Win
             set { _Sys_SelectedConsultID = value; }
         }
 
-        private static Int64 _Sys_SelectedConsultNo;
-        public static Int64 Sys_SelectedConsultNo
+        private static String _Sys_SelectedConsultNo;
+        public static String Sys_SelectedConsultNo
         {
             get { return _Sys_SelectedConsultNo; }
             set { _Sys_SelectedConsultNo = value; }

@@ -21,8 +21,8 @@ namespace EMR_Win.UI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
             this.grpPatient = new System.Windows.Forms.GroupBox();
             this.lblDept = new System.Windows.Forms.Label();
@@ -53,20 +53,10 @@ namespace EMR_Win.UI
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnRefresh = new System.Windows.Forms.Button();
             this.dgvAppointments = new System.Windows.Forms.DataGridView();
-            this.AppID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.AppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.AppTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PatientName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DoctorID = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.DentalDiagID = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.DentalProcID = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.ContactNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ContactEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.grpClinical = new System.Windows.Forms.GroupBox();
+            this.cboProcedure = new System.Windows.Forms.ComboBox();
+            this.cboDiagnosis = new System.Windows.Forms.ComboBox();
             this.lblDoctor = new System.Windows.Forms.Label();
             this.cboDoctor = new System.Windows.Forms.ComboBox();
             this.lblAppDate = new System.Windows.Forms.Label();
@@ -91,8 +81,21 @@ namespace EMR_Win.UI
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnPrintSlip = new System.Windows.Forms.Button();
-            this.cboDiagnosis = new System.Windows.Forms.ComboBox();
-            this.cboProcedure = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtAge = new System.Windows.Forms.TextBox();
+            this.AppID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AppTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PatientName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DoctorID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.DentalDiagID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.DentalProcID = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.ContactNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ContactEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gPanelFill.SuspendLayout();
             this.grpPatient.SuspendLayout();
             this.grpSchedule.SuspendLayout();
@@ -117,6 +120,8 @@ namespace EMR_Win.UI
             // 
             // grpPatient
             // 
+            this.grpPatient.Controls.Add(this.txtAge);
+            this.grpPatient.Controls.Add(this.label5);
             this.grpPatient.Controls.Add(this.lblDept);
             this.grpPatient.Controls.Add(this.lblRegNo);
             this.grpPatient.Controls.Add(this.txtRegNo);
@@ -196,10 +201,10 @@ namespace EMR_Win.UI
             this.btnFindPatient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFindPatient.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFindPatient.ForeColor = System.Drawing.Color.White;
-            this.btnFindPatient.Location = new System.Drawing.Point(372, 38);
+            this.btnFindPatient.Location = new System.Drawing.Point(373, 42);
             this.btnFindPatient.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnFindPatient.Name = "btnFindPatient";
-            this.btnFindPatient.Size = new System.Drawing.Size(128, 44);
+            this.btnFindPatient.Size = new System.Drawing.Size(128, 34);
             this.btnFindPatient.TabIndex = 1;
             this.btnFindPatient.Text = "Find Patient";
             this.btnFindPatient.UseVisualStyleBackColor = false;
@@ -327,6 +332,8 @@ namespace EMR_Win.UI
             // chkWalkIn
             // 
             this.chkWalkIn.AutoSize = true;
+            this.chkWalkIn.Checked = true;
+            this.chkWalkIn.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkWalkIn.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkWalkIn.Location = new System.Drawing.Point(20, 308);
             this.chkWalkIn.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
@@ -458,10 +465,10 @@ namespace EMR_Win.UI
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.ForeColor = System.Drawing.Color.White;
-            this.btnRefresh.Location = new System.Drawing.Point(845, 43);
+            this.btnRefresh.Location = new System.Drawing.Point(852, 45);
             this.btnRefresh.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(92, 44);
+            this.btnRefresh.Size = new System.Drawing.Size(92, 34);
             this.btnRefresh.TabIndex = 2;
             this.btnRefresh.Text = "Refresh";
             this.btnRefresh.UseVisualStyleBackColor = false;
@@ -471,9 +478,9 @@ namespace EMR_Win.UI
             // 
             this.dgvAppointments.AllowUserToAddRows = false;
             this.dgvAppointments.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvAppointments.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAppointments.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvAppointments.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -486,6 +493,7 @@ namespace EMR_Win.UI
             this.AppTime,
             this.RegNo,
             this.PatientName,
+            this.colAge,
             this.DoctorID,
             this.DentalDiagID,
             this.DentalProcID,
@@ -498,101 +506,12 @@ namespace EMR_Win.UI
             this.dgvAppointments.Name = "dgvAppointments";
             this.dgvAppointments.ReadOnly = true;
             this.dgvAppointments.RowHeadersVisible = false;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvAppointments.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvAppointments.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvAppointments.Size = new System.Drawing.Size(1151, 286);
             this.dgvAppointments.TabIndex = 3;
             this.dgvAppointments.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAppointments_CellDoubleClick);
-            // 
-            // AppID
-            // 
-            this.AppID.DataPropertyName = "AppID";
-            this.AppID.HeaderText = "AppID";
-            this.AppID.Name = "AppID";
-            this.AppID.ReadOnly = true;
-            this.AppID.Visible = false;
-            // 
-            // PatientID
-            // 
-            this.PatientID.DataPropertyName = "PatientID";
-            this.PatientID.HeaderText = "PatientID";
-            this.PatientID.Name = "PatientID";
-            this.PatientID.ReadOnly = true;
-            this.PatientID.Visible = false;
-            // 
-            // AppDate
-            // 
-            this.AppDate.DataPropertyName = "AppDate";
-            this.AppDate.HeaderText = "Date";
-            this.AppDate.Name = "AppDate";
-            this.AppDate.ReadOnly = true;
-            // 
-            // AppTime
-            // 
-            this.AppTime.DataPropertyName = "AppTime";
-            this.AppTime.HeaderText = "Time";
-            this.AppTime.Name = "AppTime";
-            this.AppTime.ReadOnly = true;
-            // 
-            // RegNo
-            // 
-            this.RegNo.DataPropertyName = "RegNo";
-            this.RegNo.HeaderText = "Reg No.";
-            this.RegNo.Name = "RegNo";
-            this.RegNo.ReadOnly = true;
-            // 
-            // PatientName
-            // 
-            this.PatientName.DataPropertyName = "PatientName";
-            this.PatientName.HeaderText = "Name";
-            this.PatientName.Name = "PatientName";
-            this.PatientName.ReadOnly = true;
-            // 
-            // DoctorID
-            // 
-            this.DoctorID.DataPropertyName = "DoctorID";
-            this.DoctorID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.DoctorID.HeaderText = "Doctor";
-            this.DoctorID.Name = "DoctorID";
-            this.DoctorID.ReadOnly = true;
-            // 
-            // DentalDiagID
-            // 
-            this.DentalDiagID.DataPropertyName = "DentalDiagID";
-            this.DentalDiagID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.DentalDiagID.HeaderText = "Diagnosis";
-            this.DentalDiagID.Name = "DentalDiagID";
-            this.DentalDiagID.ReadOnly = true;
-            // 
-            // DentalProcID
-            // 
-            this.DentalProcID.DataPropertyName = "DentalProcID";
-            this.DentalProcID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            this.DentalProcID.HeaderText = "Procedure";
-            this.DentalProcID.Name = "DentalProcID";
-            this.DentalProcID.ReadOnly = true;
-            // 
-            // ContactNo
-            // 
-            this.ContactNo.DataPropertyName = "ContactNo";
-            this.ContactNo.HeaderText = "Phone";
-            this.ContactNo.Name = "ContactNo";
-            this.ContactNo.ReadOnly = true;
-            // 
-            // ContactEmail
-            // 
-            this.ContactEmail.DataPropertyName = "ContactEmail";
-            this.ContactEmail.HeaderText = "Email";
-            this.ContactEmail.Name = "ContactEmail";
-            this.ContactEmail.ReadOnly = true;
-            // 
-            // Remark
-            // 
-            this.Remark.DataPropertyName = "Remark";
-            this.Remark.HeaderText = "Remark";
-            this.Remark.Name = "Remark";
-            this.Remark.ReadOnly = true;
             // 
             // label4
             // 
@@ -634,6 +553,28 @@ namespace EMR_Win.UI
             this.grpClinical.TabIndex = 2;
             this.grpClinical.TabStop = false;
             this.grpClinical.Text = "Appointment && Clinical Details";
+            // 
+            // cboProcedure
+            // 
+            this.cboProcedure.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboProcedure.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboProcedure.FormattingEnabled = true;
+            this.cboProcedure.Location = new System.Drawing.Point(318, 247);
+            this.cboProcedure.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.cboProcedure.Name = "cboProcedure";
+            this.cboProcedure.Size = new System.Drawing.Size(273, 34);
+            this.cboProcedure.TabIndex = 10;
+            // 
+            // cboDiagnosis
+            // 
+            this.cboDiagnosis.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboDiagnosis.FormattingEnabled = true;
+            this.cboDiagnosis.Location = new System.Drawing.Point(318, 192);
+            this.cboDiagnosis.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.cboDiagnosis.Name = "cboDiagnosis";
+            this.cboDiagnosis.Size = new System.Drawing.Size(273, 34);
+            this.cboDiagnosis.TabIndex = 9;
             // 
             // lblDoctor
             // 
@@ -858,10 +799,10 @@ namespace EMR_Win.UI
             this.btnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNew.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNew.ForeColor = System.Drawing.Color.White;
-            this.btnNew.Location = new System.Drawing.Point(569, 14);
+            this.btnNew.Location = new System.Drawing.Point(567, 26);
             this.btnNew.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnNew.Name = "btnNew";
-            this.btnNew.Size = new System.Drawing.Size(87, 62);
+            this.btnNew.Size = new System.Drawing.Size(87, 34);
             this.btnNew.TabIndex = 0;
             this.btnNew.Text = "New (F2)";
             this.btnNew.UseVisualStyleBackColor = false;
@@ -874,10 +815,10 @@ namespace EMR_Win.UI
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(662, 14);
+            this.btnSave.Location = new System.Drawing.Point(660, 26);
             this.btnSave.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(89, 62);
+            this.btnSave.Size = new System.Drawing.Size(89, 34);
             this.btnSave.TabIndex = 1;
             this.btnSave.Text = "Save (F3)";
             this.btnSave.UseVisualStyleBackColor = false;
@@ -890,10 +831,10 @@ namespace EMR_Win.UI
             this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdate.ForeColor = System.Drawing.Color.White;
-            this.btnUpdate.Location = new System.Drawing.Point(758, 14);
+            this.btnUpdate.Location = new System.Drawing.Point(756, 26);
             this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(100, 62);
+            this.btnUpdate.Size = new System.Drawing.Size(100, 34);
             this.btnUpdate.TabIndex = 2;
             this.btnUpdate.Text = "Update (F4)";
             this.btnUpdate.UseVisualStyleBackColor = false;
@@ -906,10 +847,10 @@ namespace EMR_Win.UI
             this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDelete.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.ForeColor = System.Drawing.Color.White;
-            this.btnDelete.Location = new System.Drawing.Point(865, 14);
+            this.btnDelete.Location = new System.Drawing.Point(863, 26);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(96, 62);
+            this.btnDelete.Size = new System.Drawing.Size(96, 34);
             this.btnDelete.TabIndex = 3;
             this.btnDelete.Text = "Delete (F5)";
             this.btnDelete.UseVisualStyleBackColor = false;
@@ -920,10 +861,10 @@ namespace EMR_Win.UI
             this.btnClear.FlatAppearance.BorderSize = 0;
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClear.Location = new System.Drawing.Point(969, 14);
+            this.btnClear.Location = new System.Drawing.Point(967, 26);
             this.btnClear.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(89, 62);
+            this.btnClear.Size = new System.Drawing.Size(89, 34);
             this.btnClear.TabIndex = 4;
             this.btnClear.Text = "Clear (F6)";
             this.btnClear.UseVisualStyleBackColor = true;
@@ -936,36 +877,131 @@ namespace EMR_Win.UI
             this.btnPrintSlip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrintSlip.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrintSlip.ForeColor = System.Drawing.Color.White;
-            this.btnPrintSlip.Location = new System.Drawing.Point(1065, 14);
+            this.btnPrintSlip.Location = new System.Drawing.Point(1063, 26);
             this.btnPrintSlip.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnPrintSlip.Name = "btnPrintSlip";
-            this.btnPrintSlip.Size = new System.Drawing.Size(89, 62);
+            this.btnPrintSlip.Size = new System.Drawing.Size(89, 34);
             this.btnPrintSlip.TabIndex = 5;
             this.btnPrintSlip.Text = "Print Slip";
             this.btnPrintSlip.UseVisualStyleBackColor = false;
             this.btnPrintSlip.Click += new System.EventHandler(this.btnPrintSlip_Click);
             // 
-            // cboDiagnosis
+            // label5
             // 
-            this.cboDiagnosis.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboDiagnosis.FormattingEnabled = true;
-            this.cboDiagnosis.Location = new System.Drawing.Point(318, 192);
-            this.cboDiagnosis.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.cboDiagnosis.Name = "cboDiagnosis";
-            this.cboDiagnosis.Size = new System.Drawing.Size(273, 34);
-            this.cboDiagnosis.TabIndex = 9;
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(373, 96);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(39, 26);
+            this.label5.TabIndex = 10;
+            this.label5.Text = "Age:";
             // 
-            // cboProcedure
+            // txtAge
             // 
-            this.cboProcedure.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboProcedure.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboProcedure.FormattingEnabled = true;
-            this.cboProcedure.Location = new System.Drawing.Point(318, 247);
-            this.cboProcedure.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.cboProcedure.Name = "cboProcedure";
-            this.cboProcedure.Size = new System.Drawing.Size(273, 34);
-            this.cboProcedure.TabIndex = 10;
+            this.txtAge.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAge.Location = new System.Drawing.Point(420, 93);
+            this.txtAge.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.txtAge.MaxLength = 50;
+            this.txtAge.Name = "txtAge";
+            this.txtAge.Size = new System.Drawing.Size(65, 33);
+            this.txtAge.TabIndex = 11;
+            // 
+            // AppID
+            // 
+            this.AppID.DataPropertyName = "AppID";
+            this.AppID.HeaderText = "AppID";
+            this.AppID.Name = "AppID";
+            this.AppID.ReadOnly = true;
+            this.AppID.Visible = false;
+            // 
+            // PatientID
+            // 
+            this.PatientID.DataPropertyName = "PatientID";
+            this.PatientID.HeaderText = "PatientID";
+            this.PatientID.Name = "PatientID";
+            this.PatientID.ReadOnly = true;
+            this.PatientID.Visible = false;
+            // 
+            // AppDate
+            // 
+            this.AppDate.DataPropertyName = "AppDate";
+            this.AppDate.HeaderText = "Date";
+            this.AppDate.Name = "AppDate";
+            this.AppDate.ReadOnly = true;
+            // 
+            // AppTime
+            // 
+            this.AppTime.DataPropertyName = "AppTime";
+            this.AppTime.HeaderText = "Time";
+            this.AppTime.Name = "AppTime";
+            this.AppTime.ReadOnly = true;
+            // 
+            // RegNo
+            // 
+            this.RegNo.DataPropertyName = "RegNo";
+            this.RegNo.HeaderText = "Reg No.";
+            this.RegNo.Name = "RegNo";
+            this.RegNo.ReadOnly = true;
+            // 
+            // PatientName
+            // 
+            this.PatientName.DataPropertyName = "PatientName";
+            this.PatientName.HeaderText = "Name";
+            this.PatientName.Name = "PatientName";
+            this.PatientName.ReadOnly = true;
+            // 
+            // colAge
+            // 
+            this.colAge.DataPropertyName = "Age";
+            this.colAge.HeaderText = "Age";
+            this.colAge.Name = "colAge";
+            this.colAge.ReadOnly = true;
+            // 
+            // DoctorID
+            // 
+            this.DoctorID.DataPropertyName = "DoctorID";
+            this.DoctorID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DoctorID.HeaderText = "Doctor";
+            this.DoctorID.Name = "DoctorID";
+            this.DoctorID.ReadOnly = true;
+            // 
+            // DentalDiagID
+            // 
+            this.DentalDiagID.DataPropertyName = "DentalDiagID";
+            this.DentalDiagID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DentalDiagID.HeaderText = "Diagnosis";
+            this.DentalDiagID.Name = "DentalDiagID";
+            this.DentalDiagID.ReadOnly = true;
+            // 
+            // DentalProcID
+            // 
+            this.DentalProcID.DataPropertyName = "DentalProcID";
+            this.DentalProcID.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            this.DentalProcID.HeaderText = "Procedure";
+            this.DentalProcID.Name = "DentalProcID";
+            this.DentalProcID.ReadOnly = true;
+            // 
+            // ContactNo
+            // 
+            this.ContactNo.DataPropertyName = "ContactNo";
+            this.ContactNo.HeaderText = "Phone";
+            this.ContactNo.Name = "ContactNo";
+            this.ContactNo.ReadOnly = true;
+            // 
+            // ContactEmail
+            // 
+            this.ContactEmail.DataPropertyName = "ContactEmail";
+            this.ContactEmail.HeaderText = "Email";
+            this.ContactEmail.Name = "ContactEmail";
+            this.ContactEmail.ReadOnly = true;
+            // 
+            // Remark
+            // 
+            this.Remark.DataPropertyName = "Remark";
+            this.Remark.HeaderText = "Remark";
+            this.Remark.Name = "Remark";
+            this.Remark.ReadOnly = true;
             // 
             // frmAppointmentEntry
             // 
@@ -1074,19 +1110,22 @@ namespace EMR_Win.UI
         private DateTimePicker dtpTo;
         private DateTimePicker dtpFrom;
         private Label label4;
+        private ComboBox cboProcedure;
+        private ComboBox cboDiagnosis;
+        private TextBox txtAge;
+        private Label label5;
         private DataGridViewTextBoxColumn AppID;
         private DataGridViewTextBoxColumn PatientID;
         private DataGridViewTextBoxColumn AppDate;
         private DataGridViewTextBoxColumn AppTime;
         private DataGridViewTextBoxColumn RegNo;
         private DataGridViewTextBoxColumn PatientName;
+        private DataGridViewTextBoxColumn colAge;
         private DataGridViewComboBoxColumn DoctorID;
         private DataGridViewComboBoxColumn DentalDiagID;
         private DataGridViewComboBoxColumn DentalProcID;
         private DataGridViewTextBoxColumn ContactNo;
         private DataGridViewTextBoxColumn ContactEmail;
         private DataGridViewTextBoxColumn Remark;
-        private ComboBox cboProcedure;
-        private ComboBox cboDiagnosis;
     }
 }

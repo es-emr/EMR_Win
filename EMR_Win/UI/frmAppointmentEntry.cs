@@ -167,7 +167,7 @@ namespace EMR_Win.UI
 
             _dtAppointments = UtilitySql.GetDataTable($@"
                 SELECT * FROM Appointment_View
-                WHERE (CAST(AppDate AS date) Between '{FDate}' And '{FDate}')
+                WHERE (CAST(AppDate AS date) Between '{FDate.ToString("dd-MMM-yyyy")}' And '{TDate.ToString("dd-MMM-yyyy")}')
                   AND ({filterDoctorId} = 0 OR DoctorID = {filterDoctorId})
                 ORDER BY AppTime ASC, AppID ASC;", fillOptions.normal);
 
@@ -208,7 +208,7 @@ namespace EMR_Win.UI
                 WHERE RegNo = @RegNo;";
 
             DataTable dt = UtilitySql.GetDataTable($@"
-                SELECT TOP 1 PatientID, RegNo, PatientName, Phone, Email
+                SELECT TOP 1 PatientID, RegNo, PatientName, Age, Phone, Email
                 FROM dbo.Patient
                 WHERE RegNo = '{regNo}';", fillOptions.normal);
 
@@ -219,6 +219,7 @@ namespace EMR_Win.UI
                 txtPatientID.Text = r["PatientID"].ToString();
                 txtRegNo.Text = r["RegNo"].ToString();
                 txtPatientName.Text = r["PatientName"].ToString();
+                txtAge.Text = r["Age"].ToString();
                 txtContactNo.Text = r["Phone"]?.ToString() ?? string.Empty;
                 txtContactEmail.Text = r["Email"]?.ToString() ?? string.Empty;
                 cboDept.Focus();
@@ -268,6 +269,7 @@ namespace EMR_Win.UI
 
                 string regNo = string.IsNullOrWhiteSpace(txtRegNo.Text) ? "" : txtRegNo.Text.Trim();
                 string patientName = txtPatientName.Text.Trim();
+                int age = string.IsNullOrEmpty(txtAge.Text) ? 0 : Convert.ToInt32(txtAge.Text);
                 int dentalDiagId = cboDiagnosis.SelectedIndex >= 0 ? Convert.ToInt32(cboDiagnosis.SelectedValue) : 0;
                 string diagCode = string.IsNullOrWhiteSpace(txtDiagCode.Text) ? "" : txtDiagCode.Text.Trim();
                 int dentalProcId = cboProcedure.SelectedIndex >= 0 ? Convert.ToInt32(cboProcedure.SelectedValue) : 0;
@@ -280,14 +282,14 @@ namespace EMR_Win.UI
                 UtilitySql.ExecSql($@"
                 INSERT INTO dbo.Appointment
                 (
-                    AppID, PatientID, RegNo, PatientName, DoctorID,
+                    AppID, PatientID, RegNo, PatientName, Age, DoctorID,
                     AppDate, AppTime, DentalDiagId, DiagCode, DentalProcId, ProcCode,
                     ContactNo, ContactEmail, Remark,
                     DeptID, BranchID, EditUserID, EditDateTime
                 )
                 VALUES
                 (
-                    {appId}, {patientId}, '{regNo}', N'{patientName}', {doctorId},
+                    {appId}, {patientId}, '{regNo}', N'{patientName}', {age}, {doctorId},
                     '{appDate}', '{appTime}', {dentalDiagId}, '{diagCode}', {dentalProcId}, '{procCode}',
                     '{contactNo}', '{contactEmail}', N'{remark}',
                     {deptId}, {branchId}, {UtilitySystem.Sys_UserID}, '{EditDateTime}'
@@ -334,6 +336,7 @@ namespace EMR_Win.UI
 
             string regNo = string.IsNullOrWhiteSpace(txtRegNo.Text) ? "" : txtRegNo.Text.Trim();
             string patientName = txtPatientName.Text.Trim();
+            int age = string.IsNullOrEmpty(txtAge.Text) ? 0 : Convert.ToInt32(txtAge.Text);
             int dentalDiagId = cboDiagnosis.SelectedIndex >= 0 ? Convert.ToInt32(cboDiagnosis.SelectedValue) : 0;
             string diagCode = string.IsNullOrWhiteSpace(txtDiagCode.Text) ? "" : txtDiagCode.Text.Trim();
             int dentalProcId = cboProcedure.SelectedIndex >= 0 ? Convert.ToInt32(cboProcedure.SelectedValue) : 0;
@@ -351,6 +354,7 @@ namespace EMR_Win.UI
                     PatientID    = {patientId},
                     RegNo        = '{regNo}',
                     PatientName  = N'{patientName}',
+                    Age          = {age},
                     DoctorID     = {doctorId},
                     AppDate      = '{appDate}',
                     AppTime      = '{appTime}',
@@ -470,6 +474,7 @@ namespace EMR_Win.UI
             txtRegNo.Clear();
             txtPatientID.Clear();
             txtPatientName.Clear();
+            txtAge.Clear();
             txtContactNo.Clear();
             txtContactEmail.Clear();
             chkWalkIn.Checked = false;
@@ -515,6 +520,7 @@ namespace EMR_Win.UI
 
             txtRegNo.Text = row.Cells["colRegNo"].Value?.ToString() ?? string.Empty;
             txtPatientName.Text = row.Cells["colPatientName"].Value?.ToString() ?? string.Empty;
+            txtAge.Text = row.Cells["colAge"].Value?.ToString() ?? string.Empty;
             txtContactNo.Text = row.Cells["colContactNo"].Value?.ToString() ?? string.Empty;
             txtContactEmail.Text = row.Cells["colContactEmail"].Value?.ToString() ?? string.Empty;
 
@@ -564,6 +570,7 @@ namespace EMR_Win.UI
 
                 txtRegNo.Text = dr["RegNo"] != DBNull.Value ? dr["RegNo"].ToString() : string.Empty;
                 txtPatientName.Text = dr["PatientName"] != DBNull.Value ? dr["PatientName"].ToString() : string.Empty;
+                txtAge.Text = dr["Age"] != DBNull.Value ? dr["Age"].ToString() : string.Empty;
                 txtContactNo.Text = dr["ContactNo"] != DBNull.Value ? dr["ContactNo"].ToString() : string.Empty;
                 txtContactEmail.Text = dr["ContactEmail"] != DBNull.Value ? dr["ContactEmail"].ToString() : string.Empty;
 

@@ -7,12 +7,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using NAudio.Wave;
+using System.IO;
 
 namespace EMR_Win.UI
 {
     public partial class Consultation : Form
     {
+        public WaveIn waveSource = null;
+        public WaveFileWriter waveFile = null;
+
+        private WaveOut player;
+
+        string srcFolderPath;
+        string srcFilePath;
+        string DestFolderPath;
+        string DestFilePath;
+
+        bool chkPause = false;
+
+        WaveFileReader waveReader;
+
         DataTable dtConsultTmp;
         BindingSource bsConsultTmp;
 
@@ -62,6 +77,71 @@ namespace EMR_Win.UI
         private bool _cancelVaccinDate = false;
 
         private bool _isCalendarOpen = false;
+
+        void waveSource_DataAvailable(object sender, WaveInEventArgs e)
+        {
+            if (waveFile != null)
+            {
+                waveFile.Write(e.Buffer, 0, e.BytesRecorded);
+                waveFile.Flush();
+            }
+        }
+
+        void waveSource_RecordingStopped(object sender, StoppedEventArgs e)
+        {
+            if (waveSource != null)
+            {
+                waveSource.Dispose();
+                waveSource = null;
+            }
+
+            if (waveFile != null)
+            {
+                waveFile.Dispose();
+                waveFile = null;
+            }
+
+            btnRecord.Enabled = true;
+        }
+
+        public void playSound(int deviceNumber)
+        {
+            if (chkPause == true)
+            {
+                chkPause = false;
+                player.Play();
+            }
+            else
+            {
+                chkPause = true;
+                disposeWave();// stop previous sounds before starting
+
+                waveReader = new NAudio.Wave.WaveFileReader(txtCurFilePath.Text);
+                var waveOut = new NAudio.Wave.WaveOut();
+                //waveOut.DeviceNumber = deviceNumber;
+                player = waveOut;
+                player.Init(waveReader);
+                player.Play();
+            }
+        }
+
+        public void disposeWave()
+        {
+            if (player != null)
+            {
+                if (player.PlaybackState == NAudio.Wave.PlaybackState.Playing)
+                {
+                    player.Stop();
+                    player.Dispose();
+                    player = null;
+                }
+            }
+            if (waveReader != null)
+            {
+                waveReader.Dispose();
+                waveReader = null;
+            }
+        }
 
         public void Customize_Theme()
         {
@@ -119,11 +199,36 @@ namespace EMR_Win.UI
             Bind_Data();
             Search_Patient_Info();
             Search_Visit_Info();
+            Load_Recording();
         }
 
         private void Default_Load()
         {
-            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+            string strTmp = "";
+            strTmp = UtilitySystem.Sys_PatientID.ToString();
+            strTmp = strTmp == "" ? "0" : strTmp;
+            this.txtPatientID.Text = strTmp;
+            strTmp = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + txtPatientID.Text);
+            strTmp = strTmp == "" ? "0" : strTmp;
+            UtilitySystem.Sys_SelectedRegNo = strTmp;
+            this.txtRegNo.Text = strTmp;
+            strTmp = UtilitySql.fExecSql("Select Admission_ID From Patient Where PatientID=" + txtPatientID.Text);
+            strTmp = strTmp == "" ? "0" : strTmp;
+            this.txtAdmissionID.Text = strTmp;
+
+            srcFolderPath = Environment.CurrentDirectory + "\\Recordings\\Temp\\";
+            DestFolderPath = UtilitySystem.Sys_RecordingFolderPath + txtRegNo.Text + "\\" + txtConsultNo.Text + "\\";
+
+            if (!Directory.Exists(@srcFolderPath))
+            {
+                Directory.CreateDirectory(@srcFolderPath);
+            }
+            if (!Directory.Exists(@DestFolderPath))
+            {
+                Directory.CreateDirectory(@DestFolderPath);
+            }
+
+            srcFilePath = srcFolderPath + "temp.wav";
 
             UtilitySql.FillCombo(this.cmbDoctor, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cmbConsType, "ConsultType", "Name", "Select ConsultType,Name From Consult_Type Order By Name");
@@ -149,6 +254,36 @@ namespace EMR_Win.UI
             Load_Previous_History();
 
             Fill_Tree();
+        }
+
+        private void Load_Recording()
+        {
+            txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
+            txtConsultID.Text = txtConsultID.Text != "" ? txtConsultID.Text : "0";
+
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            btnRecordStop.Visible = false;
+            btnStopPlay.Visible = false;
+            btnPrevious.Visible = false;
+            if (dtRecording.Rows.Count > 1)
+            {
+                btnPlay.Visible = true;
+                btnNext.Visible = true;
+            }
+            else if (dtRecording.Rows.Count > 0)
+            {
+                btnPlay.Visible = true;
+                btnNext.Visible = false;
+            }
+            else
+            {
+                btnPlay.Visible = false;
+                btnNext.Visible = false;
+            }
         }
 
         private int GetRowInt(DataRow row, string colName)
@@ -459,6 +594,8 @@ namespace EMR_Win.UI
 
             Load_LifeStyle_Status_Check();
             Fill_Tree();
+
+            Load_Recording();
         }
 
 
@@ -512,6 +649,8 @@ namespace EMR_Win.UI
         {
             this.txtConsultID.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
             this.txtConsultNo.DataBindings.Add("Text", bsConsultTmp, "ConsultNo", true);
+            this.txtCreateUser.DataBindings.Add("Text", bsConsultTmp, "CreateUser", true);
+            this.txtCreateDT.DataBindings.Add("Text", bsConsultTmp, "CreateDT", true);
 
             this.cmbConsType.DataBindings.Add("SelectedValue", bsConsultTmp, "ConsultType", true);
             this.cboPatientType.DataBindings.Add("SelectedValue", bsConsultTmp, "PatientType", true);
@@ -752,6 +891,9 @@ namespace EMR_Win.UI
         {
             try
             {
+                txtCreateUser.Text = string.IsNullOrEmpty(txtCreateUser.Text) ? UtilitySystem.Sys_UserID.ToString() : txtCreateUser.Text;
+                txtCreateDT.Text = string.IsNullOrEmpty(txtCreateDT.Text) ? DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt") : txtCreateDT.Text;
+
                 this.Validate();
 
                 bsConsultTmp.EndEdit();
@@ -1878,6 +2020,258 @@ namespace EMR_Win.UI
         private void dgvMedication_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
 
+        }
+
+        private void btnRecord_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                btnRecord.Enabled = false;
+                btnRecordStop.Visible = true;
+                btnRecordStop.Enabled = true;
+
+                waveSource = new WaveIn();
+                waveSource.WaveFormat = new WaveFormat(44100, 1);
+
+                waveSource.DataAvailable += new EventHandler<WaveInEventArgs>(waveSource_DataAvailable);
+                waveSource.RecordingStopped += new EventHandler<StoppedEventArgs>(waveSource_RecordingStopped);
+
+                waveFile = new WaveFileWriter(srcFilePath, waveSource.WaveFormat);
+
+                srcFolderPath = Environment.CurrentDirectory + "\\Recordings\\Temp\\";
+
+                if (!Directory.Exists(@srcFolderPath))
+                {
+                    Directory.CreateDirectory(@srcFolderPath);
+                }
+
+                waveSource.StartRecording();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media Device Missing!", UtilitySystem.Msg_Title);
+                return;
+            }
+        }
+
+        private void btnRecordStop_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                btnRecordStop.Enabled = false;
+
+                waveSource.StopRecording();
+
+                DestFolderPath = UtilitySystem.Sys_RecordingFolderPath + txtRegNo.Text + "\\" + txtConsultNo.Text + "\\";
+
+                if (!Directory.Exists(@DestFolderPath))
+                {
+                    Directory.CreateDirectory(@DestFolderPath);
+                }
+
+                string sName = DateTime.Now.ToString("yyyyMMddhhmmss") + ".wav";
+
+                DestFilePath = DestFolderPath + sName;
+
+                System.IO.File.Copy(srcFilePath, DestFilePath, true);
+
+                //Save Recording Logically
+                //txtCreateUser.Text = string.IsNullOrEmpty(txtCreateUser.Text) ? UtilitySystem.Sys_UserID.ToString() : txtCreateUser.Text;
+                //txtCreateDT.Text = string.IsNullOrEmpty(txtCreateDT.Text) ? DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt") : txtCreateDT.Text;
+
+                UtilitySql.ExecSql("Insert Into Recording (PatientID, RegNo, AdmissionID, ConsultID, ConsultNo, " +
+                    " FileName, FilePath, CreateUser, CreateDT, EditUser, EditDT) " +
+                    " Values (" + txtPatientID.Text + ", '" + txtRegNo.Text + "', " + txtAdmissionID.Text + ", " + txtConsultID.Text + ", '" + txtConsultNo.Text + "', " +
+                    " '" + sName + "', '" + DestFolderPath + "', " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_UserID + ", getdate())");
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media Device Missing!", UtilitySystem.Msg_Title);
+                return;
+            }
+        }
+
+        private void btnPlay_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i == Convert.ToInt32(txtCurFile.Text))
+                {
+                    txtCurFileName.Text = vRecord["FileName"].ToString();
+                    txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                    break;
+                }
+            }
+
+            try
+            {
+                btnStopPlay.Visible = true;
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                if (chkPause == false)
+                {
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    playSound(0);
+                    btnStopPlay.Visible = false;
+                }
+                else
+                {
+                    chkPause = false;
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PlayRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    if (player != null)
+                    {
+                        if (btnPlay.Tag == "  ")
+                        {
+                            player.Pause();
+                        }
+                        else
+                        {
+                            player.Resume();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                chkPause = false;
+                btnStopPlay.Visible = false;
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnStopPlay_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (player != null)
+                {
+                    chkPause = false;
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PlayRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    // begin playback & record
+                    player.Stop();
+                    disposeWave();
+                    btnPlay.Focus();
+                    btnStopPlay.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i > Convert.ToInt32(txtCurFile.Text))
+                {
+                    if (txtCurFileName.Text != vRecord["FileName"].ToString())
+                    {
+                        txtCurFileName.Text = vRecord["FileName"].ToString();
+                        txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                        txtCurFile.Text = i.ToString();
+                        break;
+                    }
+                }
+                if (i == Convert.ToInt32(txtFileCount.Text))
+                {
+                    btnNext.Visible = false;
+                }
+                i++;
+            }
+            btnPrevious.Visible = true;
+
+            btnStopPlay.Visible = true;
+
+            try
+            {
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                btnPlay.Tag = "  ";
+                chkPause = false;
+
+                playSound(0);
+                btnStopPlay.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                Load_Recording();
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnPrevious_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i == Convert.ToInt32(txtCurFile.Text) - 1)
+                {
+                    if (txtCurFileName.Text != vRecord["FileName"].ToString())
+                    {
+                        txtCurFileName.Text = vRecord["FileName"].ToString();
+                        txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                        txtCurFile.Text = i.ToString();
+                        break;
+                    }
+                }
+                if (i == 1)
+                {
+                    btnPrevious.Visible = false;
+                }
+                i++;
+            }
+            btnNext.Visible = true;
+            btnStopPlay.Visible = true;
+            try
+            {
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                btnPlay.Tag = "  ";
+                chkPause = false;
+                playSound(0);
+                btnStopPlay.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                Load_Recording();
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnMoreRecord_Click(object sender, EventArgs e)
+        {
+            txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
+            txtRegNo.Text = txtRegNo.Text != "" ? txtRegNo.Text : "0";
+            txtConsultID.Text = txtConsultID.Text != "" ? txtConsultID.Text : "0";
+            txtConsultNo.Text = txtConsultNo.Text != "" ? txtConsultNo.Text : "0";
+            UtilitySystem.Sys_PatientID = Convert.ToInt32(txtPatientID.Text);
+            UtilitySystem.Sys_SelectedRegNo = txtRegNo.Text;
+            UtilitySystem.Sys_SelectedConsultID = Convert.ToInt32(txtConsultID.Text);
+            UtilitySystem.Sys_SelectedConsultNo = txtConsultNo.Text;
+
+            WinRecorder popup = new WinRecorder();
+            popup.ShowDialog();
+
+            Load_Recording();
         }
     }
 }
