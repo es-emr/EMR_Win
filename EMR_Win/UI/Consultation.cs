@@ -575,6 +575,9 @@ namespace EMR_Win.UI
             {
                 this.txtConsultID.Text = dtConsultTmp.Rows[0]["ConsultID"].ToString();
                 UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+                txtPatientID.Text = dtConsultTmp.Rows[0]["PatientID"].ToString();
+
+                Search_Patient_Info();
             }
 
             // --- ဒီနေရာကို ပြင်ပါ ---
@@ -966,7 +969,7 @@ namespace EMR_Win.UI
             frm.ShowDialog();
             if (!UtilitySystem.ChkSkip)
             {
-                UtilitySql.AppendProcedure("Patient_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("Consult_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
                 Reload_Data();
                 UtilitySystem.ChkSkip = true;
             }
