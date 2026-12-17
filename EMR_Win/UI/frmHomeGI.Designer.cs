@@ -44,6 +44,17 @@ namespace EMR_Win.UI
             this.toolStripExit = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvDocument = new System.Windows.Forms.DataGridView();
+            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBooking = new System.Windows.Forms.DataGridView();
             this.dgvBTxtBookID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvBTxtBranchID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -150,17 +161,10 @@ namespace EMR_Win.UI
             this.tspMenuCity = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuState = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuNation = new System.Windows.Forms.ToolStripMenuItem();
-            this.dgvDTxtDiagnosis = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPhotoCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtProcedure = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtEndoscopist = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDTxtDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.prefixToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dentalProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dentalDiagnosisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.ctxMenuOptions.SuspendLayout();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDocument)).BeginInit();
@@ -257,6 +261,108 @@ namespace EMR_Win.UI
             this.dgvDocument.Size = new System.Drawing.Size(1317, 401);
             this.dgvDocument.TabIndex = 1;
             this.dgvDocument.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDocument_CellDoubleClick);
+            // 
+            // dgvDTxtDocID
+            // 
+            this.dgvDTxtDocID.DataPropertyName = "DocID";
+            this.dgvDTxtDocID.HeaderText = "DocID";
+            this.dgvDTxtDocID.MinimumWidth = 6;
+            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
+            this.dgvDTxtDocID.ReadOnly = true;
+            this.dgvDTxtDocID.Visible = false;
+            this.dgvDTxtDocID.Width = 125;
+            // 
+            // dgvDDocTypeID
+            // 
+            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
+            this.dgvDDocTypeID.HeaderText = "DocTypeID";
+            this.dgvDDocTypeID.MinimumWidth = 6;
+            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
+            this.dgvDDocTypeID.ReadOnly = true;
+            this.dgvDDocTypeID.Visible = false;
+            this.dgvDDocTypeID.Width = 125;
+            // 
+            // dgvDTxtPatientID
+            // 
+            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvDTxtPatientID.HeaderText = "Patient ID";
+            this.dgvDTxtPatientID.MinimumWidth = 6;
+            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
+            this.dgvDTxtPatientID.ReadOnly = true;
+            this.dgvDTxtPatientID.Visible = false;
+            this.dgvDTxtPatientID.Width = 125;
+            // 
+            // dgvDTxtDate
+            // 
+            this.dgvDTxtDate.DataPropertyName = "DocDate";
+            this.dgvDTxtDate.HeaderText = "Date";
+            this.dgvDTxtDate.MinimumWidth = 6;
+            this.dgvDTxtDate.Name = "dgvDTxtDate";
+            this.dgvDTxtDate.ReadOnly = true;
+            this.dgvDTxtDate.Width = 125;
+            // 
+            // dgvDTxtDocNo
+            // 
+            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
+            this.dgvDTxtDocNo.HeaderText = "Doc No.";
+            this.dgvDTxtDocNo.MinimumWidth = 6;
+            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
+            this.dgvDTxtDocNo.ReadOnly = true;
+            this.dgvDTxtDocNo.Width = 125;
+            // 
+            // dgvDTxtRegNo
+            // 
+            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
+            this.dgvDTxtRegNo.HeaderText = "Reg No.";
+            this.dgvDTxtRegNo.MinimumWidth = 6;
+            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
+            this.dgvDTxtRegNo.ReadOnly = true;
+            this.dgvDTxtRegNo.Width = 125;
+            // 
+            // dgvDTxtName
+            // 
+            this.dgvDTxtName.DataPropertyName = "PatientName";
+            this.dgvDTxtName.HeaderText = "Patient Name";
+            this.dgvDTxtName.MinimumWidth = 6;
+            this.dgvDTxtName.Name = "dgvDTxtName";
+            this.dgvDTxtName.ReadOnly = true;
+            this.dgvDTxtName.Width = 200;
+            // 
+            // dgvDTxtEndoscopist
+            // 
+            this.dgvDTxtEndoscopist.DataPropertyName = "Endoscopist";
+            this.dgvDTxtEndoscopist.HeaderText = "Endoscopist";
+            this.dgvDTxtEndoscopist.MinimumWidth = 6;
+            this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
+            this.dgvDTxtEndoscopist.ReadOnly = true;
+            this.dgvDTxtEndoscopist.Width = 200;
+            // 
+            // dgvDTxtProcedure
+            // 
+            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
+            this.dgvDTxtProcedure.HeaderText = "Procedure";
+            this.dgvDTxtProcedure.MinimumWidth = 6;
+            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
+            this.dgvDTxtProcedure.ReadOnly = true;
+            this.dgvDTxtProcedure.Width = 150;
+            // 
+            // dgvDTxtPhotoCount
+            // 
+            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
+            this.dgvDTxtPhotoCount.HeaderText = "Photo";
+            this.dgvDTxtPhotoCount.MinimumWidth = 6;
+            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
+            this.dgvDTxtPhotoCount.ReadOnly = true;
+            this.dgvDTxtPhotoCount.Width = 125;
+            // 
+            // dgvDTxtDiagnosis
+            // 
+            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
+            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
+            this.dgvDTxtDiagnosis.MinimumWidth = 6;
+            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
+            this.dgvDTxtDiagnosis.ReadOnly = true;
+            this.dgvDTxtDiagnosis.Width = 550;
             // 
             // dgvBooking
             // 
@@ -1103,7 +1209,7 @@ namespace EMR_Win.UI
             this.toolStripSeparator1,
             this.tspMLocation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(166, 154);
+            this.settingMenuStrip.Size = new System.Drawing.Size(181, 176);
             // 
             // tspMSystem
             // 
@@ -1112,7 +1218,7 @@ namespace EMR_Win.UI
             this.tspMenuBranch,
             this.tspMenuDepartment});
             this.tspMSystem.Name = "tspMSystem";
-            this.tspMSystem.Size = new System.Drawing.Size(165, 22);
+            this.tspMSystem.Size = new System.Drawing.Size(180, 22);
             this.tspMSystem.Text = "System Setting";
             // 
             // tspMenuSystem
@@ -1141,7 +1247,7 @@ namespace EMR_Win.UI
             this.tspMenuDoctorInitial,
             this.tspMenuDoctorSpecial});
             this.tspMPerson.Name = "tspMPerson";
-            this.tspMPerson.Size = new System.Drawing.Size(165, 22);
+            this.tspMPerson.Size = new System.Drawing.Size(180, 22);
             this.tspMPerson.Text = "Person Setting";
             // 
             // tspMenuPerson
@@ -1171,7 +1277,7 @@ namespace EMR_Win.UI
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(162, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(177, 6);
             // 
             // tspMMedicine
             // 
@@ -1182,7 +1288,7 @@ namespace EMR_Win.UI
             this.tspMenuGeneric,
             this.tspMenuMedicineType});
             this.tspMMedicine.Name = "tspMMedicine";
-            this.tspMMedicine.Size = new System.Drawing.Size(165, 22);
+            this.tspMMedicine.Size = new System.Drawing.Size(180, 22);
             this.tspMMedicine.Text = "Medicine Setting";
             // 
             // tspMenuMedicine
@@ -1230,9 +1336,13 @@ namespace EMR_Win.UI
             this.tspMenuDType,
             this.tspMenuSType,
             this.tspMenuTProcedure,
-            this.tspMenuSuggest});
+            this.tspMenuSuggest,
+            this.prefixToolStripMenuItem,
+            this.toolStripSeparator2,
+            this.dentalProcedureToolStripMenuItem,
+            this.dentalDiagnosisToolStripMenuItem});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
-            this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
+            this.tspMDiagnosis.Size = new System.Drawing.Size(180, 22);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
             // 
             // tspMenuDocCategory
@@ -1315,7 +1425,7 @@ namespace EMR_Win.UI
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(162, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(177, 6);
             // 
             // tspMLab
             // 
@@ -1323,7 +1433,7 @@ namespace EMR_Win.UI
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode});
             this.tspMLab.Name = "tspMLab";
-            this.tspMLab.Size = new System.Drawing.Size(165, 22);
+            this.tspMLab.Size = new System.Drawing.Size(180, 22);
             this.tspMLab.Text = "Lab Setting";
             // 
             // tspMenuLabTestCode
@@ -1341,7 +1451,7 @@ namespace EMR_Win.UI
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
             // 
             // tspMLocation
             // 
@@ -1352,7 +1462,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.tspMLocation.Name = "tspMLocation";
-            this.tspMLocation.Size = new System.Drawing.Size(165, 22);
+            this.tspMLocation.Size = new System.Drawing.Size(180, 22);
             this.tspMLocation.Text = "Location Setting";
             // 
             // tspMenuVillage
@@ -1385,107 +1495,28 @@ namespace EMR_Win.UI
             this.tspMenuNation.Size = new System.Drawing.Size(153, 22);
             this.tspMenuNation.Text = "Nation";
             // 
-            // dgvDTxtDiagnosis
+            // prefixToolStripMenuItem
             // 
-            this.dgvDTxtDiagnosis.DataPropertyName = "Diagnosis";
-            this.dgvDTxtDiagnosis.HeaderText = "Diagnosis";
-            this.dgvDTxtDiagnosis.MinimumWidth = 6;
-            this.dgvDTxtDiagnosis.Name = "dgvDTxtDiagnosis";
-            this.dgvDTxtDiagnosis.ReadOnly = true;
-            this.dgvDTxtDiagnosis.Width = 550;
+            this.prefixToolStripMenuItem.Name = "prefixToolStripMenuItem";
+            this.prefixToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.prefixToolStripMenuItem.Text = "Prefix";
             // 
-            // dgvDTxtPhotoCount
+            // dentalProcedureToolStripMenuItem
             // 
-            this.dgvDTxtPhotoCount.DataPropertyName = "PhotoCount";
-            this.dgvDTxtPhotoCount.HeaderText = "Photo";
-            this.dgvDTxtPhotoCount.MinimumWidth = 6;
-            this.dgvDTxtPhotoCount.Name = "dgvDTxtPhotoCount";
-            this.dgvDTxtPhotoCount.ReadOnly = true;
-            this.dgvDTxtPhotoCount.Width = 125;
+            this.dentalProcedureToolStripMenuItem.Name = "dentalProcedureToolStripMenuItem";
+            this.dentalProcedureToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalProcedureToolStripMenuItem.Text = "Dental Procedure";
             // 
-            // dgvDTxtProcedure
+            // dentalDiagnosisToolStripMenuItem
             // 
-            this.dgvDTxtProcedure.DataPropertyName = "Procedure_Name";
-            this.dgvDTxtProcedure.HeaderText = "Procedure";
-            this.dgvDTxtProcedure.MinimumWidth = 6;
-            this.dgvDTxtProcedure.Name = "dgvDTxtProcedure";
-            this.dgvDTxtProcedure.ReadOnly = true;
-            this.dgvDTxtProcedure.Width = 150;
+            this.dentalDiagnosisToolStripMenuItem.Name = "dentalDiagnosisToolStripMenuItem";
+            this.dentalDiagnosisToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalDiagnosisToolStripMenuItem.Text = "Dental Diagnosis";
             // 
-            // dgvDTxtEndoscopist
+            // toolStripSeparator2
             // 
-            this.dgvDTxtEndoscopist.DataPropertyName = "Endoscopist";
-            this.dgvDTxtEndoscopist.HeaderText = "Endoscopist";
-            this.dgvDTxtEndoscopist.MinimumWidth = 6;
-            this.dgvDTxtEndoscopist.Name = "dgvDTxtEndoscopist";
-            this.dgvDTxtEndoscopist.ReadOnly = true;
-            this.dgvDTxtEndoscopist.Width = 200;
-            // 
-            // dgvDTxtName
-            // 
-            this.dgvDTxtName.DataPropertyName = "PatientName";
-            this.dgvDTxtName.HeaderText = "Patient Name";
-            this.dgvDTxtName.MinimumWidth = 6;
-            this.dgvDTxtName.Name = "dgvDTxtName";
-            this.dgvDTxtName.ReadOnly = true;
-            this.dgvDTxtName.Width = 200;
-            // 
-            // dgvDTxtRegNo
-            // 
-            this.dgvDTxtRegNo.DataPropertyName = "RegNo";
-            this.dgvDTxtRegNo.HeaderText = "Reg No.";
-            this.dgvDTxtRegNo.MinimumWidth = 6;
-            this.dgvDTxtRegNo.Name = "dgvDTxtRegNo";
-            this.dgvDTxtRegNo.ReadOnly = true;
-            this.dgvDTxtRegNo.Width = 125;
-            // 
-            // dgvDTxtDocNo
-            // 
-            this.dgvDTxtDocNo.DataPropertyName = "DocNo";
-            this.dgvDTxtDocNo.HeaderText = "Doc No.";
-            this.dgvDTxtDocNo.MinimumWidth = 6;
-            this.dgvDTxtDocNo.Name = "dgvDTxtDocNo";
-            this.dgvDTxtDocNo.ReadOnly = true;
-            this.dgvDTxtDocNo.Width = 125;
-            // 
-            // dgvDTxtDate
-            // 
-            this.dgvDTxtDate.DataPropertyName = "DocDate";
-            this.dgvDTxtDate.HeaderText = "Date";
-            this.dgvDTxtDate.MinimumWidth = 6;
-            this.dgvDTxtDate.Name = "dgvDTxtDate";
-            this.dgvDTxtDate.ReadOnly = true;
-            this.dgvDTxtDate.Width = 125;
-            // 
-            // dgvDTxtPatientID
-            // 
-            this.dgvDTxtPatientID.DataPropertyName = "PatientID";
-            this.dgvDTxtPatientID.HeaderText = "Patient ID";
-            this.dgvDTxtPatientID.MinimumWidth = 6;
-            this.dgvDTxtPatientID.Name = "dgvDTxtPatientID";
-            this.dgvDTxtPatientID.ReadOnly = true;
-            this.dgvDTxtPatientID.Visible = false;
-            this.dgvDTxtPatientID.Width = 125;
-            // 
-            // dgvDDocTypeID
-            // 
-            this.dgvDDocTypeID.DataPropertyName = "DocTypeID";
-            this.dgvDDocTypeID.HeaderText = "DocTypeID";
-            this.dgvDDocTypeID.MinimumWidth = 6;
-            this.dgvDDocTypeID.Name = "dgvDDocTypeID";
-            this.dgvDDocTypeID.ReadOnly = true;
-            this.dgvDDocTypeID.Visible = false;
-            this.dgvDDocTypeID.Width = 125;
-            // 
-            // dgvDTxtDocID
-            // 
-            this.dgvDTxtDocID.DataPropertyName = "DocID";
-            this.dgvDTxtDocID.HeaderText = "DocID";
-            this.dgvDTxtDocID.MinimumWidth = 6;
-            this.dgvDTxtDocID.Name = "dgvDTxtDocID";
-            this.dgvDTxtDocID.ReadOnly = true;
-            this.dgvDTxtDocID.Visible = false;
-            this.dgvDTxtDocID.Width = 125;
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(191, 6);
             // 
             // frmHomeGI
             // 
@@ -1641,5 +1672,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtProcedure;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtPhotoCount;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvDTxtDiagnosis;
+        private System.Windows.Forms.ToolStripMenuItem prefixToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem dentalProcedureToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dentalDiagnosisToolStripMenuItem;
     }
 }

@@ -36,6 +36,7 @@ namespace EMR_Win.UI.Setting
             UtilitySql.AppendProcedure("Dental_Diagnosis_EditInsert", UtilitySystem.Sys_UserID);
 
             bsSetup = new BindingSource();
+            dtSetup = new DataTable();
 
             Reload_Data();
             Btn_Reset(true, false);

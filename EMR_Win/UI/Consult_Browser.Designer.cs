@@ -31,7 +31,6 @@ namespace EMR_Win.UI
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
             this.dgvConsult = new System.Windows.Forms.DataGridView();
             this.dgvTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -98,7 +97,7 @@ namespace EMR_Win.UI
             // 
             this.dgvConsult.AllowUserToAddRows = false;
             this.dgvConsult.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvConsult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -115,22 +114,14 @@ namespace EMR_Win.UI
             this.dgvTxtEmail,
             this.dgvTxtAddress,
             this.dgvTxtDoctor});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvConsult.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvConsult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvConsult.Location = new System.Drawing.Point(0, 0);
             this.dgvConsult.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.dgvConsult.Name = "dgvConsult";
             this.dgvConsult.ReadOnly = true;
             this.dgvConsult.RowHeadersWidth = 51;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvConsult.RowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvConsult.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvConsult.RowTemplate.Height = 24;
             this.dgvConsult.Size = new System.Drawing.Size(1115, 534);
             this.dgvConsult.TabIndex = 0;

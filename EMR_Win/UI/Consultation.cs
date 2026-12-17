@@ -2276,5 +2276,406 @@ namespace EMR_Win.UI
 
             Load_Recording();
         }
+
+        private void lblChiefComplaint_MouseHover(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Underline);
+        }
+
+        private void lblHOPI_MouseHover(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Underline);
+        }
+
+        private void lblPhysicalExam_MouseHover(object sender, EventArgs e)
+        {
+            lblPhysicalExam.Font = new Font(lblPhysicalExam.Font, FontStyle.Underline);
+        }
+
+        private void lblDiagnosis_MouseHover(object sender, EventArgs e)
+        {
+            lblDiagnosis.Font = new Font(lblDiagnosis.Font, FontStyle.Underline);
+        }
+
+        private void lblNoteTCAFollow_MouseHover(object sender, EventArgs e)
+        {
+            lblNoteTCAFollow.Font = new Font(lblNoteTCAFollow.Font, FontStyle.Underline);
+        }
+
+        private void lblInvestigation_MouseHover(object sender, EventArgs e)
+        {
+            lblInvestigation.Font = new Font(lblInvestigation.Font, FontStyle.Underline);
+        }
+
+        private void lblTreatment_MouseHover(object sender, EventArgs e)
+        {
+            lblTreatment.Font = new Font(lblTreatment.Font, FontStyle.Underline);
+        }
+
+        private void lblSpecial_MouseHover(object sender, EventArgs e)
+        {
+            lblSpecial.Font = new Font(lblSpecial.Font, FontStyle.Underline);
+        }
+
+        private void lblChiefComplaint_MouseLeave(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Bold);
+        }
+
+        private void lblHOPI_MouseLeave(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Bold);
+        }
+
+        private void lblPhysicalExam_MouseLeave(object sender, EventArgs e)
+        {
+            lblPhysicalExam.Font = new Font(lblPhysicalExam.Font, FontStyle.Bold);
+        }
+
+        private void lblDiagnosis_MouseLeave(object sender, EventArgs e)
+        {
+            lblDiagnosis.Font = new Font(lblDiagnosis.Font, FontStyle.Bold);
+        }
+
+        private void lblNoteTCAFollow_MouseLeave(object sender, EventArgs e)
+        {
+            lblNoteTCAFollow.Font = new Font(lblNoteTCAFollow.Font, FontStyle.Bold);
+        }
+
+        private void lblInvestigation_MouseLeave(object sender, EventArgs e)
+        {
+            lblInvestigation.Font = new Font(lblInvestigation.Font, FontStyle.Bold);
+        }
+
+        private void lblTreatment_MouseLeave(object sender, EventArgs e)
+        {
+            lblTreatment.Font = new Font(lblTreatment.Font, FontStyle.Bold);
+        }
+
+        private void lblSpecial_MouseLeave(object sender, EventArgs e)
+        {
+            lblSpecial.Font = new Font(lblSpecial.Font, FontStyle.Bold);
+        }
+
+        private void lblChiefComplaint_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxComplaint.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(1);
+            frmPrefix.ShowDialog();
+
+            richTextBoxComplaint.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblHOPI_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxHOPI.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(2);
+            frmPrefix.ShowDialog();
+
+            richTextBoxHOPI.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblPhysicalExam_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxPhyExam.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(3);
+            frmPrefix.ShowDialog();
+
+            richTextBoxPhyExam.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblDiagnosis_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxDiagnosis.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(4);
+            frmPrefix.ShowDialog();
+
+            richTextBoxDiagnosis.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblNoteTCAFollow_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxFollowUp.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(5);
+            frmPrefix.ShowDialog();
+
+            richTextBoxFollowUp.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblInvestigation_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxInvestigation.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(6);
+            frmPrefix.ShowDialog();
+
+            richTextBoxInvestigation.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblTreatment_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxTreatment.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
+            frmPrefix.ShowDialog();
+
+            richTextBoxTreatment.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private void lblSpecial_DoubleClick(object sender, EventArgs e)
+        {
+            UtilitySystem.Sys_SelectedText = richTextBoxSpecial.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
+            frmPrefix.ShowDialog();
+
+            richTextBoxSpecial.Text = UtilitySystem.Sys_SelectedText;
+        }
+
+        private string ShowInputBox(string title, string promptText, string defaultValue = "")
+        {
+            using (Form inputForm = new Form())
+            {
+                inputForm.Width = 420;
+                inputForm.Height = 170;
+                inputForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                inputForm.Text = title;
+                inputForm.StartPosition = FormStartPosition.CenterParent;
+                inputForm.MinimizeBox = false;
+                inputForm.MaximizeBox = false;
+                inputForm.Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold);
+
+                Label lblPrompt = new Label()
+                {
+                    Left = 15,
+                    Top = 15,
+                    Width = 370,
+                    Text = promptText,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
+                };
+
+                TextBox txtInput = new TextBox()
+                {
+                    Left = 15,
+                    Top = 45,
+                    Width = 370,
+                    Text = defaultValue,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
+                };
+
+                Button btnOk = new Button()
+                {
+                    Text = "OK",
+                    Left = 225,
+                    Width = 75,
+                    Height = 34,
+                    Top = 88,
+                    DialogResult = DialogResult.OK,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
+                };
+
+                Button btnCancel = new Button()
+                {
+                    Text = "Cancel",
+                    Left = 310,
+                    Width = 75,
+                    Height = 34,
+                    Top = 88,                    
+                    DialogResult = DialogResult.Cancel,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
+                };
+
+                inputForm.Controls.Add(lblPrompt);
+                inputForm.Controls.Add(txtInput);
+                inputForm.Controls.Add(btnOk);
+                inputForm.Controls.Add(btnCancel);
+
+                inputForm.AcceptButton = btnOk;
+                inputForm.CancelButton = btnCancel;
+
+                return inputForm.ShowDialog(this) == DialogResult.OK ? txtInput.Text : null;
+            }
+        }
+
+        private void richTextBoxComplaint_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxComplaint.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Chief Complaint :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=1 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',1)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxHOPI_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxHOPI.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "History of Present Illness :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=2 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',2)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxPhyExam_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxPhyExam.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Physical Exam :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=3 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',3)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxDiagnosis_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxDiagnosis.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Diagnosis :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=4 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',4)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxFollowUp_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxFollowUp.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Note / TCA / Follow Up :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=5 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',5)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxInvestigation_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxInvestigation.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Investigation :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=6 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',6)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxTreatment_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxTreatment.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Treatment :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=7 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',7)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxSpecial_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxSpecial.SelectedText;
+                string result = ShowInputBox("Save To Prefix", "Special :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=8 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',8)");
+                    }
+                }
+            }
+        }
     }
 }

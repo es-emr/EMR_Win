@@ -573,6 +573,12 @@
     <Compile Include="UI\frmPhoto.Designer.cs">
       <DependentUpon>frmPhoto.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\frmPrefix.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\frmPrefix.Designer.cs">
+      <DependentUpon>frmPrefix.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\frmReport.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -634,6 +640,12 @@
     </Compile>
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Prefix.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Prefix.designer.cs">
+      <DependentUpon>Setting_Prefix.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Diagnosis.cs">
       <SubType>Form</SubType>
@@ -871,6 +883,12 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="UI\frmPrefix.resx">
+      <DependentUpon>frmPrefix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Prefix.resx">
+      <DependentUpon>Setting_Prefix.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\WinRecorder.resx">
       <DependentUpon>WinRecorder.cs</DependentUpon>
     </EmbeddedResource>
