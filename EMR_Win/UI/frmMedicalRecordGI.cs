@@ -74,6 +74,9 @@ namespace EMR_Win.UI
 
         private void frmMedicalRecordGI_Load(object sender, EventArgs e)
         {
+            tabCtrlDoc.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabCtrlDoc.DrawItem += tabCtrlDoc_DrawItem;
+
             Customize_Theme();
             Default_Load();
             Set_Entry_Form();
@@ -999,6 +1002,40 @@ namespace EMR_Win.UI
         private void lbExit_MouseLeave(object sender, EventArgs e)
         {
             lbExit.Font = new Font(lbExit.Font, FontStyle.Regular);
+        }
+
+        private void tabCtrlDoc_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
+            }
         }
     }
 }

@@ -188,6 +188,21 @@ namespace EMR_Win.UI
             Reload_Data();
         }
 
+        private void Clear_Exam_Data()
+        {
+            txtToothCode.Text = string.Empty;
+            txtSurfaces.Text = string.Empty;
+            cboDiagnosis.SelectedIndex = -1;
+            cboProcedure.SelectedIndex = -1;
+            cboItemStatus.SelectedIndex = -1;
+            txtFee.Text = string.Empty;
+            txtItemNotes.Text = string.Empty;
+
+            txtChiefComplaint.Text = string.Empty;
+            txtClinicalFindings.Text = string.Empty;
+            txtHistory.Text = string.Empty;
+        }
+
         private void LoadPatientInfo()
         {
             if (UtilitySystem.Sys_PatientID > 0)
@@ -1315,12 +1330,18 @@ namespace EMR_Win.UI
             UtilitySql.ExecSql("Delete From Medication_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql(
-                "Insert Into Consult_Tmp (ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
-                " Values (" + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                "Insert Into Consult_Tmp (DeptID, BranchID, ConsultID, ConsultNo, TreatmentDate, AppointmentDate, VitalsDate, VitalsTime, CDate, CTime, PatientID, UserID, Updated) " +
+                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + "," + vNewID + ", 'V-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             UtilitySystem.Sys_ConsultNo = "V-" + vNewID;
+            txtConsultNo.Text = UtilitySystem.Sys_ConsultNo;
+
+            _examId = 0;
+            Clear_Exam_Data();
 
             Reload_Data();
+
+            Clear_Exam_Data();
         }
 
         private void lblNotes_MouseHover(object sender, EventArgs e)

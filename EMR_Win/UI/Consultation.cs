@@ -194,6 +194,12 @@ namespace EMR_Win.UI
 
         private void Consultation_Load(object sender, EventArgs e)
         {
+            tabConsultation.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabConsultation.DrawItem += tabConsultation_DrawItem;
+
+            tabRegistrationHis.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabRegistrationHis.DrawItem += tabRegistrationHis_DrawItem;
+
             Default_Load();
             Load_Detail();
             Bind_Data();
@@ -2658,6 +2664,74 @@ namespace EMR_Win.UI
                         UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',8)");
                     }
                 }
+            }
+        }
+
+        private void tabConsultation_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
+            }
+        }
+
+        private void tabRegistrationHis_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
             }
         }
     }

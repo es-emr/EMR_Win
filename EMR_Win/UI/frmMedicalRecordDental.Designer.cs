@@ -31,6 +31,7 @@ namespace EMR_Win.UI
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -69,6 +70,10 @@ namespace EMR_Win.UI
             this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
+            this.prefixToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.dentalProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dentalDiagnosisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
@@ -84,13 +89,6 @@ namespace EMR_Win.UI
             this.panelLeftFill = new System.Windows.Forms.Panel();
             this.panelLeftFillFill = new System.Windows.Forms.Panel();
             this.dgvVisit = new System.Windows.Forms.DataGridView();
-            this.dgvDocTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDocTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDocTxtCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDocTxtCTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDocTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvDocTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelLeftFillTop = new System.Windows.Forms.Panel();
             this.lblVistConsult = new System.Windows.Forms.Label();
             this.panelLeftTop = new System.Windows.Forms.Panel();
@@ -124,10 +122,13 @@ namespace EMR_Win.UI
             this.lblStatusDepartment = new System.Windows.Forms.ToolStripStatusLabel();
             this.lblStatusEdited = new System.Windows.Forms.ToolStripStatusLabel();
             this.panelBottom = new System.Windows.Forms.Panel();
-            this.prefixToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.dentalProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.dentalDiagnosisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.dgvDocTxtConsultID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDocTxtPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDocTxtCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDocTxtCTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDocTxtConsultNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvDocTxtDoctorName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
             this.panelLeft.SuspendLayout();
@@ -179,7 +180,7 @@ namespace EMR_Win.UI
             this.toolStripSeparator1,
             this.tspMLocation});
             this.settingMenuStrip.Name = "ctxMenuOptions";
-            this.settingMenuStrip.Size = new System.Drawing.Size(181, 176);
+            this.settingMenuStrip.Size = new System.Drawing.Size(166, 154);
             // 
             // tspMSystem
             // 
@@ -188,7 +189,7 @@ namespace EMR_Win.UI
             this.tspMenuBranch,
             this.tspMenuDepartment});
             this.tspMSystem.Name = "tspMSystem";
-            this.tspMSystem.Size = new System.Drawing.Size(180, 22);
+            this.tspMSystem.Size = new System.Drawing.Size(165, 22);
             this.tspMSystem.Text = "System Setting";
             // 
             // tspMenuSystem
@@ -217,7 +218,7 @@ namespace EMR_Win.UI
             this.tspMenuDoctorInitial,
             this.tspMenuDoctorSpecial});
             this.tspMPerson.Name = "tspMPerson";
-            this.tspMPerson.Size = new System.Drawing.Size(180, 22);
+            this.tspMPerson.Size = new System.Drawing.Size(165, 22);
             this.tspMPerson.Text = "Person Setting";
             // 
             // tspMenuPerson
@@ -247,7 +248,7 @@ namespace EMR_Win.UI
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMMedicine
             // 
@@ -258,7 +259,7 @@ namespace EMR_Win.UI
             this.tspMenuGeneric,
             this.tspMenuMedicineType});
             this.tspMMedicine.Name = "tspMMedicine";
-            this.tspMMedicine.Size = new System.Drawing.Size(180, 22);
+            this.tspMMedicine.Size = new System.Drawing.Size(165, 22);
             this.tspMMedicine.Text = "Medicine Setting";
             // 
             // tspMenuMedicine
@@ -312,7 +313,7 @@ namespace EMR_Win.UI
             this.dentalProcedureToolStripMenuItem,
             this.dentalDiagnosisToolStripMenuItem});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
-            this.tspMDiagnosis.Size = new System.Drawing.Size(180, 22);
+            this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
             // 
             // tspMenuDocCategory
@@ -392,10 +393,33 @@ namespace EMR_Win.UI
             this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
             this.tspMenuSuggest.Text = "Suggest";
             // 
+            // prefixToolStripMenuItem
+            // 
+            this.prefixToolStripMenuItem.Name = "prefixToolStripMenuItem";
+            this.prefixToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.prefixToolStripMenuItem.Text = "Prefix";
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(191, 6);
+            // 
+            // dentalProcedureToolStripMenuItem
+            // 
+            this.dentalProcedureToolStripMenuItem.Name = "dentalProcedureToolStripMenuItem";
+            this.dentalProcedureToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalProcedureToolStripMenuItem.Text = "Dental Procedure";
+            // 
+            // dentalDiagnosisToolStripMenuItem
+            // 
+            this.dentalDiagnosisToolStripMenuItem.Name = "dentalDiagnosisToolStripMenuItem";
+            this.dentalDiagnosisToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalDiagnosisToolStripMenuItem.Text = "Dental Diagnosis";
+            // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMLab
             // 
@@ -403,7 +427,7 @@ namespace EMR_Win.UI
             this.tspMenuLabTestCode,
             this.tspMenuLabTestResultCode});
             this.tspMLab.Name = "tspMLab";
-            this.tspMLab.Size = new System.Drawing.Size(180, 22);
+            this.tspMLab.Size = new System.Drawing.Size(165, 22);
             this.tspMLab.Text = "Lab Setting";
             // 
             // tspMenuLabTestCode
@@ -421,7 +445,7 @@ namespace EMR_Win.UI
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(162, 6);
             // 
             // tspMLocation
             // 
@@ -432,7 +456,7 @@ namespace EMR_Win.UI
             this.tspMenuState,
             this.tspMenuNation});
             this.tspMLocation.Name = "tspMLocation";
-            this.tspMLocation.Size = new System.Drawing.Size(180, 22);
+            this.tspMLocation.Size = new System.Drawing.Size(165, 22);
             this.tspMLocation.Text = "Location Setting";
             // 
             // tspMenuVillage
@@ -505,7 +529,7 @@ namespace EMR_Win.UI
             this.dgvVisit.AllowUserToAddRows = false;
             this.dgvVisit.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvVisit.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvVisit.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVisit.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -521,85 +545,17 @@ namespace EMR_Win.UI
             this.dgvVisit.Margin = new System.Windows.Forms.Padding(2);
             this.dgvVisit.Name = "dgvVisit";
             this.dgvVisit.ReadOnly = true;
+            this.dgvVisit.RowHeadersVisible = false;
             this.dgvVisit.RowHeadersWidth = 51;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvVisit.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvVisit.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvVisit.RowTemplate.Height = 24;
             this.dgvVisit.Size = new System.Drawing.Size(338, 375);
             this.dgvVisit.TabIndex = 53;
             this.dgvVisit.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDoc_CellClick);
             this.dgvVisit.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvDoc_DataError);
             this.dgvVisit.UserDeletingRow += new System.Windows.Forms.DataGridViewRowCancelEventHandler(this.dgvDoc_UserDeletingRow);
-            // 
-            // dgvDocTxtConsultID
-            // 
-            this.dgvDocTxtConsultID.DataPropertyName = "ConsultID";
-            this.dgvDocTxtConsultID.HeaderText = "ConsultID";
-            this.dgvDocTxtConsultID.MinimumWidth = 6;
-            this.dgvDocTxtConsultID.Name = "dgvDocTxtConsultID";
-            this.dgvDocTxtConsultID.ReadOnly = true;
-            this.dgvDocTxtConsultID.Visible = false;
-            this.dgvDocTxtConsultID.Width = 125;
-            // 
-            // colConsultNo
-            // 
-            this.colConsultNo.DataPropertyName = "ConsultNo";
-            this.colConsultNo.HeaderText = "ConsultNo";
-            this.colConsultNo.Name = "colConsultNo";
-            this.colConsultNo.ReadOnly = true;
-            this.colConsultNo.Visible = false;
-            // 
-            // dgvDocTxtPatientID
-            // 
-            this.dgvDocTxtPatientID.DataPropertyName = "PatientID";
-            this.dgvDocTxtPatientID.HeaderText = "PatientID";
-            this.dgvDocTxtPatientID.MinimumWidth = 6;
-            this.dgvDocTxtPatientID.Name = "dgvDocTxtPatientID";
-            this.dgvDocTxtPatientID.ReadOnly = true;
-            this.dgvDocTxtPatientID.Visible = false;
-            this.dgvDocTxtPatientID.Width = 125;
-            // 
-            // dgvDocTxtCDate
-            // 
-            this.dgvDocTxtCDate.DataPropertyName = "CDate";
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtCDate.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvDocTxtCDate.HeaderText = "Date";
-            this.dgvDocTxtCDate.MinimumWidth = 6;
-            this.dgvDocTxtCDate.Name = "dgvDocTxtCDate";
-            this.dgvDocTxtCDate.ReadOnly = true;
-            this.dgvDocTxtCDate.Width = 80;
-            // 
-            // dgvDocTxtCTime
-            // 
-            this.dgvDocTxtCTime.DataPropertyName = "CTime";
-            this.dgvDocTxtCTime.HeaderText = "Time";
-            this.dgvDocTxtCTime.MinimumWidth = 6;
-            this.dgvDocTxtCTime.Name = "dgvDocTxtCTime";
-            this.dgvDocTxtCTime.ReadOnly = true;
-            this.dgvDocTxtCTime.Visible = false;
-            this.dgvDocTxtCTime.Width = 125;
-            // 
-            // dgvDocTxtConsultNo
-            // 
-            this.dgvDocTxtConsultNo.DataPropertyName = "ConsultNo";
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtConsultNo.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvDocTxtConsultNo.HeaderText = "ConsultNo.";
-            this.dgvDocTxtConsultNo.MinimumWidth = 6;
-            this.dgvDocTxtConsultNo.Name = "dgvDocTxtConsultNo";
-            this.dgvDocTxtConsultNo.ReadOnly = true;
-            this.dgvDocTxtConsultNo.Width = 80;
-            // 
-            // dgvDocTxtDoctorName
-            // 
-            this.dgvDocTxtDoctorName.DataPropertyName = "Doctor_Name";
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
-            this.dgvDocTxtDoctorName.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dgvDocTxtDoctorName.HeaderText = "Doctor";
-            this.dgvDocTxtDoctorName.MinimumWidth = 6;
-            this.dgvDocTxtDoctorName.Name = "dgvDocTxtDoctorName";
-            this.dgvDocTxtDoctorName.ReadOnly = true;
-            this.dgvDocTxtDoctorName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDocTxtDoctorName.Width = 120;
             // 
             // panelLeftFillTop
             // 
@@ -660,7 +616,7 @@ namespace EMR_Win.UI
             this.txtConsultID.Location = new System.Drawing.Point(46, 80);
             this.txtConsultID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(26, 20);
+            this.txtConsultID.Size = new System.Drawing.Size(26, 33);
             this.txtConsultID.TabIndex = 57;
             // 
             // txtPatientID
@@ -668,7 +624,7 @@ namespace EMR_Win.UI
             this.txtPatientID.Location = new System.Drawing.Point(19, 46);
             this.txtPatientID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(26, 20);
+            this.txtPatientID.Size = new System.Drawing.Size(26, 33);
             this.txtPatientID.TabIndex = 37;
             // 
             // btnPatientSearch
@@ -1037,37 +993,86 @@ namespace EMR_Win.UI
             this.panelBottom.Size = new System.Drawing.Size(1248, 31);
             this.panelBottom.TabIndex = 43;
             // 
-            // prefixToolStripMenuItem
+            // dgvDocTxtConsultID
             // 
-            this.prefixToolStripMenuItem.Name = "prefixToolStripMenuItem";
-            this.prefixToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.prefixToolStripMenuItem.Text = "Prefix";
+            this.dgvDocTxtConsultID.DataPropertyName = "ConsultID";
+            this.dgvDocTxtConsultID.HeaderText = "ConsultID";
+            this.dgvDocTxtConsultID.MinimumWidth = 6;
+            this.dgvDocTxtConsultID.Name = "dgvDocTxtConsultID";
+            this.dgvDocTxtConsultID.ReadOnly = true;
+            this.dgvDocTxtConsultID.Visible = false;
+            this.dgvDocTxtConsultID.Width = 125;
             // 
-            // dentalProcedureToolStripMenuItem
+            // colConsultNo
             // 
-            this.dentalProcedureToolStripMenuItem.Name = "dentalProcedureToolStripMenuItem";
-            this.dentalProcedureToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.dentalProcedureToolStripMenuItem.Text = "Dental Procedure";
+            this.colConsultNo.DataPropertyName = "ConsultNo";
+            this.colConsultNo.HeaderText = "ConsultNo";
+            this.colConsultNo.Name = "colConsultNo";
+            this.colConsultNo.ReadOnly = true;
+            this.colConsultNo.Visible = false;
             // 
-            // dentalDiagnosisToolStripMenuItem
+            // dgvDocTxtPatientID
             // 
-            this.dentalDiagnosisToolStripMenuItem.Name = "dentalDiagnosisToolStripMenuItem";
-            this.dentalDiagnosisToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
-            this.dentalDiagnosisToolStripMenuItem.Text = "Dental Diagnosis";
+            this.dgvDocTxtPatientID.DataPropertyName = "PatientID";
+            this.dgvDocTxtPatientID.HeaderText = "PatientID";
+            this.dgvDocTxtPatientID.MinimumWidth = 6;
+            this.dgvDocTxtPatientID.Name = "dgvDocTxtPatientID";
+            this.dgvDocTxtPatientID.ReadOnly = true;
+            this.dgvDocTxtPatientID.Visible = false;
+            this.dgvDocTxtPatientID.Width = 125;
             // 
-            // toolStripSeparator2
+            // dgvDocTxtCDate
             // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(191, 6);
+            this.dgvDocTxtCDate.DataPropertyName = "CDate";
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtCDate.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvDocTxtCDate.HeaderText = "Date";
+            this.dgvDocTxtCDate.MinimumWidth = 6;
+            this.dgvDocTxtCDate.Name = "dgvDocTxtCDate";
+            this.dgvDocTxtCDate.ReadOnly = true;
+            this.dgvDocTxtCDate.Width = 80;
+            // 
+            // dgvDocTxtCTime
+            // 
+            this.dgvDocTxtCTime.DataPropertyName = "CTime";
+            this.dgvDocTxtCTime.HeaderText = "Time";
+            this.dgvDocTxtCTime.MinimumWidth = 6;
+            this.dgvDocTxtCTime.Name = "dgvDocTxtCTime";
+            this.dgvDocTxtCTime.ReadOnly = true;
+            this.dgvDocTxtCTime.Visible = false;
+            this.dgvDocTxtCTime.Width = 125;
+            // 
+            // dgvDocTxtConsultNo
+            // 
+            this.dgvDocTxtConsultNo.DataPropertyName = "ConsultNo";
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtConsultNo.DefaultCellStyle = dataGridViewCellStyle3;
+            this.dgvDocTxtConsultNo.HeaderText = "ConsultNo.";
+            this.dgvDocTxtConsultNo.MinimumWidth = 6;
+            this.dgvDocTxtConsultNo.Name = "dgvDocTxtConsultNo";
+            this.dgvDocTxtConsultNo.ReadOnly = true;
+            this.dgvDocTxtConsultNo.Width = 80;
+            // 
+            // dgvDocTxtDoctorName
+            // 
+            this.dgvDocTxtDoctorName.DataPropertyName = "Doctor_Name";
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
+            this.dgvDocTxtDoctorName.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dgvDocTxtDoctorName.HeaderText = "Doctor";
+            this.dgvDocTxtDoctorName.MinimumWidth = 6;
+            this.dgvDocTxtDoctorName.Name = "dgvDocTxtDoctorName";
+            this.dgvDocTxtDoctorName.ReadOnly = true;
+            this.dgvDocTxtDoctorName.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvDocTxtDoctorName.Width = 150;
             // 
             // frmMedicalRecordDental
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1248, 639);
             this.Controls.Add(this.panelLeft);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.panelBottom);
+            this.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IsMdiContainer = true;
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "frmMedicalRecordDental";
@@ -1171,13 +1176,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuBrand;
         private System.Windows.Forms.Label lbAppointment;
         private System.Windows.Forms.Button btnAppointment;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colConsultNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtPatientID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtCDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtCTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDoctorName;
         public System.Windows.Forms.StatusStrip statusStrip1;
         public System.Windows.Forms.ToolStripStatusLabel lblStatusReady;
         public System.Windows.Forms.ToolStripStatusLabel lblStatusUser;
@@ -1189,6 +1187,13 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem dentalProcedureToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dentalDiagnosisToolStripMenuItem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colConsultNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtPatientID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtCDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtCTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDoctorName;
     }
 }
 

@@ -734,7 +734,7 @@ namespace EMR_Win.UI
                 //dgvVisitConsult.Refresh();
 
                 dtVisit = UtilitySql.GetDataTable(
-                                    "Select * From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And isnull(Deleted,0)=0 Order By ConsultID Asc",
+                                    "Select * From Visit_His Where PatientID=" + UtilitySystem.Sys_PatientID + " And DeptID=" + UtilitySystem.Sys_DeptID + " And isnull(Deleted,0)=0 Order By ConsultID Asc",
                                     fillOptions.normal);
                 bsVisit.DataSource = dtVisit;
                 dgvVisitConsult.DataSource = bsVisit;

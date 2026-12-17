@@ -537,7 +537,7 @@ namespace EMR_Win.UI
         }
 
         public void Load_Patient_Visit() {
-            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID + " Order By CDate Desc, ConsultNo", fillOptions.normal);
+            dtVisit = UtilitySql.GetDataTable("Select * From Visit_His Where PatientID= " + UtilitySystem.Sys_PatientID + " And DeptID=" + UtilitySystem.Sys_DeptID + " Order By CDate Desc, ConsultNo", fillOptions.normal);
             bsVisit.DataSource = dtVisit;
             dgvVisit.DataSource = bsVisit;
 
