@@ -1322,5 +1322,197 @@ namespace EMR_Win.UI
 
             Reload_Data();
         }
+
+        private void lblNotes_MouseHover(object sender, EventArgs e)
+        {
+            lblNotes.Font = new Font(lblNotes.Font, FontStyle.Underline);
+        }
+
+        private void lblNotes_MouseLeave(object sender, EventArgs e)
+        {
+            lblNotes.Font = new Font(lblNotes.Font, FontStyle.Regular);
+        }
+
+        private void lblChiefComplaint_MouseHover(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Underline);
+        }
+
+        private void lblChiefComplaint_MouseLeave(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Bold);
+        }
+
+        private void lblClinicalFindings_MouseHover(object sender, EventArgs e)
+        {
+            lblClinicalFindings.Font = new Font(lblClinicalFindings.Font, FontStyle.Underline);
+        }
+
+        private void lblClinicalFindings_MouseLeave(object sender, EventArgs e)
+        {
+            lblClinicalFindings.Font = new Font(lblClinicalFindings.Font, FontStyle.Bold);
+        }
+
+        private void lblHistory_MouseHover(object sender, EventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Underline);
+        }
+
+        private void lblHistory_MouseLeave(object sender, EventArgs e)
+        {
+            lblHistory.Font = new Font(lblHistory.Font, FontStyle.Bold);
+        }
+
+        private void lblNotes_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = txtItemNotes.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(35);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = txtItemNotes.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                txtItemNotes.Text = selectedText;
+                txtItemNotes.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblChiefComplaint_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = txtChiefComplaint.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(36);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = txtChiefComplaint.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                txtChiefComplaint.Text = selectedText;
+                txtChiefComplaint.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblClinicalFindings_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = txtClinicalFindings.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(37);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = txtClinicalFindings.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                txtClinicalFindings.Text = selectedText;
+                txtClinicalFindings.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblHistory_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = txtHistory.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(38);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = txtClinicalFindings.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                txtHistory.Text = selectedText;
+                txtHistory.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void txtItemNotes_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = txtItemNotes.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Notes :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=35 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',35)");
+                    }
+                }
+            }
+        }
+
+        private void txtChiefComplaint_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = txtChiefComplaint.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Chief Complaint :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=36 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',36)");
+                    }
+                }
+            }
+        }
+
+        private void txtClinicalFindings_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = txtClinicalFindings.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Clinical Findings :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=37 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',37)");
+                    }
+                }
+            }
+        }
+
+        private void txtHistory_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = txtHistory.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Historical Diagnosis :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=38 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',38)");
+                    }
+                }
+            }
+        }
     }
 }

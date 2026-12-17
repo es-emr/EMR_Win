@@ -30,6 +30,7 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             this.gPanelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnMore = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSelect = new System.Windows.Forms.Button();
@@ -44,6 +45,7 @@ namespace EMR_Win.UI
             this.gPanelTop.Angle = 90F;
             this.gPanelTop.Color1 = System.Drawing.Color.White;
             this.gPanelTop.Color2 = System.Drawing.Color.White;
+            this.gPanelTop.Controls.Add(this.btnMore);
             this.gPanelTop.Controls.Add(this.label1);
             this.gPanelTop.Controls.Add(this.btnClose);
             this.gPanelTop.Controls.Add(this.btnSelect);
@@ -52,6 +54,16 @@ namespace EMR_Win.UI
             this.gPanelTop.Name = "gPanelTop";
             this.gPanelTop.Size = new System.Drawing.Size(749, 50);
             this.gPanelTop.TabIndex = 0;
+            // 
+            // btnMore
+            // 
+            this.btnMore.Location = new System.Drawing.Point(527, 10);
+            this.btnMore.Name = "btnMore";
+            this.btnMore.Size = new System.Drawing.Size(75, 34);
+            this.btnMore.TabIndex = 3;
+            this.btnMore.Text = "&More";
+            this.btnMore.UseVisualStyleBackColor = true;
+            this.btnMore.Click += new System.EventHandler(this.btnMore_Click);
             // 
             // label1
             // 
@@ -74,7 +86,7 @@ namespace EMR_Win.UI
             // 
             // btnSelect
             // 
-            this.btnSelect.Location = new System.Drawing.Point(526, 10);
+            this.btnSelect.Location = new System.Drawing.Point(417, 10);
             this.btnSelect.Name = "btnSelect";
             this.btnSelect.Size = new System.Drawing.Size(75, 34);
             this.btnSelect.TabIndex = 0;
@@ -97,6 +109,7 @@ namespace EMR_Win.UI
             // 
             // lstPrefix
             // 
+            this.lstPrefix.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.lstPrefix.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lstPrefix.FormattingEnabled = true;
             this.lstPrefix.ItemHeight = 26;
@@ -134,5 +147,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Button btnSelect;
         private Controls.GradientPanel gPanelFill;
         private System.Windows.Forms.ListBox lstPrefix;
+        private System.Windows.Forms.Button btnMore;
     }
 }

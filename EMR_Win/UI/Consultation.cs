@@ -2359,146 +2359,129 @@ namespace EMR_Win.UI
 
         private void lblChiefComplaint_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxComplaint.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxComplaint.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(1);
             frmPrefix.ShowDialog();
 
-            richTextBoxComplaint.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxComplaint.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxComplaint.Text = selectedText;
+                richTextBoxComplaint.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblHOPI_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxHOPI.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxHOPI.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(2);
             frmPrefix.ShowDialog();
 
-            richTextBoxHOPI.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxHOPI.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxHOPI.Text = selectedText;
+                richTextBoxHOPI.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblPhysicalExam_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxPhyExam.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxPhyExam.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(3);
             frmPrefix.ShowDialog();
 
-            richTextBoxPhyExam.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxPhyExam.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxPhyExam.Text = selectedText;
+                richTextBoxPhyExam.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblDiagnosis_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxDiagnosis.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxDiagnosis.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(4);
             frmPrefix.ShowDialog();
 
-            richTextBoxDiagnosis.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxDiagnosis.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxDiagnosis.Text = selectedText;
+                richTextBoxDiagnosis.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblNoteTCAFollow_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxFollowUp.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxFollowUp.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(5);
             frmPrefix.ShowDialog();
 
-            richTextBoxFollowUp.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxFollowUp.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxFollowUp.Text = selectedText;
+                richTextBoxFollowUp.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblInvestigation_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxInvestigation.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxInvestigation.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(6);
             frmPrefix.ShowDialog();
 
-            richTextBoxInvestigation.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxInvestigation.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxInvestigation.Text = selectedText;
+                richTextBoxInvestigation.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblTreatment_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxTreatment.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxTreatment.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
             frmPrefix.ShowDialog();
 
-            richTextBoxTreatment.Text = UtilitySystem.Sys_SelectedText;
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxTreatment.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxTreatment.Text = selectedText;
+                richTextBoxTreatment.Text += UtilitySystem.Sys_SelectedText;
+            }
         }
 
         private void lblSpecial_DoubleClick(object sender, EventArgs e)
         {
-            UtilitySystem.Sys_SelectedText = richTextBoxSpecial.Text;
+            //UtilitySystem.Sys_SelectedText = richTextBoxSpecial.Text;
 
             Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
             frmPrefix.ShowDialog();
 
-            richTextBoxSpecial.Text = UtilitySystem.Sys_SelectedText;
-        }
-
-        private string ShowInputBox(string title, string promptText, string defaultValue = "")
-        {
-            using (Form inputForm = new Form())
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
             {
-                inputForm.Width = 420;
-                inputForm.Height = 170;
-                inputForm.FormBorderStyle = FormBorderStyle.FixedDialog;
-                inputForm.Text = title;
-                inputForm.StartPosition = FormStartPosition.CenterParent;
-                inputForm.MinimizeBox = false;
-                inputForm.MaximizeBox = false;
-                inputForm.Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold);
-
-                Label lblPrompt = new Label()
-                {
-                    Left = 15,
-                    Top = 15,
-                    Width = 370,
-                    Text = promptText,
-                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
-                };
-
-                TextBox txtInput = new TextBox()
-                {
-                    Left = 15,
-                    Top = 45,
-                    Width = 370,
-                    Text = defaultValue,
-                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
-                };
-
-                Button btnOk = new Button()
-                {
-                    Text = "OK",
-                    Left = 225,
-                    Width = 75,
-                    Height = 34,
-                    Top = 88,
-                    DialogResult = DialogResult.OK,
-                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
-                };
-
-                Button btnCancel = new Button()
-                {
-                    Text = "Cancel",
-                    Left = 310,
-                    Width = 75,
-                    Height = 34,
-                    Top = 88,                    
-                    DialogResult = DialogResult.Cancel,
-                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
-                };
-
-                inputForm.Controls.Add(lblPrompt);
-                inputForm.Controls.Add(txtInput);
-                inputForm.Controls.Add(btnOk);
-                inputForm.Controls.Add(btnCancel);
-
-                inputForm.AcceptButton = btnOk;
-                inputForm.CancelButton = btnCancel;
-
-                return inputForm.ShowDialog(this) == DialogResult.OK ? txtInput.Text : null;
+                string selectedText = richTextBoxSpecial.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxSpecial.Text = selectedText;
+                richTextBoxSpecial.Text += UtilitySystem.Sys_SelectedText;
             }
         }
 
@@ -2507,7 +2490,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxComplaint.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Chief Complaint :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Chief Complaint :", selectedText);
 
                 if (result != null)
                 {
@@ -2529,7 +2512,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxHOPI.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "History of Present Illness :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "History of Present Illness :", selectedText);
 
                 if (result != null)
                 {
@@ -2551,7 +2534,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxPhyExam.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Physical Exam :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Physical Exam :", selectedText);
 
                 if (result != null)
                 {
@@ -2573,7 +2556,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxDiagnosis.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Diagnosis :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Diagnosis :", selectedText);
 
                 if (result != null)
                 {
@@ -2595,7 +2578,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxFollowUp.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Note / TCA / Follow Up :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Note / TCA / Follow Up :", selectedText);
 
                 if (result != null)
                 {
@@ -2617,7 +2600,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxInvestigation.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Investigation :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Investigation :", selectedText);
 
                 if (result != null)
                 {
@@ -2639,7 +2622,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxTreatment.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Treatment :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Treatment :", selectedText);
 
                 if (result != null)
                 {
@@ -2661,7 +2644,7 @@ namespace EMR_Win.UI
             if (e.Button == MouseButtons.Right)
             {
                 string selectedText = richTextBoxSpecial.SelectedText;
-                string result = ShowInputBox("Save To Prefix", "Special :", selectedText);
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Special :", selectedText);
 
                 if (result != null)
                 {

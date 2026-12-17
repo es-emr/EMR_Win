@@ -53,27 +53,28 @@ namespace EMR_Win.UI
             {
                 lstPrefix.Items.Add(dr["Description"].ToString());
             }
-            if (!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText))
-            {
-                // Clear any previous selections first
-                lstPrefix.ClearSelected();
 
-                // Split by ';' and trim whitespace for clean matching
-                var selectedTexts = new HashSet<string>(
-                    UtilitySystem.Sys_SelectedText
-                        .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
-                        .Select(s => s.Trim())
-                );
+            //if (!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText))
+            //{
+            //    // Clear any previous selections first
+            //    lstPrefix.ClearSelected();
 
-                for (int i = 0; i < lstPrefix.Items.Count; i++)
-                {
-                    string itemText = lstPrefix.GetItemText(lstPrefix.Items[i]).Trim();
-                    if (selectedTexts.Contains(itemText))
-                    {
-                        lstPrefix.SetSelected(i, true);
-                    }
-                }
-            }
+            //    // Split by ';' and trim whitespace for clean matching
+            //    var selectedTexts = new HashSet<string>(
+            //        UtilitySystem.Sys_SelectedText
+            //            .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+            //            .Select(s => s.Trim())
+            //    );
+
+            //    for (int i = 0; i < lstPrefix.Items.Count; i++)
+            //    {
+            //        string itemText = lstPrefix.GetItemText(lstPrefix.Items[i]).Trim();
+            //        if (selectedTexts.Contains(itemText))
+            //        {
+            //            lstPrefix.SetSelected(i, true);
+            //        }
+            //    }
+            //}
         }
 
         private void btnSelect_Click(object sender, EventArgs e)
@@ -97,6 +98,14 @@ namespace EMR_Win.UI
         private void lstPrefix_DoubleClick(object sender, EventArgs e)
         {
             btnSelect_Click(sender, e);
+        }
+
+        private void btnMore_Click(object sender, EventArgs e)
+        {
+            Form frmSetup = new EMR_Win.UI.Setting.Setting_Prefix();
+            frmSetup.ShowDialog();
+            btnSelect.Focus();
+            Default_Load();
         }
     }
 }
