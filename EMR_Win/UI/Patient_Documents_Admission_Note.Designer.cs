@@ -35,13 +35,47 @@ namespace EMR_Win.UI
             this.txtAdmissionID = new System.Windows.Forms.TextBox();
             this.cboANSpecialIncharge = new System.Windows.Forms.ComboBox();
             this.cboANAdmittedBy = new System.Windows.Forms.ComboBox();
-            this.btnSave = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSaveAn = new System.Windows.Forms.Button();
+            this.btnNew = new System.Windows.Forms.Button();
             this.lblANSpecialIncharge = new System.Windows.Forms.Label();
             this.lblRegNoTitle = new System.Windows.Forms.Label();
             this.lblBedNoTitle = new System.Windows.Forms.Label();
             this.lblAdmNo = new System.Windows.Forms.Label();
             this.lblANAdmittedBy = new System.Windows.Forms.Label();
+            this.txtDocID = new System.Windows.Forms.TextBox();
             this.gradientPanelBody = new EMR_Win.Controls.GradientPanel();
+            this.txtANImpressions = new System.Windows.Forms.TextBox();
+            this.txtANSurgicalCond = new System.Windows.Forms.TextBox();
+            this.txtANExogenitalia = new System.Windows.Forms.TextBox();
+            this.txtANExtremities = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_Others = new System.Windows.Forms.TextBox();
+            this.txtANAbdomen_Spleen = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_Kidney = new System.Windows.Forms.TextBox();
+            this.txtANAbdomen_Liver = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_PalpableMass = new System.Windows.Forms.TextBox();
+            this.txtANAbdomen_Tenderness = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_Scar = new System.Windows.Forms.TextBox();
+            this.txtANAbdomen_Shape = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_Heart = new System.Windows.Forms.TextBox();
+            this.txtANThorax_Lungs = new System.Windows.Forms.TextBox();
+            this.txtANLymphNode_Breast = new System.Windows.Forms.TextBox();
+            this.txtANThorax_ChestWall = new System.Windows.Forms.TextBox();
+            this.txtANNeck_Thyroid = new System.Windows.Forms.TextBox();
+            this.txtANENT = new System.Windows.Forms.TextBox();
+            this.txtANLightReflex = new System.Windows.Forms.TextBox();
+            this.txtANCooperation = new System.Windows.Forms.TextBox();
+            this.txtANPupil = new System.Windows.Forms.TextBox();
+            this.txtANSclera = new System.Windows.Forms.TextBox();
+            this.txtANMentality = new System.Windows.Forms.TextBox();
+            this.txtANNutrition = new System.Windows.Forms.TextBox();
+            this.txtANHeadConjunctiva = new System.Windows.Forms.TextBox();
+            this.txtANDevelopment = new System.Windows.Forms.TextBox();
+            this.txtANPresentIllness = new System.Windows.Forms.RichTextBox();
+            this.txtANGeneralApperance = new System.Windows.Forms.RichTextBox();
+            this.txtANChiefComplaint = new System.Windows.Forms.RichTextBox();
             this.chkANPastIllness4 = new System.Windows.Forms.CheckBox();
             this.chkANPastIllness3 = new System.Windows.Forms.CheckBox();
             this.chkANPastIllness2 = new System.Windows.Forms.CheckBox();
@@ -91,38 +125,6 @@ namespace EMR_Win.UI
             this.dtpTime = new System.Windows.Forms.DateTimePicker();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
             this.lblDateTime = new System.Windows.Forms.Label();
-            this.txtANChiefComplaint = new System.Windows.Forms.RichTextBox();
-            this.txtANPresentIllness = new System.Windows.Forms.RichTextBox();
-            this.txtANGeneralApperance = new System.Windows.Forms.RichTextBox();
-            this.txtANDevelopment = new System.Windows.Forms.TextBox();
-            this.txtANHeadConjunctiva = new System.Windows.Forms.TextBox();
-            this.txtANMentality = new System.Windows.Forms.TextBox();
-            this.txtANPupil = new System.Windows.Forms.TextBox();
-            this.txtANENT = new System.Windows.Forms.TextBox();
-            this.txtANNeck_Thyroid = new System.Windows.Forms.TextBox();
-            this.txtANThorax_ChestWall = new System.Windows.Forms.TextBox();
-            this.txtANThorax_Lungs = new System.Windows.Forms.TextBox();
-            this.txtANAbdomen_Shape = new System.Windows.Forms.TextBox();
-            this.txtANAbdomen_Tenderness = new System.Windows.Forms.TextBox();
-            this.txtANAbdomen_Liver = new System.Windows.Forms.TextBox();
-            this.txtANAbdomen_Spleen = new System.Windows.Forms.TextBox();
-            this.txtANNutrition = new System.Windows.Forms.TextBox();
-            this.txtANSclera = new System.Windows.Forms.TextBox();
-            this.txtANCooperation = new System.Windows.Forms.TextBox();
-            this.txtANLightReflex = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_Breast = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_Heart = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_Scar = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_PalpableMass = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_Kidney = new System.Windows.Forms.TextBox();
-            this.txtANLymphNode_Others = new System.Windows.Forms.TextBox();
-            this.txtANExtremities = new System.Windows.Forms.TextBox();
-            this.txtANExogenitalia = new System.Windows.Forms.TextBox();
-            this.txtANSurgicalCond = new System.Windows.Forms.TextBox();
-            this.txtANImpressions = new System.Windows.Forms.TextBox();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnPrint = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
             this.gradientPanelHeader.SuspendLayout();
             this.gradientPanelBody.SuspendLayout();
             this.SuspendLayout();
@@ -140,12 +142,14 @@ namespace EMR_Win.UI
             this.gradientPanelHeader.Controls.Add(this.btnClose);
             this.gradientPanelHeader.Controls.Add(this.btnPrint);
             this.gradientPanelHeader.Controls.Add(this.btnDelete);
-            this.gradientPanelHeader.Controls.Add(this.btnSave);
+            this.gradientPanelHeader.Controls.Add(this.btnSaveAn);
+            this.gradientPanelHeader.Controls.Add(this.btnNew);
             this.gradientPanelHeader.Controls.Add(this.lblANSpecialIncharge);
             this.gradientPanelHeader.Controls.Add(this.lblRegNoTitle);
             this.gradientPanelHeader.Controls.Add(this.lblBedNoTitle);
             this.gradientPanelHeader.Controls.Add(this.lblAdmNo);
             this.gradientPanelHeader.Controls.Add(this.lblANAdmittedBy);
+            this.gradientPanelHeader.Controls.Add(this.txtDocID);
             this.gradientPanelHeader.Location = new System.Drawing.Point(0, 2);
             this.gradientPanelHeader.Name = "gradientPanelHeader";
             this.gradientPanelHeader.Size = new System.Drawing.Size(1460, 99);
@@ -191,15 +195,58 @@ namespace EMR_Win.UI
             this.cboANAdmittedBy.Size = new System.Drawing.Size(306, 38);
             this.cboANAdmittedBy.TabIndex = 4;
             // 
-            // btnSave
+            // btnClose
             // 
-            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.New;
-            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnSave.Location = new System.Drawing.Point(1107, 20);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(59, 44);
-            this.btnSave.TabIndex = 3;
-            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnClose.Location = new System.Drawing.Point(1381, 21);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(59, 44);
+            this.btnClose.TabIndex = 3;
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnPrint
+            // 
+            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
+            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnPrint.Location = new System.Drawing.Point(1290, 21);
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Size = new System.Drawing.Size(59, 44);
+            this.btnPrint.TabIndex = 3;
+            this.btnPrint.UseVisualStyleBackColor = true;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.delete_bin_red;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.Location = new System.Drawing.Point(1198, 20);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(59, 44);
+            this.btnDelete.TabIndex = 3;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            // 
+            // btnSaveAn
+            // 
+            this.btnSaveAn.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSaveAn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnSaveAn.Location = new System.Drawing.Point(1125, 20);
+            this.btnSaveAn.Name = "btnSaveAn";
+            this.btnSaveAn.Size = new System.Drawing.Size(59, 44);
+            this.btnSaveAn.TabIndex = 3;
+            this.btnSaveAn.UseVisualStyleBackColor = true;
+            this.btnSaveAn.Click += new System.EventHandler(this.btnSaveAn_Click);
+            // 
+            // btnNew
+            // 
+            this.btnNew.BackgroundImage = global::EMR_Win.Properties.Resources.New;
+            this.btnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnNew.Location = new System.Drawing.Point(1043, 20);
+            this.btnNew.Name = "btnNew";
+            this.btnNew.Size = new System.Drawing.Size(59, 44);
+            this.btnNew.TabIndex = 3;
+            this.btnNew.UseVisualStyleBackColor = true;
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
             // 
             // lblANSpecialIncharge
             // 
@@ -255,6 +302,14 @@ namespace EMR_Win.UI
             this.lblANAdmittedBy.Size = new System.Drawing.Size(105, 30);
             this.lblANAdmittedBy.TabIndex = 2;
             this.lblANAdmittedBy.Text = "Admitted By:";
+            // 
+            // txtDocID
+            // 
+            this.txtDocID.Location = new System.Drawing.Point(541, 56);
+            this.txtDocID.Multiline = true;
+            this.txtDocID.Name = "txtDocID";
+            this.txtDocID.Size = new System.Drawing.Size(74, 22);
+            this.txtDocID.TabIndex = 5;
             // 
             // gradientPanelBody
             // 
@@ -343,6 +398,234 @@ namespace EMR_Win.UI
             this.gradientPanelBody.Name = "gradientPanelBody";
             this.gradientPanelBody.Size = new System.Drawing.Size(1460, 670);
             this.gradientPanelBody.TabIndex = 1;
+            // 
+            // txtANImpressions
+            // 
+            this.txtANImpressions.Location = new System.Drawing.Point(319, 604);
+            this.txtANImpressions.Name = "txtANImpressions";
+            this.txtANImpressions.Size = new System.Drawing.Size(444, 37);
+            this.txtANImpressions.TabIndex = 6;
+            // 
+            // txtANSurgicalCond
+            // 
+            this.txtANSurgicalCond.Location = new System.Drawing.Point(319, 563);
+            this.txtANSurgicalCond.Name = "txtANSurgicalCond";
+            this.txtANSurgicalCond.Size = new System.Drawing.Size(444, 37);
+            this.txtANSurgicalCond.TabIndex = 6;
+            // 
+            // txtANExogenitalia
+            // 
+            this.txtANExogenitalia.Location = new System.Drawing.Point(319, 523);
+            this.txtANExogenitalia.Name = "txtANExogenitalia";
+            this.txtANExogenitalia.Size = new System.Drawing.Size(444, 37);
+            this.txtANExogenitalia.TabIndex = 6;
+            // 
+            // txtANExtremities
+            // 
+            this.txtANExtremities.Location = new System.Drawing.Point(319, 483);
+            this.txtANExtremities.Name = "txtANExtremities";
+            this.txtANExtremities.Size = new System.Drawing.Size(444, 37);
+            this.txtANExtremities.TabIndex = 6;
+            // 
+            // txtANLymphNode_Others
+            // 
+            this.txtANLymphNode_Others.Location = new System.Drawing.Point(1353, 475);
+            this.txtANLymphNode_Others.Multiline = true;
+            this.txtANLymphNode_Others.Name = "txtANLymphNode_Others";
+            this.txtANLymphNode_Others.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_Others.TabIndex = 5;
+            // 
+            // txtANAbdomen_Spleen
+            // 
+            this.txtANAbdomen_Spleen.Location = new System.Drawing.Point(1110, 503);
+            this.txtANAbdomen_Spleen.Multiline = true;
+            this.txtANAbdomen_Spleen.Name = "txtANAbdomen_Spleen";
+            this.txtANAbdomen_Spleen.Size = new System.Drawing.Size(74, 22);
+            this.txtANAbdomen_Spleen.TabIndex = 5;
+            // 
+            // txtANLymphNode_Kidney
+            // 
+            this.txtANLymphNode_Kidney.Location = new System.Drawing.Point(1353, 446);
+            this.txtANLymphNode_Kidney.Multiline = true;
+            this.txtANLymphNode_Kidney.Name = "txtANLymphNode_Kidney";
+            this.txtANLymphNode_Kidney.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_Kidney.TabIndex = 5;
+            // 
+            // txtANAbdomen_Liver
+            // 
+            this.txtANAbdomen_Liver.Location = new System.Drawing.Point(1110, 472);
+            this.txtANAbdomen_Liver.Multiline = true;
+            this.txtANAbdomen_Liver.Name = "txtANAbdomen_Liver";
+            this.txtANAbdomen_Liver.Size = new System.Drawing.Size(74, 22);
+            this.txtANAbdomen_Liver.TabIndex = 5;
+            // 
+            // txtANLymphNode_PalpableMass
+            // 
+            this.txtANLymphNode_PalpableMass.Location = new System.Drawing.Point(1353, 418);
+            this.txtANLymphNode_PalpableMass.Multiline = true;
+            this.txtANLymphNode_PalpableMass.Name = "txtANLymphNode_PalpableMass";
+            this.txtANLymphNode_PalpableMass.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_PalpableMass.TabIndex = 5;
+            // 
+            // txtANAbdomen_Tenderness
+            // 
+            this.txtANAbdomen_Tenderness.Location = new System.Drawing.Point(1110, 443);
+            this.txtANAbdomen_Tenderness.Multiline = true;
+            this.txtANAbdomen_Tenderness.Name = "txtANAbdomen_Tenderness";
+            this.txtANAbdomen_Tenderness.Size = new System.Drawing.Size(74, 22);
+            this.txtANAbdomen_Tenderness.TabIndex = 5;
+            // 
+            // txtANLymphNode_Scar
+            // 
+            this.txtANLymphNode_Scar.Location = new System.Drawing.Point(1353, 388);
+            this.txtANLymphNode_Scar.Multiline = true;
+            this.txtANLymphNode_Scar.Name = "txtANLymphNode_Scar";
+            this.txtANLymphNode_Scar.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_Scar.TabIndex = 5;
+            // 
+            // txtANAbdomen_Shape
+            // 
+            this.txtANAbdomen_Shape.Location = new System.Drawing.Point(1110, 415);
+            this.txtANAbdomen_Shape.Multiline = true;
+            this.txtANAbdomen_Shape.Name = "txtANAbdomen_Shape";
+            this.txtANAbdomen_Shape.Size = new System.Drawing.Size(74, 22);
+            this.txtANAbdomen_Shape.TabIndex = 5;
+            // 
+            // txtANLymphNode_Heart
+            // 
+            this.txtANLymphNode_Heart.Location = new System.Drawing.Point(1353, 360);
+            this.txtANLymphNode_Heart.Multiline = true;
+            this.txtANLymphNode_Heart.Name = "txtANLymphNode_Heart";
+            this.txtANLymphNode_Heart.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_Heart.TabIndex = 5;
+            // 
+            // txtANThorax_Lungs
+            // 
+            this.txtANThorax_Lungs.Location = new System.Drawing.Point(1110, 385);
+            this.txtANThorax_Lungs.Multiline = true;
+            this.txtANThorax_Lungs.Name = "txtANThorax_Lungs";
+            this.txtANThorax_Lungs.Size = new System.Drawing.Size(74, 22);
+            this.txtANThorax_Lungs.TabIndex = 5;
+            // 
+            // txtANLymphNode_Breast
+            // 
+            this.txtANLymphNode_Breast.Location = new System.Drawing.Point(1353, 330);
+            this.txtANLymphNode_Breast.Multiline = true;
+            this.txtANLymphNode_Breast.Name = "txtANLymphNode_Breast";
+            this.txtANLymphNode_Breast.Size = new System.Drawing.Size(74, 22);
+            this.txtANLymphNode_Breast.TabIndex = 5;
+            // 
+            // txtANThorax_ChestWall
+            // 
+            this.txtANThorax_ChestWall.Location = new System.Drawing.Point(1110, 357);
+            this.txtANThorax_ChestWall.Multiline = true;
+            this.txtANThorax_ChestWall.Name = "txtANThorax_ChestWall";
+            this.txtANThorax_ChestWall.Size = new System.Drawing.Size(74, 22);
+            this.txtANThorax_ChestWall.TabIndex = 5;
+            // 
+            // txtANNeck_Thyroid
+            // 
+            this.txtANNeck_Thyroid.Location = new System.Drawing.Point(1110, 327);
+            this.txtANNeck_Thyroid.Multiline = true;
+            this.txtANNeck_Thyroid.Name = "txtANNeck_Thyroid";
+            this.txtANNeck_Thyroid.Size = new System.Drawing.Size(74, 22);
+            this.txtANNeck_Thyroid.TabIndex = 5;
+            // 
+            // txtANENT
+            // 
+            this.txtANENT.Location = new System.Drawing.Point(1110, 295);
+            this.txtANENT.Multiline = true;
+            this.txtANENT.Name = "txtANENT";
+            this.txtANENT.Size = new System.Drawing.Size(74, 22);
+            this.txtANENT.TabIndex = 5;
+            // 
+            // txtANLightReflex
+            // 
+            this.txtANLightReflex.Location = new System.Drawing.Point(1353, 270);
+            this.txtANLightReflex.Multiline = true;
+            this.txtANLightReflex.Name = "txtANLightReflex";
+            this.txtANLightReflex.Size = new System.Drawing.Size(74, 22);
+            this.txtANLightReflex.TabIndex = 5;
+            // 
+            // txtANCooperation
+            // 
+            this.txtANCooperation.Location = new System.Drawing.Point(1353, 241);
+            this.txtANCooperation.Multiline = true;
+            this.txtANCooperation.Name = "txtANCooperation";
+            this.txtANCooperation.Size = new System.Drawing.Size(74, 22);
+            this.txtANCooperation.TabIndex = 5;
+            // 
+            // txtANPupil
+            // 
+            this.txtANPupil.Location = new System.Drawing.Point(1110, 265);
+            this.txtANPupil.Multiline = true;
+            this.txtANPupil.Name = "txtANPupil";
+            this.txtANPupil.Size = new System.Drawing.Size(74, 22);
+            this.txtANPupil.TabIndex = 5;
+            // 
+            // txtANSclera
+            // 
+            this.txtANSclera.Location = new System.Drawing.Point(1353, 210);
+            this.txtANSclera.Multiline = true;
+            this.txtANSclera.Name = "txtANSclera";
+            this.txtANSclera.Size = new System.Drawing.Size(74, 22);
+            this.txtANSclera.TabIndex = 5;
+            // 
+            // txtANMentality
+            // 
+            this.txtANMentality.Location = new System.Drawing.Point(1110, 236);
+            this.txtANMentality.Multiline = true;
+            this.txtANMentality.Name = "txtANMentality";
+            this.txtANMentality.Size = new System.Drawing.Size(74, 22);
+            this.txtANMentality.TabIndex = 5;
+            // 
+            // txtANNutrition
+            // 
+            this.txtANNutrition.Location = new System.Drawing.Point(1353, 177);
+            this.txtANNutrition.Multiline = true;
+            this.txtANNutrition.Name = "txtANNutrition";
+            this.txtANNutrition.Size = new System.Drawing.Size(74, 22);
+            this.txtANNutrition.TabIndex = 5;
+            // 
+            // txtANHeadConjunctiva
+            // 
+            this.txtANHeadConjunctiva.Location = new System.Drawing.Point(1110, 205);
+            this.txtANHeadConjunctiva.Multiline = true;
+            this.txtANHeadConjunctiva.Name = "txtANHeadConjunctiva";
+            this.txtANHeadConjunctiva.Size = new System.Drawing.Size(74, 22);
+            this.txtANHeadConjunctiva.TabIndex = 5;
+            // 
+            // txtANDevelopment
+            // 
+            this.txtANDevelopment.Location = new System.Drawing.Point(1110, 177);
+            this.txtANDevelopment.Multiline = true;
+            this.txtANDevelopment.Name = "txtANDevelopment";
+            this.txtANDevelopment.Size = new System.Drawing.Size(74, 22);
+            this.txtANDevelopment.TabIndex = 5;
+            // 
+            // txtANPresentIllness
+            // 
+            this.txtANPresentIllness.Location = new System.Drawing.Point(158, 161);
+            this.txtANPresentIllness.Name = "txtANPresentIllness";
+            this.txtANPresentIllness.Size = new System.Drawing.Size(623, 97);
+            this.txtANPresentIllness.TabIndex = 4;
+            this.txtANPresentIllness.Text = "";
+            // 
+            // txtANGeneralApperance
+            // 
+            this.txtANGeneralApperance.Location = new System.Drawing.Point(1110, 83);
+            this.txtANGeneralApperance.Name = "txtANGeneralApperance";
+            this.txtANGeneralApperance.Size = new System.Drawing.Size(266, 77);
+            this.txtANGeneralApperance.TabIndex = 4;
+            this.txtANGeneralApperance.Text = "";
+            // 
+            // txtANChiefComplaint
+            // 
+            this.txtANChiefComplaint.Location = new System.Drawing.Point(158, 54);
+            this.txtANChiefComplaint.Name = "txtANChiefComplaint";
+            this.txtANChiefComplaint.Size = new System.Drawing.Size(623, 97);
+            this.txtANChiefComplaint.TabIndex = 4;
+            this.txtANChiefComplaint.Text = "";
             // 
             // chkANPastIllness4
             // 
@@ -879,264 +1162,6 @@ namespace EMR_Win.UI
             this.lblDateTime.TabIndex = 0;
             this.lblDateTime.Text = "Date / Time";
             // 
-            // txtANChiefComplaint
-            // 
-            this.txtANChiefComplaint.Location = new System.Drawing.Point(158, 54);
-            this.txtANChiefComplaint.Name = "txtANChiefComplaint";
-            this.txtANChiefComplaint.Size = new System.Drawing.Size(623, 97);
-            this.txtANChiefComplaint.TabIndex = 4;
-            this.txtANChiefComplaint.Text = "";
-            // 
-            // txtANPresentIllness
-            // 
-            this.txtANPresentIllness.Location = new System.Drawing.Point(158, 161);
-            this.txtANPresentIllness.Name = "txtANPresentIllness";
-            this.txtANPresentIllness.Size = new System.Drawing.Size(623, 97);
-            this.txtANPresentIllness.TabIndex = 4;
-            this.txtANPresentIllness.Text = "";
-            // 
-            // txtANGeneralApperance
-            // 
-            this.txtANGeneralApperance.Location = new System.Drawing.Point(1110, 83);
-            this.txtANGeneralApperance.Name = "txtANGeneralApperance";
-            this.txtANGeneralApperance.Size = new System.Drawing.Size(266, 77);
-            this.txtANGeneralApperance.TabIndex = 4;
-            this.txtANGeneralApperance.Text = "";
-            // 
-            // txtANDevelopment
-            // 
-            this.txtANDevelopment.Location = new System.Drawing.Point(1110, 177);
-            this.txtANDevelopment.Multiline = true;
-            this.txtANDevelopment.Name = "txtANDevelopment";
-            this.txtANDevelopment.Size = new System.Drawing.Size(74, 22);
-            this.txtANDevelopment.TabIndex = 5;
-            // 
-            // txtANHeadConjunctiva
-            // 
-            this.txtANHeadConjunctiva.Location = new System.Drawing.Point(1110, 205);
-            this.txtANHeadConjunctiva.Multiline = true;
-            this.txtANHeadConjunctiva.Name = "txtANHeadConjunctiva";
-            this.txtANHeadConjunctiva.Size = new System.Drawing.Size(74, 22);
-            this.txtANHeadConjunctiva.TabIndex = 5;
-            // 
-            // txtANMentality
-            // 
-            this.txtANMentality.Location = new System.Drawing.Point(1110, 236);
-            this.txtANMentality.Multiline = true;
-            this.txtANMentality.Name = "txtANMentality";
-            this.txtANMentality.Size = new System.Drawing.Size(74, 22);
-            this.txtANMentality.TabIndex = 5;
-            // 
-            // txtANPupil
-            // 
-            this.txtANPupil.Location = new System.Drawing.Point(1110, 265);
-            this.txtANPupil.Multiline = true;
-            this.txtANPupil.Name = "txtANPupil";
-            this.txtANPupil.Size = new System.Drawing.Size(74, 22);
-            this.txtANPupil.TabIndex = 5;
-            // 
-            // txtANENT
-            // 
-            this.txtANENT.Location = new System.Drawing.Point(1110, 295);
-            this.txtANENT.Multiline = true;
-            this.txtANENT.Name = "txtANENT";
-            this.txtANENT.Size = new System.Drawing.Size(74, 22);
-            this.txtANENT.TabIndex = 5;
-            // 
-            // txtANNeck_Thyroid
-            // 
-            this.txtANNeck_Thyroid.Location = new System.Drawing.Point(1110, 327);
-            this.txtANNeck_Thyroid.Multiline = true;
-            this.txtANNeck_Thyroid.Name = "txtANNeck_Thyroid";
-            this.txtANNeck_Thyroid.Size = new System.Drawing.Size(74, 22);
-            this.txtANNeck_Thyroid.TabIndex = 5;
-            // 
-            // txtANThorax_ChestWall
-            // 
-            this.txtANThorax_ChestWall.Location = new System.Drawing.Point(1110, 357);
-            this.txtANThorax_ChestWall.Multiline = true;
-            this.txtANThorax_ChestWall.Name = "txtANThorax_ChestWall";
-            this.txtANThorax_ChestWall.Size = new System.Drawing.Size(74, 22);
-            this.txtANThorax_ChestWall.TabIndex = 5;
-            // 
-            // txtANThorax_Lungs
-            // 
-            this.txtANThorax_Lungs.Location = new System.Drawing.Point(1110, 385);
-            this.txtANThorax_Lungs.Multiline = true;
-            this.txtANThorax_Lungs.Name = "txtANThorax_Lungs";
-            this.txtANThorax_Lungs.Size = new System.Drawing.Size(74, 22);
-            this.txtANThorax_Lungs.TabIndex = 5;
-            // 
-            // txtANAbdomen_Shape
-            // 
-            this.txtANAbdomen_Shape.Location = new System.Drawing.Point(1110, 415);
-            this.txtANAbdomen_Shape.Multiline = true;
-            this.txtANAbdomen_Shape.Name = "txtANAbdomen_Shape";
-            this.txtANAbdomen_Shape.Size = new System.Drawing.Size(74, 22);
-            this.txtANAbdomen_Shape.TabIndex = 5;
-            // 
-            // txtANAbdomen_Tenderness
-            // 
-            this.txtANAbdomen_Tenderness.Location = new System.Drawing.Point(1110, 443);
-            this.txtANAbdomen_Tenderness.Multiline = true;
-            this.txtANAbdomen_Tenderness.Name = "txtANAbdomen_Tenderness";
-            this.txtANAbdomen_Tenderness.Size = new System.Drawing.Size(74, 22);
-            this.txtANAbdomen_Tenderness.TabIndex = 5;
-            // 
-            // txtANAbdomen_Liver
-            // 
-            this.txtANAbdomen_Liver.Location = new System.Drawing.Point(1110, 472);
-            this.txtANAbdomen_Liver.Multiline = true;
-            this.txtANAbdomen_Liver.Name = "txtANAbdomen_Liver";
-            this.txtANAbdomen_Liver.Size = new System.Drawing.Size(74, 22);
-            this.txtANAbdomen_Liver.TabIndex = 5;
-            // 
-            // txtANAbdomen_Spleen
-            // 
-            this.txtANAbdomen_Spleen.Location = new System.Drawing.Point(1110, 503);
-            this.txtANAbdomen_Spleen.Multiline = true;
-            this.txtANAbdomen_Spleen.Name = "txtANAbdomen_Spleen";
-            this.txtANAbdomen_Spleen.Size = new System.Drawing.Size(74, 22);
-            this.txtANAbdomen_Spleen.TabIndex = 5;
-            // 
-            // txtANNutrition
-            // 
-            this.txtANNutrition.Location = new System.Drawing.Point(1353, 177);
-            this.txtANNutrition.Multiline = true;
-            this.txtANNutrition.Name = "txtANNutrition";
-            this.txtANNutrition.Size = new System.Drawing.Size(74, 22);
-            this.txtANNutrition.TabIndex = 5;
-            // 
-            // txtANSclera
-            // 
-            this.txtANSclera.Location = new System.Drawing.Point(1353, 210);
-            this.txtANSclera.Multiline = true;
-            this.txtANSclera.Name = "txtANSclera";
-            this.txtANSclera.Size = new System.Drawing.Size(74, 22);
-            this.txtANSclera.TabIndex = 5;
-            // 
-            // txtANCooperation
-            // 
-            this.txtANCooperation.Location = new System.Drawing.Point(1353, 241);
-            this.txtANCooperation.Multiline = true;
-            this.txtANCooperation.Name = "txtANCooperation";
-            this.txtANCooperation.Size = new System.Drawing.Size(74, 22);
-            this.txtANCooperation.TabIndex = 5;
-            // 
-            // txtANLightReflex
-            // 
-            this.txtANLightReflex.Location = new System.Drawing.Point(1353, 270);
-            this.txtANLightReflex.Multiline = true;
-            this.txtANLightReflex.Name = "txtANLightReflex";
-            this.txtANLightReflex.Size = new System.Drawing.Size(74, 22);
-            this.txtANLightReflex.TabIndex = 5;
-            // 
-            // txtANLymphNode_Breast
-            // 
-            this.txtANLymphNode_Breast.Location = new System.Drawing.Point(1353, 330);
-            this.txtANLymphNode_Breast.Multiline = true;
-            this.txtANLymphNode_Breast.Name = "txtANLymphNode_Breast";
-            this.txtANLymphNode_Breast.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_Breast.TabIndex = 5;
-            // 
-            // txtANLymphNode_Heart
-            // 
-            this.txtANLymphNode_Heart.Location = new System.Drawing.Point(1353, 360);
-            this.txtANLymphNode_Heart.Multiline = true;
-            this.txtANLymphNode_Heart.Name = "txtANLymphNode_Heart";
-            this.txtANLymphNode_Heart.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_Heart.TabIndex = 5;
-            // 
-            // txtANLymphNode_Scar
-            // 
-            this.txtANLymphNode_Scar.Location = new System.Drawing.Point(1353, 388);
-            this.txtANLymphNode_Scar.Multiline = true;
-            this.txtANLymphNode_Scar.Name = "txtANLymphNode_Scar";
-            this.txtANLymphNode_Scar.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_Scar.TabIndex = 5;
-            // 
-            // txtANLymphNode_PalpableMass
-            // 
-            this.txtANLymphNode_PalpableMass.Location = new System.Drawing.Point(1353, 418);
-            this.txtANLymphNode_PalpableMass.Multiline = true;
-            this.txtANLymphNode_PalpableMass.Name = "txtANLymphNode_PalpableMass";
-            this.txtANLymphNode_PalpableMass.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_PalpableMass.TabIndex = 5;
-            // 
-            // txtANLymphNode_Kidney
-            // 
-            this.txtANLymphNode_Kidney.Location = new System.Drawing.Point(1353, 446);
-            this.txtANLymphNode_Kidney.Multiline = true;
-            this.txtANLymphNode_Kidney.Name = "txtANLymphNode_Kidney";
-            this.txtANLymphNode_Kidney.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_Kidney.TabIndex = 5;
-            // 
-            // txtANLymphNode_Others
-            // 
-            this.txtANLymphNode_Others.Location = new System.Drawing.Point(1353, 475);
-            this.txtANLymphNode_Others.Multiline = true;
-            this.txtANLymphNode_Others.Name = "txtANLymphNode_Others";
-            this.txtANLymphNode_Others.Size = new System.Drawing.Size(74, 22);
-            this.txtANLymphNode_Others.TabIndex = 5;
-            // 
-            // txtANExtremities
-            // 
-            this.txtANExtremities.Location = new System.Drawing.Point(319, 483);
-            this.txtANExtremities.Name = "txtANExtremities";
-            this.txtANExtremities.Size = new System.Drawing.Size(444, 37);
-            this.txtANExtremities.TabIndex = 6;
-            // 
-            // txtANExogenitalia
-            // 
-            this.txtANExogenitalia.Location = new System.Drawing.Point(319, 523);
-            this.txtANExogenitalia.Name = "txtANExogenitalia";
-            this.txtANExogenitalia.Size = new System.Drawing.Size(444, 37);
-            this.txtANExogenitalia.TabIndex = 6;
-            // 
-            // txtANSurgicalCond
-            // 
-            this.txtANSurgicalCond.Location = new System.Drawing.Point(319, 563);
-            this.txtANSurgicalCond.Name = "txtANSurgicalCond";
-            this.txtANSurgicalCond.Size = new System.Drawing.Size(444, 37);
-            this.txtANSurgicalCond.TabIndex = 6;
-            // 
-            // txtANImpressions
-            // 
-            this.txtANImpressions.Location = new System.Drawing.Point(319, 604);
-            this.txtANImpressions.Name = "txtANImpressions";
-            this.txtANImpressions.Size = new System.Drawing.Size(444, 37);
-            this.txtANImpressions.TabIndex = 6;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.delete_bin_red;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnDelete.Location = new System.Drawing.Point(1198, 20);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(59, 44);
-            this.btnDelete.TabIndex = 3;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // btnPrint
-            // 
-            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintWhite;
-            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnPrint.Location = new System.Drawing.Point(1290, 21);
-            this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(59, 44);
-            this.btnPrint.TabIndex = 3;
-            this.btnPrint.UseVisualStyleBackColor = true;
-            // 
-            // btnClose
-            // 
-            this.btnClose.BackgroundImage = global::EMR_Win.Properties.Resources.FolderClosed;
-            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnClose.Location = new System.Drawing.Point(1381, 21);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(59, 44);
-            this.btnClose.TabIndex = 3;
-            this.btnClose.UseVisualStyleBackColor = true;
-            // 
             // Patient_Documents_Admission_Note
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 30F);
@@ -1148,6 +1173,7 @@ namespace EMR_Win.UI
             this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.Name = "Patient_Documents_Admission_Note";
             this.Text = "Patient_Documents_Admission_Note";
+            this.Load += new System.EventHandler(this.Patient_Documents_Admission_Note_Load);
             this.gradientPanelHeader.ResumeLayout(false);
             this.gradientPanelHeader.PerformLayout();
             this.gradientPanelBody.ResumeLayout(false);
@@ -1214,7 +1240,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label lblRegNoTitle;
         private System.Windows.Forms.Label lblBedNoTitle;
         private System.Windows.Forms.Label lblAdmNo;
-        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnNew;
         private System.Windows.Forms.ComboBox cboANSpecialIncharge;
         private System.Windows.Forms.ComboBox cboANAdmittedBy;
         private System.Windows.Forms.TextBox txtAdmissionID;
@@ -1252,5 +1278,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnPrint;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnSaveAn;
+        private System.Windows.Forms.TextBox txtDocID;
     }
 }
