@@ -445,6 +445,21 @@ namespace EMR_Win.UI
                     frmSetting29.ShowDialog();
                     break;
 
+                case "Prefix":
+                    Form frmSetting30 = new EMR_Win.UI.Setting.Setting_Prefix();
+                    frmSetting30.ShowDialog();
+                    break;
+
+                case "Dental Procedure":
+                    Form frmSetting31 = new EMR_Win.UI.Setting.Setting_Dental_Procedure();
+                    frmSetting31.ShowDialog();
+                    break;
+
+                case "Dental Diagnosis":
+                    Form frmSetting32 = new EMR_Win.UI.Setting.Setting_Dental_Diagnosis();
+                    frmSetting32.ShowDialog();
+                    break;
+
                 default:
                     //MessageBox.Show("Unknown option clicked.");
                     break;

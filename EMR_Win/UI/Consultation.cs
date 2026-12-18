@@ -7,12 +7,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using NAudio.Wave;
+using System.IO;
 
 namespace EMR_Win.UI
 {
     public partial class Consultation : Form
     {
+        public WaveIn waveSource = null;
+        public WaveFileWriter waveFile = null;
+
+        private WaveOut player;
+
+        string srcFolderPath;
+        string srcFilePath;
+        string DestFolderPath;
+        string DestFilePath;
+
+        bool chkPause = false;
+
+        WaveFileReader waveReader;
+
         DataTable dtConsultTmp;
         BindingSource bsConsultTmp;
 
@@ -62,6 +77,71 @@ namespace EMR_Win.UI
         private bool _cancelVaccinDate = false;
 
         private bool _isCalendarOpen = false;
+
+        void waveSource_DataAvailable(object sender, WaveInEventArgs e)
+        {
+            if (waveFile != null)
+            {
+                waveFile.Write(e.Buffer, 0, e.BytesRecorded);
+                waveFile.Flush();
+            }
+        }
+
+        void waveSource_RecordingStopped(object sender, StoppedEventArgs e)
+        {
+            if (waveSource != null)
+            {
+                waveSource.Dispose();
+                waveSource = null;
+            }
+
+            if (waveFile != null)
+            {
+                waveFile.Dispose();
+                waveFile = null;
+            }
+
+            btnRecord.Enabled = true;
+        }
+
+        public void playSound(int deviceNumber)
+        {
+            if (chkPause == true)
+            {
+                chkPause = false;
+                player.Play();
+            }
+            else
+            {
+                chkPause = true;
+                disposeWave();// stop previous sounds before starting
+
+                waveReader = new NAudio.Wave.WaveFileReader(txtCurFilePath.Text);
+                var waveOut = new NAudio.Wave.WaveOut();
+                //waveOut.DeviceNumber = deviceNumber;
+                player = waveOut;
+                player.Init(waveReader);
+                player.Play();
+            }
+        }
+
+        public void disposeWave()
+        {
+            if (player != null)
+            {
+                if (player.PlaybackState == NAudio.Wave.PlaybackState.Playing)
+                {
+                    player.Stop();
+                    player.Dispose();
+                    player = null;
+                }
+            }
+            if (waveReader != null)
+            {
+                waveReader.Dispose();
+                waveReader = null;
+            }
+        }
 
         public void Customize_Theme()
         {
@@ -114,16 +194,47 @@ namespace EMR_Win.UI
 
         private void Consultation_Load(object sender, EventArgs e)
         {
+            tabConsultation.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabConsultation.DrawItem += tabConsultation_DrawItem;
+
+            tabRegistrationHis.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabRegistrationHis.DrawItem += tabRegistrationHis_DrawItem;
+
             Default_Load();
             Load_Detail();
             Bind_Data();
             Search_Patient_Info();
             Search_Visit_Info();
+            Load_Recording();
         }
 
         private void Default_Load()
         {
-            this.txtPatientID.Text = UtilitySystem.Sys_PatientID.ToString();
+            string strTmp = "";
+            strTmp = UtilitySystem.Sys_PatientID.ToString();
+            strTmp = strTmp == "" ? "0" : strTmp;
+            this.txtPatientID.Text = strTmp;
+            strTmp = UtilitySql.fExecSql("Select RegNo From Patient Where PatientID=" + txtPatientID.Text);
+            strTmp = strTmp == "" ? "0" : strTmp;
+            UtilitySystem.Sys_SelectedRegNo = strTmp;
+            this.txtRegNo.Text = strTmp;
+            strTmp = UtilitySql.fExecSql("Select Admission_ID From Patient Where PatientID=" + txtPatientID.Text);
+            strTmp = strTmp == "" ? "0" : strTmp;
+            this.txtAdmissionID.Text = strTmp;
+
+            srcFolderPath = Environment.CurrentDirectory + "\\Recordings\\Temp\\";
+            DestFolderPath = UtilitySystem.Sys_RecordingFolderPath + txtRegNo.Text + "\\" + txtConsultNo.Text + "\\";
+
+            if (!Directory.Exists(@srcFolderPath))
+            {
+                Directory.CreateDirectory(@srcFolderPath);
+            }
+            if (!Directory.Exists(@DestFolderPath))
+            {
+                Directory.CreateDirectory(@DestFolderPath);
+            }
+
+            srcFilePath = srcFolderPath + "temp.wav";
 
             UtilitySql.FillCombo(this.cmbDoctor, "Person_ID", "Person_Name", "Select Person_ID,Person_Name From Person Where isnull(Is_Doctor,0)<>0 Order By Person_Name");
             UtilitySql.FillCombo(this.cmbConsType, "ConsultType", "Name", "Select ConsultType,Name From Consult_Type Order By Name");
@@ -149,6 +260,36 @@ namespace EMR_Win.UI
             Load_Previous_History();
 
             Fill_Tree();
+        }
+
+        private void Load_Recording()
+        {
+            txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
+            txtConsultID.Text = txtConsultID.Text != "" ? txtConsultID.Text : "0";
+
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            btnRecordStop.Visible = false;
+            btnStopPlay.Visible = false;
+            btnPrevious.Visible = false;
+            if (dtRecording.Rows.Count > 1)
+            {
+                btnPlay.Visible = true;
+                btnNext.Visible = true;
+            }
+            else if (dtRecording.Rows.Count > 0)
+            {
+                btnPlay.Visible = true;
+                btnNext.Visible = false;
+            }
+            else
+            {
+                btnPlay.Visible = false;
+                btnNext.Visible = false;
+            }
         }
 
         private int GetRowInt(DataRow row, string colName)
@@ -440,6 +581,9 @@ namespace EMR_Win.UI
             {
                 this.txtConsultID.Text = dtConsultTmp.Rows[0]["ConsultID"].ToString();
                 UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
+                txtPatientID.Text = dtConsultTmp.Rows[0]["PatientID"].ToString();
+
+                Search_Patient_Info();
             }
 
             // --- ဒီနေရာကို ပြင်ပါ ---
@@ -459,6 +603,8 @@ namespace EMR_Win.UI
 
             Load_LifeStyle_Status_Check();
             Fill_Tree();
+
+            Load_Recording();
         }
 
 
@@ -512,6 +658,8 @@ namespace EMR_Win.UI
         {
             this.txtConsultID.DataBindings.Add("Text", bsConsultTmp, "ConsultID", true);
             this.txtConsultNo.DataBindings.Add("Text", bsConsultTmp, "ConsultNo", true);
+            this.txtCreateUser.DataBindings.Add("Text", bsConsultTmp, "CreateUser", true);
+            this.txtCreateDT.DataBindings.Add("Text", bsConsultTmp, "CreateDT", true);
 
             this.cmbConsType.DataBindings.Add("SelectedValue", bsConsultTmp, "ConsultType", true);
             this.cboPatientType.DataBindings.Add("SelectedValue", bsConsultTmp, "PatientType", true);
@@ -752,6 +900,9 @@ namespace EMR_Win.UI
         {
             try
             {
+                txtCreateUser.Text = string.IsNullOrEmpty(txtCreateUser.Text) ? UtilitySystem.Sys_UserID.ToString() : txtCreateUser.Text;
+                txtCreateDT.Text = string.IsNullOrEmpty(txtCreateDT.Text) ? DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt") : txtCreateDT.Text;
+
                 this.Validate();
 
                 bsConsultTmp.EndEdit();
@@ -824,7 +975,7 @@ namespace EMR_Win.UI
             frm.ShowDialog();
             if (!UtilitySystem.ChkSkip)
             {
-                UtilitySql.AppendProcedure("Patient_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("Consult_EditInsert", UtilitySystem.Sys_SelectedConsultID, UtilitySystem.Sys_UserID);
                 Reload_Data();
                 UtilitySystem.ChkSkip = true;
             }
@@ -1878,6 +2029,710 @@ namespace EMR_Win.UI
         private void dgvMedication_DataError(object sender, DataGridViewDataErrorEventArgs e)
         {
 
+        }
+
+        private void btnRecord_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                btnRecord.Enabled = false;
+                btnRecordStop.Visible = true;
+                btnRecordStop.Enabled = true;
+
+                waveSource = new WaveIn();
+                waveSource.WaveFormat = new WaveFormat(44100, 1);
+
+                waveSource.DataAvailable += new EventHandler<WaveInEventArgs>(waveSource_DataAvailable);
+                waveSource.RecordingStopped += new EventHandler<StoppedEventArgs>(waveSource_RecordingStopped);
+
+                waveFile = new WaveFileWriter(srcFilePath, waveSource.WaveFormat);
+
+                srcFolderPath = Environment.CurrentDirectory + "\\Recordings\\Temp\\";
+
+                if (!Directory.Exists(@srcFolderPath))
+                {
+                    Directory.CreateDirectory(@srcFolderPath);
+                }
+
+                waveSource.StartRecording();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media Device Missing!", UtilitySystem.Msg_Title);
+                return;
+            }
+        }
+
+        private void btnRecordStop_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                btnRecordStop.Enabled = false;
+
+                waveSource.StopRecording();
+
+                DestFolderPath = UtilitySystem.Sys_RecordingFolderPath + txtRegNo.Text + "\\" + txtConsultNo.Text + "\\";
+
+                if (!Directory.Exists(@DestFolderPath))
+                {
+                    Directory.CreateDirectory(@DestFolderPath);
+                }
+
+                string sName = DateTime.Now.ToString("yyyyMMddhhmmss") + ".wav";
+
+                DestFilePath = DestFolderPath + sName;
+
+                System.IO.File.Copy(srcFilePath, DestFilePath, true);
+
+                //Save Recording Logically
+                //txtCreateUser.Text = string.IsNullOrEmpty(txtCreateUser.Text) ? UtilitySystem.Sys_UserID.ToString() : txtCreateUser.Text;
+                //txtCreateDT.Text = string.IsNullOrEmpty(txtCreateDT.Text) ? DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt") : txtCreateDT.Text;
+
+                UtilitySql.ExecSql("Insert Into Recording (PatientID, RegNo, AdmissionID, ConsultID, ConsultNo, " +
+                    " FileName, FilePath, CreateUser, CreateDT, EditUser, EditDT) " +
+                    " Values (" + txtPatientID.Text + ", '" + txtRegNo.Text + "', " + txtAdmissionID.Text + ", " + txtConsultID.Text + ", '" + txtConsultNo.Text + "', " +
+                    " '" + sName + "', '" + DestFolderPath + "', " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_UserID + ", getdate())");
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media Device Missing!", UtilitySystem.Msg_Title);
+                return;
+            }
+        }
+
+        private void btnPlay_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i == Convert.ToInt32(txtCurFile.Text))
+                {
+                    txtCurFileName.Text = vRecord["FileName"].ToString();
+                    txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                    break;
+                }
+            }
+
+            try
+            {
+                btnStopPlay.Visible = true;
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                if (chkPause == false)
+                {
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    playSound(0);
+                    btnStopPlay.Visible = false;
+                }
+                else
+                {
+                    chkPause = false;
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PlayRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    if (player != null)
+                    {
+                        if (btnPlay.Tag == "  ")
+                        {
+                            player.Pause();
+                        }
+                        else
+                        {
+                            player.Resume();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                chkPause = false;
+                btnStopPlay.Visible = false;
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnStopPlay_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (player != null)
+                {
+                    chkPause = false;
+                    //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PlayRoundBlue_MR.png", UriKind.Relative));
+                    btnPlay.Tag = " ";
+                    // begin playback & record
+                    player.Stop();
+                    disposeWave();
+                    btnPlay.Focus();
+                    btnStopPlay.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i > Convert.ToInt32(txtCurFile.Text))
+                {
+                    if (txtCurFileName.Text != vRecord["FileName"].ToString())
+                    {
+                        txtCurFileName.Text = vRecord["FileName"].ToString();
+                        txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                        txtCurFile.Text = i.ToString();
+                        break;
+                    }
+                }
+                if (i == Convert.ToInt32(txtFileCount.Text))
+                {
+                    btnNext.Visible = false;
+                }
+                i++;
+            }
+            btnPrevious.Visible = true;
+
+            btnStopPlay.Visible = true;
+
+            try
+            {
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                btnPlay.Tag = "  ";
+                chkPause = false;
+
+                playSound(0);
+                btnStopPlay.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                Load_Recording();
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnPrevious_Click(object sender, EventArgs e)
+        {
+            DataTable dtRecording = UtilitySql.GetDataTable("Select * From Recording Where PatientID=" + txtPatientID.Text + " And ConsultID=" + txtConsultID.Text, fillOptions.normal);
+
+            txtCurFile.Text = txtCurFile.Text != "" ? txtCurFile.Text : "1";
+            txtFileCount.Text = dtRecording.Rows.Count.ToString();
+
+            int i = 1;
+            foreach (DataRow vRecord in dtRecording.Rows)
+            {
+                if (i == Convert.ToInt32(txtCurFile.Text) - 1)
+                {
+                    if (txtCurFileName.Text != vRecord["FileName"].ToString())
+                    {
+                        txtCurFileName.Text = vRecord["FileName"].ToString();
+                        txtCurFilePath.Text = vRecord["FilePath"].ToString();
+                        txtCurFile.Text = i.ToString();
+                        break;
+                    }
+                }
+                if (i == 1)
+                {
+                    btnPrevious.Visible = false;
+                }
+                i++;
+            }
+            btnNext.Visible = true;
+            btnStopPlay.Visible = true;
+            try
+            {
+                //imgPlay.ImageSource = new BitmapImage(new Uri("/EMR;component/Images/Button/PauseRoundBlue_MR.png", UriKind.Relative));
+                btnPlay.Tag = "  ";
+                chkPause = false;
+                playSound(0);
+                btnStopPlay.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                Load_Recording();
+                MessageBox.Show("Media File Missing!");
+            }
+        }
+
+        private void btnMoreRecord_Click(object sender, EventArgs e)
+        {
+            txtPatientID.Text = txtPatientID.Text != "" ? txtPatientID.Text : "0";
+            txtRegNo.Text = txtRegNo.Text != "" ? txtRegNo.Text : "0";
+            txtConsultID.Text = txtConsultID.Text != "" ? txtConsultID.Text : "0";
+            txtConsultNo.Text = txtConsultNo.Text != "" ? txtConsultNo.Text : "0";
+            UtilitySystem.Sys_PatientID = Convert.ToInt32(txtPatientID.Text);
+            UtilitySystem.Sys_SelectedRegNo = txtRegNo.Text;
+            UtilitySystem.Sys_SelectedConsultID = Convert.ToInt32(txtConsultID.Text);
+            UtilitySystem.Sys_SelectedConsultNo = txtConsultNo.Text;
+
+            WinRecorder popup = new WinRecorder();
+            popup.ShowDialog();
+
+            Load_Recording();
+        }
+
+        private void lblChiefComplaint_MouseHover(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Underline);
+        }
+
+        private void lblHOPI_MouseHover(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Underline);
+        }
+
+        private void lblPhysicalExam_MouseHover(object sender, EventArgs e)
+        {
+            lblPhysicalExam.Font = new Font(lblPhysicalExam.Font, FontStyle.Underline);
+        }
+
+        private void lblDiagnosis_MouseHover(object sender, EventArgs e)
+        {
+            lblDiagnosis.Font = new Font(lblDiagnosis.Font, FontStyle.Underline);
+        }
+
+        private void lblNoteTCAFollow_MouseHover(object sender, EventArgs e)
+        {
+            lblNoteTCAFollow.Font = new Font(lblNoteTCAFollow.Font, FontStyle.Underline);
+        }
+
+        private void lblInvestigation_MouseHover(object sender, EventArgs e)
+        {
+            lblInvestigation.Font = new Font(lblInvestigation.Font, FontStyle.Underline);
+        }
+
+        private void lblTreatment_MouseHover(object sender, EventArgs e)
+        {
+            lblTreatment.Font = new Font(lblTreatment.Font, FontStyle.Underline);
+        }
+
+        private void lblSpecial_MouseHover(object sender, EventArgs e)
+        {
+            lblSpecial.Font = new Font(lblSpecial.Font, FontStyle.Underline);
+        }
+
+        private void lblChiefComplaint_MouseLeave(object sender, EventArgs e)
+        {
+            lblChiefComplaint.Font = new Font(lblChiefComplaint.Font, FontStyle.Bold);
+        }
+
+        private void lblHOPI_MouseLeave(object sender, EventArgs e)
+        {
+            lblHOPI.Font = new Font(lblHOPI.Font, FontStyle.Bold);
+        }
+
+        private void lblPhysicalExam_MouseLeave(object sender, EventArgs e)
+        {
+            lblPhysicalExam.Font = new Font(lblPhysicalExam.Font, FontStyle.Bold);
+        }
+
+        private void lblDiagnosis_MouseLeave(object sender, EventArgs e)
+        {
+            lblDiagnosis.Font = new Font(lblDiagnosis.Font, FontStyle.Bold);
+        }
+
+        private void lblNoteTCAFollow_MouseLeave(object sender, EventArgs e)
+        {
+            lblNoteTCAFollow.Font = new Font(lblNoteTCAFollow.Font, FontStyle.Bold);
+        }
+
+        private void lblInvestigation_MouseLeave(object sender, EventArgs e)
+        {
+            lblInvestigation.Font = new Font(lblInvestigation.Font, FontStyle.Bold);
+        }
+
+        private void lblTreatment_MouseLeave(object sender, EventArgs e)
+        {
+            lblTreatment.Font = new Font(lblTreatment.Font, FontStyle.Bold);
+        }
+
+        private void lblSpecial_MouseLeave(object sender, EventArgs e)
+        {
+            lblSpecial.Font = new Font(lblSpecial.Font, FontStyle.Bold);
+        }
+
+        private void lblChiefComplaint_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxComplaint.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(1);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxComplaint.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxComplaint.Text = selectedText;
+                richTextBoxComplaint.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblHOPI_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxHOPI.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(2);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxHOPI.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxHOPI.Text = selectedText;
+                richTextBoxHOPI.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblPhysicalExam_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxPhyExam.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(3);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxPhyExam.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxPhyExam.Text = selectedText;
+                richTextBoxPhyExam.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblDiagnosis_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxDiagnosis.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(4);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxDiagnosis.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxDiagnosis.Text = selectedText;
+                richTextBoxDiagnosis.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblNoteTCAFollow_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxFollowUp.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(5);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxFollowUp.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxFollowUp.Text = selectedText;
+                richTextBoxFollowUp.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblInvestigation_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxInvestigation.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(6);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxInvestigation.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxInvestigation.Text = selectedText;
+                richTextBoxInvestigation.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblTreatment_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxTreatment.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxTreatment.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxTreatment.Text = selectedText;
+                richTextBoxTreatment.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void lblSpecial_DoubleClick(object sender, EventArgs e)
+        {
+            //UtilitySystem.Sys_SelectedText = richTextBoxSpecial.Text;
+
+            Form frmPrefix = new EMR_Win.UI.frmPrefix(7);
+            frmPrefix.ShowDialog();
+
+            if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
+            {
+                string selectedText = richTextBoxSpecial.Text;
+                selectedText = selectedText == "" ? selectedText : selectedText + "; ";
+                richTextBoxSpecial.Text = selectedText;
+                richTextBoxSpecial.Text += UtilitySystem.Sys_SelectedText;
+            }
+        }
+
+        private void richTextBoxComplaint_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxComplaint.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Chief Complaint :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=1 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',1)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxHOPI_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxHOPI.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "History of Present Illness :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=2 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',2)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxPhyExam_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxPhyExam.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Physical Exam :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=3 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',3)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxDiagnosis_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxDiagnosis.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Diagnosis :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=4 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',4)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxFollowUp_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxFollowUp.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Note / TCA / Follow Up :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=5 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',5)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxInvestigation_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxInvestigation.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Investigation :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=6 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',6)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxTreatment_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxTreatment.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Treatment :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=7 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',7)");
+                    }
+                }
+            }
+        }
+
+        private void richTextBoxSpecial_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                string selectedText = richTextBoxSpecial.SelectedText;
+                string result = UtilitySystem.ShowInputBox(this, "Save To Prefix", "Special :", selectedText);
+
+                if (result != null)
+                {
+                    if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Prefix Where PrefixTypeID=8 And Description='" + result + "'")) > 0)
+                    {
+                        MessageBox.Show("Prefix Already Exist!", UtilitySystem.Msg_Title);
+                        return;
+                    }
+                    else
+                    {
+                        UtilitySql.ExecSql("Insert Into Prefix (Description, PrefixTypeID) Values('" + result + "',8)");
+                    }
+                }
+            }
+        }
+
+        private void tabConsultation_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
+            }
+        }
+
+        private void tabRegistrationHis_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
+            }
         }
     }
 }

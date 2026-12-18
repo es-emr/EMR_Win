@@ -77,8 +77,8 @@ namespace EMR_Win.UI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.splitLeftRight = new System.Windows.Forms.SplitContainer();
             this.pnlEntryArea = new EMR_Win.Controls.GradientPanel();
@@ -348,6 +348,9 @@ namespace EMR_Win.UI
             this.lblNotes.Size = new System.Drawing.Size(52, 26);
             this.lblNotes.TabIndex = 13;
             this.lblNotes.Text = "Notes:";
+            this.lblNotes.DoubleClick += new System.EventHandler(this.lblNotes_DoubleClick);
+            this.lblNotes.MouseLeave += new System.EventHandler(this.lblNotes_MouseLeave);
+            this.lblNotes.MouseHover += new System.EventHandler(this.lblNotes_MouseHover);
             // 
             // txtItemNotes
             // 
@@ -357,6 +360,7 @@ namespace EMR_Win.UI
             this.txtItemNotes.Name = "txtItemNotes";
             this.txtItemNotes.Size = new System.Drawing.Size(192, 46);
             this.txtItemNotes.TabIndex = 14;
+            this.txtItemNotes.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtItemNotes_MouseUp);
             // 
             // btnAddToChart
             // 
@@ -470,9 +474,9 @@ namespace EMR_Win.UI
             // dgvExamItems
             // 
             this.dgvExamItems.AllowUserToAddRows = false;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvExamItems.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle31.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle31.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvExamItems.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle31;
             this.dgvExamItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvExamItems.ColumnHeadersHeight = 30;
             this.dgvExamItems.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -480,8 +484,8 @@ namespace EMR_Win.UI
             this.dgvExamItems.MultiSelect = false;
             this.dgvExamItems.Name = "dgvExamItems";
             this.dgvExamItems.ReadOnly = true;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvExamItems.RowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle32.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvExamItems.RowsDefaultCellStyle = dataGridViewCellStyle32;
             this.dgvExamItems.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvExamItems.RowTemplate.Height = 26;
             this.dgvExamItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -607,6 +611,7 @@ namespace EMR_Win.UI
             this.txtHistory.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtHistory.Size = new System.Drawing.Size(244, 329);
             this.txtHistory.TabIndex = 0;
+            this.txtHistory.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtHistory_MouseUp);
             // 
             // lblHistory
             // 
@@ -618,6 +623,9 @@ namespace EMR_Win.UI
             this.lblHistory.Size = new System.Drawing.Size(244, 22);
             this.lblHistory.TabIndex = 1;
             this.lblHistory.Text = "HISTORICAL DIAGNOSIS:";
+            this.lblHistory.DoubleClick += new System.EventHandler(this.lblHistory_DoubleClick);
+            this.lblHistory.MouseLeave += new System.EventHandler(this.lblHistory_MouseLeave);
+            this.lblHistory.MouseHover += new System.EventHandler(this.lblHistory_MouseHover);
             // 
             // txtClinicalFindings
             // 
@@ -629,6 +637,7 @@ namespace EMR_Win.UI
             this.txtClinicalFindings.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtClinicalFindings.Size = new System.Drawing.Size(244, 110);
             this.txtClinicalFindings.TabIndex = 2;
+            this.txtClinicalFindings.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtClinicalFindings_MouseUp);
             // 
             // lblClinicalFindings
             // 
@@ -640,6 +649,9 @@ namespace EMR_Win.UI
             this.lblClinicalFindings.Size = new System.Drawing.Size(244, 22);
             this.lblClinicalFindings.TabIndex = 3;
             this.lblClinicalFindings.Text = "CLINICAL FINDINGS:";
+            this.lblClinicalFindings.DoubleClick += new System.EventHandler(this.lblClinicalFindings_DoubleClick);
+            this.lblClinicalFindings.MouseLeave += new System.EventHandler(this.lblClinicalFindings_MouseLeave);
+            this.lblClinicalFindings.MouseHover += new System.EventHandler(this.lblClinicalFindings_MouseHover);
             // 
             // txtChiefComplaint
             // 
@@ -651,6 +663,7 @@ namespace EMR_Win.UI
             this.txtChiefComplaint.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtChiefComplaint.Size = new System.Drawing.Size(244, 80);
             this.txtChiefComplaint.TabIndex = 4;
+            this.txtChiefComplaint.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtChiefComplaint_MouseUp);
             // 
             // lblChiefComplaint
             // 
@@ -662,6 +675,9 @@ namespace EMR_Win.UI
             this.lblChiefComplaint.Size = new System.Drawing.Size(244, 20);
             this.lblChiefComplaint.TabIndex = 5;
             this.lblChiefComplaint.Text = "CHIEF COMPLAINT:";
+            this.lblChiefComplaint.DoubleClick += new System.EventHandler(this.lblChiefComplaint_DoubleClick);
+            this.lblChiefComplaint.MouseLeave += new System.EventHandler(this.lblChiefComplaint_MouseLeave);
+            this.lblChiefComplaint.MouseHover += new System.EventHandler(this.lblChiefComplaint_MouseHover);
             // 
             // pnlHeader
             // 

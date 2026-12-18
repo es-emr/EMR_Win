@@ -109,6 +109,9 @@ namespace EMR_Win.UI
 
         private void Registration_Load(object sender, EventArgs e)
         {
+            tabRegisteration.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabRegisteration.DrawItem += tabRegisteration_DrawItem;
+
             Customize_Theme();
             Default_Load();
             Reload_Data();
@@ -1422,6 +1425,40 @@ namespace EMR_Win.UI
             this.cboDoctor.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name", 0);
             this.cboDoctor.ValueMember = "Person_ID";
             this.cboDoctor.DisplayMember = "Person_Name";
+        }
+
+        private void tabRegisteration_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabControl tabCtrl = sender as TabControl;
+            TabPage tabPage = tabCtrl.TabPages[e.Index];
+            Rectangle tabBounds = tabCtrl.GetTabRect(e.Index);
+
+            bool isSelected = (e.State == DrawItemState.Selected);
+
+            Color textColor = isSelected ? Color.DarkGreen : Color.Black;
+            Color backColor = isSelected ? Color.White : SystemColors.Control;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, tabBounds);
+            }
+
+            FontStyle style = isSelected ? FontStyle.Bold : FontStyle.Regular;
+
+            string tabCaption = tabPage.Text.Replace("&&", "&");
+            tabCaption = tabCaption.Replace("&", "&&");
+
+            using (Font tabFont = new Font(e.Font, style))
+            {
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    tabCaption,
+                    tabFont,
+                    tabBounds,
+                    textColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                );
+            }
         }
     }
 }

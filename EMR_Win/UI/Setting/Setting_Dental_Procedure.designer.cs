@@ -48,7 +48,7 @@ namespace EMR_Win.UI.Setting
             this.panelBottom = new System.Windows.Forms.Panel();
             this.lbRows = new System.Windows.Forms.Label();
             this.AutoID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DentalDiagID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DentalProcID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvTxtName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DefaultFee = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -104,7 +104,7 @@ namespace EMR_Win.UI.Setting
             this.dgvSetup.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSetup.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.AutoID,
-            this.DentalDiagID,
+            this.DentalProcID,
             this.dgvTxtCode,
             this.dgvTxtName,
             this.DefaultFee,
@@ -271,18 +271,18 @@ namespace EMR_Win.UI.Setting
             this.AutoID.Name = "AutoID";
             this.AutoID.Visible = false;
             // 
-            // DentalDiagID
+            // DentalProcID
             // 
-            this.DentalDiagID.DataPropertyName = "DentalDiagID";
-            this.DentalDiagID.HeaderText = "DentalDiagID";
-            this.DentalDiagID.MinimumWidth = 6;
-            this.DentalDiagID.Name = "DentalDiagID";
-            this.DentalDiagID.ReadOnly = true;
-            this.DentalDiagID.Visible = false;
+            this.DentalProcID.DataPropertyName = "DentalProcID";
+            this.DentalProcID.HeaderText = "DentalProcID";
+            this.DentalProcID.MinimumWidth = 6;
+            this.DentalProcID.Name = "DentalProcID";
+            this.DentalProcID.ReadOnly = true;
+            this.DentalProcID.Visible = false;
             // 
             // dgvTxtCode
             // 
-            this.dgvTxtCode.DataPropertyName = "DiagCode";
+            this.dgvTxtCode.DataPropertyName = "ProcCode";
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.dgvTxtCode.DefaultCellStyle = dataGridViewCellStyle3;
@@ -294,7 +294,7 @@ namespace EMR_Win.UI.Setting
             // 
             // dgvTxtName
             // 
-            this.dgvTxtName.DataPropertyName = "DiagName";
+            this.dgvTxtName.DataPropertyName = "ProcName";
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold);
             this.dgvTxtName.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvTxtName.FillWeight = 500F;
@@ -375,7 +375,7 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Label lbRows;
         private System.Windows.Forms.DataGridViewTextBoxColumn AutoID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DentalDiagID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DentalProcID;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvTxtName;
         private System.Windows.Forms.DataGridViewTextBoxColumn DefaultFee;

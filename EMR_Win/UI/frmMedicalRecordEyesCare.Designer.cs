@@ -72,6 +72,10 @@ namespace EMR_Win.UI
             this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
+            this.prefixToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.dentalProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dentalDiagnosisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
@@ -785,7 +789,11 @@ namespace EMR_Win.UI
             this.tspMenuDType,
             this.tspMenuSType,
             this.tspMenuTProcedure,
-            this.tspMenuSuggest});
+            this.tspMenuSuggest,
+            this.prefixToolStripMenuItem,
+            this.toolStripSeparator2,
+            this.dentalProcedureToolStripMenuItem,
+            this.dentalDiagnosisToolStripMenuItem});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
             this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
@@ -866,6 +874,29 @@ namespace EMR_Win.UI
             this.tspMenuSuggest.Name = "tspMenuSuggest";
             this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
             this.tspMenuSuggest.Text = "Suggest";
+            // 
+            // prefixToolStripMenuItem
+            // 
+            this.prefixToolStripMenuItem.Name = "prefixToolStripMenuItem";
+            this.prefixToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.prefixToolStripMenuItem.Text = "Prefix";
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(191, 6);
+            // 
+            // dentalProcedureToolStripMenuItem
+            // 
+            this.dentalProcedureToolStripMenuItem.Name = "dentalProcedureToolStripMenuItem";
+            this.dentalProcedureToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalProcedureToolStripMenuItem.Text = "Dental Procedure";
+            // 
+            // dentalDiagnosisToolStripMenuItem
+            // 
+            this.dentalDiagnosisToolStripMenuItem.Name = "dentalDiagnosisToolStripMenuItem";
+            this.dentalDiagnosisToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalDiagnosisToolStripMenuItem.Text = "Dental Diagnosis";
             // 
             // toolStripSeparator4
             // 
@@ -5970,6 +6001,7 @@ namespace EMR_Win.UI
             this.dgvMedication.Location = new System.Drawing.Point(528, 566);
             this.dgvMedication.Name = "dgvMedication";
             this.dgvMedication.ReadOnly = true;
+            this.dgvMedication.RowHeadersVisible = false;
             this.dgvMedication.RowHeadersWidth = 51;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvMedication.RowsDefaultCellStyle = dataGridViewCellStyle3;
@@ -6270,6 +6302,7 @@ namespace EMR_Win.UI
             this.dgvVisitConsult.Location = new System.Drawing.Point(24, 176);
             this.dgvVisitConsult.Name = "dgvVisitConsult";
             this.dgvVisitConsult.ReadOnly = true;
+            this.dgvVisitConsult.RowHeadersVisible = false;
             this.dgvVisitConsult.RowHeadersWidth = 51;
             dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvVisitConsult.RowsDefaultCellStyle = dataGridViewCellStyle5;
@@ -6630,6 +6663,7 @@ namespace EMR_Win.UI
             this.dgvAllergies.Location = new System.Drawing.Point(1053, 566);
             this.dgvAllergies.Name = "dgvAllergies";
             this.dgvAllergies.ReadOnly = true;
+            this.dgvAllergies.RowHeadersVisible = false;
             this.dgvAllergies.RowHeadersWidth = 51;
             dataGridViewCellStyle7.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAllergies.RowsDefaultCellStyle = dataGridViewCellStyle7;
@@ -7578,5 +7612,9 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Label label41;
         private System.Windows.Forms.Label label42;
         private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.ToolStripMenuItem prefixToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem dentalProcedureToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dentalDiagnosisToolStripMenuItem;
     }
 }

@@ -71,6 +71,7 @@ namespace EMR_Win.UI
             this.AppTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PatientName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAppAge = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DoctorID = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.DentalDiagID = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.DentalProcID = new System.Windows.Forms.DataGridViewComboBoxColumn();
@@ -417,6 +418,7 @@ namespace EMR_Win.UI
             this.AppTime,
             this.RegNo,
             this.PatientName,
+            this.colAppAge,
             this.DoctorID,
             this.DentalDiagID,
             this.DentalProcID,
@@ -535,6 +537,13 @@ namespace EMR_Win.UI
             this.PatientName.Name = "PatientName";
             this.PatientName.ReadOnly = true;
             // 
+            // colAppAge
+            // 
+            this.colAppAge.DataPropertyName = "Age";
+            this.colAppAge.HeaderText = "Age";
+            this.colAppAge.Name = "colAppAge";
+            this.colAppAge.ReadOnly = true;
+            // 
             // DoctorID
             // 
             this.DoctorID.DataPropertyName = "DoctorID";
@@ -651,6 +660,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.DataGridViewTextBoxColumn AppTime;
         private System.Windows.Forms.DataGridViewTextBoxColumn RegNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn PatientName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAppAge;
         private System.Windows.Forms.DataGridViewComboBoxColumn DoctorID;
         private System.Windows.Forms.DataGridViewComboBoxColumn DentalDiagID;
         private System.Windows.Forms.DataGridViewComboBoxColumn DentalProcID;

@@ -201,6 +201,25 @@ namespace EMR_Win.UI
 
             string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\SearchBlueRoundCorner.jpg";
             this.btnPatientSearch.BackgroundImage = new Bitmap(vImgPath);
+
+            if (UtilitySystem.Sys_SelectedID > 0)
+            {
+                Load_App_Patient();
+            }
+        }
+
+        private void Load_App_Patient()
+        {
+            if (Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From Appointment Where AppID=" + UtilitySystem.Sys_SelectedID)) > 0)
+            {
+                txtNName.Text = UtilitySql.fExecSql("Select PatientName From Appointment Where AppID=" + UtilitySystem.Sys_SelectedID);
+                txtNAgeY.Text = UtilitySql.fExecSql("Select Age From Appointment Where AppID=" + UtilitySystem.Sys_SelectedID);
+                txtNAgeY_Validated(null, null);
+                string strTmpDate = UtilitySql.fExecSql("Select AppDate From Appointment Where AppID=" + UtilitySystem.Sys_SelectedID);
+                strTmpDate = string.IsNullOrEmpty(strTmpDate) ? DateTime.Today.ToString("dd-MMM-yyyy") : strTmpDate;
+                dtpNTranDate.Value = Convert.ToDateTime(strTmpDate);
+            }
+
         }
 
         private void btnPatientSearch_Click(object sender, EventArgs e)

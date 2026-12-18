@@ -31,6 +31,7 @@ namespace EMR_Win.UI
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -73,6 +74,10 @@ namespace EMR_Win.UI
             this.tspMenuSType = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuTProcedure = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuSuggest = new System.Windows.Forms.ToolStripMenuItem();
+            this.prefixToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.dentalProcedureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.dentalDiagnosisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.tspMLab = new System.Windows.Forms.ToolStripMenuItem();
             this.tspMenuLabTestCode = new System.Windows.Forms.ToolStripMenuItem();
@@ -329,7 +334,11 @@ namespace EMR_Win.UI
             this.tspMenuDType,
             this.tspMenuSType,
             this.tspMenuTProcedure,
-            this.tspMenuSuggest});
+            this.tspMenuSuggest,
+            this.prefixToolStripMenuItem,
+            this.toolStripSeparator2,
+            this.dentalProcedureToolStripMenuItem,
+            this.dentalDiagnosisToolStripMenuItem});
             this.tspMDiagnosis.Name = "tspMDiagnosis";
             this.tspMDiagnosis.Size = new System.Drawing.Size(165, 22);
             this.tspMDiagnosis.Text = "Diagnosis Setting";
@@ -410,6 +419,29 @@ namespace EMR_Win.UI
             this.tspMenuSuggest.Name = "tspMenuSuggest";
             this.tspMenuSuggest.Size = new System.Drawing.Size(194, 22);
             this.tspMenuSuggest.Text = "Suggest";
+            // 
+            // prefixToolStripMenuItem
+            // 
+            this.prefixToolStripMenuItem.Name = "prefixToolStripMenuItem";
+            this.prefixToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.prefixToolStripMenuItem.Text = "Prefix";
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(191, 6);
+            // 
+            // dentalProcedureToolStripMenuItem
+            // 
+            this.dentalProcedureToolStripMenuItem.Name = "dentalProcedureToolStripMenuItem";
+            this.dentalProcedureToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalProcedureToolStripMenuItem.Text = "Dental Procedure";
+            // 
+            // dentalDiagnosisToolStripMenuItem
+            // 
+            this.dentalDiagnosisToolStripMenuItem.Name = "dentalDiagnosisToolStripMenuItem";
+            this.dentalDiagnosisToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.dentalDiagnosisToolStripMenuItem.Text = "Dental Diagnosis";
             // 
             // toolStripSeparator4
             // 
@@ -524,7 +556,7 @@ namespace EMR_Win.UI
             this.dgvDoc.AllowUserToAddRows = false;
             this.dgvDoc.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDoc.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvDoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDoc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -539,7 +571,11 @@ namespace EMR_Win.UI
             this.dgvDoc.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDoc.Name = "dgvDoc";
             this.dgvDoc.ReadOnly = true;
+            this.dgvDoc.RowHeadersVisible = false;
             this.dgvDoc.RowHeadersWidth = 51;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvDoc.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvDoc.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvDoc.RowTemplate.Height = 24;
             this.dgvDoc.Size = new System.Drawing.Size(338, 384);
             this.dgvDoc.TabIndex = 53;
@@ -593,7 +629,7 @@ namespace EMR_Win.UI
             this.dgvDocTxtDocNo.DataPropertyName = "DocNo";
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold);
             this.dgvDocTxtDocNo.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvDocTxtDocNo.HeaderText = "Doc No.";
+            this.dgvDocTxtDocNo.HeaderText = "Doc:No.";
             this.dgvDocTxtDocNo.MinimumWidth = 6;
             this.dgvDocTxtDocNo.Name = "dgvDocTxtDocNo";
             this.dgvDocTxtDocNo.ReadOnly = true;
@@ -609,7 +645,7 @@ namespace EMR_Win.UI
             this.dgvDocTxtConsultant.Name = "dgvDocTxtConsultant";
             this.dgvDocTxtConsultant.ReadOnly = true;
             this.dgvDocTxtConsultant.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDocTxtConsultant.Width = 120;
+            this.dgvDocTxtConsultant.Width = 150;
             // 
             // panelLeftFillTop
             // 
@@ -626,12 +662,12 @@ namespace EMR_Win.UI
             // 
             this.lblVistConsult.BackColor = System.Drawing.Color.Transparent;
             this.lblVistConsult.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblVistConsult.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVistConsult.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVistConsult.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblVistConsult.Location = new System.Drawing.Point(18, 12);
             this.lblVistConsult.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblVistConsult.Name = "lblVistConsult";
-            this.lblVistConsult.Size = new System.Drawing.Size(121, 27);
+            this.lblVistConsult.Size = new System.Drawing.Size(171, 27);
             this.lblVistConsult.TabIndex = 51;
             this.lblVistConsult.Text = "Patient Document";
             // 
@@ -672,7 +708,7 @@ namespace EMR_Win.UI
             this.txtConsultID.Location = new System.Drawing.Point(46, 80);
             this.txtConsultID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtConsultID.Name = "txtConsultID";
-            this.txtConsultID.Size = new System.Drawing.Size(26, 20);
+            this.txtConsultID.Size = new System.Drawing.Size(26, 33);
             this.txtConsultID.TabIndex = 57;
             // 
             // txtDocTypeID
@@ -680,7 +716,7 @@ namespace EMR_Win.UI
             this.txtDocTypeID.Location = new System.Drawing.Point(19, 80);
             this.txtDocTypeID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtDocTypeID.Name = "txtDocTypeID";
-            this.txtDocTypeID.Size = new System.Drawing.Size(26, 20);
+            this.txtDocTypeID.Size = new System.Drawing.Size(26, 33);
             this.txtDocTypeID.TabIndex = 39;
             // 
             // txtPatientID
@@ -688,7 +724,7 @@ namespace EMR_Win.UI
             this.txtPatientID.Location = new System.Drawing.Point(19, 46);
             this.txtPatientID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtPatientID.Name = "txtPatientID";
-            this.txtPatientID.Size = new System.Drawing.Size(26, 20);
+            this.txtPatientID.Size = new System.Drawing.Size(26, 33);
             this.txtPatientID.TabIndex = 37;
             // 
             // btnPatientSearch
@@ -710,7 +746,7 @@ namespace EMR_Win.UI
             this.txtDocID.Location = new System.Drawing.Point(48, 46);
             this.txtDocID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtDocID.Name = "txtDocID";
-            this.txtDocID.Size = new System.Drawing.Size(26, 20);
+            this.txtDocID.Size = new System.Drawing.Size(26, 33);
             this.txtDocID.TabIndex = 38;
             // 
             // lbGenderAge
@@ -956,9 +992,9 @@ namespace EMR_Win.UI
             this.lblTitle.Location = new System.Drawing.Point(97, 15);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(326, 33);
+            this.lblTitle.Size = new System.Drawing.Size(275, 33);
             this.lblTitle.TabIndex = 28;
-            this.lblTitle.Text = "Electronic Medical Record (Document)";
+            this.lblTitle.Text = "Electronic Medical Record (SSC)";
             // 
             // picLogo
             // 
@@ -973,12 +1009,12 @@ namespace EMR_Win.UI
             // 
             // frmMedicalRecordDocumentSSC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1248, 639);
             this.Controls.Add(this.panelLeft);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.statusStrip);
+            this.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IsMdiContainer = true;
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "frmMedicalRecordDocumentSSC";
@@ -1043,12 +1079,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.Panel panelLeftFillFill;
         private System.Windows.Forms.Panel panelLeftFillTop;
         private System.Windows.Forms.Panel panelLeftTop;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultant;
         private System.Windows.Forms.ContextMenuStrip settingMenuStrip;
         private System.Windows.Forms.ToolStripMenuItem tspMSystem;
         private System.Windows.Forms.ToolStripMenuItem tspMenuSystem;
@@ -1091,6 +1121,16 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripMenuItem tspMenuState;
         private System.Windows.Forms.ToolStripMenuItem tspMenuNation;
         private System.Windows.Forms.ToolStripMenuItem tspMenuBrand;
+        private System.Windows.Forms.ToolStripMenuItem prefixToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem dentalProcedureToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dentalDiagnosisToolStripMenuItem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtDocNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dgvDocTxtConsultant;
     }
 }
 
