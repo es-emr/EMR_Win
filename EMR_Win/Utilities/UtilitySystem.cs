@@ -201,6 +201,20 @@ namespace EMR_Win
             set { _Sys_BranchID = value; }
         }
 
+        public static int _Sys_DoctorID;
+        public static int Sys_DoctorID
+        {
+            get { return _Sys_DoctorID; }
+            set { _Sys_DoctorID = value; }
+        }
+
+        public static string _Sys_DoctorName;
+        public static string Sys_DoctorName
+        {
+            get { return _Sys_DoctorName; }
+            set { _Sys_DoctorName = value; }
+        }
+
         public static int _Sys_PatientID;
         public static int Sys_PatientID
         {
@@ -306,11 +320,200 @@ namespace EMR_Win
             set { _Sys_SelectedValue = value; }
         }
 
+        public static DateTime _Sys_StartDate;
+        public static DateTime Sys_StartDate
+        {
+            get { return _Sys_StartDate; }
+            set { _Sys_StartDate = value; }
+        }
+
+        public static DateTime _Sys_EndDate;
+        public static DateTime Sys_EndDate
+        {
+            get { return _Sys_EndDate; }
+            set { _Sys_EndDate = value; }
+        }
+
+        public static Int32 _Sys_ExtendCount;
+        public static Int32 Sys_ExtendCount
+        {
+            get { return _Sys_ExtendCount; }
+            set { _Sys_ExtendCount = value; }
+        }
+
+        public static bool _Sys_Registered;
+        public static bool Sys_Registered
+        {
+            get { return _Sys_Registered; }
+            set { _Sys_Registered = value; }
+        }
+
+        public static string _Sys_ProgPWD;
+        public static string Sys_ProgPWD
+        {
+            get { return _Sys_ProgPWD; }
+            set { _Sys_ProgPWD = value; }
+        }
+
+        public static string _Sys_ScanFolderPath;
+        public static string Sys_ScanFolderPath
+        {
+            get { return _Sys_ScanFolderPath; }
+            set { _Sys_ScanFolderPath = value; }
+        }
+
+        public static string _Sys_RecordingFolderPath;
+        public static string Sys_RecordingFolderPath
+        {
+            get { return _Sys_RecordingFolderPath; }
+            set { _Sys_RecordingFolderPath = value; }
+        }
+
         public static bool _Sys_AutoLink_iCare;
         public static bool Sys_AutoLink_iCare
         {
             get { return _Sys_AutoLink_iCare; }
             set { _Sys_AutoLink_iCare = value; }
+        }
+
+        public static bool _Sys_AutoLink_HL7;
+        public static bool Sys_AutoLink_HL7
+        {
+            get { return _Sys_AutoLink_HL7; }
+            set { _Sys_AutoLink_HL7 = value; }
+        }
+
+        private static bool _ChkSkip;
+        public static bool ChkSkip
+        {
+            get { return _ChkSkip; }
+            set { _ChkSkip = value; }
+        }
+
+        private static Boolean _Sys_ChkEntry;
+        public static Boolean Sys_ChkEntry
+        {
+            get { return _Sys_ChkEntry; }
+            set { _Sys_ChkEntry = value; }
+        }
+
+        private static Int64 _Sys_SelectedPatientID;
+        public static Int64 Sys_SelectedPatientID
+        {
+            get { return _Sys_SelectedPatientID; }
+            set { _Sys_SelectedPatientID = value; }
+        }
+
+        private static String _Sys_SelectedRegNo;
+        public static String Sys_SelectedRegNo
+        {
+            get { return _Sys_SelectedRegNo; }
+            set { _Sys_SelectedRegNo = value; }
+        }
+
+        private static String _Sys_SelectedUPregNo;
+        public static String Sys_SelectedUPregNo
+        {
+            get { return _Sys_SelectedUPregNo; }
+            set { _Sys_SelectedUPregNo = value; }
+        }
+
+        private static Int64 _Sys_SelectedAdmissionID;
+        public static Int64 Sys_SelectedAdmissionID
+        {
+            get { return _Sys_SelectedAdmissionID; }
+            set { _Sys_SelectedAdmissionID = value; }
+        }
+
+        private static String _Sys_SelectedUCode;
+        public static String Sys_SelectedUCode
+        {
+            get { return _Sys_SelectedUCode; }
+            set { _Sys_SelectedUCode = value; }
+        }
+
+        private static Int32 _Sys_SelectedGenderID;
+        public static Int32 Sys_SelectedGenderID
+        {
+            get { return _Sys_SelectedGenderID; }
+            set { _Sys_SelectedGenderID = value; }
+        }
+
+        private static String _Sys_SelectedGender;
+        public static String Sys_SelectedGender
+        {
+            get { return _Sys_SelectedGender; }
+            set { _Sys_SelectedGender = value; }
+        }
+
+        private static Int64 _Sys_SelectedConsultID;
+        public static Int64 Sys_SelectedConsultID
+        {
+            get { return _Sys_SelectedConsultID; }
+            set { _Sys_SelectedConsultID = value; }
+        }
+
+        private static String _Sys_SelectedConsultNo;
+        public static String Sys_SelectedConsultNo
+        {
+            get { return _Sys_SelectedConsultNo; }
+            set { _Sys_SelectedConsultNo = value; }
+        }
+
+        private static string _Sys_SelectedText;
+        public static string Sys_SelectedText
+        {
+            get { return _Sys_SelectedText; }
+            set { _Sys_SelectedText = value; }
+        }
+
+        private static Int32 _Sys_SelectedID;
+        public static Int32 Sys_SelectedID
+        {
+            get { return _Sys_SelectedID; }
+            set { _Sys_SelectedID = value; }
+        }
+
+        private static Int32 _Sys_SelectedDocID;
+        public static Int32 Sys_SelectedDocID
+        {
+            get { return _Sys_SelectedDocID; }
+            set { _Sys_SelectedDocID = value; }
+        }
+
+        private static Int32 _Sys_SelectedDocTypeID;
+        public static Int32 Sys_SelectedDocTypeID
+        {
+            get { return _Sys_SelectedDocTypeID; }
+            set { _Sys_SelectedDocTypeID = value; }
+        }
+
+        private static Int32 _Sys_Top;
+        public static Int32 Sys_Top
+        {
+            get { return _Sys_Top; }
+            set { _Sys_Top = value; }
+        }
+
+        private static Int32 _Sys_Left;
+        public static Int32 Sys_Left
+        {
+            get { return _Sys_Left; }
+            set { _Sys_Left = value; }
+        }
+
+        private static Int32 _Sys_Bottom;
+        public static Int32 Sys_Bottom
+        {
+            get { return _Sys_Bottom; }
+            set { _Sys_Bottom = value; }
+        }
+
+        private static Int32 _Sys_Right;
+        public static Int32 Sys_Right
+        {
+            get { return _Sys_Right; }
+            set { _Sys_Right = value; }
         }
 
         #endregion
@@ -705,6 +908,25 @@ namespace EMR_Win
             }
 
             LogoPath = Application.StartupPath + "\\Images\\Logos\\" + strImgName;
+
+            string strTmp = UtilitySql.fExecSql("Select StartDate From System_Setting");
+            Sys_StartDate = string.IsNullOrEmpty(strTmp) ? DateTime.Today : Convert.ToDateTime(strTmp);
+            strTmp = UtilitySql.fExecSql("Select EndDate From System_Setting");
+            Sys_EndDate = string.IsNullOrEmpty(strTmp) ? DateTime.Today : Convert.ToDateTime(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ExtendCount From System_Setting");
+            Sys_ExtendCount = string.IsNullOrEmpty(strTmp) ? 0 : Convert.ToInt32(strTmp);
+            strTmp = UtilitySql.fExecSql("Select Registered From System_Setting");
+            Sys_Registered = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ProgrammerPWD From System_Setting");
+            Sys_ProgPWD = string.IsNullOrEmpty(strTmp) ? "KK" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select ScanFolderPath From System_Setting");
+            Sys_ScanFolderPath = string.IsNullOrEmpty(strTmp) ? Application.StartupPath + "\\Images\\ScannedImages\\" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select RecordingFolderPath From System_Setting");
+            Sys_RecordingFolderPath = string.IsNullOrEmpty(strTmp) ? Application.StartupPath + "\\Recordings\\" : Convert.ToString(strTmp);
+            strTmp = UtilitySql.fExecSql("Select AutoLinkiCare From System_Setting");
+            Sys_AutoLink_iCare = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
+            strTmp = UtilitySql.fExecSql("Select AutoLinkHL7 From System_Setting");
+            Sys_AutoLink_HL7 = string.IsNullOrEmpty(strTmp) ? false : Convert.ToBoolean(strTmp);
         }
 
         public static bool Registration_Check()
@@ -792,6 +1014,16 @@ namespace EMR_Win
                 //frm.ShowDialog();
                 return vResult;
             }
+        }
+
+        public static DateTime Get_StartDate(int iMonth, int iYear)
+        {
+            return new DateTime(iYear, iMonth, 1);
+        }
+
+        public static DateTime Get_EndDate(int iMonth, int iYear)
+        {
+            return new DateTime(iYear, iMonth, DateTime.DaysInMonth(iYear, iMonth));
         }
 
         public static int GetID()
@@ -949,137 +1181,69 @@ namespace EMR_Win
             }
         }
 
-        private static bool _ChkSkip;
-        public static bool ChkSkip
+        public static string ShowInputBox(Form frmCalling, string title, string promptText, string defaultValue = "")
         {
-            get { return _ChkSkip; }
-            set { _ChkSkip = value; }
-        }
+            using (Form inputForm = new Form())
+            {
+                inputForm.Width = 420;
+                inputForm.Height = 170;
+                inputForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                inputForm.Text = title;
+                inputForm.StartPosition = FormStartPosition.CenterParent;
+                inputForm.MinimizeBox = false;
+                inputForm.MaximizeBox = false;
+                inputForm.Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold);
 
-        private static Boolean _Sys_ChkEntry;
-        public static Boolean Sys_ChkEntry
-        {
-            get { return _Sys_ChkEntry; }
-            set { _Sys_ChkEntry = value; }
-        }
+                Label lblPrompt = new Label()
+                {
+                    Left = 15,
+                    Top = 15,
+                    Width = 370,
+                    Text = promptText,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
+                };
 
-        private static Int64 _Sys_SelectedPatientID;
-        public static Int64 Sys_SelectedPatientID
-        {
-            get { return _Sys_SelectedPatientID; }
-            set { _Sys_SelectedPatientID = value; }
-        }
+                TextBox txtInput = new TextBox()
+                {
+                    Left = 15,
+                    Top = 45,
+                    Width = 370,
+                    Text = defaultValue,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Regular),
+                };
 
-        private static String _Sys_SelectedRegNo;
-        public static String Sys_SelectedRegNo
-        {
-            get { return _Sys_SelectedRegNo; }
-            set { _Sys_SelectedRegNo = value; }
-        }
+                Button btnOk = new Button()
+                {
+                    Text = "OK",
+                    Left = 225,
+                    Width = 75,
+                    Height = 34,
+                    Top = 88,
+                    DialogResult = DialogResult.OK,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
+                };
 
-        private static String _Sys_SelectedUPregNo;
-        public static String Sys_SelectedUPregNo
-        {
-            get { return _Sys_SelectedUPregNo; }
-            set { _Sys_SelectedUPregNo = value; }
-        }
+                Button btnCancel = new Button()
+                {
+                    Text = "Cancel",
+                    Left = 310,
+                    Width = 75,
+                    Height = 34,
+                    Top = 88,
+                    DialogResult = DialogResult.Cancel,
+                    Font = new Font("Pyidaungsu", 11.25F, FontStyle.Bold),
+                };
 
-        private static Int64 _Sys_SelectedAdmissionID;
-        public static Int64 Sys_SelectedAdmissionID
-        {
-            get { return _Sys_SelectedAdmissionID; }
-            set { _Sys_SelectedAdmissionID = value; }
-        }
+                inputForm.Controls.Add(lblPrompt);
+                inputForm.Controls.Add(txtInput);
+                inputForm.Controls.Add(btnOk);
+                inputForm.Controls.Add(btnCancel);
 
-        private static String _Sys_SelectedUCode;
-        public static String Sys_SelectedUCode
-        {
-            get { return _Sys_SelectedUCode; }
-            set { _Sys_SelectedUCode = value; }
-        }
+                inputForm.AcceptButton = btnOk;
+                inputForm.CancelButton = btnCancel;
 
-        private static Int32 _Sys_SelectedGenderID;
-        public static Int32 Sys_SelectedGenderID
-        {
-            get { return _Sys_SelectedGenderID; }
-            set { _Sys_SelectedGenderID = value; }
-        }
-
-        private static String _Sys_SelectedGender;
-        public static String Sys_SelectedGender
-        {
-            get { return _Sys_SelectedGender; }
-            set { _Sys_SelectedGender = value; }
-        }
-
-        private static Int64 _Sys_SelectedConsultID;
-        public static Int64 Sys_SelectedConsultID
-        {
-            get { return _Sys_SelectedConsultID; }
-            set { _Sys_SelectedConsultID = value; }
-        }
-
-        private static Int64 _Sys_SelectedConsultNo;
-        public static Int64 Sys_SelectedConsultNo
-        {
-            get { return _Sys_SelectedConsultNo; }
-            set { _Sys_SelectedConsultNo = value; }
-        }
-
-        private static string _Sys_SelectedText;
-        public static string Sys_SelectedText
-        {
-            get { return _Sys_SelectedText; }
-            set { _Sys_SelectedText = value; }
-        }
-
-        private static Int64 _Sys_SelectedID;
-        public static Int64 Sys_SelectedID
-        {
-            get { return _Sys_SelectedID; }
-            set { _Sys_SelectedID = value; }
-        }
-
-        private static Int32 _Sys_SelectedDocID;
-        public static Int32 Sys_SelectedDocID
-        {
-            get { return _Sys_SelectedDocID; }
-            set { _Sys_SelectedDocID = value; }
-        }
-
-        private static Int32 _Sys_SelectedDocTypeID;
-        public static Int32 Sys_SelectedDocTypeID
-        {
-            get { return _Sys_SelectedDocTypeID; }
-            set { _Sys_SelectedDocTypeID = value; }
-        }
-
-        private static Int32 _Sys_Top;
-        public static Int32 Sys_Top
-        {
-            get { return _Sys_Top; }
-            set { _Sys_Top = value; }
-        }
-
-        private static Int32 _Sys_Left;
-        public static Int32 Sys_Left
-        {
-            get { return _Sys_Left; }
-            set { _Sys_Left = value; }
-        }
-
-        private static Int32 _Sys_Bottom;
-        public static Int32 Sys_Bottom
-        {
-            get { return _Sys_Bottom; }
-            set { _Sys_Bottom = value; }
-        }
-
-        private static Int32 _Sys_Right;
-        public static Int32 Sys_Right
-        {
-            get { return _Sys_Right; }
-            set { _Sys_Right = value; }
+                return inputForm.ShowDialog(frmCalling) == DialogResult.OK ? txtInput.Text : null;
+            }
         }
 
     }

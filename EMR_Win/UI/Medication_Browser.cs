@@ -9,19 +9,21 @@ namespace EMR_Win.UI
     {
         private readonly int _patientID;
         private readonly int _consultID;
+        private readonly int _medicineID;
 
         BindingSource bsList;
         DataTable dtList;
 
-        public Medication_Browser() : this(UtilitySystem.Sys_PatientID, UtilitySystem.Sys_ConsultID)
+        public Medication_Browser() : this(UtilitySystem.Sys_PatientID, UtilitySystem.Sys_ConsultID, UtilitySystem.Sys_SelectedID)
         {
         }
 
-        public Medication_Browser(int patientID, int consultID)
+        public Medication_Browser(int patientID, int consultID, int medicineID)
         {
             InitializeComponent();
             _patientID = patientID;
             _consultID = consultID;
+            _medicineID = medicineID;
 
             this.lblAdd.Click += btnAdd_Click;
             this.lblClose.Click += btnClose_Click;
@@ -105,15 +107,21 @@ namespace EMR_Win.UI
             this.dgvMedication.AllowUserToDeleteRows = false;
             this.dgvMedication.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            btnClear_Click(null, null);
+            if (_medicineID > 0)
+            {
+                txtCode.Text = UtilitySql.fExecSql("Select Code From Medicine Where Medicine_ID=" + _medicineID);
+                btnRefresh_Click(null, null);
+            }
+            else
+            {
+                btnClear_Click(null, null);
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -147,8 +155,8 @@ namespace EMR_Win.UI
 
                 // Consultation Medication ရော Current Medication (ConsultID = 0) ပါ Medication_Tmp ထဲ ထည့်ခြင်း
                 UtilitySql.ExecSql(
-                    "Insert Into Medication_Tmp (MedicationID, MedicineID, Code, Desp, Dose, Frequency, Frequency_Unit, NumOfDay, Specification, Medicine_Type_ID, PatientID, RegNo, AdmissionID, ConsultID, Deleted, UserID, Updated) " +
-                    "Values (" + vNewID + ", " + vMedicineID + ", N'" + vCode + "', N'" + vDesp + "', " + vDose + ", " + vFreq + ", N'" + vFreqUnit + "', " + vNumOfDay + ", N'" + vSpecification + "', " + vType + ", " + vPatientId + ", N'" + vRegNo + "', " + vAdmNo + ", " + _consultID + ", 0, " + UtilitySystem.Sys_UserID + ", 1)");
+                    "Insert Into Medication_Tmp (MedicationID, MedicineID, Code, Desp, Dose, Frequency, Frequency_Unit, NumOfDay, Specification, Medicine_Type_ID, RegDate, PatientID, RegNo, AdmissionID, ConsultID, Deleted, UserID, Updated) " +
+                    "Values (" + vNewID + ", " + vMedicineID + ", N'" + vCode + "', N'" + vDesp + "', " + vDose + ", " + vFreq + ", N'" + vFreqUnit + "', " + vNumOfDay + ", N'" + vSpecification + "', " + vType + ", '" + DateTime.Today.ToString("dd-MMM-yyyy") + "', " + vPatientId + ", N'" + vRegNo + "', " + vAdmNo + ", " + _consultID + ", 0, " + UtilitySystem.Sys_UserID + ", 1)");
 
                 UtilitySystem.ChkSkip = false;
                 this.DialogResult = DialogResult.OK;
@@ -182,7 +190,13 @@ namespace EMR_Win.UI
             if (!string.IsNullOrWhiteSpace(this.txtMedDesc.Text))
             {
                 string kw = SafeSql(this.txtMedDesc.Text, 50);
-                vWhere += " And (Medicine_Name Like N'%" + kw + "%' Or Code Like N'%" + kw + "%')";
+                vWhere += " And (Code Like N'%" + kw + "%')";
+            }
+
+            if (!string.IsNullOrWhiteSpace(this.txtMedDesc.Text))
+            {
+                string kw = SafeSql(this.txtMedDesc.Text, 50);
+                vWhere += " And (Medicine_Name Like N'%" + kw + "%')";
             }
 
             int brandID = GetComboInt(this.cmbBrand);

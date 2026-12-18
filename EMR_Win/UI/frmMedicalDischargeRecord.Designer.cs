@@ -182,6 +182,7 @@ namespace EMR_Win.UI
             this.txtRoom = new System.Windows.Forms.TextBox();
             this.lblRoom = new System.Windows.Forms.Label();
             this.cboConsultants = new System.Windows.Forms.ComboBox();
+            this.txtDocDate = new System.Windows.Forms.TextBox();
             this.tabMediDisc = new System.Windows.Forms.TabPage();
             this.gradientPanel1 = new EMR_Win.Controls.GradientPanel();
             this.txtDischargeSAMA = new System.Windows.Forms.TextBox();
@@ -341,7 +342,6 @@ namespace EMR_Win.UI
             this.tspDischargeDetailPrint = new System.Windows.Forms.ToolStripMenuItem();
             this.tspCODPrint = new System.Windows.Forms.ToolStripMenuItem();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
-            this.txtDocDate = new System.Windows.Forms.TextBox();
             this.gPanelFill.SuspendLayout();
             this.tabControlBody.SuspendLayout();
             this.tabMainContent.SuspendLayout();
@@ -624,11 +624,11 @@ namespace EMR_Win.UI
             // 
             this.label42.AutoSize = true;
             this.label42.BackColor = System.Drawing.Color.Transparent;
-            this.label42.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label42.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label42.ForeColor = System.Drawing.Color.DarkGreen;
             this.label42.Location = new System.Drawing.Point(15, 22);
             this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(103, 24);
+            this.label42.Size = new System.Drawing.Size(108, 26);
             this.label42.TabIndex = 44;
             this.label42.Text = "Admission Info:";
             this.label42.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -661,11 +661,11 @@ namespace EMR_Win.UI
             // label66
             // 
             this.label66.AutoSize = true;
-            this.label66.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label66.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label66.ForeColor = System.Drawing.Color.DarkRed;
             this.label66.Location = new System.Drawing.Point(15, 456);
             this.label66.Name = "label66";
-            this.label66.Size = new System.Drawing.Size(85, 24);
+            this.label66.Size = new System.Drawing.Size(91, 26);
             this.label66.TabIndex = 94;
             this.label66.Text = "Expired Info:";
             // 
@@ -896,11 +896,11 @@ namespace EMR_Win.UI
             // label34
             // 
             this.label34.AutoSize = true;
-            this.label34.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label34.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label34.ForeColor = System.Drawing.Color.DarkBlue;
             this.label34.Location = new System.Drawing.Point(15, 225);
             this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(99, 24);
+            this.label34.Size = new System.Drawing.Size(106, 26);
             this.label34.TabIndex = 59;
             this.label34.Text = "Discharge Info:";
             // 
@@ -1915,11 +1915,11 @@ namespace EMR_Win.UI
             // 
             this.lblDocDate.AutoSize = true;
             this.lblDocDate.BackColor = System.Drawing.Color.Transparent;
-            this.lblDocDate.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDocDate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDocDate.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblDocDate.Location = new System.Drawing.Point(80, 10);
             this.lblDocDate.Name = "lblDocDate";
-            this.lblDocDate.Size = new System.Drawing.Size(81, 24);
+            this.lblDocDate.Size = new System.Drawing.Size(85, 26);
             this.lblDocDate.TabIndex = 3;
             this.lblDocDate.Text = "Date / Time";
             this.lblDocDate.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -2144,11 +2144,11 @@ namespace EMR_Win.UI
             // 
             this.lblRoom.AutoSize = true;
             this.lblRoom.BackColor = System.Drawing.Color.Transparent;
-            this.lblRoom.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRoom.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRoom.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblRoom.Location = new System.Drawing.Point(921, 12);
             this.lblRoom.Name = "lblRoom";
-            this.lblRoom.Size = new System.Drawing.Size(99, 24);
+            this.lblRoom.Size = new System.Drawing.Size(103, 26);
             this.lblRoom.TabIndex = 0;
             this.lblRoom.Text = "Room Number";
             // 
@@ -2162,6 +2162,13 @@ namespace EMR_Win.UI
             this.cboConsultants.TabIndex = 6;
             this.cboConsultants.Visible = false;
             this.cboConsultants.SelectedValueChanged += new System.EventHandler(this.cboConsultants_SelectedValueChanged);
+            // 
+            // txtDocDate
+            // 
+            this.txtDocDate.Location = new System.Drawing.Point(607, 8);
+            this.txtDocDate.Name = "txtDocDate";
+            this.txtDocDate.Size = new System.Drawing.Size(14, 31);
+            this.txtDocDate.TabIndex = 42;
             // 
             // tabMediDisc
             // 
@@ -3883,13 +3890,6 @@ namespace EMR_Win.UI
             this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
             this.imageList1.Images.SetKeyName(0, "Options.bmp");
-            // 
-            // txtDocDate
-            // 
-            this.txtDocDate.Location = new System.Drawing.Point(607, 8);
-            this.txtDocDate.Name = "txtDocDate";
-            this.txtDocDate.Size = new System.Drawing.Size(14, 31);
-            this.txtDocDate.TabIndex = 42;
             // 
             // frmMedicalDischargeRecord
             // 

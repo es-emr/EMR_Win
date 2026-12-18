@@ -139,6 +139,12 @@
   <data name="Anaesthetic" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Report\Anaesthetic.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Appointment" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\images\mainbutton\appointment.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Appointment2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\images\mainbutton\appointment2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="book_scan_czur" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\book-scan-czur.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
