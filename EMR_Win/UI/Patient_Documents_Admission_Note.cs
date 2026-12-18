@@ -64,7 +64,7 @@ namespace EMR_Win.UI
             this.cboANSpecialIncharge.ValueMember = "Person_ID";
             this.cboANSpecialIncharge.DisplayMember = "Person_Name";
 
-            dtPDAnTmp = UtilitySql.GetDataTable("Select * From Patient_Documents_Tmp Where DocTypeID=3 And CreateUser=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtPDAnTmp = UtilitySql.GetDataTable("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsPDAnTmp = new BindingSource();
             bsPDAnTmp.DataSource = dtPDAnTmp;
         }
@@ -131,14 +131,14 @@ namespace EMR_Win.UI
 
         private void Reload_Data()
         {
-            dtPDAnTmp = UtilitySql.GetDataTable("Select * From Patient_Documents_Tmp Where DocTypeID=3 And CreateUser=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtPDAnTmp = UtilitySql.GetDataTable("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsPDAnTmp.DataSource = dtPDAnTmp;
         }
 
         private void btnSaveAn_Click(object sender, EventArgs e)
         {
             bsPDAnTmp.EndEdit();
-            UtilitySql.SaveData("Select * From Patient_Documents_Tmp Where DocTypeID=3 And CreateUser=" + UtilitySystem.Sys_UserID, dtPDAnTmp);
+            UtilitySql.SaveData("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, dtPDAnTmp);
 
             UtilitySql.AppendProcedure("Patient_Documents_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
@@ -166,9 +166,9 @@ namespace EMR_Win.UI
             UtilitySql.ReturnProcedure("GetLastID", param);
             vNewID = Int32.Parse(param[1].ToString());
 
-            UtilitySql.ExecSql("Delete From Patient_Documents_Tmp Where DocTypeID=3 And CreateUser=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into Patient_Documents_Tmp (DocID, DocTypeID, PatientID, DocDate, DocTime, CreateUser, Deleted) " +
+            UtilitySql.ExecSql("Insert Into PD_Admission_Note_Tmp (DocID, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
                                "Values (" + vNewID + ", 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
