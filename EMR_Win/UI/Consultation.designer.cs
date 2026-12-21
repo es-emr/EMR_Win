@@ -354,7 +354,7 @@
             this.lblDoctor = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.cmbDoctor = new System.Windows.Forms.ComboBox();
-            this.chkDoctor = new System.Windows.Forms.CheckBox();
+            this.chkAllDoctor = new System.Windows.Forms.CheckBox();
             this.label22 = new System.Windows.Forms.Label();
             this.cboPatientType = new System.Windows.Forms.ComboBox();
             this.btnSaveClose = new System.Windows.Forms.Label();
@@ -4043,7 +4043,7 @@
             this.gradientHeader.Controls.Add(this.lblDoctor);
             this.gradientHeader.Controls.Add(this.label23);
             this.gradientHeader.Controls.Add(this.cmbDoctor);
-            this.gradientHeader.Controls.Add(this.chkDoctor);
+            this.gradientHeader.Controls.Add(this.chkAllDoctor);
             this.gradientHeader.Controls.Add(this.label22);
             this.gradientHeader.Controls.Add(this.btnMoreRecord);
             this.gradientHeader.Controls.Add(this.btnPrevious);
@@ -4182,21 +4182,22 @@
             this.cmbDoctor.TabIndex = 3;
             this.cmbDoctor.SelectedIndexChanged += new System.EventHandler(this.cmbDoctor_SelectedIndexChanged);
             // 
-            // chkDoctor
+            // chkAllDoctor
             // 
-            this.chkDoctor.AutoSize = true;
-            this.chkDoctor.BackColor = System.Drawing.Color.Transparent;
-            this.chkDoctor.Checked = true;
-            this.chkDoctor.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkDoctor.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkDoctor.Location = new System.Drawing.Point(249, 0);
-            this.chkDoctor.Margin = new System.Windows.Forms.Padding(4);
-            this.chkDoctor.Name = "chkDoctor";
-            this.chkDoctor.Size = new System.Drawing.Size(47, 30);
-            this.chkDoctor.TabIndex = 4;
-            this.chkDoctor.Text = "All";
-            this.chkDoctor.UseVisualStyleBackColor = false;
-            this.chkDoctor.Visible = false;
+            this.chkAllDoctor.AutoSize = true;
+            this.chkAllDoctor.BackColor = System.Drawing.Color.Transparent;
+            this.chkAllDoctor.Checked = true;
+            this.chkAllDoctor.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkAllDoctor.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkAllDoctor.Location = new System.Drawing.Point(249, 0);
+            this.chkAllDoctor.Margin = new System.Windows.Forms.Padding(4);
+            this.chkAllDoctor.Name = "chkAllDoctor";
+            this.chkAllDoctor.Size = new System.Drawing.Size(47, 30);
+            this.chkAllDoctor.TabIndex = 4;
+            this.chkAllDoctor.Text = "All";
+            this.chkAllDoctor.UseVisualStyleBackColor = false;
+            this.chkAllDoctor.Visible = false;
+            this.chkAllDoctor.CheckedChanged += new System.EventHandler(this.chkAllDoctor_CheckedChanged);
             // 
             // label22
             // 
@@ -4605,7 +4606,7 @@
         private System.Windows.Forms.Label lblDoctor;
         private System.Windows.Forms.ComboBox cmbDoctor;
         private System.Windows.Forms.ComboBox cmbConsType;
-        private System.Windows.Forms.CheckBox chkDoctor;
+        private System.Windows.Forms.CheckBox chkAllDoctor;
         private System.Windows.Forms.Label lblSpec;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtConsultNo;

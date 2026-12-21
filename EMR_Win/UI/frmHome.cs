@@ -128,9 +128,16 @@ namespace EMR_Win.UI
                 this.txtFilPatientName.Left = dtpEndDate.Left;
                 this.txtFilPatientName.Width = this.txtFilPatientName.Width + 110;
 
-                dgvPatient.Visible = false;
-                dgvDocument.Visible = true;
+                dgvPatient.Visible = true;
+                dgvDocument.Visible = false;
                 dgvAppointment.Visible = false;
+
+                bsPatient = new BindingSource();
+                dtPatient = new DataTable();
+
+                dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
+                bsPatient.DataSource = dtPatient;
+                dgvPatient.DataSource = bsPatient;
 
                 bsDocument = new BindingSource();
                 dtDocument = new DataTable();
@@ -556,7 +563,22 @@ namespace EMR_Win.UI
                 vStatus = -9;
             }
 
-            if ((UtilitySystem.Sys_DeptID == 2) || (UtilitySystem.Sys_DeptID == 6))
+            if (rdoByRegister.Checked)
+            {
+                //vFather, vNRC, vStateDivision, vTownship, vICDCode, vStatus
+                //UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd,vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, UtilitySystem.Sys_DeptID, vFather, vNRC, vStateDivision, vTownship, vICDCode);
+                UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, -9, vFather, vNRC, vStateDivision, vTownship, vICDCode);
+
+                dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
+                bsPatient.DataSource = dtPatient;
+                dgvPatient.DataSource = bsPatient;
+                dgvPatient.Visible = true;
+                dgvAppointment.Visible = false;
+                dgvDocument.Visible = false;
+                //dgvPatient.Invalidate();
+                //dgvPatient.Refresh();
+            }
+            else if (rdoByDocument.Checked)
             {
                 UtilitySql.AppendProcedure("Document_Search", vStart, vEnd, vDocNo, vRegNo, vAdmissionNo, vName, vAge, vPhone, vFather, vNRC, vStateDivision, vTownship, vDoctor, vICDCode, vDiagnosis, vStatus, UtilitySystem.Sys_DeptID, UtilitySystem.Sys_UserID);
 
@@ -566,37 +588,17 @@ namespace EMR_Win.UI
                 dgvPatient.Visible = false;
                 dgvAppointment.Visible = false;
                 dgvDocument.Visible = true;
-                //dgvDocument.Invalidate();
-                //dgvDocument.Refresh();
             }
-            else
+            else if(rdoByAppointment.Checked)
             {
-                if (rdoByRegister.Checked)
-                {
-                    //vFather, vNRC, vStateDivision, vTownship, vICDCode, vStatus
-                    //UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd,vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, UtilitySystem.Sys_DeptID, vFather, vNRC, vStateDivision, vTownship, vICDCode);
-                    UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmissionNo, vName, vAge, vPhone, vDoctor, -9, vDiagnosis, -9, 0, UtilitySystem.Sys_UserID, -9, vFather, vNRC, vStateDivision, vTownship, vICDCode);
-
-                    dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
-                    bsPatient.DataSource = dtPatient;
-                    dgvPatient.DataSource = bsPatient;
-                    dgvPatient.Visible = true;
-                    dgvAppointment.Visible = false;
-                    dgvDocument.Visible = false;
-                    //dgvPatient.Invalidate();
-                    //dgvPatient.Refresh();
-                }
-                else
-                {
-                    dtAppointment = UtilitySql.GetDataTable("Select * From Appointment_View " + strWhere + " Order By AppDate, AppTime, RegNo, PatientName", fillOptions.normal);
-                    bsAppointment.DataSource = dtAppointment;
-                    dgvAppointment.DataSource = bsAppointment;
-                    dgvAppointment.Visible = true;
-                    dgvPatient.Visible = false;
-                    dgvDocument.Visible = false;
-                    //dgvAppointment.Invalidate();
-                    //dgvAppointment.Refresh();
-                }
+                dtAppointment = UtilitySql.GetDataTable("Select * From Appointment_View " + strWhere + " Order By AppDate, AppTime, RegNo, PatientName", fillOptions.normal);
+                bsAppointment.DataSource = dtAppointment;
+                dgvAppointment.DataSource = bsAppointment;
+                dgvAppointment.Visible = true;
+                dgvPatient.Visible = false;
+                dgvDocument.Visible = false;
+                //dgvAppointment.Invalidate();
+                //dgvAppointment.Refresh();
             }
             
         }
@@ -858,6 +860,11 @@ namespace EMR_Win.UI
                 Form frmMain = new EMR_Win.UI.frmMedicalRecordDental(iPatientID, iConsultID);
                 frmMain.Show();
             }
+            else if (UtilitySystem.Sys_DeptID == 6)
+            {
+                Form frmMain = new EMR_Win.UI.frmMedicalRecordDocument(iPatientID, iConsultID, 0, 0);
+                frmMain.Show();
+            }
             else
             {
                 Form frmMain = new EMR_Win.UI.frmMedicalRecord(iPatientID);
@@ -898,7 +905,31 @@ namespace EMR_Win.UI
                 this.dgvDocument.Visible = false;
                 this.dgvAppointment.Visible = false;
             }
-            else
+            else if (rdoByDocument.Checked)
+            {
+                this.lblRegNo.Visible = true;
+                this.txtFilRegNo.Visible = true;
+                this.lblDocNo.Visible = false;
+                this.txtFilDocNo.Visible = false;
+
+                this.lblAdmNo.Visible = true;
+                this.txtFilAdmissionNo.Visible = true;
+                this.lblNRC.Visible = true;
+                this.txtFilNRC.Visible = true;
+                this.lblICDCode.Visible = false;
+                this.txtFilICDCode.Visible = false;
+                this.lblFather.Visible = true;
+                this.txtFilFatherName.Visible = true;
+                this.lblState.Visible = true;
+                this.cboFilStateDivision.Visible = true;
+                this.lblTownship.Visible = true;
+                this.cboFilTownship.Visible = true;
+
+                this.dgvPatient.Visible = false;
+                this.dgvDocument.Visible = true;
+                this.dgvAppointment.Visible = false;
+            }
+            else if (rdoByAppointment.Checked)
             {
                 this.lblRegNo.Visible = false;
                 this.txtFilRegNo.Visible = false;

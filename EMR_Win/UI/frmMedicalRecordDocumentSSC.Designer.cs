@@ -753,11 +753,12 @@ namespace EMR_Win.UI
             // 
             this.lbGenderAge.AutoSize = true;
             this.lbGenderAge.BackColor = System.Drawing.Color.Transparent;
-            this.lbGenderAge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbGenderAge.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbGenderAge.ForeColor = System.Drawing.Color.Green;
             this.lbGenderAge.Location = new System.Drawing.Point(98, 88);
             this.lbGenderAge.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbGenderAge.Name = "lbGenderAge";
-            this.lbGenderAge.Size = new System.Drawing.Size(89, 24);
+            this.lbGenderAge.Size = new System.Drawing.Size(92, 26);
             this.lbGenderAge.TabIndex = 32;
             this.lbGenderAge.Text = "Gender / Age";
             // 
@@ -774,11 +775,12 @@ namespace EMR_Win.UI
             // 
             this.lbName.AutoSize = true;
             this.lbName.BackColor = System.Drawing.Color.Transparent;
-            this.lbName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbName.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbName.ForeColor = System.Drawing.Color.Green;
             this.lbName.Location = new System.Drawing.Point(98, 53);
             this.lbName.Margin = new System.Windows.Forms.Padding(1, 0, 1, 0);
             this.lbName.Name = "lbName";
-            this.lbName.Size = new System.Drawing.Size(45, 24);
+            this.lbName.Size = new System.Drawing.Size(49, 26);
             this.lbName.TabIndex = 31;
             this.lbName.Text = "Name";
             // 
