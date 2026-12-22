@@ -191,8 +191,8 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Delete From PD_Anaesthetic_Record_Sheet_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(DocID, 0) <> 0");
 
             UtilitySql.ExecSql(
-                "Insert Into PD_Anaesthetic_Record_Sheet_Tmp (DocID, DocNo, DocDate, DocTime, CreateUser, CreateDT, PatientID, UserID, Updated) " +
-                " Values (" + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                "Insert Into PD_Anaesthetic_Record_Sheet_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, CreateUser, CreateDT, PatientID, UserID, Updated) " +
+                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 17, " + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
 

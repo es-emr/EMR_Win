@@ -110,6 +110,15 @@ namespace EMR_Win.UI
 
                     break;
 
+                case 74:
+                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(UtilitySystem.Sys_PatientID);
+                    frm74.MdiParent = this;
+                    frm74.Dock = DockStyle.Fill;
+                    frm74.Show();
+                    frm74.WindowState = FormWindowState.Maximized;
+
+                    break;
+
                 case 100:
                     Form frm100 = new EMR_Win.UI.PD.Gastroscopy_Form(UtilitySystem.Sys_DocID);
                     frm100.MdiParent = this;

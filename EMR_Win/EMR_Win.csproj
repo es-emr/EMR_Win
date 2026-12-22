@@ -448,6 +448,12 @@
     <Compile Include="UI\ICD_Code_Filter.Designer.cs">
       <DependentUpon>ICD_Code_Filter.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\PD\Radio_Graphic_Exam.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Radio_Graphic_Exam.Designer.cs">
+      <DependentUpon>Radio_Graphic_Exam.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\PD\Colonoscopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -932,6 +938,9 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="UI\PD\Radio_Graphic_Exam.resx">
+      <DependentUpon>Radio_Graphic_Exam.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Prefix_Selection.resx">
       <DependentUpon>Prefix_Selection.cs</DependentUpon>
     </EmbeddedResource>

@@ -383,6 +383,8 @@ namespace EMR_Win.UI.PD
                 }
                 UtilitySql.SaveData("SELECT * FROM PD_RBS_Chart_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
 
+                UtilitySql.ExecSql("Update PD_RBS_Chart_Tmp Set DeptID=" + UtilitySystem.Sys_DeptID + ", BranchID=" + UtilitySystem.Sys_BranchID + " Where UserID=" + UtilitySystem.Sys_UserID);
+
                 UtilitySql.AppendProcedure("PD_RBS_Chart_ByPatient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();

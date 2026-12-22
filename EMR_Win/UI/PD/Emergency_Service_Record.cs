@@ -345,10 +345,12 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Delete From PD_Emergency_Service_Record_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(DocID, 0) <> 0");
 
             UtilitySql.ExecSql(
-                "Insert Into PD_Emergency_Service_Record_Tmp (DocID, DocNo, DocDate, DocTime, CreateUser, CreateDT, PatientID, UserID, Updated) " +
-                " Values (" + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                "Insert Into PD_Emergency_Service_Record_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, CreateUser, CreateDT, PatientID, UserID, Updated) " +
+                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 2, " + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
+
+            txtDocID.Text = vNewID.ToString();
 
             this.cboDoctor.SelectedIndex = -1;
         }
@@ -408,13 +410,15 @@ namespace EMR_Win.UI.PD
                 this.Validate();
 
                 bsEntry.EndEdit();
+
                 if (dtEntry.Rows.Count > 0)
                 {
+                    _docId = Convert.ToInt32(dtEntry.Rows[0]["DocID"]);
                     this.txtDocID.Text = dtEntry.Rows[0]["DocID"].ToString();
                 }
                 UtilitySql.SaveData("SELECT * FROM PD_Emergency_Service_Record_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
 
-                UtilitySql.AppendProcedure("PD_Emergency_Service_Record_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_Emergency_Service_Record_Confirm", _docId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
