@@ -32,11 +32,11 @@ namespace EMR_Win
 
     public class MyApplicationContext : ApplicationContext
     {
-        private frmLogin loginForm;
+        private Login loginForm;
 
         public MyApplicationContext()
         {
-            loginForm = new frmLogin();
+            loginForm = new Login();
 
             loginForm.LoginSuccessful += LoginForm_LoginSuccessful;
 
@@ -51,19 +51,19 @@ namespace EMR_Win
 
             if (departmentID == 1)
             {
-                mainForm = new EMR_Win.UI.frmHomeGI();
+                mainForm = new EMR_Win.UI.Home_GI();
             }
             else if ((departmentID == 2) || (departmentID == 5) || (departmentID == 6))
             {
-                mainForm = new EMR_Win.UI.frmHome();
+                mainForm = new EMR_Win.UI.Home();
             }
             else if (departmentID == 4)
             {
-                mainForm = new EMR_Win.UI.frmMedicalRecordEyesCare();
+                mainForm = new EMR_Win.UI.Medical_Record_EyesCare();
             }
             else
             {
-                mainForm = new EMR_Win.UI.frmMedicalRecord();
+                mainForm = new EMR_Win.UI.Medical_Record();
             }
 
             mainForm.FormClosed += MainForm_FormClosed;

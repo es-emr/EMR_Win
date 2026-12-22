@@ -1055,7 +1055,7 @@ namespace EMR_Win.UI
 
         private void btnScanDoc_Click(object sender, EventArgs e)
         {
-            Form frmPopup = new frmImage();
+            Form frmPopup = new Image_Document();
             frmPopup.ShowDialog();
         }
 
