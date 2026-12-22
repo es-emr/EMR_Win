@@ -31,7 +31,7 @@ namespace EMR_Win.UI.PD
 
         public void Load_Entry(int docId)
         {
-            UtilitySql.AppendProcedure("PD_Progress_Note_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("PD_Progress_Note_EditInsert", docId, UtilitySystem.Sys_UserID);
         }
 
         public void Customize_Theme()
@@ -139,10 +139,30 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql("Delete From PD_Progress_Note_Tmp Where DocTypeID=6 And UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_Progress_Note_Tmp (DocID, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + vNewID + ", 6, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+            UtilitySql.ExecSql("Insert Into PD_Progress_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
+                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'D-" + vNewID + "', 6, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            var vID = txtDocID.Text != "" ? txtDocID.Text : "0";
+            if (vID != "0")
+            {
+                if (MessageBox.Show("Are you sure to remove this entry?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From PD_Progress_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + vID);
+                    UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + vID);
+
+                    btnNew_Click(null, null);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Pls select entry first!");
+                return;
+            }
         }
     }
 }
