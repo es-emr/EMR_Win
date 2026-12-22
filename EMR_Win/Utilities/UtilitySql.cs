@@ -9,6 +9,7 @@ using System.Data.OleDb;
 using System.Configuration;
 using System.Windows.Forms;
 
+
 namespace EMR_Win
 {
     public enum fillOptions
@@ -515,6 +516,33 @@ namespace EMR_Win
             }
 
             return SPParams;
+        }
+
+        public static int New_DocID()
+        {
+            
+            int nDocID = 1;
+
+            using (SqlConnection conn = new SqlConnection(Sql_CnnStr))
+            {
+                conn.Open();
+
+                string sql = @"
+            UPDATE [dbo].[Sequence]
+            SET [DocID] = ISNULL([DocID], 0) + 1
+            OUTPUT INSERTED.[DocID]";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    object result = cmd.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        nDocID = Convert.ToInt32(result);
+                    }
+                }
+            }
+
+            return nDocID;
         }
     }
 }
