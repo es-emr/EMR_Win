@@ -140,6 +140,14 @@ namespace EMR_Win.UI
                 {
                     nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
                 }
+
+                dtTreeChild = UtilitySql.GetDataTable("Select DocID, DocDate, DocNo " +
+                                                    " From [Patient_Documents] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeParent.Nodes.Add("d-" + child["DocID"].ToString(), child["DocNo"].ToString());
+                }
             }
 
             //foreach (TreeNode rootNode in trvDoc.Nodes)
@@ -480,6 +488,8 @@ namespace EMR_Win.UI
             strPatientID = strPatientID != "" ? strPatientID : "0";
             int iPatientID = Convert.ToInt32(strPatientID);
 
+            UtilitySystem.Sys_DocID = UtilitySystem.Sys_DocID > 0 ? UtilitySystem.Sys_DocID : 0;
+
             switch (iDocTypeID)
             {
                 case 1:
@@ -488,6 +498,60 @@ namespace EMR_Win.UI
                     ChildForm.Dock = DockStyle.Fill;
                     ChildForm.Show();
                     ChildForm.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 2:
+                    Form frm2 = new Patient_Documents_Emergency_Service_Record(UtilitySystem.Sys_DocID);
+                    frm2.MdiParent = this;
+                    frm2.Dock = DockStyle.Fill;
+                    frm2.Show();
+                    frm2.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 5:
+                    Form frm5 = new Patient_Documents_Treatment_Chart(UtilitySystem.Sys_DocID);
+                    frm5.MdiParent = this;
+                    frm5.Dock = DockStyle.Fill;
+                    frm5.Show();
+                    frm5.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 17:
+                    Form frm17 = new Patient_Documents_Anaesthetic_Record_Sheet(UtilitySystem.Sys_DocID);
+                    frm17.MdiParent = this;
+                    frm17.Dock = DockStyle.Fill;
+                    frm17.Show();
+                    frm17.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 50:
+                    Form frm50 = new Patient_Documents_Diabetes_Control_Chart(UtilitySystem.Sys_PatientID);
+                    frm50.MdiParent = this;
+                    frm50.Dock = DockStyle.Fill;
+                    frm50.Show();
+                    frm50.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 73:
+                    Form frm73 = new Patient_Documents_RBS_Chart(UtilitySystem.Sys_PatientID);
+                    frm73.MdiParent = this;
+                    frm73.Dock = DockStyle.Fill;
+                    frm73.Show();
+                    frm73.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 109:
+                    Form frm109 = new Patient_Documents_Patient_Record_Form(UtilitySystem.Sys_DocID);
+                    frm109.MdiParent = this;
+                    frm109.Dock = DockStyle.Fill;
+                    frm109.Show();
+                    frm109.WindowState = FormWindowState.Maximized;
 
                     break;
 
@@ -699,7 +763,7 @@ namespace EMR_Win.UI
             this.txtConsultID.Text = this.txtConsultID.Text != "" ? this.txtConsultID.Text : "0";
             UtilitySystem.Sys_ConsultID = Convert.ToInt32(this.txtConsultID.Text);
 
-            UtilitySql.AppendProcedure("PD_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Paitent_Documents_EditInsert", this.txtConsultID.Text, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
             Set_Entry_Form(iDocTypeID);
         }
@@ -908,7 +972,7 @@ namespace EMR_Win.UI
                 this.txtDocID.Text = "0";
 
                 string eKey = e.Node.Name;
-                if (eKey.StartsWith("c-"))
+                if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
                 {
                     this.txtDocID.Text = eKey.Substring(2);
                     this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
@@ -917,7 +981,7 @@ namespace EMR_Win.UI
                     UtilitySystem.Sys_DocID = Convert.ToInt32(this.txtDocID.Text);
                     UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
 
-                    UtilitySql.AppendProcedure("PD_EditInsert", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    UtilitySql.AppendProcedure("Paitent_Documents_EditInsert", this.txtDocID.Text, UtilitySystem.Sys_UserID);
                     Set_Entry_Form(UtilitySystem.Sys_DocTypeID);
                 }
 
@@ -960,6 +1024,37 @@ namespace EMR_Win.UI
                 default:
                     MessageBox.Show("Unknown option clicked.");
                     break;
+            }
+        }
+
+        private void trvDoc_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            string strNodeKey = "", strNodeText = "";
+            int GetCategory = 0, GetDoc = 0;
+            string vCategory = "", vDoc = "";
+
+            try
+            {
+                this.txtDocID.Text = "0";
+
+                string eKey = trvDoc.SelectedNode.Name;
+                if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
+                {
+                    this.txtDocID.Text = eKey.Substring(2);
+                    this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
+                    this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                    this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
+                    UtilitySystem.Sys_DocID = Convert.ToInt32(this.txtDocID.Text);
+                    UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+
+                    UtilitySql.AppendProcedure("Paitent_Documents_EditInsert", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    Set_Entry_Form(UtilitySystem.Sys_DocTypeID);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
         }
     }
