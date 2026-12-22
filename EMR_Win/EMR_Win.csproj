@@ -609,7 +609,7 @@
     <Compile Include="UI\Patient_Documents_Admission_Note.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Admission_Note.Designer.cs">
+    <Compile Include="UI\Patient_Documents_Admission_Note.designer.cs">
       <DependentUpon>Patient_Documents_Admission_Note.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Patient_Documents_Treatment_Chart.cs">
@@ -647,6 +647,18 @@
     </Compile>
     <Compile Include="UI\Patient_Documents_Anaesthetic_Record_Sheet.Designer.cs">
       <DependentUpon>Patient_Documents_Anaesthetic_Record_Sheet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Patient_Documents_Operation_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Documents_Operation_Note.Designer.cs">
+      <DependentUpon>Patient_Documents_Operation_Note.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Patient_Documents_Progress_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Documents_Progress_Note.Designer.cs">
+      <DependentUpon>Patient_Documents_Progress_Note.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Patient_Infection.cs">
       <SubType>Form</SubType>
@@ -923,9 +935,18 @@
     <EmbeddedResource Include="UI\frmPrefix.resx">
       <DependentUpon>frmPrefix.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Treatment_Chart.resx">
-      <DependentUpon>Patient_Documents_Treatment_Chart.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Patient_Documents_Admission_Note.resx">
+      <DependentUpon>Patient_Documents_Admission_Note.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Patient_Documents_Operation_Note.resx">
+      <DependentUpon>Patient_Documents_Operation_Note.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Patient_Documents_Progress_Note.resx">
+  <DependentUpon>Patient_Documents_Progress_Note.cs</DependentUpon>
+</EmbeddedResource>
+<EmbeddedResource Include="UI\Patient_Documents_Treatment_Chart.resx">
+  <DependentUpon>Patient_Documents_Treatment_Chart.cs</DependentUpon>
+</EmbeddedResource>
     <EmbeddedResource Include="UI\Patient_Documents_RBS_Chart.resx">
       <DependentUpon>Patient_Documents_RBS_Chart.cs</DependentUpon>
     </EmbeddedResource>
@@ -1230,9 +1251,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Patient_Browser.resx">
       <DependentUpon>Patient_Browser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Admission_Note.resx">
-      <DependentUpon>Patient_Documents_Admission_Note.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Patient_Documents_Anaesthetic_Record_Sheet.resx">
       <DependentUpon>Patient_Documents_Anaesthetic_Record_Sheet.cs</DependentUpon>
