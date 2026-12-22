@@ -2,7 +2,7 @@
 
 namespace EMR_Win.UI
 {
-    partial class frmImage
+    partial class Image_Document
     {
         /// <summary>
         /// Required designer variable.
@@ -834,7 +834,7 @@ namespace EMR_Win.UI
             this.txtDocNo.Size = new System.Drawing.Size(23, 25);
             this.txtDocNo.TabIndex = 66;
             // 
-            // frmImage
+            // Image_Document
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(5F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -845,10 +845,10 @@ namespace EMR_Win.UI
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.Name = "frmImage";
+            this.Name = "Image_Document";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Images";
-            this.Load += new System.EventHandler(this.frmImage_Load);
+            this.Load += new System.EventHandler(this.Image_Document_Load);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel1.PerformLayout();
             this.splitContainer1.Panel2.ResumeLayout(false);

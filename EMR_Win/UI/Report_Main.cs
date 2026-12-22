@@ -22,17 +22,17 @@ using System.Runtime.InteropServices;
 
 namespace EMR_Win.UI
 {
-    public partial class frmReport : Form
+    public partial class Report_Main : Form
     {
         BindingSource bsReport;
         System.Data.DataTable dtReport;
 
-        public frmReport()
+        public Report_Main()
         {
             InitializeComponent();
         }
 
-        private void frmReport_Load(object sender, EventArgs e)
+        private void Report_Main_Load(object sender, EventArgs e)
         {
             Customize_Theme();
             Default_Load();

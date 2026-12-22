@@ -12,16 +12,16 @@ using System.IO;
 
 namespace EMR_Win.UI
 {
-    public partial class frmPhoto : Form
+    public partial class Photo_Viewer : Form
     {
         string tblName="PD_Photo_Tmp";
 
-        public frmPhoto()
+        public Photo_Viewer()
         {
             InitializeComponent();
         }
 
-        public frmPhoto(int DocID, int DocTypeID, int PhotoIndex)
+        public Photo_Viewer(int DocID, int DocTypeID, int PhotoIndex)
         {
             InitializeComponent();
             txtDocID.Text = DocID.ToString();
@@ -58,7 +58,7 @@ namespace EMR_Win.UI
             }
         }
 
-        private void frmPhoto_Load(object sender, EventArgs e)
+        private void Photo_Viewer_Load(object sender, EventArgs e)
         {
             Default_Load();
         }

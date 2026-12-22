@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace EMR_Win.UI
 {
-    public partial class frmPrefix : Form
+    public partial class Prefix_Selection : Form
     {
         int _pTypeID = 0;
 
@@ -27,20 +27,20 @@ namespace EMR_Win.UI
             gPanelFill.Angle = 90f;
         }
 
-        public frmPrefix()
+        public Prefix_Selection()
         {
             InitializeComponent();
             Customize_Theme();
         }
 
-        public frmPrefix(int PTypeID)
+        public Prefix_Selection(int PTypeID)
         {
             InitializeComponent();
             Customize_Theme();
             _pTypeID = PTypeID;
         }
 
-        private void frmPrefix_Load(object sender, EventArgs e)
+        private void Prefix_Selection_Load(object sender, EventArgs e)
         {
             Default_Load();
         }

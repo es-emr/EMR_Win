@@ -1,7 +1,7 @@
 ﻿
 namespace EMR_Win.UI
 {
-    partial class frmPhoto
+    partial class Photo_Viewer
     {
         /// <summary>
         /// Required designer variable.
@@ -96,16 +96,16 @@ namespace EMR_Win.UI
             this.txtPhotoIndex.Size = new System.Drawing.Size(29, 22);
             this.txtPhotoIndex.TabIndex = 7;
             // 
-            // frmPhoto
+            // Photo_Viewer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 650);
             this.Controls.Add(this.imageSliderPhoto);
-            this.Name = "frmPhoto";
+            this.Name = "Photo_Viewer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Photo";
-            this.Load += new System.EventHandler(this.frmPhoto_Load);
+            this.Load += new System.EventHandler(this.Photo_Viewer_Load);
             this.ResumeLayout(false);
 
         }

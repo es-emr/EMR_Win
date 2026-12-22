@@ -1388,7 +1388,7 @@ namespace EMR_Win.UI
         {
             //UtilitySystem.Sys_SelectedText = txtItemNotes.Text;
 
-            Form frmPrefix = new EMR_Win.UI.frmPrefix(35);
+            Form frmPrefix = new EMR_Win.UI.Prefix_Selection(35);
             frmPrefix.ShowDialog();
 
             if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
@@ -1404,7 +1404,7 @@ namespace EMR_Win.UI
         {
             //UtilitySystem.Sys_SelectedText = txtChiefComplaint.Text;
 
-            Form frmPrefix = new EMR_Win.UI.frmPrefix(36);
+            Form frmPrefix = new EMR_Win.UI.Prefix_Selection(36);
             frmPrefix.ShowDialog();
 
             if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
@@ -1420,7 +1420,7 @@ namespace EMR_Win.UI
         {
             //UtilitySystem.Sys_SelectedText = txtClinicalFindings.Text;
 
-            Form frmPrefix = new EMR_Win.UI.frmPrefix(37);
+            Form frmPrefix = new EMR_Win.UI.Prefix_Selection(37);
             frmPrefix.ShowDialog();
 
             if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))
@@ -1436,7 +1436,7 @@ namespace EMR_Win.UI
         {
             //UtilitySystem.Sys_SelectedText = txtHistory.Text;
 
-            Form frmPrefix = new EMR_Win.UI.frmPrefix(38);
+            Form frmPrefix = new EMR_Win.UI.Prefix_Selection(38);
             frmPrefix.ShowDialog();
 
             if ((!string.IsNullOrEmpty(UtilitySystem.Sys_SelectedText)) && (UtilitySystem.Sys_SelectedText != ""))

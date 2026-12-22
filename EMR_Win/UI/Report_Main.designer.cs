@@ -1,7 +1,7 @@
 ﻿
 namespace EMR_Win.UI
 {
-    partial class frmReport
+    partial class Report_Main
     {
         /// <summary>
         /// Required designer variable.
@@ -1141,7 +1141,7 @@ namespace EMR_Win.UI
             this.label4.TabIndex = 61;
             this.label4.Text = "Admission No.";
             // 
-            // frmReport
+            // Report_Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 35F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -1150,11 +1150,11 @@ namespace EMR_Win.UI
             this.Controls.Add(this.gPanelTop);
             this.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.Name = "frmReport";
+            this.Name = "Report_Main";
             this.Padding = new System.Windows.Forms.Padding(3, 3, 3, 4);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Report";
-            this.Load += new System.EventHandler(this.frmReport_Load);
+            this.Load += new System.EventHandler(this.Report_Main_Load);
             this.gPanelBody.ResumeLayout(false);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);

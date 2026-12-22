@@ -13,7 +13,7 @@ using System.Data.SqlClient;
 
 namespace EMR_Win.UI
 {
-    public partial class frmImage : Form
+    public partial class Image_Document : Form
     {
         private bool _imagesLoaded = false;
         private bool _syncing = false;
@@ -24,7 +24,7 @@ namespace EMR_Win.UI
 
         private static int noteID;
 
-        public frmImage()
+        public Image_Document()
         {
             InitializeComponent();
         }
@@ -45,7 +45,7 @@ namespace EMR_Win.UI
 
         }
 
-        private void frmImage_Load(object sender, EventArgs e)
+        private void Image_Document_Load(object sender, EventArgs e)
         {
             Customize_Theme();
             Default_Load();

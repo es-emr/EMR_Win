@@ -1,7 +1,7 @@
 ﻿
 namespace EMR_Win.UI
 {
-    partial class frmPrefix
+    partial class Prefix_Selection
     {
         /// <summary>
         /// Required designer variable.
@@ -120,7 +120,7 @@ namespace EMR_Win.UI
             this.lstPrefix.TabIndex = 0;
             this.lstPrefix.DoubleClick += new System.EventHandler(this.lstPrefix_DoubleClick);
             // 
-            // frmPrefix
+            // Prefix_Selection
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 26F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -129,9 +129,9 @@ namespace EMR_Win.UI
             this.Controls.Add(this.gPanelTop);
             this.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.Name = "frmPrefix";
-            this.Text = "Prefix";
-            this.Load += new System.EventHandler(this.frmPrefix_Load);
+            this.Name = "Prefix_Selection";
+            this.Text = "Prefix Selection";
+            this.Load += new System.EventHandler(this.Prefix_Selection_Load);
             this.gPanelTop.ResumeLayout(false);
             this.gPanelTop.PerformLayout();
             this.gPanelFill.ResumeLayout(false);

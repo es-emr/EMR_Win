@@ -478,12 +478,6 @@
     <Compile Include="UI\PD\Gastroscopy_Form.Designer.cs">
       <DependentUpon>Gastroscopy_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGeneral.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmGeneral.Designer.cs">
-      <DependentUpon>frmGeneral.cs</DependentUpon>
-    </Compile>
     <Compile Include="UI\Home.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -508,11 +502,11 @@
     <Compile Include="UI\Home_GI.Designer.cs">
       <DependentUpon>Home_GI.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmImage.cs">
+    <Compile Include="UI\Image_Document.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmImage.Designer.cs">
-      <DependentUpon>frmImage.cs</DependentUpon>
+    <Compile Include="UI\Image_Document.Designer.cs">
+      <DependentUpon>Image_Document.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\PD\Medical_Discharge_Record.cs">
       <SubType>Form</SubType>
@@ -568,23 +562,23 @@
     <Compile Include="UI\PD\Patient_Summary_Form.Designer.cs">
       <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmPhoto.cs">
+    <Compile Include="UI\Photo_Viewer.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmPhoto.Designer.cs">
-      <DependentUpon>frmPhoto.cs</DependentUpon>
+    <Compile Include="UI\Photo_Viewer.Designer.cs">
+      <DependentUpon>Photo_Viewer.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmPrefix.cs">
+    <Compile Include="UI\Prefix_Selection.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmPrefix.Designer.cs">
-      <DependentUpon>frmPrefix.cs</DependentUpon>
+    <Compile Include="UI\Prefix_Selection.Designer.cs">
+      <DependentUpon>Prefix_Selection.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmReport.cs">
+    <Compile Include="UI\Report_Main.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmReport.designer.cs">
-      <DependentUpon>frmReport.cs</DependentUpon>
+    <Compile Include="UI\Report_Main.designer.cs">
+      <DependentUpon>Report_Main.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -938,8 +932,8 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <EmbeddedResource Include="UI\frmPrefix.resx">
-      <DependentUpon>frmPrefix.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Prefix_Selection.resx">
+      <DependentUpon>Prefix_Selection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\PD\Admission_Note.resx">
       <DependentUpon>Admission_Note.cs</DependentUpon>
@@ -1216,8 +1210,8 @@
     <EmbeddedResource Include="UI\Home_GI.resx">
       <DependentUpon>Home_GI.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmImage.resx">
-      <DependentUpon>frmImage.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Image_Document.resx">
+      <DependentUpon>Image_Document.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\PD\Medical_Discharge_Record.resx">
       <DependentUpon>Medical_Discharge_Record.cs</DependentUpon>
@@ -1246,11 +1240,11 @@
     <EmbeddedResource Include="UI\PD\Patient_Summary_Form.resx">
       <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmPhoto.resx">
-      <DependentUpon>frmPhoto.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Photo_Viewer.resx">
+      <DependentUpon>Photo_Viewer.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmReport.resx">
-      <DependentUpon>frmReport.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Report_Main.resx">
+      <DependentUpon>Report_Main.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Scanner_Preview.resx">
       <DependentUpon>Scanner_Preview.cs</DependentUpon>

@@ -682,7 +682,7 @@ namespace EMR_Win.UI
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-            Form frmMain = new EMR_Win.UI.frmReport();
+            Form frmMain = new EMR_Win.UI.Report_Main();
             frmMain.ShowDialog();
         }
 

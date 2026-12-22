@@ -619,7 +619,7 @@ namespace EMR_Win.UI.PD
                 int iPhotoIndex = lstPhoto.SelectedIndices[0];
                 int iDocID = this.txtDocID.Text != "" ? Convert.ToInt32(this.txtDocID.Text) : 0;
                 int iDocTypeID = 100;
-                Form frmPopup = new frmPhoto(iDocID, iDocTypeID, iPhotoIndex);
+                Form frmPopup = new Photo_Viewer(iDocID, iDocTypeID, iPhotoIndex);
                 frmPopup.ShowDialog();
             }
         }
