@@ -1288,7 +1288,7 @@ namespace EMR_Win.UI
         private void txtICDCode_DoubleClick(object sender, EventArgs e)
         {
             UtilitySystem.Sys_SelectedText = "";
-            Form frmPopup = new frmICDCodeFilter();
+            Form frmPopup = new ICD_Code_Filter();
             frmPopup.ShowDialog();
             if (UtilitySystem.Sys_SelectedText != "")
             {

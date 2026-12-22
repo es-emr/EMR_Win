@@ -1031,7 +1031,7 @@ namespace EMR_Win.UI
 
         private void btnGCS_Click(object sender, EventArgs e)
         {
-            using (frmGCS frm = new frmGCS())
+            using (GCS_Form frm = new GCS_Form())
             {
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {

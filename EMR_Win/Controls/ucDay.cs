@@ -15,10 +15,10 @@ namespace EMR_Win
 {
     public partial class ucDay : UserControl
     {
-        frmAppointmentCalendar _parent;
+        Appointment_Calendar _parent;
         string _day, date, weekday;
 
-        public ucDay(frmAppointmentCalendar parent, string day)
+        public ucDay(Appointment_Calendar parent, string day)
         {
             InitializeComponent();
             this._parent = parent;
@@ -27,8 +27,8 @@ namespace EMR_Win
             label1.Text = day;
 
             //date = frmHome._month + "/" + _day + "/" + frmHome._year;
-            string monthName = new DateTimeFormatInfo().GetMonthName(frmAppointmentCalendar._month);
-            date = _day + "-" + monthName + "-" + frmAppointmentCalendar._year;
+            string monthName = new DateTimeFormatInfo().GetMonthName(Appointment_Calendar._month);
+            date = _day + "-" + monthName + "-" + Appointment_Calendar._year;
             label1.Tag = date;
 
             string strToday = DateTime.Today.ToString("d-MMMM-yyyy");

@@ -406,11 +406,11 @@
     <Compile Include="UI\Consultation.Designer.cs">
       <DependentUpon>Consultation.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\ConsultationEyesCare.cs">
+    <Compile Include="UI\Consultation_EyesCare.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\ConsultationEyesCare.Designer.cs">
-      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
+    <Compile Include="UI\Consultation_EyesCare.Designer.cs">
+      <DependentUpon>Consultation_EyesCare.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Consult_Browser.cs">
       <SubType>Form</SubType>
@@ -418,65 +418,65 @@
     <Compile Include="UI\Consult_Browser.Designer.cs">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmAppointmentCalendar.cs">
+    <Compile Include="UI\Appointment_Calendar.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmAppointmentCalendar.designer.cs">
-      <DependentUpon>frmAppointmentCalendar.cs</DependentUpon>
+    <Compile Include="UI\Appointment_Calendar.designer.cs">
+      <DependentUpon>Appointment_Calendar.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmAppointmentEntry.cs">
+    <Compile Include="UI\Appointment_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmAppointmentEntry.Designer.cs">
-      <DependentUpon>frmAppointmentEntry.cs</DependentUpon>
+    <Compile Include="UI\Appointment_Entry.Designer.cs">
+      <DependentUpon>Appointment_Entry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmDentalExamEntry.cs">
+    <Compile Include="UI\Dental_Exam_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmDentalExamEntry.Designer.cs">
-      <DependentUpon>frmDentalExamEntry.cs</DependentUpon>
+    <Compile Include="UI\Dental_Exam_Entry.Designer.cs">
+      <DependentUpon>Dental_Exam_Entry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGCS.cs">
+    <Compile Include="UI\GCS_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmGCS.Designer.cs">
-      <DependentUpon>frmGCS.cs</DependentUpon>
+    <Compile Include="UI\GCS_Form.Designer.cs">
+      <DependentUpon>GCS_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmICDCodeFilter.cs">
+    <Compile Include="UI\ICD_Code_Filter.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmICDCodeFilter.Designer.cs">
-      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    <Compile Include="UI\ICD_Code_Filter.Designer.cs">
+      <DependentUpon>ICD_Code_Filter.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.cs">
+    <Compile Include="UI\PD\Colonoscopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.Designer.cs">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <Compile Include="UI\PD\Colonoscopy_Form.Designer.cs">
+      <DependentUpon>Colonoscopy_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmDBE.cs">
+    <Compile Include="UI\PD\DBE_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmDBE.Designer.cs">
-      <DependentUpon>frmDBE.cs</DependentUpon>
+    <Compile Include="UI\PD\DBE_Form.Designer.cs">
+      <DependentUpon>DBE_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmERCP.cs">
+    <Compile Include="UI\PD\ERCP_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmERCP.Designer.cs">
-      <DependentUpon>frmERCP.cs</DependentUpon>
+    <Compile Include="UI\PD\ERCP_Form.Designer.cs">
+      <DependentUpon>ERCP_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmEUS.cs">
+    <Compile Include="UI\PD\EUS_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmEUS.Designer.cs">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <Compile Include="UI\PD\EUS_Form.Designer.cs">
+      <DependentUpon>EUS_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGastroscopy.cs">
+    <Compile Include="UI\PD\Gastroscopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmGastroscopy.Designer.cs">
-      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    <Compile Include="UI\PD\Gastroscopy_Form.Designer.cs">
+      <DependentUpon>Gastroscopy_Form.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmGeneral.cs">
       <SubType>Form</SubType>
@@ -484,29 +484,29 @@
     <Compile Include="UI\frmGeneral.Designer.cs">
       <DependentUpon>frmGeneral.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHome.cs">
+    <Compile Include="UI\Home.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHome.Designer.cs">
-      <DependentUpon>frmHome.cs</DependentUpon>
+    <Compile Include="UI\Home.Designer.cs">
+      <DependentUpon>Home.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHomeNext.cs">
+    <Compile Include="UI\Home_Next.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHomeNext.Designer.cs">
-      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    <Compile Include="UI\Home_Next.Designer.cs">
+      <DependentUpon>Home_Next.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmLogin.cs">
+    <Compile Include="UI\Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmLogin.designer.cs">
-      <DependentUpon>frmLogin.cs</DependentUpon>
+    <Compile Include="UI\Login.designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHomeGI.cs">
+    <Compile Include="UI\Home_GI.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHomeGI.Designer.cs">
-      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    <Compile Include="UI\Home_GI.Designer.cs">
+      <DependentUpon>Home_GI.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmImage.cs">
       <SubType>Form</SubType>
@@ -514,59 +514,59 @@
     <Compile Include="UI\frmImage.Designer.cs">
       <DependentUpon>frmImage.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalDischargeRecord.cs">
+    <Compile Include="UI\PD\Medical_Discharge_Record.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalDischargeRecord.Designer.cs">
-      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    <Compile Include="UI\PD\Medical_Discharge_Record.Designer.cs">
+      <DependentUpon>Medical_Discharge_Record.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDental.cs">
+    <Compile Include="UI\Medical_Record_Dental.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDental.Designer.cs">
-      <DependentUpon>frmMedicalRecordDental.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record_Dental.Designer.cs">
+      <DependentUpon>Medical_Record_Dental.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocumentSSC.cs">
+    <Compile Include="UI\Medical_Record_Document_SSC.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocumentSSC.Designer.cs">
-      <DependentUpon>frmMedicalRecordDocumentSSC.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record_Document_SSC.Designer.cs">
+      <DependentUpon>Medical_Record_Document_SSC.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordEyesCare.cs">
+    <Compile Include="UI\Medical_Record_EyesCare.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordEyesCare.Designer.cs">
-      <DependentUpon>frmMedicalRecordEyesCare.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record_EyesCare.Designer.cs">
+      <DependentUpon>Medical_Record_EyesCare.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocument.cs">
+    <Compile Include="UI\Medical_Record_Document.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocument.Designer.cs">
-      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record_Document.Designer.cs">
+      <DependentUpon>Medical_Record_Document.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordGI.cs">
+    <Compile Include="UI\Medical_Record_GI.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordGI.Designer.cs">
-      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record_GI.Designer.cs">
+      <DependentUpon>Medical_Record_GI.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecord.cs">
+    <Compile Include="UI\Medical_Record.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecord.Designer.cs">
-      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    <Compile Include="UI\Medical_Record.Designer.cs">
+      <DependentUpon>Medical_Record.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicationEntry.cs">
+    <Compile Include="UI\Medication_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicationEntry.Designer.cs">
-      <DependentUpon>frmMedicationEntry.cs</DependentUpon>
+    <Compile Include="UI\Medication_Entry.Designer.cs">
+      <DependentUpon>Medication_Entry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.cs">
+    <Compile Include="UI\PD\Patient_Summary_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.Designer.cs">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    <Compile Include="UI\PD\Patient_Summary_Form.Designer.cs">
+      <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\frmPhoto.cs">
       <SubType>Form</SubType>
@@ -588,11 +588,11 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UI\frmScannerPreview.cs">
+    <Compile Include="UI\Scanner_Preview.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmScannerPreview.Designer.cs">
-      <DependentUpon>frmScannerPreview.cs</DependentUpon>
+    <Compile Include="UI\Scanner_Preview.Designer.cs">
+      <DependentUpon>Scanner_Preview.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Medication_Browser.cs">
       <SubType>Form</SubType>
@@ -606,59 +606,65 @@
     <Compile Include="UI\Patient_Browser.Designer.cs">
       <DependentUpon>Patient_Browser.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Admission_Note.cs">
+    <Compile Include="UI\PD\Admission_Note.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Admission_Note.designer.cs">
-      <DependentUpon>Patient_Documents_Admission_Note.cs</DependentUpon>
+    <Compile Include="UI\PD\Admission_Note.designer.cs">
+      <DependentUpon>Admission_Note.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Treatment_Chart.cs">
+    <Compile Include="UI\PD\OGDS_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Treatment_Chart.Designer.cs">
-      <DependentUpon>Patient_Documents_Treatment_Chart.cs</DependentUpon>
+    <Compile Include="UI\PD\OGDS_Form.Designer.cs">
+      <DependentUpon>OGDS_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_RBS_Chart.cs">
+    <Compile Include="UI\PD\Treatment_Chart.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_RBS_Chart.Designer.cs">
-      <DependentUpon>Patient_Documents_RBS_Chart.cs</DependentUpon>
+    <Compile Include="UI\PD\Treatment_Chart.Designer.cs">
+      <DependentUpon>Treatment_Chart.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Diabetes_Control_Chart.cs">
+    <Compile Include="UI\PD\RBS_Chart.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Diabetes_Control_Chart.Designer.cs">
-      <DependentUpon>Patient_Documents_Diabetes_Control_Chart.cs</DependentUpon>
+    <Compile Include="UI\PD\RBS_Chart.Designer.cs">
+      <DependentUpon>RBS_Chart.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Emergency_Service_Record.cs">
+    <Compile Include="UI\PD\Diabetes_Control_Chart.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Emergency_Service_Record.Designer.cs">
-      <DependentUpon>Patient_Documents_Emergency_Service_Record.cs</DependentUpon>
+    <Compile Include="UI\PD\Diabetes_Control_Chart.Designer.cs">
+      <DependentUpon>Diabetes_Control_Chart.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Patient_Record_Form.cs">
+    <Compile Include="UI\PD\Emergency_Service_Record.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Patient_Record_Form.Designer.cs">
-      <DependentUpon>Patient_Documents_Patient_Record_Form.cs</DependentUpon>
+    <Compile Include="UI\PD\Emergency_Service_Record.Designer.cs">
+      <DependentUpon>Emergency_Service_Record.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Anaesthetic_Record_Sheet.cs">
+    <Compile Include="UI\PD\Patient_Record_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Anaesthetic_Record_Sheet.Designer.cs">
-      <DependentUpon>Patient_Documents_Anaesthetic_Record_Sheet.cs</DependentUpon>
+    <Compile Include="UI\PD\Patient_Record_Form.Designer.cs">
+      <DependentUpon>Patient_Record_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Operation_Note.cs">
+    <Compile Include="UI\PD\Anaesthetic_Record_Sheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Operation_Note.Designer.cs">
-      <DependentUpon>Patient_Documents_Operation_Note.cs</DependentUpon>
+    <Compile Include="UI\PD\Anaesthetic_Record_Sheet.Designer.cs">
+      <DependentUpon>Anaesthetic_Record_Sheet.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Progress_Note.cs">
+    <Compile Include="UI\PD\Operation_Note.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Patient_Documents_Progress_Note.Designer.cs">
-      <DependentUpon>Patient_Documents_Progress_Note.cs</DependentUpon>
+    <Compile Include="UI\PD\Operation_Note.Designer.cs">
+      <DependentUpon>Operation_Note.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Progress_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Progress_Note.Designer.cs">
+      <DependentUpon>Progress_Note.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Patient_Infection.cs">
       <SubType>Form</SubType>
@@ -935,29 +941,32 @@
     <EmbeddedResource Include="UI\frmPrefix.resx">
       <DependentUpon>frmPrefix.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Admission_Note.resx">
-      <DependentUpon>Patient_Documents_Admission_Note.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Admission_Note.resx">
+      <DependentUpon>Admission_Note.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Operation_Note.resx">
-      <DependentUpon>Patient_Documents_Operation_Note.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\OGDS_Form.resx">
+      <DependentUpon>OGDS_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Progress_Note.resx">
-  <DependentUpon>Patient_Documents_Progress_Note.cs</DependentUpon>
-</EmbeddedResource>
-<EmbeddedResource Include="UI\Patient_Documents_Treatment_Chart.resx">
-  <DependentUpon>Patient_Documents_Treatment_Chart.cs</DependentUpon>
-</EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_RBS_Chart.resx">
-      <DependentUpon>Patient_Documents_RBS_Chart.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Operation_Note.resx">
+      <DependentUpon>Operation_Note.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Diabetes_Control_Chart.resx">
-      <DependentUpon>Patient_Documents_Diabetes_Control_Chart.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Progress_Note.resx">
+      <DependentUpon>Progress_Note.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Emergency_Service_Record.resx">
-      <DependentUpon>Patient_Documents_Emergency_Service_Record.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Treatment_Chart.resx">
+      <DependentUpon>Treatment_Chart.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Patient_Record_Form.resx">
-      <DependentUpon>Patient_Documents_Patient_Record_Form.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\RBS_Chart.resx">
+      <DependentUpon>RBS_Chart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Diabetes_Control_Chart.resx">
+      <DependentUpon>Diabetes_Control_Chart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Emergency_Service_Record.resx">
+      <DependentUpon>Emergency_Service_Record.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Patient_Record_Form.resx">
+      <DependentUpon>Patient_Record_Form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Prefix.resx">
       <DependentUpon>Setting_Prefix.cs</DependentUpon>
@@ -1162,80 +1171,80 @@
     <EmbeddedResource Include="UI\Consultation.resx">
       <DependentUpon>Consultation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\ConsultationEyesCare.resx">
-      <DependentUpon>ConsultationEyesCare.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Consultation_EyesCare.resx">
+      <DependentUpon>Consultation_EyesCare.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Consult_Browser.resx">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmAppointmentCalendar.resx">
-      <DependentUpon>frmAppointmentCalendar.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Appointment_Calendar.resx">
+      <DependentUpon>Appointment_Calendar.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmAppointmentEntry.resx">
-      <DependentUpon>frmAppointmentEntry.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Appointment_Entry.resx">
+      <DependentUpon>Appointment_Entry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmDentalExamEntry.resx">
-      <DependentUpon>frmDentalExamEntry.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Dental_Exam_Entry.resx">
+      <DependentUpon>Dental_Exam_Entry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmICDCodeFilter.resx">
-      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    <EmbeddedResource Include="UI\ICD_Code_Filter.resx">
+      <DependentUpon>ICD_Code_Filter.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmColonoscopy.resx">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Colonoscopy_Form.resx">
+      <DependentUpon>Colonoscopy_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmDBE.resx">
-      <DependentUpon>frmDBE.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\DBE_Form.resx">
+      <DependentUpon>DBE_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmERCP.resx">
-      <DependentUpon>frmERCP.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\ERCP_Form.resx">
+      <DependentUpon>ERCP_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmEUS.resx">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\EUS_Form.resx">
+      <DependentUpon>EUS_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmGastroscopy.resx">
-      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Gastroscopy_Form.resx">
+      <DependentUpon>Gastroscopy_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHome.resx">
-      <DependentUpon>frmHome.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home.resx">
+      <DependentUpon>Home.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHomeNext.resx">
-      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home_Next.resx">
+      <DependentUpon>Home_Next.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmLogin.resx">
-      <DependentUpon>frmLogin.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHomeGI.resx">
-      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home_GI.resx">
+      <DependentUpon>Home_GI.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmImage.resx">
       <DependentUpon>frmImage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
-      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Medical_Discharge_Record.resx">
+      <DependentUpon>Medical_Discharge_Record.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordDental.resx">
-      <DependentUpon>frmMedicalRecordDental.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Dental.resx">
+      <DependentUpon>Medical_Record_Dental.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordDocumentSSC.resx">
-      <DependentUpon>frmMedicalRecordDocumentSSC.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Document_SSC.resx">
+      <DependentUpon>Medical_Record_Document_SSC.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordEyesCare.resx">
-      <DependentUpon>frmMedicalRecordEyesCare.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_EyesCare.resx">
+      <DependentUpon>Medical_Record_EyesCare.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordDocument.resx">
-      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Document.resx">
+      <DependentUpon>Medical_Record_Document.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
-      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_GI.resx">
+      <DependentUpon>Medical_Record_GI.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecord.resx">
-      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record.resx">
+      <DependentUpon>Medical_Record.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicationEntry.resx">
-      <DependentUpon>frmMedicationEntry.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medication_Entry.resx">
+      <DependentUpon>Medication_Entry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Patient_Summary_Form.resx">
+      <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmPhoto.resx">
       <DependentUpon>frmPhoto.cs</DependentUpon>
@@ -1243,8 +1252,8 @@
     <EmbeddedResource Include="UI\frmReport.resx">
       <DependentUpon>frmReport.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmScannerPreview.resx">
-      <DependentUpon>frmScannerPreview.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Scanner_Preview.resx">
+      <DependentUpon>Scanner_Preview.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Medication_Browser.resx">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
@@ -1252,8 +1261,8 @@
     <EmbeddedResource Include="UI\Patient_Browser.resx">
       <DependentUpon>Patient_Browser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Patient_Documents_Anaesthetic_Record_Sheet.resx">
-      <DependentUpon>Patient_Documents_Anaesthetic_Record_Sheet.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Anaesthetic_Record_Sheet.resx">
+      <DependentUpon>Anaesthetic_Record_Sheet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Patient_Infection.resx">
       <DependentUpon>Patient_Infection.cs</DependentUpon>
