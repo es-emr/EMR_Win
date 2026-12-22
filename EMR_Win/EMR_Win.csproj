@@ -219,6 +219,12 @@
       <DependentUpon>ucDay.cs</DependentUpon>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
+    <Compile Include="UI\Patient_Documents_OGDS_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Documents_OGDS_Form.Designer.cs">
+      <DependentUpon>Patient_Documents_OGDS_Form.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\CR_Rpt_DC_Summary_COD.cs">
       <DependentUpon>CR_Rpt_DC_Summary_COD.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -895,6 +901,9 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="UI\Patient_Documents_OGDS_Form.resx">
+      <DependentUpon>Patient_Documents_OGDS_Form.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\frmPrefix.resx">
       <DependentUpon>frmPrefix.cs</DependentUpon>
     </EmbeddedResource>
