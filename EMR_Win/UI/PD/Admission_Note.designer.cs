@@ -309,10 +309,10 @@ namespace EMR_Win.UI.PD
             // 
             // txtDocID
             // 
-            this.txtDocID.Location = new System.Drawing.Point(541, 56);
+            this.txtDocID.Location = new System.Drawing.Point(541, 47);
             this.txtDocID.Multiline = true;
             this.txtDocID.Name = "txtDocID";
-            this.txtDocID.Size = new System.Drawing.Size(74, 22);
+            this.txtDocID.Size = new System.Drawing.Size(74, 31);
             this.txtDocID.TabIndex = 5;
             // 
             // lblDateTime

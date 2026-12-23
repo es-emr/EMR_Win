@@ -20,18 +20,29 @@ namespace EMR_Win.UI.PD
         public Progress_Note()
         {
             InitializeComponent();
+            Customize_Theme();
         }
 
         public Progress_Note(int docId)
         {
             InitializeComponent();
+            Customize_Theme();
+            Default_Load();
             _docId = docId;
-            Load_Entry(_docId);
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Progress_Note_EditInsert", docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         public void Customize_Theme()
@@ -58,10 +69,8 @@ namespace EMR_Win.UI.PD
 
         private void Progress_Note_Load(object sender, EventArgs e)
         {
-            Customize_Theme();
-            Default_Load();
-            Reload_Data();
-            Bind_Data();
+            //Customize_Theme();
+            //Default_Load();
         }
 
         private void Default_Load()
@@ -83,6 +92,9 @@ namespace EMR_Win.UI.PD
             dtPDPnTmp = UtilitySql.GetDataTable("Select * From PD_Progress_Note_Tmp Where DocTypeID=6 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsPDPnTmp = new BindingSource();
             bsPDPnTmp.DataSource = dtPDPnTmp;
+
+            Bind_Data();
+            Reload_Data();
         }
 
         public void Bind_Data()

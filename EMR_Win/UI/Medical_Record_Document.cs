@@ -111,7 +111,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 74:
-                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(UtilitySystem.Sys_PatientID);
+                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(UtilitySystem.Sys_DocID);
                     frm74.MdiParent = this;
                     frm74.Dock = DockStyle.Fill;
                     frm74.Show();

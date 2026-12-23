@@ -134,6 +134,7 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody.SelectedIndex = 0;
             this.tabCtrlBody.Size = new System.Drawing.Size(1286, 771);
             this.tabCtrlBody.TabIndex = 6;
+            this.tabCtrlBody.TabIndexChanged += new System.EventHandler(this.tabCtrlBody_TabIndexChanged);
             // 
             // tabPage1
             // 

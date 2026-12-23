@@ -41,27 +41,37 @@ namespace EMR_Win.UI.PD
         public Admission_Note()
         {
             InitializeComponent();
+            Customize_Theme();
         }
 
         public Admission_Note(int docId)
         {
             InitializeComponent();
+            Customize_Theme();
+            Default_Load();
+
             _docId = docId;
-            Load_Entry(_docId);
+            
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Admission_Note_EditInsert", docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void Admission_Note_Load(object sender, EventArgs e)
         {
-
-            Customize_Theme();
-            Default_Load();
-            Reload_Data();
-            Bind_Data();
+            //Customize_Theme();
+            //Default_Load();
         }
 
         private void Default_Load()
@@ -79,6 +89,9 @@ namespace EMR_Win.UI.PD
             dtPDAnTmp = UtilitySql.GetDataTable("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsPDAnTmp = new BindingSource();
             bsPDAnTmp.DataSource = dtPDAnTmp;
+
+            Bind_Data();
+            Reload_Data();
         }
 
 

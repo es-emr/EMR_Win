@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace EMR_Win.UI.PD
 {
@@ -16,6 +17,7 @@ namespace EMR_Win.UI.PD
         int _docId;
         DataTable dtEntry;
         BindingSource bsEntry;
+        private Chart chartExams;
 
         public void Customize_Theme()
         {
@@ -40,26 +42,37 @@ namespace EMR_Win.UI.PD
         public Radiographic_Exam()
         {
             InitializeComponent();
+            Customize_Theme();
+            Initialize_Chart();
         }
 
         public Radiographic_Exam(int docId)
         {
             InitializeComponent();
+            Customize_Theme();
+            Initialize_Chart();
+            Default_Load();
             _docId = docId;
-            Load_Entry(_docId);
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Radiographic_Exam_EditInsert", docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void Radiographic_Exam_Load(object sender, EventArgs e)
         {
-            Customize_Theme();
-            Default_Load();
-            Bind_Data();
-            Reload_Data();
+            //Customize_Theme();
+            //Default_Load();
         }
 
         private void Default_Load()
@@ -69,6 +82,9 @@ namespace EMR_Win.UI.PD
             dtEntry = UtilitySql.GetDataTable("Select * From PD_Radiographic_Exam_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntry = new BindingSource();
             bsEntry.DataSource = dtEntry;
+
+            Bind_Data();
+            Reload_Data();
         }
 
         private void Bind_Data()
@@ -242,6 +258,116 @@ namespace EMR_Win.UI.PD
             Reload_List();
             dtEntry = UtilitySql.GetDataTable("Select * From PD_Radiographic_Exam_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntry.DataSource = dtEntry;
+            Load_Chart();
+        }
+
+        private void Initialize_Chart()
+        {
+            chartExams = new Chart
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White
+            };
+
+            ChartArea area = new ChartArea("MainArea");
+            area.AxisX.MajorGrid.Enabled = false;
+            area.AxisX.LabelStyle.Font = new Font("Pyidaungsu", 10F, FontStyle.Bold);
+            area.AxisY.Title = "Selected Exams";
+            area.AxisY.Interval = 1;
+            area.AxisY.Minimum = 0;
+            area.AxisY.MajorGrid.LineColor = Color.LightGray;
+            chartExams.ChartAreas.Add(area);
+
+            Title title = new Title("Radiographic Exam Summary by Region", Docking.Top,
+                new Font("Pyidaungsu", 14F, FontStyle.Bold), Color.FromArgb(40, 80, 120));
+            chartExams.Titles.Add(title);
+
+            Series series = new Series("Exam Count")
+            {
+                ChartType = SeriesChartType.Column,
+                IsValueShownAsLabel = true,
+                Font = new Font("Pyidaungsu", 10F, FontStyle.Bold),
+                Color = Color.FromArgb(75, 178, 249),
+                BorderWidth = 1
+            };
+            chartExams.Series.Add(series);
+
+            this.tabPage8.Controls.Clear();
+            this.tabPage8.Controls.Add(chartExams);
+
+            // Refresh automatically whenever the user clicks the Chart tab
+            this.tabCtrlBody.SelectedIndexChanged += (s, e) =>
+            {
+                if (this.tabCtrlBody.SelectedTab == this.tabPage8)
+                    Load_Chart();
+            };
+        }
+
+        private void Load_Chart()
+        {
+            if (chartExams == null) return;
+
+            var categories = new Dictionary<string, CheckBox[]>
+            {
+                ["Chest"] = new[]
+                {
+            chkChestAP, chkChestPA, chkChestLateral
+        },
+                ["Abdomen"] = new[]
+                {
+            chkAbdomenKUB, chkAbdomenGUD, chkAbdomenLateral
+        },
+                ["Upper Limb"] = new[]
+                {
+            chkFingerAP, chkFingerLateral, chkHandAP, chkHandOblique, chkWristAP,
+            chkForearmAP, chkForearmLateral, chkElbowAP, chkElbowLateral,
+            chkHumerusAP, chkHumerusLateral, chkShoulderAP, chkShoulderLateral,
+            chkScapulaAP, chkScapulaOblique
+        },
+                ["Lower Limb"] = new[]
+                {
+            chkToesAP, chkToesLateral, chkFootAP, chkFootOblique, chkCalcaneus,
+            chkAnkleAP, chkAnkleLateral, chkLegAP, chkLegLateral,
+            chkKneeAP, chkKneeLateral, chkFemurAP, chkFemurLateral,
+            chkHipAP, chkHipLateral, chkPelvisAP, chkPelvisLateral,
+            chkPelvisFlogLeg, chkPatellaKnee, chkSacroiliacAP
+        },
+                ["Skull"] = new[]
+                {
+            chkMandibleAP, chkMandibleOblique, chkSkullAP, chkSkullPA,
+            chkSkullLateral, chkNasalLateral
+        },
+                ["Vertebral Column"] = new[]
+                {
+            chkCervicleAP, chkCervicleLateral, chkCervicleOpenMouth,
+            chkLumberAP, chkLumberLateral, chkThoracicAP, chkThoracicLateral,
+            chkThoracolumberAP, chkThoracolumberLateral,
+            chkSacrumAP, chkSacrumLateral, chkCoccyxAP, chkCoccyxLateral
+        },
+                ["Special"] = new[]
+                {
+            chkBarriumSwallow, chkBarriumMeal, chkBarriumMealFollow, chkIntraVenusUrogram
+        }
+            };
+
+            Series series = chartExams.Series["Exam Count"];
+            series.Points.Clear();
+
+            int totalSelected = 0;
+            int maxCount = 1;
+
+            foreach (var kvp in categories)
+            {
+                int count = kvp.Value.Count(chk => chk != null && chk.Checked);
+                totalSelected += count;
+                if (count > maxCount) maxCount = count;
+
+                int idx = series.Points.AddXY(kvp.Key, count);
+                series.Points[idx].ToolTip = $"{kvp.Key}: {count} of {kvp.Value.Length} selected";
+            }
+
+            chartExams.ChartAreas["MainArea"].AxisY.Maximum = maxCount + 1;
+            chartExams.Titles[0].Text = $"Radiographic Exam Summary (Total Selected: {totalSelected} / 64)";
         }
 
         private void chkAllDoctor_CheckedChanged(object sender, EventArgs e)
@@ -376,6 +502,11 @@ namespace EMR_Win.UI.PD
         private void cboPhysician_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtDoctorID.Text = cboPhysician.SelectedIndex > 0 ? cboPhysician.SelectedValue.ToString() : "0";
+        }
+
+        private void tabCtrlBody_TabIndexChanged(object sender, EventArgs e)
+        {
+            Load_Chart();
         }
     }
 }

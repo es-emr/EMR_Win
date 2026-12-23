@@ -31,6 +31,7 @@ namespace EMR_Win.UI.PD
         {
             this.components = new System.ComponentModel.Container();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.txtDoctorID = new System.Windows.Forms.TextBox();
             this.txtRemark = new System.Windows.Forms.TextBox();
             this.txtProcedure = new System.Windows.Forms.TextBox();
             this.txtComment = new System.Windows.Forms.TextBox();
@@ -208,7 +209,6 @@ namespace EMR_Win.UI.PD
             this.toolStripSave = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSaveClose = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripClose = new System.Windows.Forms.ToolStripMenuItem();
-            this.txtDoctorID = new System.Windows.Forms.TextBox();
             this.gPanelHeader.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.tabCtrlBody.SuspendLayout();
@@ -268,6 +268,14 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Name = "gPanelHeader";
             this.gPanelHeader.Size = new System.Drawing.Size(1286, 171);
             this.gPanelHeader.TabIndex = 0;
+            // 
+            // txtDoctorID
+            // 
+            this.txtDoctorID.Location = new System.Drawing.Point(490, 47);
+            this.txtDoctorID.Name = "txtDoctorID";
+            this.txtDoctorID.Size = new System.Drawing.Size(22, 31);
+            this.txtDoctorID.TabIndex = 26;
+            this.txtDoctorID.Visible = false;
             // 
             // txtRemark
             // 
@@ -664,6 +672,7 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody.SelectedIndex = 0;
             this.tabCtrlBody.Size = new System.Drawing.Size(1286, 686);
             this.tabCtrlBody.TabIndex = 6;
+            this.tabCtrlBody.TabIndexChanged += new System.EventHandler(this.tabCtrlBody_TabIndexChanged);
             // 
             // tabPage1
             // 
@@ -2046,14 +2055,6 @@ namespace EMR_Win.UI.PD
             this.toolStripClose.Name = "toolStripClose";
             this.toolStripClose.Size = new System.Drawing.Size(138, 22);
             this.toolStripClose.Text = "Close";
-            // 
-            // txtDoctorID
-            // 
-            this.txtDoctorID.Location = new System.Drawing.Point(490, 47);
-            this.txtDoctorID.Name = "txtDoctorID";
-            this.txtDoctorID.Size = new System.Drawing.Size(22, 31);
-            this.txtDoctorID.TabIndex = 26;
-            this.txtDoctorID.Visible = false;
             // 
             // Radiographic_Exam
             // 

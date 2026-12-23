@@ -40,26 +40,35 @@ namespace EMR_Win.UI.PD
         public Patient_Record_Form()
         {
             InitializeComponent();
+            Customize_Theme();
         }
 
         public Patient_Record_Form(int docId)
         {
             InitializeComponent();
+            Customize_Theme();
+            Default_Load();
             _docId = docId;
-            Load_Entry(_docId);
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Patient_Record_Form_EditInsert", docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void Patient_Record_Form_Load(object sender, EventArgs e)
         {
-            Customize_Theme();
-            Default_Load();
-            Bind_Data();
-            Reload_Data();
+            //Customize_Theme();
+            //Default_Load();
         }
 
         private void Default_Load()
@@ -69,6 +78,9 @@ namespace EMR_Win.UI.PD
             dtEntry = UtilitySql.GetDataTable("Select * From PD_Patient_Record_Form_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntry = new BindingSource();
             bsEntry.DataSource = dtEntry;
+
+            Bind_Data();
+            Reload_Data();
         }
 
         private void Bind_Data()

@@ -460,5 +460,10 @@ namespace EMR_Win.UI.PD
             UtilitySql.AppendProcedure("PD_Diabetes_Control_Chart_ByPatient_EditInsert", dtpFrom.Value.ToString("dd-MMM-yyyy"), dtpTo.Value.ToString("dd-MMM-yyyy"), _patientId, UtilitySystem.Sys_UserID);
             Reload_Data();
         }
+
+        private void tabCtrlBody_TabIndexChanged(object sender, EventArgs e)
+        {
+            Load_Chart();
+        }
     }
 }

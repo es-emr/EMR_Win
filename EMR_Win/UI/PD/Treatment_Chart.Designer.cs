@@ -43,6 +43,20 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.dgvEntry = new System.Windows.Forms.DataGridView();
+            this.colPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDocDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDocTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRegularOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStatOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDoctor = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
             this.label3 = new System.Windows.Forms.Label();
@@ -64,20 +78,6 @@ namespace EMR_Win.UI.PD
             this.lblDelete = new System.Windows.Forms.Label();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
-            this.colPatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRegNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUserID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUpdated = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDocID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDocTypeID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDocDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDocTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRegularOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDCDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStatOrder = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDoctor = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.ctxMenuOptions.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.tabCtrlBody.SuspendLayout();
@@ -137,6 +137,7 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody.SelectedIndex = 0;
             this.tabCtrlBody.Size = new System.Drawing.Size(1286, 771);
             this.tabCtrlBody.TabIndex = 6;
+            this.tabCtrlBody.TabIndexChanged += new System.EventHandler(this.tabCtrlBody_TabIndexChanged);
             // 
             // tabPage1
             // 
@@ -180,6 +181,111 @@ namespace EMR_Win.UI.PD
             this.dgvEntry.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvEntry_CellBeginEdit);
             this.dgvEntry.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvEntry_CellEndEdit);
             this.dgvEntry.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvEntry_DataError);
+            // 
+            // colPatientID
+            // 
+            this.colPatientID.DataPropertyName = "PatientID";
+            this.colPatientID.HeaderText = "PatientID";
+            this.colPatientID.Name = "colPatientID";
+            this.colPatientID.Visible = false;
+            // 
+            // colRegNo
+            // 
+            this.colRegNo.DataPropertyName = "RegNo";
+            this.colRegNo.HeaderText = "RegNo";
+            this.colRegNo.Name = "colRegNo";
+            this.colRegNo.Visible = false;
+            // 
+            // colUserID
+            // 
+            this.colUserID.DataPropertyName = "UserID";
+            this.colUserID.HeaderText = "UserID";
+            this.colUserID.Name = "colUserID";
+            this.colUserID.Visible = false;
+            // 
+            // colUpdated
+            // 
+            this.colUpdated.DataPropertyName = "Updated";
+            this.colUpdated.HeaderText = "Updated";
+            this.colUpdated.Name = "colUpdated";
+            this.colUpdated.Visible = false;
+            // 
+            // colDocID
+            // 
+            this.colDocID.DataPropertyName = "DocID";
+            this.colDocID.HeaderText = "DocID";
+            this.colDocID.Name = "colDocID";
+            this.colDocID.Visible = false;
+            // 
+            // colDocNo
+            // 
+            this.colDocNo.DataPropertyName = "DocNo";
+            this.colDocNo.HeaderText = "Doc No.";
+            this.colDocNo.Name = "colDocNo";
+            // 
+            // colDocTypeID
+            // 
+            this.colDocTypeID.DataPropertyName = "DocTypeID";
+            this.colDocTypeID.HeaderText = "DocTypeID";
+            this.colDocTypeID.Name = "colDocTypeID";
+            this.colDocTypeID.Visible = false;
+            // 
+            // colDocDate
+            // 
+            this.colDocDate.DataPropertyName = "DocDate";
+            dataGridViewCellStyle2.Format = "d";
+            dataGridViewCellStyle2.NullValue = null;
+            this.colDocDate.DefaultCellStyle = dataGridViewCellStyle2;
+            this.colDocDate.HeaderText = "Doc Date";
+            this.colDocDate.Name = "colDocDate";
+            // 
+            // colDocTime
+            // 
+            this.colDocTime.DataPropertyName = "DocTime";
+            dataGridViewCellStyle3.Format = "t";
+            dataGridViewCellStyle3.NullValue = null;
+            this.colDocTime.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colDocTime.HeaderText = "Doc Time";
+            this.colDocTime.Name = "colDocTime";
+            // 
+            // colRegularOrder
+            // 
+            this.colRegularOrder.DataPropertyName = "RegularOrder";
+            this.colRegularOrder.HeaderText = "Regular Order";
+            this.colRegularOrder.Name = "colRegularOrder";
+            this.colRegularOrder.Width = 250;
+            // 
+            // colDCDate
+            // 
+            this.colDCDate.DataPropertyName = "DCDate";
+            dataGridViewCellStyle4.Format = "d";
+            dataGridViewCellStyle4.NullValue = null;
+            this.colDCDate.DefaultCellStyle = dataGridViewCellStyle4;
+            this.colDCDate.HeaderText = "DC Date";
+            this.colDCDate.Name = "colDCDate";
+            // 
+            // colDate
+            // 
+            this.colDate.DataPropertyName = "Date";
+            dataGridViewCellStyle5.Format = "d";
+            dataGridViewCellStyle5.NullValue = null;
+            this.colDate.DefaultCellStyle = dataGridViewCellStyle5;
+            this.colDate.HeaderText = "Date";
+            this.colDate.Name = "colDate";
+            // 
+            // colStatOrder
+            // 
+            this.colStatOrder.DataPropertyName = "StatOrder";
+            this.colStatOrder.HeaderText = "Stat Order";
+            this.colStatOrder.Name = "colStatOrder";
+            this.colStatOrder.Width = 250;
+            // 
+            // colDoctor
+            // 
+            this.colDoctor.DataPropertyName = "DoctorID";
+            this.colDoctor.HeaderText = "Doctor";
+            this.colDoctor.Name = "colDoctor";
+            this.colDoctor.Width = 200;
             // 
             // tabPage2
             // 
@@ -438,111 +544,6 @@ namespace EMR_Win.UI.PD
             this.btnDelete.TabIndex = 13;
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // colPatientID
-            // 
-            this.colPatientID.DataPropertyName = "PatientID";
-            this.colPatientID.HeaderText = "PatientID";
-            this.colPatientID.Name = "colPatientID";
-            this.colPatientID.Visible = false;
-            // 
-            // colRegNo
-            // 
-            this.colRegNo.DataPropertyName = "RegNo";
-            this.colRegNo.HeaderText = "RegNo";
-            this.colRegNo.Name = "colRegNo";
-            this.colRegNo.Visible = false;
-            // 
-            // colUserID
-            // 
-            this.colUserID.DataPropertyName = "UserID";
-            this.colUserID.HeaderText = "UserID";
-            this.colUserID.Name = "colUserID";
-            this.colUserID.Visible = false;
-            // 
-            // colUpdated
-            // 
-            this.colUpdated.DataPropertyName = "Updated";
-            this.colUpdated.HeaderText = "Updated";
-            this.colUpdated.Name = "colUpdated";
-            this.colUpdated.Visible = false;
-            // 
-            // colDocID
-            // 
-            this.colDocID.DataPropertyName = "DocID";
-            this.colDocID.HeaderText = "DocID";
-            this.colDocID.Name = "colDocID";
-            this.colDocID.Visible = false;
-            // 
-            // colDocNo
-            // 
-            this.colDocNo.DataPropertyName = "DocNo";
-            this.colDocNo.HeaderText = "Doc No.";
-            this.colDocNo.Name = "colDocNo";
-            // 
-            // colDocTypeID
-            // 
-            this.colDocTypeID.DataPropertyName = "DocTypeID";
-            this.colDocTypeID.HeaderText = "DocTypeID";
-            this.colDocTypeID.Name = "colDocTypeID";
-            this.colDocTypeID.Visible = false;
-            // 
-            // colDocDate
-            // 
-            this.colDocDate.DataPropertyName = "DocDate";
-            dataGridViewCellStyle2.Format = "d";
-            dataGridViewCellStyle2.NullValue = null;
-            this.colDocDate.DefaultCellStyle = dataGridViewCellStyle2;
-            this.colDocDate.HeaderText = "Doc Date";
-            this.colDocDate.Name = "colDocDate";
-            // 
-            // colDocTime
-            // 
-            this.colDocTime.DataPropertyName = "DocTime";
-            dataGridViewCellStyle3.Format = "t";
-            dataGridViewCellStyle3.NullValue = null;
-            this.colDocTime.DefaultCellStyle = dataGridViewCellStyle3;
-            this.colDocTime.HeaderText = "Doc Time";
-            this.colDocTime.Name = "colDocTime";
-            // 
-            // colRegularOrder
-            // 
-            this.colRegularOrder.DataPropertyName = "RegularOrder";
-            this.colRegularOrder.HeaderText = "Regular Order";
-            this.colRegularOrder.Name = "colRegularOrder";
-            this.colRegularOrder.Width = 250;
-            // 
-            // colDCDate
-            // 
-            this.colDCDate.DataPropertyName = "DCDate";
-            dataGridViewCellStyle4.Format = "d";
-            dataGridViewCellStyle4.NullValue = null;
-            this.colDCDate.DefaultCellStyle = dataGridViewCellStyle4;
-            this.colDCDate.HeaderText = "DC Date";
-            this.colDCDate.Name = "colDCDate";
-            // 
-            // colDate
-            // 
-            this.colDate.DataPropertyName = "Date";
-            dataGridViewCellStyle5.Format = "d";
-            dataGridViewCellStyle5.NullValue = null;
-            this.colDate.DefaultCellStyle = dataGridViewCellStyle5;
-            this.colDate.HeaderText = "Date";
-            this.colDate.Name = "colDate";
-            // 
-            // colStatOrder
-            // 
-            this.colStatOrder.DataPropertyName = "StatOrder";
-            this.colStatOrder.HeaderText = "Stat Order";
-            this.colStatOrder.Name = "colStatOrder";
-            this.colStatOrder.Width = 250;
-            // 
-            // colDoctor
-            // 
-            this.colDoctor.DataPropertyName = "DoctorID";
-            this.colDoctor.HeaderText = "Doctor";
-            this.colDoctor.Name = "colDoctor";
-            this.colDoctor.Width = 200;
             // 
             // Treatment_Chart
             // 
