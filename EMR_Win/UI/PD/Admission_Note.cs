@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
+using System.IO;
 
 namespace EMR_Win.UI.PD
 {
@@ -68,6 +70,207 @@ namespace EMR_Win.UI.PD
             Reload_Data();
         }
 
+        private void btnUpDown_Click(object sender, EventArgs e)
+        {
+            string vImgPath = "";
+            if (this.btnUpDown.Tag.ToString() == "1")
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
+                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
+                this.btnUpDown.Tag = "2";
+                this.splitContainerBody.SplitterDistance = 140;
+            }
+            else
+            {
+                vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\up-arrow-2.png";
+                this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
+                this.btnUpDown.Tag = "1";
+                this.splitContainerBody.SplitterDistance = 245;
+            }
+        }
+
+        private void btnBrowse_Click(object sender, EventArgs e)
+        {
+            int fileSr = 0;
+
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                // 1. Enable multiple file selection
+                openFileDialog.Multiselect = true;
+                openFileDialog.Filter = "Image Files (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+                openFileDialog.Title = "Select Photos to Upload";
+
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // Ensure the ListView's ImageList is initialized before starting the loop
+                    if (lstPhoto.LargeImageList == null)
+                    {
+                        ImageList myImageList = new ImageList();
+                        myImageList.ImageSize = new Size(64, 64);
+                        myImageList.ColorDepth = ColorDepth.Depth32Bit;
+                        lstPhoto.LargeImageList = myImageList;
+                        lstPhoto.View = View.LargeIcon;
+                    }
+
+                    int successCount = 0;
+
+                    // 2. Loop through all selected file paths
+                    foreach (string filePath in openFileDialog.FileNames)
+                    {
+                        fileSr++;
+
+                        try
+                        {
+                            string fileName = Path.GetFileName(filePath);
+
+                            // 3. Read file into a byte array
+                            byte[] imageBytes = File.ReadAllBytes(filePath);
+
+                            // 4. Save to DB (Uses the same SaveImageToDatabase method from earlier)
+                            int newId = SaveImageToDatabase(fileSr, fileName, imageBytes);
+
+                            // 5. Convert bytes back to an Image object for visual cache
+                            using (MemoryStream ms = new MemoryStream(imageBytes))
+                            {
+                                Image uploadedImage = Image.FromStream(ms);
+
+                                // Add image to ImageList using its unique DB ID as the key
+                                lstPhoto.LargeImageList.Images.Add(newId.ToString(), uploadedImage);
+
+                                // 6. Create and append the new item to the ListView
+                                ListViewItem newItem = new ListViewItem(fileName);
+                                newItem.ImageKey = newId.ToString();
+                                newItem.Tag = newId; // Stores DB ID for easy access later
+
+                                lstPhoto.Items.Add(newItem);
+                            }
+
+                            successCount++;
+                        }
+                        catch (Exception ex)
+                        {
+                            // Log or show error for the specific failed image, then continue with the rest
+                            MessageBox.Show($"Failed to upload {Path.GetFileName(filePath)}. Error: {ex.Message}");
+                        }
+                    }
+
+                    if (successCount > 0)
+                    {
+                        MessageBox.Show($"{successCount} photo(s) saved and added successfully!");
+                    }
+                }
+            }
+        }
+
+        private int SaveImageToDatabase(int fileSr, string fileName, byte[] imageBytes)
+        {
+            UtilitySql.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+            string connectionString = UtilitySql.Sql_CnnStr;
+            // The query returns the new ID of the inserted row
+            string query = "INSERT INTO PD_Photo_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
+                        " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
+                        " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
+                        " @PhotoSr, @Description, @Photo, @MultiSelected, @MainSelected, @UserID, @Updated)";
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                    command.Parameters.AddWithValue("@DocTypeID", 3);
+                    command.Parameters.AddWithValue("@DocDate", this.dtpDate.Value.ToString("dd-MMM-yyyy"));
+                    command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
+                    command.Parameters.AddWithValue("@ConsultID", 0);
+                    command.Parameters.AddWithValue("@PatientID", this.txtPatientID.Text);
+                    command.Parameters.AddWithValue("@PhotoSr", fileSr);
+                    command.Parameters.AddWithValue("@Description", fileName);
+                    command.Parameters.AddWithValue("@Photo", imageBytes);
+                    command.Parameters.AddWithValue("@MultiSelected", 1);
+                    command.Parameters.AddWithValue("@MainSelected", 0);
+                    command.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+                    command.Parameters.AddWithValue("@Updated", 1);
+
+                    connection.Open();
+                    // Execute and return the newly generated primary key ID
+                    //return (int)command.ExecuteScalar();
+                    command.ExecuteScalar();
+                    return 1;
+                }
+            }
+        }
+
+        private void btnReload_Click(object sender, EventArgs e)
+        {
+            if (this.txtDocID.Text != "")
+            {
+                LoadImagesFromDatabase();
+            }
+        }
+
+        private void LoadImagesFromDatabase()
+        {
+            lstPhoto.Items.Clear();
+
+            // 1. Initialize components
+            ImageList myImageList = new ImageList();
+            myImageList.ImageSize = new Size(64, 64); // Customize size
+            myImageList.ColorDepth = ColorDepth.Depth32Bit;
+
+            lstPhoto.LargeImageList = myImageList;
+            lstPhoto.View = View.LargeIcon;
+
+            // 2. Fetch from Database
+            string connectionString = UtilitySql.Sql_CnnStr;
+            string query = "SELECT PhotoID, DocID, Description, Photo FROM PD_Photo_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            int imageIndex = 0;
+
+                            while (reader.Read())
+                            {
+                                string name = reader["Description"].ToString();
+
+                                // Check if the image cell is not null
+                                if (reader["Photo"] != DBNull.Value)
+                                {
+                                    byte[] imageBytes = (byte[])reader["Photo"];
+
+                                    // Convert byte array to Image object
+                                    using (MemoryStream ms = new MemoryStream(imageBytes))
+                                    {
+                                        Image img = Image.FromStream(ms);
+                                        myImageList.Images.Add(img);
+                                    }
+
+                                    // 3. Add item to ListView referencing the current image index
+                                    ListViewItem item = new ListViewItem(name, imageIndex);
+                                    lstPhoto.Items.Add(item);
+
+                                    imageIndex++; // Increment index for the next photo
+                                }
+                            }
+                        }
+
+                        string strFCount = UtilitySql.fExecSql("Select Count(*) From PD_Photo_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID);
+                        this.lbFileCount.Text = strFCount + " file(s) selected.";
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error loading images: " + ex.Message);
+                    }
+                }
+            }
+        }
+
         private void Admission_Note_Load(object sender, EventArgs e)
         {
             //Customize_Theme();
@@ -76,6 +279,9 @@ namespace EMR_Win.UI.PD
 
         private void Default_Load()
         {
+            this.btnUpDown.Tag = "1";
+            btnUpDown_Click(null, null);
+
             string sqlDoctor = "Select 0 As Person_ID, '' As Person_Name Union Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name";
 
             this.cboANAdmittedBy.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
@@ -94,11 +300,11 @@ namespace EMR_Win.UI.PD
             Reload_Data();
         }
 
-
-
         private void Bind_Data()
         {
             this.txtDocID.DataBindings.Add("Text", bsPDAnTmp, "DocID", true);
+            this.txtDocNo.DataBindings.Add("Text", bsPDAnTmp, "DocNo", true);
+            this.txtPatientID.DataBindings.Add("Text", bsPDAnTmp, "PatientID", true);
             this.cboANAdmittedBy.DataBindings.Add("SelectedValue", bsPDAnTmp, "AdmittedBy", true);
             this.cboANSpecialIncharge.DataBindings.Add("SelectedValue", bsPDAnTmp, "SpecialIncharge", true);
             this.txtAdmissionID.DataBindings.Add("Text", bsPDAnTmp, "AdmissionID", true);
@@ -217,6 +423,11 @@ namespace EMR_Win.UI.PD
                 MessageBox.Show("Pls select entry first!");
                 return;
             }
+        }
+
+        private void btnDocNo_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

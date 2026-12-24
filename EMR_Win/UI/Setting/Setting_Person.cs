@@ -90,6 +90,7 @@ namespace EMR_Win.UI.Setting
             this.chkIsEndo.Enabled = vEnable;
             this.chkIsMOfficer.Enabled = vEnable;
             this.chkIsTechnician.Enabled = vEnable;
+            this.chkIsNurse.Enabled = vEnable;
             this.chkIsUser.Enabled = vEnable;
         }
 
@@ -152,6 +153,7 @@ namespace EMR_Win.UI.Setting
             this.chkIsAssistant.DataBindings.Clear();
             this.chkIsMOfficer.DataBindings.Clear();
             this.chkIsTechnician.DataBindings.Clear();
+            this.chkIsNurse.DataBindings.Clear();
             this.chkIsUser.DataBindings.Clear();
             this.chkActive.DataBindings.Clear();
             this.chkUpdated.DataBindings.Clear();
@@ -176,6 +178,7 @@ namespace EMR_Win.UI.Setting
             this.chkIsAssistant.DataBindings.Add("Checked", bsSetup, "Is_Assistant", true);
             this.chkIsMOfficer.DataBindings.Add("Checked", bsSetup, "Is_MOfficer", true);
             this.chkIsTechnician.DataBindings.Add("Checked", bsSetup, "Is_Technician", true);
+            this.chkIsNurse.DataBindings.Add("Checked", bsSetup, "Is_Nurse", true);
             this.chkIsUser.DataBindings.Add("Checked", bsSetup, "Is_User", true);
 
             this.chkActive.DataBindings.Add("Checked", bsSetup, "Active", true);

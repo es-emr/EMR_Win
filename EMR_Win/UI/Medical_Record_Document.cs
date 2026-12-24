@@ -92,6 +92,15 @@ namespace EMR_Win.UI
 
                     break;
 
+                case 18:
+                    Form frm18 = new EMR_Win.UI.PD.Pre_Operation_Check_List(UtilitySystem.Sys_DocID);
+                    frm18.MdiParent = this;
+                    frm18.Dock = DockStyle.Fill;
+                    frm18.Show();
+                    frm18.WindowState = FormWindowState.Maximized;
+
+                    break;
+
                 case 50:
                     Form frm50 = new EMR_Win.UI.PD.Diabetes_Control_Chart(UtilitySystem.Sys_PatientID);
                     frm50.MdiParent = this;
@@ -997,31 +1006,32 @@ namespace EMR_Win.UI
             string eKey = trvDoc.SelectedNode.Name;
             if (eKey.StartsWith("p-"))
             {
-                Object[] param = { "DocID", vNewID };
-                UtilitySql.ReturnProcedure("GetLastID", param);
-                vNewID = Int32.Parse(param[1].ToString());
+                //Object[] param = { "DocID", vNewID };
+                //UtilitySql.ReturnProcedure("GetLastID", param);
+                //vNewID = Int32.Parse(param[1].ToString());
 
-                UtilitySystem.Sys_DocID = vNewID;
-                txtDocID.Text = vNewID.ToString();
+                //UtilitySystem.Sys_DocID = vNewID;
+                //txtDocID.Text = vNewID.ToString();
 
                 this.txtDocTypeID.Text = eKey.Substring(2);
+                UtilitySystem.Sys_DocID = 0;
                 UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
 
                 Set_Entry_Form(UtilitySystem.Sys_DocTypeID);
             }
-            else if (eKey.StartsWith("c-"))
+            else if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
             {
                 this.txtDocID.Text = eKey.Substring(2);
                 this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
                 this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
                 this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
 
-                Object[] param = { "DocID", vNewID };
-                UtilitySql.ReturnProcedure("GetLastID", param);
-                vNewID = Int32.Parse(param[1].ToString());
+                //Object[] param = { "DocID", vNewID };
+                //UtilitySql.ReturnProcedure("GetLastID", param);
+                //vNewID = Int32.Parse(param[1].ToString());
 
-                UtilitySystem.Sys_DocID = vNewID;
-                txtDocID.Text = vNewID.ToString();
+                //UtilitySystem.Sys_DocID = vNewID;
+                //txtDocID.Text = vNewID.ToString();
 
                 UtilitySystem.Sys_DocID = 0;
                 UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);

@@ -89,6 +89,10 @@
             this.lblP3RightN = new System.Windows.Forms.Label();
             this.lblP3RightPos = new System.Windows.Forms.Label();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.btnUpDown = new System.Windows.Forms.Button();
+            this.lbFileCount = new System.Windows.Forms.Label();
+            this.btnReload = new System.Windows.Forms.Button();
+            this.btnBrowse = new System.Windows.Forms.Button();
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtUserID = new System.Windows.Forms.TextBox();
             this.txtCreateUser = new System.Windows.Forms.TextBox();
@@ -115,12 +119,18 @@
             this.lblDoctor = new System.Windows.Forms.Label();
             this.txtBedNo = new System.Windows.Forms.TextBox();
             this.dtpDocDate = new System.Windows.Forms.DateTimePicker();
+            this.splitContainerBody = new System.Windows.Forms.SplitContainer();
+            this.lstPhoto = new System.Windows.Forms.ListView();
             this.ctxMenuOptions.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.tabCtrlBody.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.gPanelHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).BeginInit();
+            this.splitContainerBody.Panel1.SuspendLayout();
+            this.splitContainerBody.Panel2.SuspendLayout();
+            this.splitContainerBody.SuspendLayout();
             this.SuspendLayout();
             // 
             // ctxMenuOptions
@@ -159,9 +169,9 @@
             this.gPanelBody.Color2 = System.Drawing.Color.White;
             this.gPanelBody.Controls.Add(this.tabCtrlBody);
             this.gPanelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gPanelBody.Location = new System.Drawing.Point(5, 91);
+            this.gPanelBody.Location = new System.Drawing.Point(0, 0);
             this.gPanelBody.Name = "gPanelBody";
-            this.gPanelBody.Size = new System.Drawing.Size(1286, 771);
+            this.gPanelBody.Size = new System.Drawing.Size(1286, 766);
             this.gPanelBody.TabIndex = 1;
             // 
             // tabCtrlBody
@@ -173,7 +183,7 @@
             this.tabCtrlBody.Location = new System.Drawing.Point(0, 0);
             this.tabCtrlBody.Name = "tabCtrlBody";
             this.tabCtrlBody.SelectedIndex = 0;
-            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 771);
+            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 766);
             this.tabCtrlBody.TabIndex = 6;
             // 
             // tabPage1
@@ -227,7 +237,7 @@
             this.tabPage1.Controls.Add(this.txtEMRTimeOut);
             this.tabPage1.Location = new System.Drawing.Point(4, 33);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(1278, 734);
+            this.tabPage1.Size = new System.Drawing.Size(1278, 729);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Page 1 - General & Vitals";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -739,6 +749,10 @@
             this.gPanelHeader.Angle = 90F;
             this.gPanelHeader.Color1 = System.Drawing.Color.White;
             this.gPanelHeader.Color2 = System.Drawing.Color.White;
+            this.gPanelHeader.Controls.Add(this.btnUpDown);
+            this.gPanelHeader.Controls.Add(this.lbFileCount);
+            this.gPanelHeader.Controls.Add(this.btnReload);
+            this.gPanelHeader.Controls.Add(this.btnBrowse);
             this.gPanelHeader.Controls.Add(this.chkUpdated);
             this.gPanelHeader.Controls.Add(this.txtUserID);
             this.gPanelHeader.Controls.Add(this.txtCreateUser);
@@ -771,11 +785,60 @@
             this.gPanelHeader.Size = new System.Drawing.Size(1286, 86);
             this.gPanelHeader.TabIndex = 0;
             // 
+            // btnUpDown
+            // 
+            this.btnUpDown.BackgroundImage = global::EMR_Win.Properties.Resources.down_arrow_2;
+            this.btnUpDown.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnUpDown.Location = new System.Drawing.Point(5, 46);
+            this.btnUpDown.Margin = new System.Windows.Forms.Padding(2);
+            this.btnUpDown.Name = "btnUpDown";
+            this.btnUpDown.Size = new System.Drawing.Size(29, 28);
+            this.btnUpDown.TabIndex = 113;
+            this.btnUpDown.Tag = "2";
+            this.btnUpDown.UseVisualStyleBackColor = true;
+            this.btnUpDown.Click += new System.EventHandler(this.btnUpDown_Click);
+            // 
+            // lbFileCount
+            // 
+            this.lbFileCount.AutoSize = true;
+            this.lbFileCount.BackColor = System.Drawing.Color.Transparent;
+            this.lbFileCount.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbFileCount.Location = new System.Drawing.Point(102, 48);
+            this.lbFileCount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lbFileCount.Name = "lbFileCount";
+            this.lbFileCount.Size = new System.Drawing.Size(54, 26);
+            this.lbFileCount.TabIndex = 116;
+            this.lbFileCount.Text = "File(s).";
+            // 
+            // btnReload
+            // 
+            this.btnReload.BackgroundImage = global::EMR_Win.Properties.Resources.Refresh;
+            this.btnReload.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReload.Location = new System.Drawing.Point(69, 46);
+            this.btnReload.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReload.Name = "btnReload";
+            this.btnReload.Size = new System.Drawing.Size(29, 28);
+            this.btnReload.TabIndex = 115;
+            this.btnReload.UseVisualStyleBackColor = true;
+            this.btnReload.Click += new System.EventHandler(this.btnReload_Click);
+            // 
+            // btnBrowse
+            // 
+            this.btnBrowse.BackgroundImage = global::EMR_Win.Properties.Resources.JobStatus2;
+            this.btnBrowse.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnBrowse.Location = new System.Drawing.Point(38, 45);
+            this.btnBrowse.Margin = new System.Windows.Forms.Padding(2);
+            this.btnBrowse.Name = "btnBrowse";
+            this.btnBrowse.Size = new System.Drawing.Size(29, 29);
+            this.btnBrowse.TabIndex = 114;
+            this.btnBrowse.UseVisualStyleBackColor = true;
+            this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
+            // 
             // chkUpdated
             // 
             this.chkUpdated.AutoSize = true;
             this.chkUpdated.BackColor = System.Drawing.Color.Transparent;
-            this.chkUpdated.Location = new System.Drawing.Point(162, 47);
+            this.chkUpdated.Location = new System.Drawing.Point(1060, 58);
             this.chkUpdated.Name = "chkUpdated";
             this.chkUpdated.Size = new System.Drawing.Size(81, 28);
             this.chkUpdated.TabIndex = 24;
@@ -785,7 +848,7 @@
             // 
             // txtUserID
             // 
-            this.txtUserID.Location = new System.Drawing.Point(9, 44);
+            this.txtUserID.Location = new System.Drawing.Point(907, 55);
             this.txtUserID.Name = "txtUserID";
             this.txtUserID.Size = new System.Drawing.Size(22, 31);
             this.txtUserID.TabIndex = 23;
@@ -793,7 +856,7 @@
             // 
             // txtCreateUser
             // 
-            this.txtCreateUser.Location = new System.Drawing.Point(106, 44);
+            this.txtCreateUser.Location = new System.Drawing.Point(1004, 55);
             this.txtCreateUser.Name = "txtCreateUser";
             this.txtCreateUser.Size = new System.Drawing.Size(22, 31);
             this.txtCreateUser.TabIndex = 22;
@@ -801,7 +864,7 @@
             // 
             // txtCreateDT
             // 
-            this.txtCreateDT.Location = new System.Drawing.Point(134, 44);
+            this.txtCreateDT.Location = new System.Drawing.Point(1032, 55);
             this.txtCreateDT.Name = "txtCreateDT";
             this.txtCreateDT.Size = new System.Drawing.Size(22, 31);
             this.txtCreateDT.TabIndex = 21;
@@ -809,7 +872,7 @@
             // 
             // txtPatientID
             // 
-            this.txtPatientID.Location = new System.Drawing.Point(37, 44);
+            this.txtPatientID.Location = new System.Drawing.Point(935, 55);
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(22, 31);
             this.txtPatientID.TabIndex = 20;
@@ -817,7 +880,7 @@
             // 
             // txtDocID
             // 
-            this.txtDocID.Location = new System.Drawing.Point(65, 44);
+            this.txtDocID.Location = new System.Drawing.Point(963, 55);
             this.txtDocID.Name = "txtDocID";
             this.txtDocID.Size = new System.Drawing.Size(22, 31);
             this.txtDocID.TabIndex = 19;
@@ -1043,13 +1106,41 @@
             this.dtpDocDate.Size = new System.Drawing.Size(133, 33);
             this.dtpDocDate.TabIndex = 1;
             // 
+            // splitContainerBody
+            // 
+            this.splitContainerBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainerBody.Location = new System.Drawing.Point(5, 5);
+            this.splitContainerBody.Name = "splitContainerBody";
+            this.splitContainerBody.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            // 
+            // splitContainerBody.Panel1
+            // 
+            this.splitContainerBody.Panel1.Controls.Add(this.lstPhoto);
+            // 
+            // splitContainerBody.Panel2
+            // 
+            this.splitContainerBody.Panel2.Controls.Add(this.gPanelBody);
+            this.splitContainerBody.Size = new System.Drawing.Size(1286, 857);
+            this.splitContainerBody.SplitterDistance = 87;
+            this.splitContainerBody.TabIndex = 28;
+            // 
+            // lstPhoto
+            // 
+            this.lstPhoto.HideSelection = false;
+            this.lstPhoto.Location = new System.Drawing.Point(2, 86);
+            this.lstPhoto.Margin = new System.Windows.Forms.Padding(2);
+            this.lstPhoto.Name = "lstPhoto";
+            this.lstPhoto.Size = new System.Drawing.Size(1257, 102);
+            this.lstPhoto.TabIndex = 5;
+            this.lstPhoto.UseCompatibleStateImageBehavior = false;
+            // 
             // Emergency_Service_Record
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1296, 867);
-            this.Controls.Add(this.gPanelBody);
             this.Controls.Add(this.gPanelHeader);
+            this.Controls.Add(this.splitContainerBody);
             this.Font = new System.Drawing.Font("Pyidaungsu", 10.2F);
             this.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
             this.Name = "Emergency_Service_Record";
@@ -1065,6 +1156,10 @@
             this.tabPage3.PerformLayout();
             this.gPanelHeader.ResumeLayout(false);
             this.gPanelHeader.PerformLayout();
+            this.splitContainerBody.Panel1.ResumeLayout(false);
+            this.splitContainerBody.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).EndInit();
+            this.splitContainerBody.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1162,5 +1257,11 @@
         private System.Windows.Forms.Label lblP3LeftPos;
         private System.Windows.Forms.Label lblP3RightN;
         private System.Windows.Forms.Label lblP3RightPos;
+        private System.Windows.Forms.Button btnUpDown;
+        private System.Windows.Forms.Label lbFileCount;
+        private System.Windows.Forms.Button btnReload;
+        private System.Windows.Forms.Button btnBrowse;
+        private System.Windows.Forms.SplitContainer splitContainerBody;
+        private System.Windows.Forms.ListView lstPhoto;
     }
 }
