@@ -82,6 +82,7 @@ namespace EMR_Win.UI.Setting
             this.txtCode = new System.Windows.Forms.TextBox();
             this.panelBottom = new System.Windows.Forms.Panel();
             this.lbRows = new System.Windows.Forms.Label();
+            this.chkIsNurse = new System.Windows.Forms.CheckBox();
             this.gPanelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gPanelLeft.SuspendLayout();
@@ -347,6 +348,7 @@ namespace EMR_Win.UI.Setting
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.chkIsNurse);
             this.panel1.Controls.Add(this.chkIsDoctor);
             this.panel1.Controls.Add(this.chkIsUser);
             this.panel1.Controls.Add(this.chkIsEndo);
@@ -356,7 +358,7 @@ namespace EMR_Win.UI.Setting
             this.panel1.Controls.Add(this.chkIsMOfficer);
             this.panel1.Location = new System.Drawing.Point(456, 231);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(170, 229);
+            this.panel1.Size = new System.Drawing.Size(170, 269);
             this.panel1.TabIndex = 47;
             // 
             // chkIsDoctor
@@ -365,20 +367,20 @@ namespace EMR_Win.UI.Setting
             this.chkIsDoctor.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsDoctor.Location = new System.Drawing.Point(43, 9);
             this.chkIsDoctor.Name = "chkIsDoctor";
-            this.chkIsDoctor.Size = new System.Drawing.Size(81, 26);
+            this.chkIsDoctor.Size = new System.Drawing.Size(66, 26);
             this.chkIsDoctor.TabIndex = 0;
-            this.chkIsDoctor.Text = "Is_Doctor";
+            this.chkIsDoctor.Text = "Doctor";
             this.chkIsDoctor.UseVisualStyleBackColor = true;
             // 
             // chkIsUser
             // 
             this.chkIsUser.AutoSize = true;
             this.chkIsUser.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkIsUser.Location = new System.Drawing.Point(43, 195);
+            this.chkIsUser.Location = new System.Drawing.Point(43, 227);
             this.chkIsUser.Name = "chkIsUser";
-            this.chkIsUser.Size = new System.Drawing.Size(68, 26);
+            this.chkIsUser.Size = new System.Drawing.Size(53, 26);
             this.chkIsUser.TabIndex = 6;
-            this.chkIsUser.Text = "Is_User";
+            this.chkIsUser.Text = "User";
             this.chkIsUser.UseVisualStyleBackColor = true;
             // 
             // chkIsEndo
@@ -387,9 +389,9 @@ namespace EMR_Win.UI.Setting
             this.chkIsEndo.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsEndo.Location = new System.Drawing.Point(43, 40);
             this.chkIsEndo.Name = "chkIsEndo";
-            this.chkIsEndo.Size = new System.Drawing.Size(109, 26);
+            this.chkIsEndo.Size = new System.Drawing.Size(94, 26);
             this.chkIsEndo.TabIndex = 1;
-            this.chkIsEndo.Text = "Is_Endoscopist";
+            this.chkIsEndo.Text = "Endoscopist";
             this.chkIsEndo.UseVisualStyleBackColor = true;
             // 
             // chkIsTechnician
@@ -398,9 +400,9 @@ namespace EMR_Win.UI.Setting
             this.chkIsTechnician.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsTechnician.Location = new System.Drawing.Point(43, 164);
             this.chkIsTechnician.Name = "chkIsTechnician";
-            this.chkIsTechnician.Size = new System.Drawing.Size(103, 26);
+            this.chkIsTechnician.Size = new System.Drawing.Size(88, 26);
             this.chkIsTechnician.TabIndex = 5;
-            this.chkIsTechnician.Text = "Is_Technician";
+            this.chkIsTechnician.Text = "Technician";
             this.chkIsTechnician.UseVisualStyleBackColor = true;
             // 
             // chkIsAnesthetist
@@ -409,9 +411,9 @@ namespace EMR_Win.UI.Setting
             this.chkIsAnesthetist.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsAnesthetist.Location = new System.Drawing.Point(43, 71);
             this.chkIsAnesthetist.Name = "chkIsAnesthetist";
-            this.chkIsAnesthetist.Size = new System.Drawing.Size(102, 26);
+            this.chkIsAnesthetist.Size = new System.Drawing.Size(87, 26);
             this.chkIsAnesthetist.TabIndex = 2;
-            this.chkIsAnesthetist.Text = "Is_Anesthetist";
+            this.chkIsAnesthetist.Text = "Anesthetist";
             this.chkIsAnesthetist.UseVisualStyleBackColor = true;
             // 
             // chkIsAssistant
@@ -420,9 +422,9 @@ namespace EMR_Win.UI.Setting
             this.chkIsAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsAssistant.Location = new System.Drawing.Point(43, 102);
             this.chkIsAssistant.Name = "chkIsAssistant";
-            this.chkIsAssistant.Size = new System.Drawing.Size(91, 26);
+            this.chkIsAssistant.Size = new System.Drawing.Size(76, 26);
             this.chkIsAssistant.TabIndex = 3;
-            this.chkIsAssistant.Text = "Is_Assistant";
+            this.chkIsAssistant.Text = "Assistant";
             this.chkIsAssistant.UseVisualStyleBackColor = true;
             // 
             // chkIsMOfficer
@@ -431,9 +433,9 @@ namespace EMR_Win.UI.Setting
             this.chkIsMOfficer.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkIsMOfficer.Location = new System.Drawing.Point(43, 133);
             this.chkIsMOfficer.Name = "chkIsMOfficer";
-            this.chkIsMOfficer.Size = new System.Drawing.Size(90, 26);
+            this.chkIsMOfficer.Size = new System.Drawing.Size(75, 26);
             this.chkIsMOfficer.TabIndex = 4;
-            this.chkIsMOfficer.Text = "Is_MOfficer";
+            this.chkIsMOfficer.Text = "MOfficer";
             this.chkIsMOfficer.UseVisualStyleBackColor = true;
             // 
             // lblSama
@@ -669,6 +671,17 @@ namespace EMR_Win.UI.Setting
             this.lbRows.TabIndex = 8;
             this.lbRows.Text = "- Row(s).";
             // 
+            // chkIsNurse
+            // 
+            this.chkIsNurse.AutoSize = true;
+            this.chkIsNurse.Font = new System.Drawing.Font("Pyidaungsu", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkIsNurse.Location = new System.Drawing.Point(43, 195);
+            this.chkIsNurse.Name = "chkIsNurse";
+            this.chkIsNurse.Size = new System.Drawing.Size(60, 26);
+            this.chkIsNurse.TabIndex = 7;
+            this.chkIsNurse.Text = "Nurse";
+            this.chkIsNurse.UseVisualStyleBackColor = true;
+            // 
             // Setting_Person
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 21F);
@@ -754,5 +767,6 @@ namespace EMR_Win.UI.Setting
         private System.Windows.Forms.TextBox txtPcount;
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Label lbRows;
+        private System.Windows.Forms.CheckBox chkIsNurse;
     }
 }

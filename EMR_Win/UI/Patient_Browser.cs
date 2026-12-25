@@ -20,6 +20,33 @@ namespace EMR_Win.UI
             InitializeComponent();
         }
 
+        public void Customize_Theme()
+        {
+            try
+            {
+                // panelTop
+                panelTop.Color1 = Color.CadetBlue; //Color.FromArgb(75, 178, 249);   // #4BB2F9
+                panelTop.Color2 = Color.Azure; //Color.FromArgb(255, 255, 255);  // #82DCD4
+                panelTop.Angle = 260f;
+
+                // panelBody
+                panelBody.Color1 = Color.Azure;
+                panelBody.Color2 = Color.CadetBlue;
+                panelBody.Angle = 90f;
+
+                // panelBottom
+                panelBottom.Color1 = Color.Azure;
+                panelBottom.Color2 = Color.CadetBlue;
+                panelBottom.Angle = 90f;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
+
+        }
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             UtilitySystem.ChkSkip = true;
@@ -28,6 +55,7 @@ namespace EMR_Win.UI
 
         private void Patient_Browser_Load(object sender, EventArgs e)
         {
+            Customize_Theme();
             Default_Load();
         }
 
@@ -61,9 +89,13 @@ namespace EMR_Win.UI
 
             UtilitySql.ExecSql("Delete From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID);
 
-            dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
-            bsPatient.DataSource = dtPatient;
-            dgvPatient.DataSource = bsPatient;
+            //dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
+            //bsPatient.DataSource = dtPatient;
+            //dgvPatient.DataSource = bsPatient;
+
+            chkAll_CheckedChanged(null, null);
+
+            btnSearch_Click(null, null);
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
@@ -71,6 +103,7 @@ namespace EMR_Win.UI
             string vStart = dtpStartDate.Value.ToString("dd-MMM-yyyy");
             string vEnd = dtpEndDate.Value.ToString("dd-MMM-yyyy");
             string vRegNo = (this.txtFilRegNo.Text.Trim() != "") ? this.txtFilRegNo.Text.Trim() : "";
+            string vAdmNo = (this.txtFilAdmNo.Text.Trim() != "") ? this.txtFilAdmNo.Text.Trim() : "";
             string vName = (this.txtFilPatientName.Text.Trim() != "") ? this.txtFilPatientName.Text.Trim() : "";
             string vAge = (this.cboFilAge.Text.Trim() != "") ? this.cboFilAge.SelectedValue.ToString() : "-9";
             string vPhone = (this.txtFilPhone.Text.Trim() != "") ? this.txtFilPhone.Text.Trim() : "";
@@ -78,7 +111,7 @@ namespace EMR_Win.UI
             string vProcedure = (this.cboFilProcedure.Text.Trim() != "") ? this.cboFilProcedure.SelectedValue.ToString() : "-9";
             string vDept = (this.cboFilDepartment.Text.Trim() != "") ? this.cboFilDepartment.Text.Trim() : "-9";
             
-            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, vDept, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("Patient_List_Search", vStart, vEnd, vRegNo, vAdmNo, vName, vAge, vPhone, vDoctor, vProcedure, "", -9, -9, UtilitySystem.Sys_UserID, vDept, "", "", -9, -9, "");
 
             dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID = " + UtilitySystem.Sys_UserID + " Order By Reg_Date, RegNo, Patient_Name", fillOptions.normal);
             bsPatient.DataSource = dtPatient;
@@ -90,6 +123,7 @@ namespace EMR_Win.UI
         private void btnClear_Click(object sender, EventArgs e)
         {
             this.txtFilRegNo.Text = "";
+            this.txtFilAdmNo.Text = "";
             this.txtFilPatientName.Text = "";
             this.txtFilPhone.Text = "";
             this.cboFilDepartment.Text = "";

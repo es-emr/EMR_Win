@@ -177,6 +177,19 @@ namespace EMR_Win.UI.Setting
         {
             this.Close();
         }
+
+        private void ChkAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (ChkAll.Checked)
+            {
+                UtilitySql.ExecSql("Update Category_Tmp Set Active=1 Where User_ID=" + UtilitySystem.Sys_UserID);
+            }
+            else
+            {
+                UtilitySql.ExecSql("Update Category_Tmp Set Active=0 Where User_ID=" + UtilitySystem.Sys_UserID);
+            }
+            Reload_Data();
+        }
     }
 }
     

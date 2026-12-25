@@ -139,6 +139,15 @@
   <data name="Anaesthetic" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Report\Anaesthetic.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Appointment" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\images\mainbutton\appointment.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Appointment2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\images\mainbutton\appointment2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="book_scan_czur" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\book-scan-czur.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Brand" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Setting\Brand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -153,6 +162,9 @@
   </data>
   <data name="Buttons" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Button\Buttons.psd;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="camera" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\camera.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Cashier" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Common\Cashier.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -195,6 +207,9 @@
   </data>
   <data name="CrossRed" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Button\CrossRed.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="default_image" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\default-image.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="DeleteCrossRedRoundCorner" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Button\DeleteCrossRedRoundCorner.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -609,6 +624,30 @@
   </data>
   <data name="System_Setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Common\System_Setting.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_canine_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_canine_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_canine_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_canine_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_incisor_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_incisor_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_incisor_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_incisor_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_molar_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_molar_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_molar_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_molar_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_premolar_lower" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_premolar_lower.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tooth_premolar_upper" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tooth_premolar_upper.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Township" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Setting\Township.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

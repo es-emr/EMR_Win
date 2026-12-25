@@ -133,6 +133,36 @@ namespace EMR_Win.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Appointment {
+            get {
+                object obj = ResourceManager.GetObject("Appointment", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Appointment2 {
+            get {
+                object obj = ResourceManager.GetObject("Appointment2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap book_scan_czur {
+            get {
+                object obj = ResourceManager.GetObject("book_scan_czur", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Brand {
             get {
                 object obj = ResourceManager.GetObject("Brand", resourceCulture);
@@ -177,6 +207,16 @@ namespace EMR_Win.Properties {
             get {
                 object obj = ResourceManager.GetObject("Buttons", resourceCulture);
                 return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap camera {
+            get {
+                object obj = ResourceManager.GetObject("camera", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -316,6 +356,16 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap CrossRed {
             get {
                 object obj = ResourceManager.GetObject("CrossRed", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap default_image {
+            get {
+                object obj = ResourceManager.GetObject("default_image", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -1696,6 +1746,86 @@ namespace EMR_Win.Properties {
         internal static System.Drawing.Bitmap SystemSetting {
             get {
                 object obj = ResourceManager.GetObject("SystemSetting", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_canine_lower {
+            get {
+                object obj = ResourceManager.GetObject("tooth_canine_lower", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_canine_upper {
+            get {
+                object obj = ResourceManager.GetObject("tooth_canine_upper", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_incisor_lower {
+            get {
+                object obj = ResourceManager.GetObject("tooth_incisor_lower", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_incisor_upper {
+            get {
+                object obj = ResourceManager.GetObject("tooth_incisor_upper", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_molar_lower {
+            get {
+                object obj = ResourceManager.GetObject("tooth_molar_lower", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_molar_upper {
+            get {
+                object obj = ResourceManager.GetObject("tooth_molar_upper", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_premolar_lower {
+            get {
+                object obj = ResourceManager.GetObject("tooth_premolar_lower", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tooth_premolar_upper {
+            get {
+                object obj = ResourceManager.GetObject("tooth_premolar_upper", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

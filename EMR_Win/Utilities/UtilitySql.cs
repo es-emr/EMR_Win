@@ -9,6 +9,7 @@ using System.Data.OleDb;
 using System.Configuration;
 using System.Windows.Forms;
 
+
 namespace EMR_Win
 {
     public enum fillOptions
@@ -133,6 +134,12 @@ namespace EMR_Win
                 //MessageBox.Show(ex.Message);
                 if (SqlConn_Lock.State == ConnectionState.Open) { SqlConn_Lock.Close(); }
             }
+        }
+
+        public static void Unlock_User()
+        {
+            //UtilitySql.ExecSql_UnLock("Update User_Status Set Status = 0, Remark = null Where UserID = " + UtilitySystem.Sys_UserID + " Commit Tran");                            
+            UtilitySql.ExecSql("Update User_Status Set Status = 0, Remark = null Where UserID = " + UtilitySystem.Sys_UserID);
         }
 
         public static string fExecSql_CheckTimeOut(string l_read)
@@ -286,6 +293,21 @@ namespace EMR_Win
                 MessageBox.Show(ex.Message, "Execute Query", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 if (SqlConn.State == ConnectionState.Open) { SqlConn.Close(); }
             }
+        }
+
+        private DataTable ExecuteDataTable(string sql, params SqlParameter[] parameters)
+        {
+            var dt = new DataTable();
+            using (var conn = new SqlConnection(Sql_CnnStr))
+            using (var cmd = new SqlCommand(sql, conn))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                if (parameters != null && parameters.Length > 0)
+                    cmd.Parameters.AddRange(parameters);
+
+                da.Fill(dt);
+            }
+            return dt;
         }
 
         public static ArrayList GetReaderArray(string vSql)
@@ -494,6 +516,33 @@ namespace EMR_Win
             }
 
             return SPParams;
+        }
+
+        public static int New_DocID()
+        {
+            
+            int nDocID = 1;
+
+            using (SqlConnection conn = new SqlConnection(Sql_CnnStr))
+            {
+                conn.Open();
+
+                string sql = @"
+            UPDATE [dbo].[Sequence]
+            SET [DocID] = ISNULL([DocID], 0) + 1
+            OUTPUT INSERTED.[DocID]";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    object result = cmd.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        nDocID = Convert.ToInt32(result);
+                    }
+                }
+            }
+
+            return nDocID;
         }
     }
 }

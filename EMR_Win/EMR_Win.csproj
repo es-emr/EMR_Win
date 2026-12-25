@@ -12,6 +12,24 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -32,14 +50,46 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>61EF2707292966BA2CB786FBD9C6A1CFFA6B3E0E</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>EMR_Win_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AForge, Version=2.2.5.0, Culture=neutral, PublicKeyToken=c1db6ff4eaa06aeb, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.2.2.5\lib\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video, Version=2.2.5.0, Culture=neutral, PublicKeyToken=cbfb6e07d173c401, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.Video.2.2.5\lib\AForge.Video.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.DirectShow, Version=2.2.5.0, Culture=neutral, PublicKeyToken=61ea4348d43881b7, processorArchitecture=MSIL">
+      <HintPath>..\packages\AForge.Video.DirectShow.2.2.5\lib\AForge.Video.DirectShow.dll</HintPath>
+    </Reference>
     <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine">
+      <HintPath>..\..\..\..\..\..\..\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
     <Reference Include="CrystalDecisions.Data.AdoDotNetInterop, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource">
+      <HintPath>..\..\..\..\..\..\..\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared">
+      <HintPath>..\..\..\..\..\..\..\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
     <Reference Include="CrystalDecisions.VSDesigner, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms">
+      <HintPath>..\..\..\..\..\..\..\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.12\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Office.Interop.Excel.14.0.0.1\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -68,15 +118,49 @@
       <HintPath>..\packages\Microsoft.Reporting.WinForms.v11.1.0.0.0\lib\Microsoft.SqlServer.Types.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="NAudio, Version=1.10.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\NAudio.1.10.0\lib\net35\NAudio.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.19.23.0\lib\net462\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.10.0.3\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
     <Reference Include="System.Configuration" />
     <Reference Include="System.Configuration.ConfigurationManager, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Configuration.ConfigurationManager.6.0.0\lib\net461\System.Configuration.ConfigurationManager.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.6.0.2\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
     <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Formats.Asn1, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Formats.Asn1.8.0.1\lib\net462\System.Formats.Asn1.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.10.0.12\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
     <Reference Include="System.Security" />
     <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Security.AccessControl.6.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
@@ -88,8 +172,19 @@
       <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
     </Reference>
     <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.10.0.12\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.10.0.12\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
     <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple" />
     <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -104,25 +199,32 @@
   <ItemGroup>
     <Compile Include="Controls\GradientPanel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
-    <Compile Include="Controls\ImageSlider.cs" />
+    <Compile Include="Controls\ImageSlider.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
     <Compile Include="Controls\MyPanel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\TransparentLabel.cs">
       <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\ucDay.cs">
       <SubType>UserControl</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Controls\ucDay.designer.cs">
       <DependentUpon>ucDay.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DC_Summary_COD.cs">
       <DependentUpon>CR_Rpt_DC_Summary_COD.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DC_Summary.cs">
       <AutoGen>True</AutoGen>
@@ -133,32 +235,32 @@
     <Compile Include="Reports\CR_Rpt_COD_Detail.cs">
       <DependentUpon>CR_Rpt_COD_Detail.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Discharge_Detail.cs">
       <DependentUpon>CR_Rpt_Discharge_Detail.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_COD_Detail_Main.cs">
       <DependentUpon>CR_Rpt_COD_Detail_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Discharge_Detail_Main.cs">
       <DependentUpon>CR_Rpt_Discharge_Detail_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Visit_History.cs">
       <DependentUpon>CR_Rpt_Visit_History.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Patient_List.cs">
       <AutoGen>True</AutoGen>
@@ -169,98 +271,98 @@
     <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Photo.cs">
       <DependentUpon>CR_Rpt_MedicalDischargeRecord_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Patient_Info.cs">
       <DependentUpon>CR_Rpt_Patient_Info.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_EUS_Main.cs">
       <DependentUpon>CR_Rpt_EUS_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_EUS_Photo.cs">
       <DependentUpon>CR_Rpt_EUS_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_EUS.cs">
       <DependentUpon>CR_Rpt_EUS.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DBE.cs">
       <DependentUpon>CR_Rpt_DBE.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DBE_Main.cs">
       <DependentUpon>CR_Rpt_DBE_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_ERCP_Main.cs">
       <DependentUpon>CR_Rpt_ERCP_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_DBE_Photo.cs">
       <DependentUpon>CR_Rpt_DBE_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_ERCP_Photo.cs">
       <DependentUpon>CR_Rpt_ERCP_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_ERCP.cs">
       <DependentUpon>CR_Rpt_ERCP.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Colonoscopy.cs">
       <DependentUpon>CR_Rpt_Colonoscopy.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Colonoscopy_Photo.cs">
       <DependentUpon>CR_Rpt_Colonoscopy_Photo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Colonoscopy_Main.cs">
       <DependentUpon>CR_Rpt_Colonoscopy_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord_Main.cs">
       <DependentUpon>CR_Rpt_MedicalDischargeRecord_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_MedicalDischargeRecord.cs">
       <DependentUpon>CR_Rpt_MedicalDischargeRecord.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Gastroscopy.cs">
       <AutoGen>True</AutoGen>
@@ -271,8 +373,8 @@
     <Compile Include="Reports\CR_Rpt_Gastroscopy_Main.cs">
       <DependentUpon>CR_Rpt_Gastroscopy_Main.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\CR_Rpt_Gastroscopy_Photo.cs">
       <AutoGen>True</AutoGen>
@@ -292,11 +394,23 @@
     <Compile Include="Reports\Report_Viewer.designer.cs">
       <DependentUpon>Report_Viewer.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AutoCrop_Padding_Setting.Designer.cs">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Consultation.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\Consultation.Designer.cs">
       <DependentUpon>Consultation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Consultation_EyesCare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Consultation_EyesCare.Designer.cs">
+      <DependentUpon>Consultation_EyesCare.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Consult_Browser.cs">
       <SubType>Form</SubType>
@@ -304,134 +418,194 @@
     <Compile Include="UI\Consult_Browser.Designer.cs">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmICDCodeFilter.cs">
+    <Compile Include="UI\Appointment_Calendar.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmICDCodeFilter.Designer.cs">
-      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    <Compile Include="UI\Appointment_Calendar.designer.cs">
+      <DependentUpon>Appointment_Calendar.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.cs">
+    <Compile Include="UI\Appointment_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmColonoscopy.Designer.cs">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <Compile Include="UI\Appointment_Entry.Designer.cs">
+      <DependentUpon>Appointment_Entry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmDBE.cs">
+    <Compile Include="UI\Dental_Exam_Entry.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmDBE.Designer.cs">
-      <DependentUpon>frmDBE.cs</DependentUpon>
+    <Compile Include="UI\Dental_Exam_Entry.Designer.cs">
+      <DependentUpon>Dental_Exam_Entry.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmERCP.cs">
+    <Compile Include="UI\GCS_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmERCP.Designer.cs">
-      <DependentUpon>frmERCP.cs</DependentUpon>
+    <Compile Include="UI\GCS_Form.Designer.cs">
+      <DependentUpon>GCS_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmEUS.cs">
+    <Compile Include="UI\ICD_Code_Filter.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmEUS.Designer.cs">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <Compile Include="UI\ICD_Code_Filter.Designer.cs">
+      <DependentUpon>ICD_Code_Filter.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGastroscopy.cs">
+    <Compile Include="UI\PD\Pre_Operation_Check_List.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmGastroscopy.Designer.cs">
-      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    <Compile Include="UI\PD\Pre_Operation_Check_List.Designer.cs">
+      <DependentUpon>Pre_Operation_Check_List.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmGeneral.cs">
+    <Compile Include="UI\PD\Radio_Graphic_Exam.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmGeneral.Designer.cs">
-      <DependentUpon>frmGeneral.cs</DependentUpon>
+    <Compile Include="UI\PD\Radio_Graphic_Exam.Designer.cs">
+      <DependentUpon>Radio_Graphic_Exam.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHome.cs">
+    <Compile Include="UI\PD\Colonoscopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHome.Designer.cs">
-      <DependentUpon>frmHome.cs</DependentUpon>
+    <Compile Include="UI\PD\Colonoscopy_Form.Designer.cs">
+      <DependentUpon>Colonoscopy_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHomeNext.cs">
+    <Compile Include="UI\PD\DBE_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHomeNext.Designer.cs">
-      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    <Compile Include="UI\PD\DBE_Form.Designer.cs">
+      <DependentUpon>DBE_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmLogin.cs">
+    <Compile Include="UI\PD\ERCP_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmLogin.designer.cs">
-      <DependentUpon>frmLogin.cs</DependentUpon>
+    <Compile Include="UI\PD\ERCP_Form.Designer.cs">
+      <DependentUpon>ERCP_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmHomeGI.cs">
+    <Compile Include="UI\PD\EUS_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmHomeGI.Designer.cs">
-      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    <Compile Include="UI\PD\EUS_Form.Designer.cs">
+      <DependentUpon>EUS_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmImage.cs">
+    <Compile Include="UI\PD\Gastroscopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmImage.Designer.cs">
-      <DependentUpon>frmImage.cs</DependentUpon>
+    <Compile Include="UI\PD\Gastroscopy_Form.Designer.cs">
+      <DependentUpon>Gastroscopy_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalDischargeRecord.cs">
+    <Compile Include="UI\Home.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalDischargeRecord.Designer.cs">
-      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    <Compile Include="UI\Home.Designer.cs">
+      <DependentUpon>Home.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocument.cs">
+    <Compile Include="UI\Home_Next.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\frmMedicalRecordDocument.Designer.cs">
-      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecordImaging.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecordImaging.Designer.cs">
-      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecordGI.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecordGI.Designer.cs">
-      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecord.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmMedicalRecord.Designer.cs">
-      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmPatientSummaryForm.Designer.cs">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmPhoto.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmPhoto.Designer.cs">
-      <DependentUpon>frmPhoto.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UI\frmReport.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="UI\frmReport.designer.cs">
-      <DependentUpon>frmReport.cs</DependentUpon>
+    <Compile Include="UI\Home_Next.Designer.cs">
+      <DependentUpon>Home_Next.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Login.Designer.cs">
+    <Compile Include="UI\Login.designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Home_GI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Home_GI.Designer.cs">
+      <DependentUpon>Home_GI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Image_Document.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Image_Document.Designer.cs">
+      <DependentUpon>Image_Document.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Medical_Discharge_Record.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Medical_Discharge_Record.Designer.cs">
+      <DependentUpon>Medical_Discharge_Record.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Dental.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Dental.Designer.cs">
+      <DependentUpon>Medical_Record_Dental.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Document_SSC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Document_SSC.Designer.cs">
+      <DependentUpon>Medical_Record_Document_SSC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record_EyesCare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record_EyesCare.Designer.cs">
+      <DependentUpon>Medical_Record_EyesCare.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Document.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record_Document.Designer.cs">
+      <DependentUpon>Medical_Record_Document.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record_GI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record_GI.Designer.cs">
+      <DependentUpon>Medical_Record_GI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medical_Record.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medical_Record.Designer.cs">
+      <DependentUpon>Medical_Record.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Medication_Entry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Medication_Entry.Designer.cs">
+      <DependentUpon>Medication_Entry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Patient_Summary_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Patient_Summary_Form.Designer.cs">
+      <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Photo_Viewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Photo_Viewer.Designer.cs">
+      <DependentUpon>Photo_Viewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Person_Selection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Person_Selection.Designer.cs">
+      <DependentUpon>Person_Selection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Prefix_Selection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Prefix_Selection.Designer.cs">
+      <DependentUpon>Prefix_Selection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Report_Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Report_Main.designer.cs">
+      <DependentUpon>Report_Main.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\Scanner_Preview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Scanner_Preview.Designer.cs">
+      <DependentUpon>Scanner_Preview.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Medication_Browser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -443,6 +617,72 @@
     </Compile>
     <Compile Include="UI\Patient_Browser.Designer.cs">
       <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Admission_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Admission_Note.designer.cs">
+      <DependentUpon>Admission_Note.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\OGDS_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\OGDS_Form.Designer.cs">
+      <DependentUpon>OGDS_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Treatment_Chart.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Treatment_Chart.Designer.cs">
+      <DependentUpon>Treatment_Chart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\RBS_Chart.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\RBS_Chart.Designer.cs">
+      <DependentUpon>RBS_Chart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Diabetes_Control_Chart.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Diabetes_Control_Chart.Designer.cs">
+      <DependentUpon>Diabetes_Control_Chart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Emergency_Service_Record.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Emergency_Service_Record.Designer.cs">
+      <DependentUpon>Emergency_Service_Record.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Patient_Record_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Patient_Record_Form.Designer.cs">
+      <DependentUpon>Patient_Record_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Anaesthetic_Record_Sheet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Anaesthetic_Record_Sheet.Designer.cs">
+      <DependentUpon>Anaesthetic_Record_Sheet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Operation_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Operation_Note.Designer.cs">
+      <DependentUpon>Operation_Note.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PD\Progress_Note.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PD\Progress_Note.Designer.cs">
+      <DependentUpon>Progress_Note.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Patient_Infection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Patient_Infection.Designer.cs">
+      <DependentUpon>Patient_Infection.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Registration_Allergies.cs">
       <SubType>Form</SubType>
@@ -461,6 +701,24 @@
     </Compile>
     <Compile Include="UI\Risk_Factor_Disease.Designer.cs">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Prefix.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Prefix.designer.cs">
+      <DependentUpon>Setting_Prefix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Diagnosis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Diagnosis.designer.cs">
+      <DependentUpon>Setting_Diagnosis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Procedure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Procedure.designer.cs">
+      <DependentUpon>Setting_Dental_Procedure.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Generics.cs">
       <SubType>Form</SubType>
@@ -558,6 +816,12 @@
     <Compile Include="UI\Setting\Setting_Nation.designer.cs">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Diagnosis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_Dental_Diagnosis.designer.cs">
+      <DependentUpon>Setting_Dental_Diagnosis.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Setting\Setting_Special.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -575,6 +839,12 @@
     </Compile>
     <Compile Include="UI\Setting\Setting_Suggest.designer.cs">
       <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_System_ClearData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Setting\Setting_System_ClearData.Designer.cs">
+      <DependentUpon>Setting_System_ClearData.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\Setting\Setting_Therapeutic_Procedure.cs">
       <SubType>Form</SubType>
@@ -654,7 +924,20 @@
     <Compile Include="UI\Setting\Setting_Village.designer.cs">
       <DependentUpon>Setting_Village.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\Signature_Canvas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Signature_Canvas.Designer.cs">
+      <DependentUpon>Signature_Canvas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WinRecorder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\WinRecorder.Designer.cs">
+      <DependentUpon>WinRecorder.cs</DependentUpon>
+    </Compile>
     <Compile Include="Utilities\UtilityExcel.cs" />
+    <Compile Include="Utilities\UtilityOracle.cs" />
     <Compile Include="Utilities\UtilitySql.cs" />
     <Compile Include="Utilities\UtilitySystem.cs" />
     <Content Include="Images\Button\delete-bin-blue.png">
@@ -667,6 +950,55 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="UI\PD\Pre_Operation_Check_List.resx">
+      <DependentUpon>Pre_Operation_Check_List.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Radio_Graphic_Exam.resx">
+      <DependentUpon>Radio_Graphic_Exam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Person_Selection.resx">
+      <DependentUpon>Person_Selection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Prefix_Selection.resx">
+      <DependentUpon>Prefix_Selection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Admission_Note.resx">
+      <DependentUpon>Admission_Note.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\OGDS_Form.resx">
+      <DependentUpon>OGDS_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Operation_Note.resx">
+      <DependentUpon>Operation_Note.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Progress_Note.resx">
+      <DependentUpon>Progress_Note.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Treatment_Chart.resx">
+      <DependentUpon>Treatment_Chart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\RBS_Chart.resx">
+      <DependentUpon>RBS_Chart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Diabetes_Control_Chart.resx">
+      <DependentUpon>Diabetes_Control_Chart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Emergency_Service_Record.resx">
+      <DependentUpon>Emergency_Service_Record.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Patient_Record_Form.resx">
+      <DependentUpon>Patient_Record_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Prefix.resx">
+      <DependentUpon>Setting_Prefix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Signature_Canvas.resx">
+      <DependentUpon>Signature_Canvas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\WinRecorder.resx">
+      <DependentUpon>WinRecorder.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="EMR_Win_TemporaryKey.pfx" />
     <None Include="Resources\TrashBinRedGrid.png" />
     <None Include="Resources\delete-bin-blue.png" />
     <None Include="Resources\save-arrow.png" />
@@ -675,7 +1007,50 @@
     <None Include="Resources\right-arrow-2.png" />
     <None Include="Resources\delete-bin-red-small.png" />
     <None Include="Resources\delete-bin-red.png" />
+    <Content Include="Images\Common\book-scan-czur.png" />
+    <Content Include="Images\Dental\tooth_canine_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_canine_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_incisor_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_incisor_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_molar_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_molar_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_premolar_lower.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Dental\tooth_premolar_upper.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Appointment.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\MainButton\Appointment2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\ScannedImages\default-image.jpg" />
+    <None Include="Resources\default-image.jpg" />
+    <None Include="Resources\camera.png" />
+    <None Include="Resources\book-scan-czur.png" />
     <Content Include="Resources\down-arrow-2.png" />
+    <None Include="Resources\tooth_premolar_upper.png" />
+    <None Include="Resources\tooth_canine_lower.png" />
+    <None Include="Resources\tooth_canine_upper.png" />
+    <None Include="Resources\tooth_incisor_lower.png" />
+    <None Include="Resources\tooth_incisor_upper.png" />
+    <None Include="Resources\tooth_molar_lower.png" />
+    <None Include="Resources\tooth_molar_upper.png" />
+    <None Include="Resources\tooth_premolar_lower.png" />
     <Content Include="Resources\up-arrow-2.png" />
     <None Include="packages.config" />
     <None Include="Resources\TrashBinRedGrid.png" />
@@ -685,6 +1060,7 @@
     <None Include="Resources\Excel_Icon.png" />
     <EmbeddedResource Include="Controls\ucDay.resx">
       <DependentUpon>ucDay.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -810,74 +1186,107 @@
     <EmbeddedResource Include="Reports\Report_Viewer.resx">
       <DependentUpon>Report_Viewer.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\AutoCrop_Padding_Setting.resx">
+      <DependentUpon>AutoCrop_Padding_Setting.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Consultation.resx">
       <DependentUpon>Consultation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Consultation_EyesCare.resx">
+      <DependentUpon>Consultation_EyesCare.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Consult_Browser.resx">
       <DependentUpon>Consult_Browser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmICDCodeFilter.resx">
-      <DependentUpon>frmICDCodeFilter.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Appointment_Calendar.resx">
+      <DependentUpon>Appointment_Calendar.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmColonoscopy.resx">
-      <DependentUpon>frmColonoscopy.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Appointment_Entry.resx">
+      <DependentUpon>Appointment_Entry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmDBE.resx">
-      <DependentUpon>frmDBE.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Dental_Exam_Entry.resx">
+      <DependentUpon>Dental_Exam_Entry.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmERCP.resx">
-      <DependentUpon>frmERCP.cs</DependentUpon>
+    <EmbeddedResource Include="UI\ICD_Code_Filter.resx">
+      <DependentUpon>ICD_Code_Filter.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmEUS.resx">
-      <DependentUpon>frmEUS.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Colonoscopy_Form.resx">
+      <DependentUpon>Colonoscopy_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmGastroscopy.resx">
-      <DependentUpon>frmGastroscopy.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\DBE_Form.resx">
+      <DependentUpon>DBE_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHome.resx">
-      <DependentUpon>frmHome.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\ERCP_Form.resx">
+      <DependentUpon>ERCP_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHomeNext.resx">
-      <DependentUpon>frmHomeNext.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\EUS_Form.resx">
+      <DependentUpon>EUS_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmLogin.resx">
-      <DependentUpon>frmLogin.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Gastroscopy_Form.resx">
+      <DependentUpon>Gastroscopy_Form.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmHomeGI.resx">
-      <DependentUpon>frmHomeGI.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home.resx">
+      <DependentUpon>Home.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmImage.resx">
-      <DependentUpon>frmImage.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home_Next.resx">
+      <DependentUpon>Home_Next.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalDischargeRecord.resx">
-      <DependentUpon>frmMedicalDischargeRecord.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordDocument.resx">
-      <DependentUpon>frmMedicalRecordDocument.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Home_GI.resx">
+      <DependentUpon>Home_GI.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordImaging.resx">
-      <DependentUpon>frmMedicalRecordImaging.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Image_Document.resx">
+      <DependentUpon>Image_Document.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecordGI.resx">
-      <DependentUpon>frmMedicalRecordGI.cs</DependentUpon>
+    <EmbeddedResource Include="UI\PD\Medical_Discharge_Record.resx">
+      <DependentUpon>Medical_Discharge_Record.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmMedicalRecord.resx">
-      <DependentUpon>frmMedicalRecord.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Dental.resx">
+      <DependentUpon>Medical_Record_Dental.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmPatientSummaryForm.resx">
-      <DependentUpon>frmPatientSummaryForm.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Document_SSC.resx">
+      <DependentUpon>Medical_Record_Document_SSC.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmPhoto.resx">
-      <DependentUpon>frmPhoto.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_EyesCare.resx">
+      <DependentUpon>Medical_Record_EyesCare.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\frmReport.resx">
-      <DependentUpon>frmReport.cs</DependentUpon>
+    <EmbeddedResource Include="UI\Medical_Record_Document.resx">
+      <DependentUpon>Medical_Record_Document.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Medical_Record_GI.resx">
+      <DependentUpon>Medical_Record_GI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Medical_Record.resx">
+      <DependentUpon>Medical_Record.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Medication_Entry.resx">
+      <DependentUpon>Medication_Entry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Patient_Summary_Form.resx">
+      <DependentUpon>Patient_Summary_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Photo_Viewer.resx">
+      <DependentUpon>Photo_Viewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Report_Main.resx">
+      <DependentUpon>Report_Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Scanner_Preview.resx">
+      <DependentUpon>Scanner_Preview.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Medication_Browser.resx">
       <DependentUpon>Medication_Browser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Patient_Browser.resx">
       <DependentUpon>Patient_Browser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Anaesthetic_Record_Sheet.resx">
+      <DependentUpon>Anaesthetic_Record_Sheet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Patient_Infection.resx">
+      <DependentUpon>Patient_Infection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Registration_Allergies.resx">
       <DependentUpon>Registration_Allergies.cs</DependentUpon>
@@ -887,6 +1296,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Risk_Factor_Disease.resx">
       <DependentUpon>Risk_Factor_Disease.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Diagnosis.resx">
+      <DependentUpon>Setting_Diagnosis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Dental_Procedure.resx">
+      <DependentUpon>Setting_Dental_Procedure.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Generics.resx">
       <DependentUpon>Setting_Generics.cs</DependentUpon>
@@ -936,6 +1351,9 @@
     <EmbeddedResource Include="UI\Setting\Setting_Nation.resx">
       <DependentUpon>Setting_Nation.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_Dental_Diagnosis.resx">
+      <DependentUpon>Setting_Dental_Diagnosis.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Special.resx">
       <DependentUpon>Setting_Special.cs</DependentUpon>
     </EmbeddedResource>
@@ -944,6 +1362,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Suggest.resx">
       <DependentUpon>Setting_Suggest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Setting\Setting_System_ClearData.resx">
+      <DependentUpon>Setting_System_ClearData.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Setting\Setting_Therapeutic_Procedure.resx">
       <DependentUpon>Setting_Therapeutic_Procedure.cs</DependentUpon>
@@ -1616,5 +2037,24 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
   </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
 </Project>
