@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Operation_Note : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
         DataTable dtEntry;
         BindingSource bsEntry;
@@ -43,31 +44,52 @@ namespace EMR_Win.UI.PD
         public Operation_Note()
         {
             InitializeComponent();
-            Customize_Theme();
         }
 
-        public Operation_Note(int docId)
+        public Operation_Note(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
-            Customize_Theme();
-            Default_Load();
 
+            _parent = parent;
             _docId = docId;
-
-            if (_docId > 0)
-            {
-                Load_Entry(_docId);
-            }
-            else
-            {
-                btnNew_Click(null, null);
-            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Operation_Note_EditInsert", docId, UtilitySystem.Sys_UserID);
             Reload_Data();
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         private void btnUpDown_Click(object sender, EventArgs e)
@@ -273,12 +295,21 @@ namespace EMR_Win.UI.PD
 
         private void Operation_Note_Load(object sender, EventArgs e)
         {
-            //Customize_Theme();
-            //Default_Load();
+            Customize_Theme();
+            Default_Load();
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(sender, e);
+            }
         }
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             this.btnUpDown.Tag = "1";
             btnUpDown_Click(null, null);
 
@@ -316,6 +347,7 @@ namespace EMR_Win.UI.PD
 
         public void Bind_Data()
         {
+            this.chkUpdated.DataBindings.Add("Checked", bsEntry, "Updated", true);
             this.txtDocID.DataBindings.Add("Text", bsEntry, "DocID", true);
             this.txtDocNo.DataBindings.Add("Text", bsEntry, "DocNo", true);
             this.txtPatientID.DataBindings.Add("Text", bsEntry, "PatientID", true);
@@ -406,10 +438,21 @@ namespace EMR_Win.UI.PD
             bsEntry.EndEdit();
             UtilitySql.SaveData("Select * From PD_Operation_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID, dtEntry);
 
-            UtilitySql.AppendProcedure("PD_Operation_Note_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+            string docId = this.txtDocID.Text;
+            if (string.IsNullOrEmpty(docId) && bsEntry.Current is DataRowView row)
+            {
+                docId = row["DocID"].ToString();
+            }
+
+            UtilitySql.AppendProcedure("PD_Operation_Note_Confirm", docId, UtilitySystem.Sys_UserID);
 
             this.Invalidate();
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Fill_Tree();
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -421,6 +464,11 @@ namespace EMR_Win.UI.PD
                 {
                     UtilitySql.ExecSql("Delete From PD_Operation_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + vID);
                     UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + vID);
+
+                    if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                    {
+                        _parent.Fill_Tree();
+                    }
 
                     btnNew_Click(null, null);
                 }
@@ -445,6 +493,25 @@ namespace EMR_Win.UI.PD
         private void btnDocNo_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Operation_Note_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void Operation_Note_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsEntry.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    btnSave_Click(null, null);
+                }
+            }
         }
     }
 }

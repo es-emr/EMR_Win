@@ -86,6 +86,8 @@ namespace EMR_Win.UI.PD
             this.lbFileCountDesp = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.txtDocNo = new System.Windows.Forms.TextBox();
             this.txtDocTypeID = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -106,7 +108,7 @@ namespace EMR_Win.UI.PD
             this.lblDelete = new System.Windows.Forms.Label();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
-            this.txtDocNo = new System.Windows.Forms.TextBox();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.ctxMenuOptions.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.tabCtrlBody.SuspendLayout();
@@ -158,7 +160,7 @@ namespace EMR_Win.UI.PD
             this.gPanelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gPanelBody.Location = new System.Drawing.Point(5, 91);
             this.gPanelBody.Name = "gPanelBody";
-            this.gPanelBody.Size = new System.Drawing.Size(1286, 771);
+            this.gPanelBody.Size = new System.Drawing.Size(1286, 653);
             this.gPanelBody.TabIndex = 1;
             // 
             // tabCtrlBody
@@ -170,7 +172,7 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody.Location = new System.Drawing.Point(0, 0);
             this.tabCtrlBody.Name = "tabCtrlBody";
             this.tabCtrlBody.SelectedIndex = 0;
-            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 771);
+            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 653);
             this.tabCtrlBody.TabIndex = 6;
             this.tabCtrlBody.TabIndexChanged += new System.EventHandler(this.tabCtrlBody_TabIndexChanged);
             // 
@@ -180,7 +182,7 @@ namespace EMR_Win.UI.PD
             this.tabPage1.Location = new System.Drawing.Point(4, 33);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(10);
-            this.tabPage1.Size = new System.Drawing.Size(1278, 734);
+            this.tabPage1.Size = new System.Drawing.Size(1278, 616);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Page 1 - Entry";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -211,7 +213,7 @@ namespace EMR_Win.UI.PD
             this.dgvEntry.Location = new System.Drawing.Point(10, 10);
             this.dgvEntry.Name = "dgvEntry";
             this.dgvEntry.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvEntry.Size = new System.Drawing.Size(1258, 714);
+            this.dgvEntry.Size = new System.Drawing.Size(1258, 596);
             this.dgvEntry.TabIndex = 0;
             this.dgvEntry.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dgvEntry_CellBeginEdit);
             this.dgvEntry.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvEntry_CellClick);
@@ -328,7 +330,7 @@ namespace EMR_Win.UI.PD
             this.tabPage2.Location = new System.Drawing.Point(4, 33);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1278, 734);
+            this.tabPage2.Size = new System.Drawing.Size(1278, 616);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Page 2 - Chart";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -339,7 +341,7 @@ namespace EMR_Win.UI.PD
             this.tabPage3.Controls.Add(this.panelLeft);
             this.tabPage3.Location = new System.Drawing.Point(4, 33);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(1278, 734);
+            this.tabPage3.Size = new System.Drawing.Size(1278, 616);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Page 3 - Image Documents";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -367,7 +369,7 @@ namespace EMR_Win.UI.PD
             this.panelFillSlider.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelFillSlider.Location = new System.Drawing.Point(145, 0);
             this.panelFillSlider.Name = "panelFillSlider";
-            this.panelFillSlider.Size = new System.Drawing.Size(1133, 734);
+            this.panelFillSlider.Size = new System.Drawing.Size(1133, 616);
             this.panelFillSlider.TabIndex = 89;
             // 
             // btnScanCZUR
@@ -588,7 +590,7 @@ namespace EMR_Win.UI.PD
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelLeft.Location = new System.Drawing.Point(0, 0);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(145, 734);
+            this.panelLeft.Size = new System.Drawing.Size(145, 616);
             this.panelLeft.TabIndex = 88;
             // 
             // panelLeftFill
@@ -597,7 +599,7 @@ namespace EMR_Win.UI.PD
             this.panelLeftFill.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelLeftFill.Location = new System.Drawing.Point(0, 64);
             this.panelLeftFill.Name = "panelLeftFill";
-            this.panelLeftFill.Size = new System.Drawing.Size(145, 670);
+            this.panelLeftFill.Size = new System.Drawing.Size(145, 552);
             this.panelLeftFill.TabIndex = 90;
             // 
             // lstPhoto
@@ -608,7 +610,7 @@ namespace EMR_Win.UI.PD
             this.lstPhoto.HideSelection = false;
             this.lstPhoto.Location = new System.Drawing.Point(0, 0);
             this.lstPhoto.Name = "lstPhoto";
-            this.lstPhoto.Size = new System.Drawing.Size(145, 670);
+            this.lstPhoto.Size = new System.Drawing.Size(145, 552);
             this.lstPhoto.TabIndex = 88;
             this.lstPhoto.UseCompatibleStateImageBehavior = false;
             // 
@@ -670,6 +672,7 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Angle = 90F;
             this.gPanelHeader.Color1 = System.Drawing.Color.White;
             this.gPanelHeader.Color2 = System.Drawing.Color.White;
+            this.gPanelHeader.Controls.Add(this.lblTitle);
             this.gPanelHeader.Controls.Add(this.txtDocNo);
             this.gPanelHeader.Controls.Add(this.txtDocTypeID);
             this.gPanelHeader.Controls.Add(this.label3);
@@ -697,6 +700,32 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Size = new System.Drawing.Size(1286, 86);
             this.gPanelHeader.TabIndex = 0;
             // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.Green;
+            this.lblTitle.Location = new System.Drawing.Point(9, 26);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(144, 27);
+            this.lblTitle.TabIndex = 137;
+            this.lblTitle.Tag = "1";
+            this.lblTitle.Text = "<< Treatment Chart";
+            this.toolTip1.SetToolTip(this.lblTitle, "Dbl Click To Show/Hide Patient Info");
+            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
+            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
+            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
+            // 
+            // txtDocNo
+            // 
+            this.txtDocNo.Location = new System.Drawing.Point(539, 40);
+            this.txtDocNo.Name = "txtDocNo";
+            this.txtDocNo.Size = new System.Drawing.Size(22, 31);
+            this.txtDocNo.TabIndex = 34;
+            this.txtDocNo.Visible = false;
+            // 
             // txtDocTypeID
             // 
             this.txtDocTypeID.Location = new System.Drawing.Point(511, 4);
@@ -710,7 +739,7 @@ namespace EMR_Win.UI.PD
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(189, -1);
+            this.label3.Location = new System.Drawing.Point(626, 0);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(28, 26);
@@ -722,7 +751,7 @@ namespace EMR_Win.UI.PD
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(80, -1);
+            this.label2.Location = new System.Drawing.Point(517, 0);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(44, 26);
@@ -734,7 +763,7 @@ namespace EMR_Win.UI.PD
             this.dtpTo.CustomFormat = "yyyy-MM-dd";
             this.dtpTo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTo.Location = new System.Drawing.Point(194, 26);
+            this.dtpTo.Location = new System.Drawing.Point(631, 27);
             this.dtpTo.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.dtpTo.Name = "dtpTo";
             this.dtpTo.Size = new System.Drawing.Size(110, 33);
@@ -745,7 +774,7 @@ namespace EMR_Win.UI.PD
             this.dtpFrom.CustomFormat = "yyyy-MM-dd";
             this.dtpFrom.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpFrom.Location = new System.Drawing.Point(82, 26);
+            this.dtpFrom.Location = new System.Drawing.Point(519, 27);
             this.dtpFrom.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.dtpFrom.Name = "dtpFrom";
             this.dtpFrom.Size = new System.Drawing.Size(110, 33);
@@ -756,7 +785,7 @@ namespace EMR_Win.UI.PD
             this.lblFilterDoctor.AutoSize = true;
             this.lblFilterDoctor.BackColor = System.Drawing.Color.Transparent;
             this.lblFilterDoctor.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFilterDoctor.Location = new System.Drawing.Point(20, 27);
+            this.lblFilterDoctor.Location = new System.Drawing.Point(457, 28);
             this.lblFilterDoctor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFilterDoctor.Name = "lblFilterDoctor";
             this.lblFilterDoctor.Size = new System.Drawing.Size(52, 26);
@@ -923,19 +952,11 @@ namespace EMR_Win.UI.PD
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
-            // txtDocNo
-            // 
-            this.txtDocNo.Location = new System.Drawing.Point(539, 40);
-            this.txtDocNo.Name = "txtDocNo";
-            this.txtDocNo.Size = new System.Drawing.Size(22, 31);
-            this.txtDocNo.TabIndex = 34;
-            this.txtDocNo.Visible = false;
-            // 
             // Treatment_Chart
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1296, 867);
+            this.ClientSize = new System.Drawing.Size(1296, 749);
             this.Controls.Add(this.gPanelBody);
             this.Controls.Add(this.gPanelHeader);
             this.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1037,5 +1058,7 @@ namespace EMR_Win.UI.PD
         private System.Windows.Forms.Label lblPage;
         private System.Windows.Forms.TextBox txtDocTypeID;
         private System.Windows.Forms.TextBox txtDocNo;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

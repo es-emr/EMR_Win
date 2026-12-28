@@ -39,7 +39,7 @@ namespace EMR_Win.UI
             switch (iDocTypeID)
             {
                 case 2:
-                    Form frm2 = new EMR_Win.UI.PD.Emergency_Service_Record(UtilitySystem.Sys_DocID);
+                    Form frm2 = new EMR_Win.UI.PD.Emergency_Service_Record(this, UtilitySystem.Sys_DocID);
                     frm2.MdiParent = this;
                     frm2.Dock = DockStyle.Fill;
                     frm2.Show();
@@ -48,7 +48,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 3:
-                    Form frm3 = new EMR_Win.UI.PD.Admission_Note(UtilitySystem.Sys_DocID);
+                    Form frm3 = new EMR_Win.UI.PD.Admission_Note(this, UtilitySystem.Sys_DocID);
                     frm3.MdiParent = this;
                     frm3.Dock = DockStyle.Fill;
                     frm3.Show();
@@ -57,7 +57,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 5:
-                    Form frm5 = new EMR_Win.UI.PD.Treatment_Chart(UtilitySystem.Sys_DocID);
+                    Form frm5 = new EMR_Win.UI.PD.Treatment_Chart(this, UtilitySystem.Sys_DocID);
                     frm5.MdiParent = this;
                     frm5.Dock = DockStyle.Fill;
                     frm5.Show();
@@ -66,7 +66,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 6:
-                    Form frm6 = new EMR_Win.UI.PD.Progress_Note(UtilitySystem.Sys_DocID);
+                    Form frm6 = new EMR_Win.UI.PD.Progress_Note(this, UtilitySystem.Sys_DocID);
                     frm6.MdiParent = this;
                     frm6.Dock = DockStyle.Fill;
                     frm6.Show();
@@ -75,7 +75,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 9:
-                    Form frm9 = new EMR_Win.UI.PD.Operation_Note(UtilitySystem.Sys_DocID);
+                    Form frm9 = new EMR_Win.UI.PD.Operation_Note(this, UtilitySystem.Sys_DocID);
                     frm9.MdiParent = this;
                     frm9.Dock = DockStyle.Fill;
                     frm9.Show();
@@ -84,7 +84,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 17:
-                    Form frm17 = new EMR_Win.UI.PD.Anaesthetic_Record_Sheet(UtilitySystem.Sys_DocID);
+                    Form frm17 = new EMR_Win.UI.PD.Anaesthetic_Record_Sheet(this, UtilitySystem.Sys_DocID);
                     frm17.MdiParent = this;
                     frm17.Dock = DockStyle.Fill;
                     frm17.Show();
@@ -93,7 +93,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 18:
-                    Form frm18 = new EMR_Win.UI.PD.Pre_Operation_Check_List(UtilitySystem.Sys_DocID);
+                    Form frm18 = new EMR_Win.UI.PD.Pre_Operation_Check_List(this, UtilitySystem.Sys_DocID);
                     frm18.MdiParent = this;
                     frm18.Dock = DockStyle.Fill;
                     frm18.Show();
@@ -102,7 +102,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 50:
-                    Form frm50 = new EMR_Win.UI.PD.Diabetes_Control_Chart(UtilitySystem.Sys_PatientID);
+                    Form frm50 = new EMR_Win.UI.PD.Diabetes_Control_Chart(this, UtilitySystem.Sys_PatientID);
                     frm50.MdiParent = this;
                     frm50.Dock = DockStyle.Fill;
                     frm50.Show();
@@ -111,7 +111,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 73:
-                    Form frm73 = new EMR_Win.UI.PD.RBS_Chart(UtilitySystem.Sys_PatientID);
+                    Form frm73 = new EMR_Win.UI.PD.RBS_Chart(this, UtilitySystem.Sys_PatientID);
                     frm73.MdiParent = this;
                     frm73.Dock = DockStyle.Fill;
                     frm73.Show();
@@ -120,7 +120,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 74:
-                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(UtilitySystem.Sys_DocID);
+                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(this, UtilitySystem.Sys_DocID);
                     frm74.MdiParent = this;
                     frm74.Dock = DockStyle.Fill;
                     frm74.Show();
@@ -129,7 +129,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 100:
-                    Form frm100 = new EMR_Win.UI.PD.Gastroscopy_Form(UtilitySystem.Sys_DocID);
+                    Form frm100 = new EMR_Win.UI.PD.Gastroscopy_Form(this, UtilitySystem.Sys_DocID);
                     frm100.MdiParent = this;
                     frm100.Dock = DockStyle.Fill;
                     frm100.Show();
@@ -138,7 +138,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 101:
-                    Form frm101 = new EMR_Win.UI.PD.Colonoscopy_Form(UtilitySystem.Sys_DocID);
+                    Form frm101 = new EMR_Win.UI.PD.Colonoscopy_Form(this, UtilitySystem.Sys_DocID);
                     frm101.MdiParent = this;
                     frm101.Dock = DockStyle.Fill;
                     frm101.Show();
@@ -147,7 +147,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 102:
-                    Form frm102 = new EMR_Win.UI.PD.ERCP_Form(UtilitySystem.Sys_DocID);
+                    Form frm102 = new EMR_Win.UI.PD.ERCP_Form(this, UtilitySystem.Sys_DocID);
                     frm102.MdiParent = this;
                     frm102.Dock = DockStyle.Fill;
                     frm102.Show();
@@ -156,7 +156,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 103:
-                    Form frm103 = new EMR_Win.UI.PD.DBE_Form(UtilitySystem.Sys_DocID);
+                    Form frm103 = new EMR_Win.UI.PD.DBE_Form(this, UtilitySystem.Sys_DocID);
                     frm103.MdiParent = this;
                     frm103.Dock = DockStyle.Fill;
                     frm103.Show();
@@ -165,7 +165,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 104:
-                    Form frm104 = new EMR_Win.UI.PD.EUS_Form(UtilitySystem.Sys_DocID);
+                    Form frm104 = new EMR_Win.UI.PD.EUS_Form(this, UtilitySystem.Sys_DocID);
                     frm104.MdiParent = this;
                     frm104.Dock = DockStyle.Fill;
                     frm104.Show();
@@ -174,7 +174,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 105:
-                    Form frm105 = new EMR_Win.UI.PD.Patient_Summary_Form(UtilitySystem.Sys_DocID);
+                    Form frm105 = new EMR_Win.UI.PD.Patient_Summary_Form(this, UtilitySystem.Sys_DocID);
                     frm105.MdiParent = this;
                     frm105.Dock = DockStyle.Fill;
                     frm105.Show();
@@ -192,7 +192,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 109:
-                    Form frm109 = new EMR_Win.UI.PD.Patient_Record_Form(UtilitySystem.Sys_DocID);
+                    Form frm109 = new EMR_Win.UI.PD.Patient_Record_Form(this, UtilitySystem.Sys_DocID);
                     frm109.MdiParent = this;
                     frm109.Dock = DockStyle.Fill;
                     frm109.Show();
@@ -276,6 +276,7 @@ namespace EMR_Win.UI
             this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
 
             Load_Setting();
+            Left_Show_Hide(true);
 
             DateTime dtFrom, dtTo;
             dtFrom = DateTime.Today;
@@ -294,6 +295,19 @@ namespace EMR_Win.UI
             {
                 this.btnSetting.Enabled = false;
             }
+        }
+
+        public void Left_Show_Hide(bool vStatus)
+        {
+            if (vStatus)
+            {
+                panelLeft.Width = 338;
+            }
+            else
+            {
+                panelLeft.Width = 0;
+            }
+            
         }
 
         public void Fill_Tree()

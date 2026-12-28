@@ -59,6 +59,36 @@ namespace EMR_Win.UI.PD
             }
         }
 
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
+
         public Medical_Discharge_Record()
         {
             InitializeComponent();
@@ -187,6 +217,7 @@ namespace EMR_Win.UI.PD
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             string vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
 
             this.txtDocTypeID.Text = "106";
@@ -1195,7 +1226,7 @@ namespace EMR_Win.UI.PD
 
                 UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
-                if (_parent.IsAccessible)
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
                 {
                     _parent.Fill_Tree();
                 }
@@ -1753,7 +1784,7 @@ namespace EMR_Win.UI.PD
 
                 this.txtDocID.Text = "0";
 
-                if (_parent.IsAccessible)
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
                 {
                     _parent.Fill_Tree();
                 }
@@ -2309,6 +2340,14 @@ namespace EMR_Win.UI.PD
         private void dtpDocDT_ValueChanged(object sender, EventArgs e)
         {
             this.txtDocDate.Text = this.dtpDocDT.Value.ToString("dd-MMM-yyyy");
+        }
+
+        private void Medical_Discharge_Record_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
         }
     }
 }

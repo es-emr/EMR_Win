@@ -18,6 +18,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Diabetes_Control_Chart : Form
     {
+        Medical_Record_Document _parent;
         private bool _imagesLoaded = false;
         private bool _syncing = false;
         private bool _isSyncing = false;
@@ -52,17 +53,15 @@ namespace EMR_Win.UI.PD
         public Diabetes_Control_Chart()
         {
             InitializeComponent();
-            Default_Load();
             Init_Chart();
         }
 
-        public Diabetes_Control_Chart(int patientId)
+        public Diabetes_Control_Chart(Medical_Record_Document parent, int patientId)
         {
             InitializeComponent();
-            Default_Load();
             Init_Chart();
+            _parent = parent;
             _patientId = patientId;
-            Load_Entry(_patientId);
         }
 
         private void Init_Chart()
@@ -133,16 +132,52 @@ namespace EMR_Win.UI.PD
             chkUpdated.Checked = false;
         }
 
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
+
         private void Diabetes_Control_Chart_Load(object sender, EventArgs e)
         {
             //imageSliderPhoto.ImageChanged += imageSliderPhoto_ImageChanged;
             Customize_Theme();
             Default_Load();
-            Reload_Data();
+            if (_patientId > 0)
+            {
+                Load_Entry(_patientId);
+            }
         }
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             txtDocTypeID.Text = "50";
 
             dtpFrom.Value = Convert.ToDateTime("1-Jan-" + DateTime.Today.Year.ToString());
@@ -293,6 +328,11 @@ namespace EMR_Win.UI.PD
                 {
                     UtilitySql.ExecSql("Delete From PD_Diabetes_Control_Chart_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + vID);
 
+                    if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                    {
+                        _parent.Fill_Tree();
+                    }
+
                     Reload_Data();
                 }
             }
@@ -349,19 +389,26 @@ namespace EMR_Win.UI.PD
 
                 dgvEntry.EndEdit();
                 bsEntry.EndEdit();
-                if (dtEntry.Rows.Count > 0)
-                {
-                    this.txtDocID.Text = dtEntry.Rows[0]["DocID"].ToString();
-                }
                 UtilitySql.SaveData("SELECT * FROM PD_Diabetes_Control_Chart_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
+                
+                string patientId = this.txtPatientID.Text;
+                if (string.IsNullOrEmpty(patientId) && bsEntry.Current is DataRowView row)
+                {
+                    patientId = row["PatientID"].ToString();
+                }
 
                 UtilitySql.ExecSql("Update PD_Diabetes_Control_Chart_Tmp Set DeptID=" + UtilitySystem.Sys_DeptID + ", BranchID=" + UtilitySystem.Sys_BranchID + " Where UserID=" + UtilitySystem.Sys_UserID);
 
-                UtilitySql.AppendProcedure("PD_Diabetes_Control_Chart_ByPatient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_Diabetes_Control_Chart_ByPatient_Confirm", patientId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
             catch (Exception ex)
             {
@@ -1260,6 +1307,25 @@ namespace EMR_Win.UI.PD
         {
             txtDocID.Text = dgvEntry[4, dgvEntry.CurrentRow.Index].Value.ToString();
             txtDocNo.Text = "D-" + txtDocID.Text;
+        }
+
+        private void Diabetes_Control_Chart_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void Diabetes_Control_Chart_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsEntry.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Save_Entry();
+                }
+            }
         }
     }
 }

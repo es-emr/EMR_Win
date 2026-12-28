@@ -31,6 +31,7 @@ namespace EMR_Win.UI.PD
         {
             this.components = new System.ComponentModel.Container();
             this.gPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.btnUpDown = new System.Windows.Forms.Button();
             this.lbFileCount = new System.Windows.Forms.Label();
             this.btnReload = new System.Windows.Forms.Button();
@@ -50,7 +51,6 @@ namespace EMR_Win.UI.PD
             this.txtCreateDT = new System.Windows.Forms.TextBox();
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.txtDocID = new System.Windows.Forms.TextBox();
-            this.lblDate = new System.Windows.Forms.Label();
             this.btnSaveClose = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.lblPrint = new System.Windows.Forms.Label();
@@ -63,14 +63,15 @@ namespace EMR_Win.UI.PD
             this.chkSignature = new System.Windows.Forms.CheckBox();
             this.btnAddSign = new System.Windows.Forms.Button();
             this.btnDocNo = new System.Windows.Forms.Button();
-            this.label4 = new System.Windows.Forms.Label();
             this.txtDocNo = new System.Windows.Forms.TextBox();
             this.chkAllDoctor = new System.Windows.Forms.CheckBox();
             this.cboPhysician = new System.Windows.Forms.ComboBox();
-            this.lblAccessionNo = new System.Windows.Forms.Label();
             this.lblDoctor = new System.Windows.Forms.Label();
             this.txtAccessionNo = new System.Windows.Forms.TextBox();
             this.dtpDocDate = new System.Windows.Forms.DateTimePicker();
+            this.lblDate = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.lblAccessionNo = new System.Windows.Forms.Label();
             this.gPanelBody = new EMR_Win.Controls.GradientPanel();
             this.tabCtrlBody = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
@@ -215,6 +216,7 @@ namespace EMR_Win.UI.PD
             this.toolStripClose = new System.Windows.Forms.ToolStripMenuItem();
             this.splitContainerBody = new System.Windows.Forms.SplitContainer();
             this.lstPhoto = new System.Windows.Forms.ListView();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.gPanelHeader.SuspendLayout();
             this.gPanelBody.SuspendLayout();
             this.tabCtrlBody.SuspendLayout();
@@ -237,6 +239,7 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Angle = 90F;
             this.gPanelHeader.Color1 = System.Drawing.Color.White;
             this.gPanelHeader.Color2 = System.Drawing.Color.White;
+            this.gPanelHeader.Controls.Add(this.lblTitle);
             this.gPanelHeader.Controls.Add(this.btnUpDown);
             this.gPanelHeader.Controls.Add(this.lbFileCount);
             this.gPanelHeader.Controls.Add(this.btnReload);
@@ -256,7 +259,6 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Controls.Add(this.txtCreateDT);
             this.gPanelHeader.Controls.Add(this.txtPatientID);
             this.gPanelHeader.Controls.Add(this.txtDocID);
-            this.gPanelHeader.Controls.Add(this.lblDate);
             this.gPanelHeader.Controls.Add(this.btnSaveClose);
             this.gPanelHeader.Controls.Add(this.btnSave);
             this.gPanelHeader.Controls.Add(this.lblPrint);
@@ -269,19 +271,38 @@ namespace EMR_Win.UI.PD
             this.gPanelHeader.Controls.Add(this.chkSignature);
             this.gPanelHeader.Controls.Add(this.btnAddSign);
             this.gPanelHeader.Controls.Add(this.btnDocNo);
-            this.gPanelHeader.Controls.Add(this.label4);
             this.gPanelHeader.Controls.Add(this.txtDocNo);
             this.gPanelHeader.Controls.Add(this.chkAllDoctor);
             this.gPanelHeader.Controls.Add(this.cboPhysician);
-            this.gPanelHeader.Controls.Add(this.lblAccessionNo);
             this.gPanelHeader.Controls.Add(this.lblDoctor);
             this.gPanelHeader.Controls.Add(this.txtAccessionNo);
             this.gPanelHeader.Controls.Add(this.dtpDocDate);
+            this.gPanelHeader.Controls.Add(this.lblDate);
+            this.gPanelHeader.Controls.Add(this.label4);
+            this.gPanelHeader.Controls.Add(this.lblAccessionNo);
             this.gPanelHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.gPanelHeader.Location = new System.Drawing.Point(5, 5);
             this.gPanelHeader.Name = "gPanelHeader";
             this.gPanelHeader.Size = new System.Drawing.Size(1286, 171);
             this.gPanelHeader.TabIndex = 0;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.Green;
+            this.lblTitle.Location = new System.Drawing.Point(7, 10);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(162, 27);
+            this.lblTitle.TabIndex = 135;
+            this.lblTitle.Tag = "1";
+            this.lblTitle.Text = "<< Radiographic Exam";
+            this.toolTip1.SetToolTip(this.lblTitle, "Dbl Click To Show/Hide Patient Info");
+            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
+            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
+            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
             // 
             // btnUpDown
             // 
@@ -351,10 +372,10 @@ namespace EMR_Win.UI.PD
             // txtProcedure
             // 
             this.txtProcedure.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProcedure.Location = new System.Drawing.Point(106, 83);
+            this.txtProcedure.Location = new System.Drawing.Point(106, 120);
             this.txtProcedure.Multiline = true;
             this.txtProcedure.Name = "txtProcedure";
-            this.txtProcedure.Size = new System.Drawing.Size(336, 75);
+            this.txtProcedure.Size = new System.Drawing.Size(336, 38);
             this.txtProcedure.TabIndex = 2;
             // 
             // txtComment
@@ -466,17 +487,6 @@ namespace EMR_Win.UI.PD
             this.txtDocID.Size = new System.Drawing.Size(22, 31);
             this.txtDocID.TabIndex = 19;
             this.txtDocID.Visible = false;
-            // 
-            // lblDate
-            // 
-            this.lblDate.AutoSize = true;
-            this.lblDate.BackColor = System.Drawing.Color.Transparent;
-            this.lblDate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDate.Location = new System.Drawing.Point(242, 46);
-            this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(41, 26);
-            this.lblDate.TabIndex = 0;
-            this.lblDate.Text = "Date";
             // 
             // btnSaveClose
             // 
@@ -628,16 +638,6 @@ namespace EMR_Win.UI.PD
             this.btnDocNo.UseVisualStyleBackColor = true;
             this.btnDocNo.Click += new System.EventHandler(this.btnDocNo_Click);
             // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Location = new System.Drawing.Point(242, 11);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(61, 24);
-            this.label4.TabIndex = 6;
-            this.label4.Text = "Doc No :";
-            // 
             // txtDocNo
             // 
             this.txtDocNo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -670,16 +670,6 @@ namespace EMR_Win.UI.PD
             this.cboPhysician.TabIndex = 5;
             this.cboPhysician.SelectedIndexChanged += new System.EventHandler(this.cboPhysician_SelectedIndexChanged);
             // 
-            // lblAccessionNo
-            // 
-            this.lblAccessionNo.AutoSize = true;
-            this.lblAccessionNo.BackColor = System.Drawing.Color.Transparent;
-            this.lblAccessionNo.Location = new System.Drawing.Point(8, 11);
-            this.lblAccessionNo.Name = "lblAccessionNo";
-            this.lblAccessionNo.Size = new System.Drawing.Size(92, 24);
-            this.lblAccessionNo.TabIndex = 0;
-            this.lblAccessionNo.Text = "Accession No.";
-            // 
             // lblDoctor
             // 
             this.lblDoctor.AutoSize = true;
@@ -693,9 +683,9 @@ namespace EMR_Win.UI.PD
             // txtAccessionNo
             // 
             this.txtAccessionNo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAccessionNo.Location = new System.Drawing.Point(106, 9);
+            this.txtAccessionNo.Location = new System.Drawing.Point(309, 81);
             this.txtAccessionNo.Name = "txtAccessionNo";
-            this.txtAccessionNo.Size = new System.Drawing.Size(100, 33);
+            this.txtAccessionNo.Size = new System.Drawing.Size(133, 33);
             this.txtAccessionNo.TabIndex = 2;
             // 
             // dtpDocDate
@@ -707,6 +697,37 @@ namespace EMR_Win.UI.PD
             this.dtpDocDate.Size = new System.Drawing.Size(133, 33);
             this.dtpDocDate.TabIndex = 1;
             // 
+            // lblDate
+            // 
+            this.lblDate.AutoSize = true;
+            this.lblDate.BackColor = System.Drawing.Color.Transparent;
+            this.lblDate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDate.Location = new System.Drawing.Point(219, 46);
+            this.lblDate.Name = "lblDate";
+            this.lblDate.Size = new System.Drawing.Size(41, 26);
+            this.lblDate.TabIndex = 0;
+            this.lblDate.Text = "Date";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Location = new System.Drawing.Point(219, 11);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(61, 24);
+            this.label4.TabIndex = 6;
+            this.label4.Text = "Doc No :";
+            // 
+            // lblAccessionNo
+            // 
+            this.lblAccessionNo.AutoSize = true;
+            this.lblAccessionNo.BackColor = System.Drawing.Color.Transparent;
+            this.lblAccessionNo.Location = new System.Drawing.Point(221, 83);
+            this.lblAccessionNo.Name = "lblAccessionNo";
+            this.lblAccessionNo.Size = new System.Drawing.Size(92, 24);
+            this.lblAccessionNo.TabIndex = 0;
+            this.lblAccessionNo.Text = "Accession No.";
+            // 
             // gPanelBody
             // 
             this.gPanelBody.Angle = 90F;
@@ -716,7 +737,7 @@ namespace EMR_Win.UI.PD
             this.gPanelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gPanelBody.Location = new System.Drawing.Point(0, 0);
             this.gPanelBody.Name = "gPanelBody";
-            this.gPanelBody.Size = new System.Drawing.Size(1286, 683);
+            this.gPanelBody.Size = new System.Drawing.Size(1286, 589);
             this.gPanelBody.TabIndex = 1;
             // 
             // tabCtrlBody
@@ -734,7 +755,7 @@ namespace EMR_Win.UI.PD
             this.tabCtrlBody.Location = new System.Drawing.Point(0, 0);
             this.tabCtrlBody.Name = "tabCtrlBody";
             this.tabCtrlBody.SelectedIndex = 0;
-            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 683);
+            this.tabCtrlBody.Size = new System.Drawing.Size(1286, 589);
             this.tabCtrlBody.TabIndex = 6;
             this.tabCtrlBody.TabIndexChanged += new System.EventHandler(this.tabCtrlBody_TabIndexChanged);
             // 
@@ -749,7 +770,7 @@ namespace EMR_Win.UI.PD
             this.tabPage1.Location = new System.Drawing.Point(4, 35);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage1.Size = new System.Drawing.Size(1278, 550);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Chest";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -818,7 +839,7 @@ namespace EMR_Win.UI.PD
             this.tabPage2.Controls.Add(this.chkAbdomenKUB);
             this.tabPage2.Location = new System.Drawing.Point(4, 35);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage2.Size = new System.Drawing.Size(1278, 550);
             this.tabPage2.TabIndex = 8;
             this.tabPage2.Text = "Abdomen";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -911,7 +932,7 @@ namespace EMR_Win.UI.PD
             this.tabPage3.Controls.Add(this.chkFingerAP);
             this.tabPage3.Location = new System.Drawing.Point(4, 35);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage3.Size = new System.Drawing.Size(1278, 550);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Upper Limb";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -1230,7 +1251,7 @@ namespace EMR_Win.UI.PD
             this.tabPage4.Controls.Add(this.chkToesAP);
             this.tabPage4.Location = new System.Drawing.Point(4, 35);
             this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage4.Size = new System.Drawing.Size(1278, 550);
             this.tabPage4.TabIndex = 3;
             this.tabPage4.Text = "Lower Limb";
             this.tabPage4.UseVisualStyleBackColor = true;
@@ -1611,7 +1632,7 @@ namespace EMR_Win.UI.PD
             this.tabPage5.Controls.Add(this.chkMandibleAP);
             this.tabPage5.Location = new System.Drawing.Point(4, 35);
             this.tabPage5.Name = "tabPage5";
-            this.tabPage5.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage5.Size = new System.Drawing.Size(1278, 550);
             this.tabPage5.TabIndex = 4;
             this.tabPage5.Text = "Skull";
             this.tabPage5.UseVisualStyleBackColor = true;
@@ -1754,7 +1775,7 @@ namespace EMR_Win.UI.PD
             this.tabPage6.Controls.Add(this.chkCervicleAP);
             this.tabPage6.Location = new System.Drawing.Point(4, 35);
             this.tabPage6.Name = "tabPage6";
-            this.tabPage6.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage6.Size = new System.Drawing.Size(1278, 550);
             this.tabPage6.TabIndex = 5;
             this.tabPage6.Text = "Vertebral Column";
             this.tabPage6.UseVisualStyleBackColor = true;
@@ -2005,7 +2026,7 @@ namespace EMR_Win.UI.PD
             this.tabPage7.Controls.Add(this.chkBarriumSwallow);
             this.tabPage7.Location = new System.Drawing.Point(4, 35);
             this.tabPage7.Name = "tabPage7";
-            this.tabPage7.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage7.Size = new System.Drawing.Size(1278, 550);
             this.tabPage7.TabIndex = 6;
             this.tabPage7.Text = "Special";
             this.tabPage7.UseVisualStyleBackColor = true;
@@ -2086,7 +2107,7 @@ namespace EMR_Win.UI.PD
             // 
             this.tabPage8.Location = new System.Drawing.Point(4, 35);
             this.tabPage8.Name = "tabPage8";
-            this.tabPage8.Size = new System.Drawing.Size(1278, 644);
+            this.tabPage8.Size = new System.Drawing.Size(1278, 550);
             this.tabPage8.TabIndex = 7;
             this.tabPage8.Text = "Chart";
             this.tabPage8.UseVisualStyleBackColor = true;
@@ -2134,8 +2155,8 @@ namespace EMR_Win.UI.PD
             // splitContainerBody.Panel2
             // 
             this.splitContainerBody.Panel2.Controls.Add(this.gPanelBody);
-            this.splitContainerBody.Size = new System.Drawing.Size(1286, 857);
-            this.splitContainerBody.SplitterDistance = 170;
+            this.splitContainerBody.Size = new System.Drawing.Size(1286, 739);
+            this.splitContainerBody.SplitterDistance = 146;
             this.splitContainerBody.TabIndex = 6;
             // 
             // lstPhoto
@@ -2152,7 +2173,7 @@ namespace EMR_Win.UI.PD
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1296, 867);
+            this.ClientSize = new System.Drawing.Size(1296, 749);
             this.Controls.Add(this.gPanelHeader);
             this.Controls.Add(this.splitContainerBody);
             this.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -2160,6 +2181,8 @@ namespace EMR_Win.UI.PD
             this.Name = "Radiographic_Exam";
             this.Padding = new System.Windows.Forms.Padding(5);
             this.Text = "Radiographic Exam";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Radiographic_Exam_FormClosing);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Radiographic_Exam_FormClosed);
             this.Load += new System.EventHandler(this.Radiographic_Exam_Load);
             this.gPanelHeader.ResumeLayout(false);
             this.gPanelHeader.PerformLayout();
@@ -2375,5 +2398,7 @@ namespace EMR_Win.UI.PD
         private System.Windows.Forms.Label lbFileCount;
         private System.Windows.Forms.Button btnReload;
         private System.Windows.Forms.Button btnBrowse;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

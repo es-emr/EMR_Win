@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Patient_Summary_Form : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
 
         DataTable dtEntryTmp;
@@ -23,11 +24,14 @@ namespace EMR_Win.UI.PD
         public Patient_Summary_Form()
         {
             InitializeComponent();
+            lblTitle.Tag = "1";
         }
 
-        public Patient_Summary_Form(int docId)
+        public Patient_Summary_Form(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
+            lblTitle.Tag = "1";
+            _parent = parent;
             _docId = docId;
             Load_Entry(_docId);
         }
@@ -35,6 +39,38 @@ namespace EMR_Win.UI.PD
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Summary_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         public Patient_Summary_Form(Medical_Record_GI frmMedicalRecordGI)
@@ -334,6 +370,11 @@ namespace EMR_Win.UI.PD
                 //                " " + strDoctor + ", " + strProcedure + ", 0, 0, getdate(), " + UtilitySystem.Sys_UserID + ") ");            
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                //if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                //{
+                //    _parent.Fill_Tree();
+                //}
             }
             catch (Exception ex)
             {
@@ -391,6 +432,14 @@ namespace EMR_Win.UI.PD
             {
                 this.dtpEExpDate.Visible = false;
                 this.lblEExpDate.Visible = false;
+            }
+        }
+
+        private void Patient_Summary_Form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
             }
         }
     }

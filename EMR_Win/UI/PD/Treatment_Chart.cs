@@ -18,6 +18,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Treatment_Chart : Form
     {
+        Medical_Record_Document _parent;
         private bool _imagesLoaded = false;
         private bool _syncing = false;
         private bool _isSyncing = false;
@@ -56,11 +57,12 @@ namespace EMR_Win.UI.PD
             Init_Chart();
         }
 
-        public Treatment_Chart(int patientId)
+        public Treatment_Chart(Medical_Record_Document parent, int patientId)
         {
             InitializeComponent();
             Default_Load();
             Init_Chart();
+            _parent = parent;
             _patientId = patientId;
             Load_Entry(_patientId);
         }
@@ -134,6 +136,30 @@ namespace EMR_Win.UI.PD
             chkUpdated.Checked = false;
         }
 
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                _parent.Left_Show_Hide(false);
+                lblTitle.Tag = "2";
+            }
+            else
+            {
+                _parent.Left_Show_Hide(true);
+                lblTitle.Tag = "1";
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
+
         private void Treatment_Chart_Load(object sender, EventArgs e)
         {
             //imageSliderPhoto.ImageChanged += imageSliderPhoto_ImageChanged;
@@ -144,6 +170,7 @@ namespace EMR_Win.UI.PD
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             txtDocTypeID.Text = "5";
 
             dtpFrom.Value = Convert.ToDateTime("1-Jan-" + DateTime.Today.Year.ToString());
@@ -386,15 +413,17 @@ namespace EMR_Win.UI.PD
 
                 dgvEntry.EndEdit();
                 bsEntry.EndEdit();
-                if (dtEntry.Rows.Count > 0)
-                {
-                    this.txtDocID.Text = dtEntry.Rows[0]["DocID"].ToString();
-                }
                 UtilitySql.SaveData("SELECT * FROM PD_Treatment_Chart_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
+
+                string patientId = this.txtPatientID.Text;
+                if (string.IsNullOrEmpty(patientId) && bsEntry.Current is DataRowView row)
+                {
+                    patientId = row["PatientID"].ToString();
+                }
 
                 UtilitySql.ExecSql("Update PD_Treatment_Chart_Tmp Set DeptID=" + UtilitySystem.Sys_DeptID + ", BranchID=" + UtilitySystem.Sys_BranchID + " Where UserID=" + UtilitySystem.Sys_UserID);
 
-                UtilitySql.AppendProcedure("PD_Treatment_Chart_ByPatient_Confirm", this.txtPatientID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_Treatment_Chart_ByPatient_Confirm", patientId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 

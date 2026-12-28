@@ -10,6 +10,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Emergency_Service_Record : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
         DataTable dtEntry;
         BindingSource bsEntry;
@@ -95,27 +96,17 @@ namespace EMR_Win.UI.PD
         public Emergency_Service_Record()
         {
             InitializeComponent();
-            Customize_Theme();
             BuildComaScaleGrid();
             BuildPhysicalExamRows();
         }
 
-        public Emergency_Service_Record(int docId)
+        public Emergency_Service_Record(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
-            Customize_Theme();
             BuildComaScaleGrid();
             BuildPhysicalExamRows();
-            Default_Load();
+            _parent = parent;
             _docId = docId;
-            if (_docId > 0)
-            {
-                Load_Entry(_docId);
-            }
-            else
-            {
-                btnNew_Click(null, null);
-            }
         }
 
         private void BuildComaScaleGrid()
@@ -233,6 +224,38 @@ namespace EMR_Win.UI.PD
         {
             UtilitySql.AppendProcedure("PD_Emergency_Service_Record_EditInsert", docId, UtilitySystem.Sys_UserID);
             Reload_Data();
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         private void btnUpDown_Click(object sender, EventArgs e)
@@ -438,12 +461,21 @@ namespace EMR_Win.UI.PD
 
         private void Emergency_Service_Record_Load(object sender, EventArgs e)
         {
-            //Customize_Theme();
-            //Default_Load();
+            Customize_Theme();
+            Default_Load();
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             this.btnUpDown.Tag = "1";
             btnUpDown_Click(null, null);
 
@@ -577,6 +609,10 @@ namespace EMR_Win.UI.PD
             if (MessageBox.Show("Are you sure to delete this document?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
                 btnNew_Click(sender, e);
             }
         }
@@ -628,18 +664,24 @@ namespace EMR_Win.UI.PD
 
                 bsEntry.EndEdit();
 
-                if (dtEntry.Rows.Count > 0)
-                {
-                    _docId = Convert.ToInt32(dtEntry.Rows[0]["DocID"]);
-                    this.txtDocID.Text = dtEntry.Rows[0]["DocID"].ToString();
-                }
                 UtilitySql.SaveData("SELECT * FROM PD_Emergency_Service_Record_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
 
-                UtilitySql.AppendProcedure("PD_Emergency_Service_Record_Confirm", _docId, UtilitySystem.Sys_UserID);
+                string docId = this.txtDocID.Text;
+                if (string.IsNullOrEmpty(docId) && bsEntry.Current is DataRowView row)
+                {
+                    docId = row["DocID"].ToString();
+                }
+
+                UtilitySql.AppendProcedure("PD_Emergency_Service_Record_Confirm", docId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
             catch (Exception ex)
             {
@@ -655,6 +697,25 @@ namespace EMR_Win.UI.PD
             if (File.Exists(@"C:\EMR\Tmp\sign_001.bmp"))
             {
                 this.chkSignature.Checked = true;
+            }
+        }
+
+        private void Emergency_Service_Record_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void Emergency_Service_Record_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsEntry.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Save_Entry();
+                }
             }
         }
     }

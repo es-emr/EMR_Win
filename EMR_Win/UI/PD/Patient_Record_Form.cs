@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Patient_Record_Form : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
         DataTable dtEntry;
         BindingSource bsEntry;
@@ -41,15 +42,57 @@ namespace EMR_Win.UI.PD
         public Patient_Record_Form()
         {
             InitializeComponent();
-            Customize_Theme();
         }
 
-        public Patient_Record_Form(int docId)
+        public Patient_Record_Form(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
+            _parent = parent;
+            _docId = docId;
+        }
+
+        public void Load_Entry(int docId)
+        {
+            UtilitySql.AppendProcedure("PD_Patient_Record_Form_EditInsert", docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
+
+        private void Patient_Record_Form_Load(object sender, EventArgs e)
+        {
             Customize_Theme();
             Default_Load();
-            _docId = docId;
             if (_docId > 0)
             {
                 Load_Entry(_docId);
@@ -60,20 +103,9 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        public void Load_Entry(int docId)
-        {
-            UtilitySql.AppendProcedure("PD_Patient_Record_Form_EditInsert", docId, UtilitySystem.Sys_UserID);
-            Reload_Data();
-        }
-
-        private void Patient_Record_Form_Load(object sender, EventArgs e)
-        {
-            //Customize_Theme();
-            //Default_Load();
-        }
-
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             this.btnUpDown.Tag = "1";
             btnUpDown_Click(null, null);
 
@@ -225,6 +257,10 @@ namespace EMR_Win.UI.PD
             if (MessageBox.Show("Are you sure to delete this document?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
 
                 btnNew_Click(sender, e);
             }
@@ -275,17 +311,24 @@ namespace EMR_Win.UI.PD
                 this.Validate();
 
                 bsEntry.EndEdit();
-                if (dtEntry.Rows.Count > 0)
-                {
-                    this.txtDocID.Text = dtEntry.Rows[0]["DocID"].ToString();
-                }
                 UtilitySql.SaveData("SELECT * FROM PD_Patient_Record_Form_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntry);
+                
+                string docId = this.txtDocID.Text;
+                if (string.IsNullOrEmpty(docId) && bsEntry.Current is DataRowView row)
+                {
+                    docId = row["DocID"].ToString();
+                }
 
-                UtilitySql.AppendProcedure("PD_Patient_Record_Form_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                UtilitySql.AppendProcedure("PD_Patient_Record_Form_Confirm", docId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
             catch (Exception ex)
             {
@@ -501,6 +544,25 @@ namespace EMR_Win.UI.PD
                     {
                         MessageBox.Show("Error loading images: " + ex.Message);
                     }
+                }
+            }
+        }
+
+        private void Patient_Record_Form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void Patient_Record_Form_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsEntry.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Save_Entry();
                 }
             }
         }

@@ -42,6 +42,7 @@ namespace EMR_Win.UI.PD
             this.lbCODPart2Code = new System.Windows.Forms.Label();
             this.label60 = new System.Windows.Forms.Label();
             this.label64 = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.gPanelFill = new EMR_Win.Controls.GradientPanel();
             this.tabControlBody = new System.Windows.Forms.TabControl();
             this.tabMainContent = new System.Windows.Forms.TabPage();
@@ -332,7 +333,6 @@ namespace EMR_Win.UI.PD
             this.btnSave = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.lblDischargeRecord = new System.Windows.Forms.Label();
             this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.txtDocTypeID = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
@@ -490,6 +490,24 @@ namespace EMR_Win.UI.PD
             this.label64.Text = "COD 1(a) (ICD-10 coding)*";
             this.toolTip1.SetToolTip(this.label64, "Dbl Click To Show Filter");
             // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.Green;
+            this.lblTitle.Location = new System.Drawing.Point(46, 18);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(187, 27);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Tag = "1";
+            this.lblTitle.Text = "Medical Discharge Record";
+            this.toolTip1.SetToolTip(this.lblTitle, "Dbl Click To Show/Hide Patient Info");
+            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
+            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
+            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
+            // 
             // gPanelFill
             // 
             this.gPanelFill.Angle = 90F;
@@ -500,7 +518,7 @@ namespace EMR_Win.UI.PD
             this.gPanelFill.Enabled = false;
             this.gPanelFill.Location = new System.Drawing.Point(0, 71);
             this.gPanelFill.Name = "gPanelFill";
-            this.gPanelFill.Size = new System.Drawing.Size(1273, 704);
+            this.gPanelFill.Size = new System.Drawing.Size(1273, 678);
             this.gPanelFill.TabIndex = 2;
             // 
             // tabControlBody
@@ -520,7 +538,7 @@ namespace EMR_Win.UI.PD
             this.tabControlBody.Location = new System.Drawing.Point(0, 0);
             this.tabControlBody.Name = "tabControlBody";
             this.tabControlBody.SelectedIndex = 0;
-            this.tabControlBody.Size = new System.Drawing.Size(1273, 704);
+            this.tabControlBody.Size = new System.Drawing.Size(1273, 678);
             this.tabControlBody.TabIndex = 7;
             this.tabControlBody.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.tabControlBody_DrawItem);
             this.tabControlBody.SelectedIndexChanged += new System.EventHandler(this.tabControlBody_SelectedIndexChanged);
@@ -532,7 +550,7 @@ namespace EMR_Win.UI.PD
             this.tabMainContent.Location = new System.Drawing.Point(4, 39);
             this.tabMainContent.Name = "tabMainContent";
             this.tabMainContent.Padding = new System.Windows.Forms.Padding(3);
-            this.tabMainContent.Size = new System.Drawing.Size(1265, 661);
+            this.tabMainContent.Size = new System.Drawing.Size(1265, 635);
             this.tabMainContent.TabIndex = 7;
             this.tabMainContent.Text = "Main Content";
             // 
@@ -577,7 +595,7 @@ namespace EMR_Win.UI.PD
             this.gPanelFillMainContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gPanelFillMainContent.Location = new System.Drawing.Point(3, 3);
             this.gPanelFillMainContent.Name = "gPanelFillMainContent";
-            this.gPanelFillMainContent.Size = new System.Drawing.Size(1259, 655);
+            this.gPanelFillMainContent.Size = new System.Drawing.Size(1259, 629);
             this.gPanelFillMainContent.TabIndex = 97;
             // 
             // txtMCod1aCodeText
@@ -979,7 +997,7 @@ namespace EMR_Win.UI.PD
             this.tabImage.Location = new System.Drawing.Point(4, 39);
             this.tabImage.Name = "tabImage";
             this.tabImage.Padding = new System.Windows.Forms.Padding(3);
-            this.tabImage.Size = new System.Drawing.Size(1265, 661);
+            this.tabImage.Size = new System.Drawing.Size(1265, 635);
             this.tabImage.TabIndex = 2;
             this.tabImage.Text = "Image Documents";
             // 
@@ -1006,7 +1024,7 @@ namespace EMR_Win.UI.PD
             this.panelFillSlider.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelFillSlider.Location = new System.Drawing.Point(148, 3);
             this.panelFillSlider.Name = "panelFillSlider";
-            this.panelFillSlider.Size = new System.Drawing.Size(1114, 655);
+            this.panelFillSlider.Size = new System.Drawing.Size(1114, 629);
             this.panelFillSlider.TabIndex = 87;
             // 
             // btnScanCZUR
@@ -1227,7 +1245,7 @@ namespace EMR_Win.UI.PD
             this.panelFillList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelFillList.Location = new System.Drawing.Point(148, 3);
             this.panelFillList.Name = "panelFillList";
-            this.panelFillList.Size = new System.Drawing.Size(1114, 655);
+            this.panelFillList.Size = new System.Drawing.Size(1114, 629);
             this.panelFillList.TabIndex = 86;
             this.panelFillList.Visible = false;
             // 
@@ -1246,7 +1264,7 @@ namespace EMR_Win.UI.PD
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelLeft.Location = new System.Drawing.Point(3, 3);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(145, 655);
+            this.panelLeft.Size = new System.Drawing.Size(145, 629);
             this.panelLeft.TabIndex = 85;
             // 
             // panelLeftFill
@@ -1255,7 +1273,7 @@ namespace EMR_Win.UI.PD
             this.panelLeftFill.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelLeftFill.Location = new System.Drawing.Point(0, 64);
             this.panelLeftFill.Name = "panelLeftFill";
-            this.panelLeftFill.Size = new System.Drawing.Size(145, 591);
+            this.panelLeftFill.Size = new System.Drawing.Size(145, 565);
             this.panelLeftFill.TabIndex = 90;
             // 
             // lstPhoto
@@ -1266,7 +1284,7 @@ namespace EMR_Win.UI.PD
             this.lstPhoto.HideSelection = false;
             this.lstPhoto.Location = new System.Drawing.Point(0, 0);
             this.lstPhoto.Name = "lstPhoto";
-            this.lstPhoto.Size = new System.Drawing.Size(145, 591);
+            this.lstPhoto.Size = new System.Drawing.Size(145, 565);
             this.lstPhoto.TabIndex = 88;
             this.lstPhoto.UseCompatibleStateImageBehavior = false;
             this.lstPhoto.SelectedIndexChanged += new System.EventHandler(this.lstPhoto_SelectedIndexChanged);
@@ -1335,7 +1353,7 @@ namespace EMR_Win.UI.PD
             this.tabInfoDiag.Location = new System.Drawing.Point(4, 39);
             this.tabInfoDiag.Name = "tabInfoDiag";
             this.tabInfoDiag.Padding = new System.Windows.Forms.Padding(3);
-            this.tabInfoDiag.Size = new System.Drawing.Size(1265, 661);
+            this.tabInfoDiag.Size = new System.Drawing.Size(1265, 635);
             this.tabInfoDiag.TabIndex = 0;
             this.tabInfoDiag.Text = "Info && Diagnosis";
             // 
@@ -2179,7 +2197,7 @@ namespace EMR_Win.UI.PD
             this.tabMediDisc.Location = new System.Drawing.Point(4, 39);
             this.tabMediDisc.Name = "tabMediDisc";
             this.tabMediDisc.Padding = new System.Windows.Forms.Padding(3);
-            this.tabMediDisc.Size = new System.Drawing.Size(1265, 661);
+            this.tabMediDisc.Size = new System.Drawing.Size(1265, 635);
             this.tabMediDisc.TabIndex = 1;
             this.tabMediDisc.Text = "Medication && Discharge";
             // 
@@ -2747,7 +2765,7 @@ namespace EMR_Win.UI.PD
             this.tabAlive.Controls.Add(this.gradientPanelAlive);
             this.tabAlive.Location = new System.Drawing.Point(4, 39);
             this.tabAlive.Name = "tabAlive";
-            this.tabAlive.Size = new System.Drawing.Size(1265, 661);
+            this.tabAlive.Size = new System.Drawing.Size(1265, 635);
             this.tabAlive.TabIndex = 3;
             this.tabAlive.Text = "Basic Info & Alive";
             // 
@@ -3064,7 +3082,7 @@ namespace EMR_Win.UI.PD
             this.tabDischarge.Controls.Add(this.gradientPanelDischarge);
             this.tabDischarge.Location = new System.Drawing.Point(4, 39);
             this.tabDischarge.Name = "tabDischarge";
-            this.tabDischarge.Size = new System.Drawing.Size(1265, 661);
+            this.tabDischarge.Size = new System.Drawing.Size(1265, 635);
             this.tabDischarge.TabIndex = 4;
             this.tabDischarge.Text = "Discharge Detail";
             // 
@@ -3284,7 +3302,7 @@ namespace EMR_Win.UI.PD
             this.tabCOD1.Controls.Add(this.gradientPanelCauseOfDeath1);
             this.tabCOD1.Location = new System.Drawing.Point(4, 39);
             this.tabCOD1.Name = "tabCOD1";
-            this.tabCOD1.Size = new System.Drawing.Size(1265, 661);
+            this.tabCOD1.Size = new System.Drawing.Size(1265, 635);
             this.tabCOD1.TabIndex = 5;
             this.tabCOD1.Text = "Cause Of Death 1";
             // 
@@ -3503,7 +3521,7 @@ namespace EMR_Win.UI.PD
             this.tabCOD2.Controls.Add(this.gradientPanelCauseOfDeath2);
             this.tabCOD2.Location = new System.Drawing.Point(4, 39);
             this.tabCOD2.Name = "tabCOD2";
-            this.tabCOD2.Size = new System.Drawing.Size(1265, 661);
+            this.tabCOD2.Size = new System.Drawing.Size(1265, 635);
             this.tabCOD2.TabIndex = 6;
             this.tabCOD2.Text = "Cause Of Death 2";
             // 
@@ -3656,7 +3674,7 @@ namespace EMR_Win.UI.PD
             this.gradientPanelTop.Controls.Add(this.btnSave);
             this.gradientPanelTop.Controls.Add(this.btnPrint);
             this.gradientPanelTop.Controls.Add(this.btnAdd);
-            this.gradientPanelTop.Controls.Add(this.lblDischargeRecord);
+            this.gradientPanelTop.Controls.Add(this.lblTitle);
             this.gradientPanelTop.Controls.Add(this.chkUpdated);
             this.gradientPanelTop.Controls.Add(this.txtDocTypeID);
             this.gradientPanelTop.Controls.Add(this.label11);
@@ -3799,18 +3817,6 @@ namespace EMR_Win.UI.PD
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // lblDischargeRecord
-            // 
-            this.lblDischargeRecord.AutoSize = true;
-            this.lblDischargeRecord.BackColor = System.Drawing.Color.Transparent;
-            this.lblDischargeRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblDischargeRecord.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDischargeRecord.Location = new System.Drawing.Point(46, 18);
-            this.lblDischargeRecord.Name = "lblDischargeRecord";
-            this.lblDischargeRecord.Size = new System.Drawing.Size(187, 27);
-            this.lblDischargeRecord.TabIndex = 0;
-            this.lblDischargeRecord.Text = "Medical Discharge Record";
-            // 
             // chkUpdated
             // 
             this.chkUpdated.AutoSize = true;
@@ -3891,18 +3897,19 @@ namespace EMR_Win.UI.PD
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
             this.imageList1.Images.SetKeyName(0, "Options.bmp");
             // 
-            // frmMedicalDischargeRecord
+            // Medical_Discharge_Record
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(5F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1273, 775);
+            this.ClientSize = new System.Drawing.Size(1273, 749);
             this.Controls.Add(this.gPanelFill);
             this.Controls.Add(this.gradientPanelTop);
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.Name = "frmMedicalDischargeRecord";
+            this.Name = "Medical_Discharge_Record";
             this.Text = "Medical Discharge Record";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmMedicalDischargeRecord_FormClosing);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Medical_Discharge_Record_FormClosed);
             this.Load += new System.EventHandler(this.frmMedicalDischargeRecord_Load);
             this.gPanelFill.ResumeLayout(false);
             this.tabControlBody.ResumeLayout(false);
@@ -3957,7 +3964,7 @@ namespace EMR_Win.UI.PD
 
         #endregion
 
-        private System.Windows.Forms.Label lblDischargeRecord;
+        private System.Windows.Forms.Label lblTitle;
         private Controls.GradientPanel gradientPanelTop;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnPrint;

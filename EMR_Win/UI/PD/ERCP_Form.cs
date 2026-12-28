@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class ERCP_Form : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
 
         DataTable dtEntryTmp;
@@ -23,18 +24,52 @@ namespace EMR_Win.UI.PD
         public ERCP_Form()
         {
             InitializeComponent();
+            lblTitle.Tag = "1";
         }
 
-        public ERCP_Form(int docId)
+        public ERCP_Form(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
+            lblTitle.Tag = "1";
+            _parent = parent;
             _docId = docId;
-            Load_Entry(_docId);
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_ERCP_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         public ERCP_Form(Medical_Record_GI frmMedicalRecordGI)
@@ -69,8 +104,14 @@ namespace EMR_Win.UI.PD
             this.WindowState = FormWindowState.Maximized;
             Customize_Theme();
             Default_Load();
-            Bind_Data();
-            Reload_Data();
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnAdd_Click(sender, e);
+            }
         }
 
         private void Default_Load() 
@@ -86,6 +127,8 @@ namespace EMR_Win.UI.PD
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_ERCP_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
             bsEntryTmp.DataSource = dtEntryTmp;
+
+            Bind_Data();
         }
 
         private void Bind_Data()
@@ -375,6 +418,11 @@ namespace EMR_Win.UI.PD
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
             catch (Exception ex)
             {
@@ -485,6 +533,29 @@ namespace EMR_Win.UI.PD
                 int iDocTypeID = 102;
                 Form frmPopup = new Photo_Viewer(iDocID, iDocTypeID, iPhotoIndex);
                 frmPopup.ShowDialog();
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure to delete this document?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + this.txtDocID.Text);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
+
+                btnAdd_Click(sender, e);
+            }
+        }
+
+        private void ERCP_Form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
             }
         }
     }

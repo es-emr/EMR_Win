@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Admission_Note : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
         DataTable dtPDAnTmp;
         BindingSource bsPDAnTmp;
@@ -43,31 +44,51 @@ namespace EMR_Win.UI.PD
         public Admission_Note()
         {
             InitializeComponent();
-            Customize_Theme();
         }
 
-        public Admission_Note(int docId)
+        public Admission_Note(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
-            Customize_Theme();
-            Default_Load();
-
+            _parent = parent;
             _docId = docId;
-            
-            if (_docId > 0)
-            {
-                Load_Entry(_docId);
-            }
-            else
-            {
-                btnNew_Click(null, null);
-            }
         }
 
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Admission_Note_EditInsert", docId, UtilitySystem.Sys_UserID);
             Reload_Data();
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         private void btnUpDown_Click(object sender, EventArgs e)
@@ -273,12 +294,22 @@ namespace EMR_Win.UI.PD
 
         private void Admission_Note_Load(object sender, EventArgs e)
         {
-            //Customize_Theme();
-            //Default_Load();
+            Customize_Theme();
+            Default_Load();
+
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(null, null);
+            }
         }
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             this.btnUpDown.Tag = "1";
             btnUpDown_Click(null, null);
 
@@ -302,6 +333,7 @@ namespace EMR_Win.UI.PD
 
         private void Bind_Data()
         {
+            this.chkUpdated.DataBindings.Add("Checked", bsPDAnTmp, "Updated", true);
             this.txtDocID.DataBindings.Add("Text", bsPDAnTmp, "DocID", true);
             this.txtDocNo.DataBindings.Add("Text", bsPDAnTmp, "DocNo", true);
             this.txtPatientID.DataBindings.Add("Text", bsPDAnTmp, "PatientID", true);
@@ -366,17 +398,6 @@ namespace EMR_Win.UI.PD
             bsPDAnTmp.DataSource = dtPDAnTmp;
         }
 
-        private void btnSaveAn_Click(object sender, EventArgs e)
-        {
-            bsPDAnTmp.EndEdit();
-            UtilitySql.SaveData("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, dtPDAnTmp);
-
-            UtilitySql.AppendProcedure("PD_Admission_Note_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
-
-            this.Invalidate();
-            MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -388,7 +409,7 @@ namespace EMR_Win.UI.PD
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    btnSaveAn_Click(null, null);
+                    Save_Entry();
                 }
             }
 
@@ -402,6 +423,9 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Insert Into PD_Admission_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
                                "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'D-" + vNewID + "', 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
+            UtilitySql.ExecSql("Update PD_Admission_Note_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID] " +
+                                " From PD_Admission_Note_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+                                " Where t.UserID=" + UtilitySystem.Sys_UserID);
             Reload_Data();
         }
 
@@ -415,6 +439,11 @@ namespace EMR_Win.UI.PD
                     UtilitySql.ExecSql("Delete From PD_Admission_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And DocID=" + vID);
                     UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + vID);
 
+                    if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                    {
+                        _parent.Fill_Tree();
+                    }
+
                     btnNew_Click(null, null);
                 }
             }
@@ -425,9 +454,87 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        private void btnDocNo_Click(object sender, EventArgs e)
+        private void btnPrint_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            ctxMenuOptions.Show(btnSave, new Point(0, btnSave.Height));
+        }
+
+        private void ctxMenuOptions_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            string selectedText = e.ClickedItem.Text;
+
+            switch (selectedText)
+            {
+                case "Save":
+                    Save_Entry();
+                    break;
+
+                case "Save && Close":
+                    Save_Entry();
+                    this.Close();
+                    break;
+
+                case "Close":
+                    this.Close();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
+
+        private void Save_Entry()
+        {
+            try
+            {
+                bsPDAnTmp.EndEdit();
+                UtilitySql.SaveData("Select * From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID, dtPDAnTmp);
+
+                string docId = this.txtDocID.Text;
+                if (string.IsNullOrEmpty(docId) && bsPDAnTmp.Current is DataRowView row)
+                {
+                    docId = row["DocID"].ToString();
+                }
+
+                UtilitySql.AppendProcedure("PD_Admission_Note_Confirm", docId, UtilitySystem.Sys_UserID);
+
+                this.Invalidate();
+                MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void Admission_Note_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void Admission_Note_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsPDAnTmp.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Save_Entry();
+                }
+            }
         }
     }
 }

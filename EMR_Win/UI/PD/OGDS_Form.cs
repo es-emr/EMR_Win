@@ -8,14 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace EMR_Win
+namespace EMR_Win.UI.PD
 {
-
-
     public partial class OGDS_Form : Form
     {
-        DataTable dtPDOGDSTmp;
-        BindingSource bsPDPDOGDSTmp;
+        Medical_Record_Document _parent;
+        int _docId;
+        DataTable dtEntryTmp;
+        BindingSource bsEntryTmp;
 
         public void Customize_Theme()
         {
@@ -42,6 +42,52 @@ namespace EMR_Win
         public OGDS_Form()
         {
             InitializeComponent();
+            lblTitle.Tag = "1";
+        }
+
+        public OGDS_Form(Medical_Record_Document parent, int docId)
+        {
+            InitializeComponent();
+            lblTitle.Tag = "1";
+            _parent = parent;
+            _docId = docId;
+        }
+
+        public void Load_Entry(int docId)
+        {
+            UtilitySql.AppendProcedure("PD_OGDS_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
         private void checkBox2_CheckedChanged(object sender, EventArgs e)
@@ -53,8 +99,14 @@ namespace EMR_Win
         {
             Customize_Theme();
             Default_Load();
-            Reload_Data();
-            Bind_Data();
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnNew_Click(sender, e);
+            }
         }
 
         private void Default_Load()
@@ -69,71 +121,79 @@ namespace EMR_Win
             this.cboANSpecialIncharge.ValueMember = "Person_ID";
             this.cboANSpecialIncharge.DisplayMember = "Person_Name";
 
-            dtPDOGDSTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID= 61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsPDPDOGDSTmp = new BindingSource();
-            bsPDPDOGDSTmp.DataSource = dtPDOGDSTmp;
+            dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID= 61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryTmp = new BindingSource();
+            bsEntryTmp.DataSource = dtEntryTmp;
+
+            Bind_Data();
         }
 
         private void Bind_Data()
         {
             // Header
-            this.txtDocID.DataBindings.Add("Text", bsPDPDOGDSTmp, "DocID", true);
-            this.txtAdmissionID.DataBindings.Add("Text", bsPDPDOGDSTmp, "AdmissionID", true);
-            this.txtPatientRegNo.DataBindings.Add("Text", bsPDPDOGDSTmp, "RegNo", true);
-            this.txtPatientBedNo.DataBindings.Add("Text", bsPDPDOGDSTmp, "BedNo", true);
-            this.dtpDate.DataBindings.Add("Value", bsPDPDOGDSTmp, "DocDate", true);
-            this.dtpTime.DataBindings.Add("Value", bsPDPDOGDSTmp, "DocTime", true);
+            this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
+            this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
+            this.txtAdmissionID.DataBindings.Add("Text", bsEntryTmp, "AdmissionID", true);
+            this.txtPatientRegNo.DataBindings.Add("Text", bsEntryTmp, "RegNo", true);
+            this.txtPatientBedNo.DataBindings.Add("Text", bsEntryTmp, "BedNo", true);
+            this.dtpDate.DataBindings.Add("Value", bsEntryTmp, "DocDate", true);
+            this.dtpTime.DataBindings.Add("Value", bsEntryTmp, "DocTime", true);
 
             // Referred By / Anaesthesia / Instrument / Indication
-            this.txtOGDSReferred_By.DataBindings.Add("Text", bsPDPDOGDSTmp, "Referredby", true);
-            this.txtInjBus.DataBindings.Add("Text", bsPDPDOGDSTmp, "Inj_Buscopenmg", true);       // Inj Buscopen (mg)
-            this.txtInjDZ.DataBindings.Add("Text", bsPDPDOGDSTmp, "Inj_DZmg", true);            // Inj DZ (mg)
-            this.txtInjFen.DataBindings.Add("Text", bsPDPDOGDSTmp, "Inj_Fentanmicrog", true);    // Inj Fentanyl
-            this.chkOGDSNoSed.DataBindings.Add("Checked", bsPDPDOGDSTmp, "Ana_Nosedat", true);
-            this.chkOGDSSed.DataBindings.Add("Checked", bsPDPDOGDSTmp, "Ana_Sedat", true);
-            this.txtOGDSInstrument.DataBindings.Add("Text", bsPDPDOGDSTmp, "Instrument", true);
-            this.txtOGDSIndication.DataBindings.Add("Text", bsPDPDOGDSTmp, "Indication", true);
+            this.txtOGDSReferred_By.DataBindings.Add("Text", bsEntryTmp, "Referredby", true);
+            this.txtInjBus.DataBindings.Add("Text", bsEntryTmp, "Inj_Buscopenmg", true);       // Inj Buscopen (mg)
+            this.txtInjDZ.DataBindings.Add("Text", bsEntryTmp, "Inj_DZmg", true);            // Inj DZ (mg)
+            this.txtInjFen.DataBindings.Add("Text", bsEntryTmp, "Inj_Fentanmicrog", true);    // Inj Fentanyl
+            this.chkOGDSNoSed.DataBindings.Add("Checked", bsEntryTmp, "Ana_Nosedat", true);
+            this.chkOGDSSed.DataBindings.Add("Checked", bsEntryTmp, "Ana_Sedat", true);
+            this.txtOGDSInstrument.DataBindings.Add("Text", bsEntryTmp, "Instrument", true);
+            this.txtOGDSIndication.DataBindings.Add("Text", bsEntryTmp, "Indication", true);
 
             // Findings
-            this.txtOGDSEsophagus.DataBindings.Add("Text", bsPDPDOGDSTmp, "Esophagus", true);            // Esophagus
-            this.txtOGDSEsophago.DataBindings.Add("Text", bsPDPDOGDSTmp, "Esophago_cm", true);          // Junction at (cm)
-            this.txtOGDSFundus.DataBindings.Add("Text", bsPDPDOGDSTmp, "Fundus", true);               // Fundus
-            this.txtOGDSBody.DataBindings.Add("Text", bsPDPDOGDSTmp, "Body", true);                 // Body
-            this.txtOGDSAntrum.DataBindings.Add("Text", bsPDPDOGDSTmp, "Antrum", true);               // Antrum
-            this.txtOGDSPylorus.DataBindings.Add("Text", bsPDPDOGDSTmp, "Pylorus", true);              // Pylorus
-            this.txtOGDSDuodenum.DataBindings.Add("Text", bsPDPDOGDSTmp, "Duodenum", true);             // Duodenum
-            this.txtOGDSothers.DataBindings.Add("Text", bsPDPDOGDSTmp, "Others", true);               // Others
+            this.txtOGDSEsophagus.DataBindings.Add("Text", bsEntryTmp, "Esophagus", true);            // Esophagus
+            this.txtOGDSEsophago.DataBindings.Add("Text", bsEntryTmp, "Esophago_cm", true);          // Junction at (cm)
+            this.txtOGDSFundus.DataBindings.Add("Text", bsEntryTmp, "Fundus", true);               // Fundus
+            this.txtOGDSBody.DataBindings.Add("Text", bsEntryTmp, "Body", true);                 // Body
+            this.txtOGDSAntrum.DataBindings.Add("Text", bsEntryTmp, "Antrum", true);               // Antrum
+            this.txtOGDSPylorus.DataBindings.Add("Text", bsEntryTmp, "Pylorus", true);              // Pylorus
+            this.txtOGDSDuodenum.DataBindings.Add("Text", bsEntryTmp, "Duodenum", true);             // Duodenum
+            this.txtOGDSothers.DataBindings.Add("Text", bsEntryTmp, "Others", true);               // Others
 
             // Intervention
-            this.optOGDSCLO_YES.DataBindings.Add("Checked", bsPDPDOGDSTmp, "CLO_YES", true);
-            this.optOGDSCLO_NO.DataBindings.Add("Checked", bsPDPDOGDSTmp, "CLO_NO", true);
-            this.optOGDSResult_Positive.DataBindings.Add("Checked", bsPDPDOGDSTmp, "TestPos", true);
-            this.optOGDSResult_Negative.DataBindings.Add("Checked", bsPDPDOGDSTmp, "TestNega", true);
-            this.optOGDSResult_PENDING.DataBindings.Add("Checked", bsPDPDOGDSTmp, "TestPending", true);
-            this.optOGDSBiopsy_YES.DataBindings.Add("Checked", bsPDPDOGDSTmp, "Biopsy_YES", true);
-            this.optOGDSBiopsy_NO.DataBindings.Add("Checked", bsPDPDOGDSTmp, "Biopsy_NO", true);
-            this.txtOGDSBiopsy_Desp.DataBindings.Add("Text", bsPDPDOGDSTmp, "Biopsy_Desp", true);
-            this.txtOGDSAdditional_Procedure.DataBindings.Add("Text", bsPDPDOGDSTmp, "Additional_Procedure", true);
-            this.txtOGDSDiagnosis.DataBindings.Add("Text", bsPDPDOGDSTmp, "DIAGNOSIS", true);
-            this.txtOGDSComments.DataBindings.Add("Text", bsPDPDOGDSTmp, "COMMENTS", true);
-            this.txtOGDSFollow_Up.DataBindings.Add("Text", bsPDPDOGDSTmp, "Follow_Up", true);
+            this.optOGDSCLO_YES.DataBindings.Add("Checked", bsEntryTmp, "CLO_YES", true);
+            this.optOGDSCLO_NO.DataBindings.Add("Checked", bsEntryTmp, "CLO_NO", true);
+            this.optOGDSResult_Positive.DataBindings.Add("Checked", bsEntryTmp, "TestPos", true);
+            this.optOGDSResult_Negative.DataBindings.Add("Checked", bsEntryTmp, "TestNega", true);
+            this.optOGDSResult_PENDING.DataBindings.Add("Checked", bsEntryTmp, "TestPending", true);
+            this.optOGDSBiopsy_YES.DataBindings.Add("Checked", bsEntryTmp, "Biopsy_YES", true);
+            this.optOGDSBiopsy_NO.DataBindings.Add("Checked", bsEntryTmp, "Biopsy_NO", true);
+            this.txtOGDSBiopsy_Desp.DataBindings.Add("Text", bsEntryTmp, "Biopsy_Desp", true);
+            this.txtOGDSAdditional_Procedure.DataBindings.Add("Text", bsEntryTmp, "Additional_Procedure", true);
+            this.txtOGDSDiagnosis.DataBindings.Add("Text", bsEntryTmp, "DIAGNOSIS", true);
+            this.txtOGDSComments.DataBindings.Add("Text", bsEntryTmp, "COMMENTS", true);
+            this.txtOGDSFollow_Up.DataBindings.Add("Text", bsEntryTmp, "Follow_Up", true);
         }
 
         private void Reload_Data()
         {
-            dtPDOGDSTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsPDPDOGDSTmp.DataSource = dtPDOGDSTmp;
+            dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            bsEntryTmp.DataSource = dtEntryTmp;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            bsPDPDOGDSTmp.EndEdit();
-            UtilitySql.SaveData("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, dtPDOGDSTmp);
+            bsEntryTmp.EndEdit();
+            UtilitySql.SaveData("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, dtEntryTmp);
 
             UtilitySql.AppendProcedure("Patient_Documents_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
 
             this.Invalidate();
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Fill_Tree();
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -143,7 +203,7 @@ namespace EMR_Win
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-            if (bsPDPDOGDSTmp.Count > 0)
+            if (bsEntryTmp.Count > 0)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
@@ -162,6 +222,40 @@ namespace EMR_Win
                                "Values (" + vNewID + ", 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure to delete this document?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + this.txtDocID.Text);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
+
+                btnNew_Click(sender, e);
+            }
+        }
+
+        private void OGDS_Form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void OGDS_Form_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if ((bsEntryTmp.Count > 0) && (this.chkUpdated.Checked))
+            {
+                if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    btnSave_Click(null, null);
+                }
+            }
         }
     }
 }
