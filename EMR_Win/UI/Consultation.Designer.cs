@@ -428,7 +428,7 @@
             lblStroke.Location = new System.Drawing.Point(401, 157);
             lblStroke.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             lblStroke.Name = "lblStroke";
-            lblStroke.Size = new System.Drawing.Size(64, 26);
+            lblStroke.Size = new System.Drawing.Size(60, 24);
             lblStroke.TabIndex = 1;
             lblStroke.Text = "Stroke  :";
             // 
@@ -1772,7 +1772,7 @@
             this.lblOtherRelative.Location = new System.Drawing.Point(401, 249);
             this.lblOtherRelative.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblOtherRelative.Name = "lblOtherRelative";
-            this.lblOtherRelative.Size = new System.Drawing.Size(67, 26);
+            this.lblOtherRelative.Size = new System.Drawing.Size(63, 24);
             this.lblOtherRelative.TabIndex = 1;
             this.lblOtherRelative.Text = "Other    :";
             // 
@@ -1783,7 +1783,7 @@
             this.lblSucide.Location = new System.Drawing.Point(28, 249);
             this.lblSucide.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSucide.Name = "lblSucide";
-            this.lblSucide.Size = new System.Drawing.Size(74, 26);
+            this.lblSucide.Size = new System.Drawing.Size(68, 24);
             this.lblSucide.TabIndex = 1;
             this.lblSucide.Text = "Sucide    :";
             // 
@@ -1794,7 +1794,7 @@
             this.lblMentalIll.Location = new System.Drawing.Point(401, 203);
             this.lblMentalIll.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMentalIll.Name = "lblMentalIll";
-            this.lblMentalIll.Size = new System.Drawing.Size(110, 26);
+            this.lblMentalIll.Size = new System.Drawing.Size(105, 24);
             this.lblMentalIll.TabIndex = 1;
             this.lblMentalIll.Text = "Mental Illness  :";
             // 
@@ -1805,7 +1805,7 @@
             this.lblEpilepsy.Location = new System.Drawing.Point(28, 202);
             this.lblEpilepsy.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEpilepsy.Name = "lblEpilepsy";
-            this.lblEpilepsy.Size = new System.Drawing.Size(76, 26);
+            this.lblEpilepsy.Size = new System.Drawing.Size(71, 24);
             this.lblEpilepsy.TabIndex = 1;
             this.lblEpilepsy.Text = "Epilepsy  :";
             // 
@@ -1816,7 +1816,7 @@
             this.lblHighBloodP.Location = new System.Drawing.Point(401, 112);
             this.lblHighBloodP.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHighBloodP.Name = "lblHighBloodP";
-            this.lblHighBloodP.Size = new System.Drawing.Size(152, 26);
+            this.lblHighBloodP.Size = new System.Drawing.Size(144, 24);
             this.lblHighBloodP.TabIndex = 1;
             this.lblHighBloodP.Text = "High Blood Pressure  :";
             // 
@@ -1827,7 +1827,7 @@
             this.lblDiabetes.Location = new System.Drawing.Point(28, 111);
             this.lblDiabetes.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDiabetes.Name = "lblDiabetes";
-            this.lblDiabetes.Size = new System.Drawing.Size(78, 26);
+            this.lblDiabetes.Size = new System.Drawing.Size(73, 24);
             this.lblDiabetes.TabIndex = 1;
             this.lblDiabetes.Text = "Diabetes  :";
             // 
@@ -1838,7 +1838,7 @@
             this.tabTub.Location = new System.Drawing.Point(401, 68);
             this.tabTub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.tabTub.Name = "tabTub";
-            this.tabTub.Size = new System.Drawing.Size(111, 26);
+            this.tabTub.Size = new System.Drawing.Size(106, 24);
             this.tabTub.TabIndex = 1;
             this.tabTub.Text = "Tuberculosis    :";
             // 
@@ -1849,7 +1849,7 @@
             this.lblCancer.Location = new System.Drawing.Point(28, 68);
             this.lblCancer.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCancer.Name = "lblCancer";
-            this.lblCancer.Size = new System.Drawing.Size(76, 26);
+            this.lblCancer.Size = new System.Drawing.Size(70, 24);
             this.lblCancer.TabIndex = 1;
             this.lblCancer.Text = "Cancer    :";
             // 
@@ -1861,6 +1861,7 @@
             this.txtOtherRelative.Name = "txtOtherRelative";
             this.txtOtherRelative.Size = new System.Drawing.Size(211, 33);
             this.txtOtherRelative.TabIndex = 2;
+            this.txtOtherRelative.Text = "xxx";
             // 
             // txtMentalIllness
             // 
@@ -1888,6 +1889,7 @@
             this.txtStroke.Name = "txtStroke";
             this.txtStroke.Size = new System.Drawing.Size(211, 33);
             this.txtStroke.TabIndex = 2;
+            this.txtStroke.Text = "xxx";
             // 
             // txtEpilepsy
             // 
@@ -1897,6 +1899,7 @@
             this.txtEpilepsy.Name = "txtEpilepsy";
             this.txtEpilepsy.Size = new System.Drawing.Size(211, 33);
             this.txtEpilepsy.TabIndex = 2;
+            this.txtEpilepsy.Text = "xxx";
             // 
             // txtHighBloodPressure
             // 
@@ -1924,6 +1927,7 @@
             this.txtTuberculosis.Name = "txtTuberculosis";
             this.txtTuberculosis.Size = new System.Drawing.Size(211, 33);
             this.txtTuberculosis.TabIndex = 2;
+            this.txtTuberculosis.Text = "xxx";
             // 
             // txtDiabetes
             // 
@@ -1933,6 +1937,7 @@
             this.txtDiabetes.Name = "txtDiabetes";
             this.txtDiabetes.Size = new System.Drawing.Size(211, 33);
             this.txtDiabetes.TabIndex = 2;
+            this.txtDiabetes.Text = "xxx";
             // 
             // txtCancer
             // 
@@ -1942,6 +1947,7 @@
             this.txtCancer.Name = "txtCancer";
             this.txtCancer.Size = new System.Drawing.Size(211, 33);
             this.txtCancer.TabIndex = 2;
+            this.txtCancer.Text = "xxx";
             // 
             // tabLifestyle
             // 
