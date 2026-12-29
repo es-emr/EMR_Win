@@ -14,6 +14,7 @@ namespace EMR_Win.UI.PD
 {
     public partial class Bronchoscopy_Form : Form
     {
+        Medical_Record_Document _parent;
         int _docId;
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
@@ -29,11 +30,11 @@ namespace EMR_Win.UI.PD
             this.frmMedicalRecordGI = frmMedicalRecordGI;
         }
 
-        public Bronchoscopy_Form(int docId)
+        public Bronchoscopy_Form(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
+            _parent = parent;
             _docId = docId;
-            Load_Entry(_docId);
         }
 
         public void Load_Entry(int docId)
@@ -68,12 +69,19 @@ namespace EMR_Win.UI.PD
             this.WindowState = FormWindowState.Maximized;
             Customize_Theme();
             Default_Load();
-            Bind_Data();
-            Reload_Data();
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnAdd_Click(sender, e);
+            }
         }
 
         private void Default_Load()
         {
+            lblTitle.Tag = "1";
             this.cboEndoscopist.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);
             this.cboEndoscopist.ValueMember = "Person_ID";
             this.cboEndoscopist.DisplayMember = "Person_Name";
@@ -85,6 +93,8 @@ namespace EMR_Win.UI.PD
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_Bronchoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
             bsEntryTmp.DataSource = dtEntryTmp;
+
+            Bind_Data();
         }
 
         private void Bind_Data()
@@ -231,6 +241,11 @@ namespace EMR_Win.UI.PD
                 this.Invalidate();
 
                 MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
             catch (Exception ex)
             {
@@ -449,6 +464,70 @@ namespace EMR_Win.UI.PD
             this.cboAssistant.Visible = true;
             this.cboAssistant.Focus();
             this.txtAssistant.Visible = false;
+        }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
+
+        private void Bronchoscopy_Form_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            var vID = txtDocID.Text != "" ? txtDocID.Text : "0";
+            if (vID != "0")
+            {
+                if (MessageBox.Show("Are you sure to remove this entry?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                {
+                    UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + vID);
+
+                    if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                    {
+                        _parent.Fill_Tree();
+                    }
+
+                    btnAdd_Click(null, null);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Pls select entry first!");
+                return;
+            }
         }
     }
 }

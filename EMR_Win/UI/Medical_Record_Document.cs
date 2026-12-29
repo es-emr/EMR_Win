@@ -110,6 +110,25 @@ namespace EMR_Win.UI
 
                     break;
 
+                case 56:
+                case 101:
+                    Form frm56 = new EMR_Win.UI.PD.Colonoscopy_Form(this, UtilitySystem.Sys_PatientID);
+                    frm56.MdiParent = this;
+                    frm56.Dock = DockStyle.Fill;
+                    frm56.Show();
+                    frm56.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 60:
+                    Form frm60 = new EMR_Win.UI.PD.Bronchoscopy_Form(this, UtilitySystem.Sys_DocID);
+                    frm60.MdiParent = this;
+                    frm60.Dock = DockStyle.Fill;
+                    frm60.Show();
+                    frm60.WindowState = FormWindowState.Maximized;
+
+                    break;
+
                 case 73:
                     Form frm73 = new EMR_Win.UI.PD.RBS_Chart(this, UtilitySystem.Sys_PatientID);
                     frm73.MdiParent = this;

@@ -12,25 +12,25 @@ using System.Windows.Forms;
 
 namespace EMR_Win.UI.PD
 {
-    public partial class Colposocopy_Form : Form
+    public partial class Colposcopy_Form : Form
     {
         int _docId;
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
         private Medical_Record_GI frmMedicalRecordGI;
 
-        public Colposocopy_Form()
+        public Colposcopy_Form()
         {
             InitializeComponent();
         }
 
-        public Colposocopy_Form(Medical_Record_GI frmMedicalRecordGI)
+        public Colposcopy_Form(Medical_Record_GI frmMedicalRecordGI)
         {
             InitializeComponent();
             this.frmMedicalRecordGI = frmMedicalRecordGI;
         }
 
-        public Colposocopy_Form(int docId)
+        public Colposcopy_Form(int docId)
         {
             InitializeComponent();
             _docId = docId;
@@ -60,7 +60,7 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        private void Colposocopy_Form_Load(object sender, EventArgs e)
+        private void Colposcopy_Form_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
             Customize_Theme();
@@ -183,7 +183,7 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        private void Colposocopy_Form_FormClosing(object sender, FormClosingEventArgs e)
+        private void Colposcopy_Form_FormClosing(object sender, FormClosingEventArgs e)
         {
             if ((bsEntryTmp.Count > 0) && (this.chkUpdated.Checked))
             {

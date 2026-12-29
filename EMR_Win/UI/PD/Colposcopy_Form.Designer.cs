@@ -1,7 +1,7 @@
 ﻿
 namespace EMR_Win.UI.PD
 {
-    partial class Colposocopy_Form
+    partial class Colposcopy_Form
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@ namespace EMR_Win.UI.PD
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Colposocopy_Form));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Colposcopy_Form));
             this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
@@ -922,17 +922,17 @@ namespace EMR_Win.UI.PD
             this.lstPhoto.UseCompatibleStateImageBehavior = false;
             this.lstPhoto.MouseClick += new System.Windows.Forms.MouseEventHandler(this.lstPhoto_MouseClick);
             // 
-            // Colposocopy_Form
+            // Colposcopy_Form
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1672, 922);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.splitContainerBody);
-            this.Name = "Colposocopy_Form";
-            this.Text = "Colposocopy_Form";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Colposocopy_Form_FormClosing);
-            this.Load += new System.EventHandler(this.Colposocopy_Form_Load);
+            this.Name = "Colposcopy_Form";
+            this.Text = "Colposcopy_Form";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Colposcopy_Form_FormClosing);
+            this.Load += new System.EventHandler(this.Colposcopy_Form_Load);
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             this.gradientPanelBody.ResumeLayout(false);

@@ -472,11 +472,11 @@
     <Compile Include="UI\PD\Colonoscopy_Form.Designer.cs">
       <DependentUpon>Colonoscopy_Form.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\PD\Colposocopy_Form.cs">
+    <Compile Include="UI\PD\Colposcopy_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\PD\Colposocopy_Form.Designer.cs">
-      <DependentUpon>Colposocopy_Form.cs</DependentUpon>
+    <Compile Include="UI\PD\Colposcopy_Form.Designer.cs">
+      <DependentUpon>Colposcopy_Form.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\PD\DBE_Form.cs">
       <SubType>Form</SubType>
@@ -962,6 +962,9 @@
     <Content Include="Images\Button\TrashBinRedGrid.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="UI\PD\Bronchoscopy_Form.resx">
+      <DependentUpon>Bronchoscopy_Form.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\PD\Pre_Operation_Check_List.resx">
       <DependentUpon>Pre_Operation_Check_List.cs</DependentUpon>
     </EmbeddedResource>
