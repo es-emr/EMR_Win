@@ -965,6 +965,9 @@
     <EmbeddedResource Include="UI\PD\Bronchoscopy_Form.resx">
       <DependentUpon>Bronchoscopy_Form.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\PD\Colposcopy_Form.resx">
+      <DependentUpon>Colposcopy_Form.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\PD\Pre_Operation_Check_List.resx">
       <DependentUpon>Pre_Operation_Check_List.cs</DependentUpon>
     </EmbeddedResource>

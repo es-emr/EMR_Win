@@ -207,6 +207,8 @@ namespace EMR_Win.UI.PD
             {
                 panelBody.Enabled = true;
             }
+
+            Reload_Data();
         }
 
         private void LoadImagesFromDatabase()

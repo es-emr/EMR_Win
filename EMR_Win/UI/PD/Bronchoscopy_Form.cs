@@ -40,6 +40,7 @@ namespace EMR_Win.UI.PD
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Bronchoscopy_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         public void Customize_Theme()

@@ -16,21 +16,21 @@ namespace EMR_Win.Controls
         public Color Color1
         {
             get => _color1;
-            set { _color1 = value; Invalidate(); }
+            set { _color1 = value; Invalidate(true); }
         }
 
         [Category("Custom Properties")]
         public Color Color2
         {
             get => _color2;
-            set { _color2 = value; Invalidate(); }
+            set { _color2 = value; Invalidate(true); }
         }
 
         [Category("Custom Properties")]
         public float Angle
         {
             get => _angle;
-            set { _angle = value; Invalidate(); }
+            set { _angle = value; Invalidate(true); }
         }
 
         public GradientPanel()
@@ -44,14 +44,10 @@ namespace EMR_Win.Controls
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            // Do nothing here to prevent white flicker before OnPaint runs
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            if (this.ClientRectangle.Width <= 0 || this.ClientRectangle.Height <= 0)
+            if (this.ClientRectangle.Width <= 0 || this.ClientRectangle.Height <= 0 ||
+                e.ClipRectangle.Width <= 0 || e.ClipRectangle.Height <= 0)
             {
-                base.OnPaint(e);
+                base.OnPaintBackground(e);
                 return;
             }
 
@@ -62,10 +58,28 @@ namespace EMR_Win.Controls
                 _angle))
             {
                 e.Graphics.SmoothingMode = SmoothingMode.HighSpeed;
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
+                e.Graphics.FillRectangle(brush, e.ClipRectangle);
             }
+        }
 
+        protected override void OnPaint(PaintEventArgs e)
+        {
             base.OnPaint(e);
+        }
+
+        protected override void OnScroll(ScrollEventArgs se)
+        {
+            base.OnScroll(se);
+            this.Invalidate(true);
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+            if (this.AutoScroll && (this.VerticalScroll.Visible || this.HorizontalScroll.Visible))
+            {
+                this.Invalidate(true);
+            }
         }
     }
 }
