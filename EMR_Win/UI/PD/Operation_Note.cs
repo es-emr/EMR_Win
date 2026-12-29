@@ -89,7 +89,7 @@ namespace EMR_Win.UI.PD
             this.cboONAnaesthetist.ValueMember = "Person_ID";
             this.cboONAnaesthetist.DisplayMember = "Person_Name";
 
-            dtEntry = UtilitySql.GetDataTable("Select * From PD_Progress_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+            dtEntry = UtilitySql.GetDataTable("Select * From PD_Operation_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntry = new BindingSource();
             bsEntry.DataSource = dtEntry;
         }
@@ -116,10 +116,11 @@ namespace EMR_Win.UI.PD
             this.txtONTissue.DataBindings.Add("Text", bsEntry, "TissueRemoved", true);
             this.txtONPathalogy.DataBindings.Add("Text", bsEntry, "Pathalogy", true);
             this.dtpONOperDate.DataBindings.Add("Value", bsEntry, "OperationDate", true);
-            this.txtONTimeFrom.DataBindings.Add("Value", bsEntry, "DocTime_From", true);
-            this.txtONTimeTo.DataBindings.Add("Value", bsEntry, "DocTime_To", true);
-            this.txtONTotalTime.DataBindings.Add("Value", bsEntry, "TotalTime", true);
-            this.txtONFindings.DataBindings.Add("Value", bsEntry, "Findings", true);
+            this.txtONTimeFrom.DataBindings.Add("Text", bsEntry, "DocTime_From", true);
+            this.txtONTimeTo.DataBindings.Add("Text", bsEntry, "DocTime_To", true);
+            this.txtONTotalTime.DataBindings.Add("Text", bsEntry, "TotalTime", true);
+            this.txtONFindings.DataBindings.Add("Text", bsEntry, "Findings", true);
+
 
             if ((!string.IsNullOrEmpty(txtONAnaesthesia.Text)) && (!string.IsNullOrWhiteSpace(txtONAnaesthesia.Text)))
             {
@@ -149,6 +150,7 @@ namespace EMR_Win.UI.PD
                 }
             }
         }
+
 
         private void Reload_Data()
         {
@@ -213,6 +215,36 @@ namespace EMR_Win.UI.PD
         private void btnPrint_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void optONlocal_CheckedChanged(object sender, EventArgs e)
+        {
+            if (optONlocal.Checked)
+                txtONAnaesthesia.Text = "1";
+        }
+
+        private void optONspinal_CheckedChanged(object sender, EventArgs e)
+        {
+            if (optONspinal.Checked)
+                txtONAnaesthesia.Text = "2";
+        }
+
+        private void optONgeneral_CheckedChanged(object sender, EventArgs e)
+        {
+            if (optONgeneral.Checked)
+                txtONAnaesthesia.Text = "3";
+        }
+
+        private void optONYes_CheckedChanged(object sender, EventArgs e)
+        {
+            if (optONYes.Checked)
+                txtONPathalogy.Text = "1";
+        }
+
+        private void optONNo_CheckedChanged(object sender, EventArgs e)
+        {
+            if (optONNo.Checked)
+                txtONPathalogy.Text = "0";
         }
     }
 }
