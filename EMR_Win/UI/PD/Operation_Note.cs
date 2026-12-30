@@ -427,10 +427,14 @@ namespace EMR_Win.UI.PD
             UtilitySql.ReturnProcedure("GetLastID", param);
             vNewID = Int32.Parse(param[1].ToString());
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Operation_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_Operation_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'D-" + vNewID + "', 9, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vDocNo + ", '" + vDocNo + "', 9, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
         }

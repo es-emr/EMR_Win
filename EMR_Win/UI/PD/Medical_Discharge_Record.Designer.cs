@@ -600,6 +600,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtMCod1aCodeText
             // 
+            this.txtMCod1aCodeText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtMCod1aCodeText.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMCod1aCodeText.Location = new System.Drawing.Point(171, 489);
             this.txtMCod1aCodeText.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -610,6 +611,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtMPDiagnosisCodeText
             // 
+            this.txtMPDiagnosisCodeText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtMPDiagnosisCodeText.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMPDiagnosisCodeText.Location = new System.Drawing.Point(171, 310);
             this.txtMPDiagnosisCodeText.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -620,6 +622,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboMTownship
             // 
+            this.cboMTownship.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboMTownship.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboMTownship.FormattingEnabled = true;
             this.cboMTownship.Location = new System.Drawing.Point(995, 111);
@@ -630,6 +633,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboMState
             // 
+            this.cboMState.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboMState.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboMState.FormattingEnabled = true;
             this.cboMState.Location = new System.Drawing.Point(593, 111);
@@ -753,6 +757,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtMName
             // 
+            this.txtMName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtMName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMName.Location = new System.Drawing.Point(171, 111);
             this.txtMName.Name = "txtMName";
@@ -960,6 +965,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtMAgeYear
             // 
+            this.txtMAgeYear.BackColor = System.Drawing.SystemColors.Window;
             this.txtMAgeYear.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMAgeYear.Location = new System.Drawing.Point(1055, 216);
             this.txtMAgeYear.Name = "txtMAgeYear";
@@ -2076,6 +2082,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAge
             // 
+            this.txtAge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAge.Location = new System.Drawing.Point(1127, 45);
             this.txtAge.Name = "txtAge";
@@ -2100,6 +2107,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtRN
             // 
+            this.txtRN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtRN.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRN.Location = new System.Drawing.Point(829, 44);
             this.txtRN.Name = "txtRN";
@@ -2109,6 +2117,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtConsultants
             // 
+            this.txtConsultants.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtConsultants.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtConsultants.Location = new System.Drawing.Point(231, 195);
             this.txtConsultants.Name = "txtConsultants";
@@ -2126,6 +2135,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtObstetrics
             // 
+            this.txtObstetrics.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtObstetrics.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtObstetrics.Location = new System.Drawing.Point(288, 488);
             this.txtObstetrics.Name = "txtObstetrics";
@@ -2134,6 +2144,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtPrinciple
             // 
+            this.txtPrinciple.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPrinciple.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPrinciple.Location = new System.Drawing.Point(286, 331);
             this.txtPrinciple.Name = "txtPrinciple";
@@ -2143,6 +2154,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtPName
             // 
+            this.txtPName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPName.Location = new System.Drawing.Point(231, 45);
             this.txtPName.Name = "txtPName";
@@ -2266,6 +2278,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtDischargeSAMA
             // 
+            this.txtDischargeSAMA.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDischargeSAMA.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDischargeSAMA.Location = new System.Drawing.Point(897, 377);
             this.txtDischargeSAMA.Name = "txtDischargeSAMA";
@@ -2296,6 +2309,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboCertifiedDoctor
             // 
+            this.cboCertifiedDoctor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboCertifiedDoctor.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboCertifiedDoctor.FormattingEnabled = true;
             this.cboCertifiedDoctor.Location = new System.Drawing.Point(197, 525);
@@ -2316,6 +2330,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCertifiedDoctorSAMA
             // 
+            this.txtCertifiedDoctorSAMA.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCertifiedDoctorSAMA.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCertifiedDoctorSAMA.Location = new System.Drawing.Point(897, 527);
             this.txtCertifiedDoctorSAMA.Name = "txtCertifiedDoctorSAMA";
@@ -2324,6 +2339,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboDischargeMO
             // 
+            this.cboDischargeMO.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboDischargeMO.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDischargeMO.FormattingEnabled = true;
             this.cboDischargeMO.Location = new System.Drawing.Point(197, 377);
@@ -2364,6 +2380,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtInjection6
             // 
+            this.txtInjection6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtInjection6.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtInjection6.Location = new System.Drawing.Point(482, 263);
             this.txtInjection6.Name = "txtInjection6";
@@ -2514,6 +2531,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtDrugs6
             // 
+            this.txtDrugs6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDrugs6.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDrugs6.Location = new System.Drawing.Point(105, 225);
             this.txtDrugs6.Name = "txtDrugs6";
@@ -2533,6 +2551,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtInjection4
             // 
+            this.txtInjection4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtInjection4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtInjection4.Location = new System.Drawing.Point(482, 188);
             this.txtInjection4.Name = "txtInjection4";
@@ -2620,6 +2639,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtDrugs4
             // 
+            this.txtDrugs4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDrugs4.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDrugs4.Location = new System.Drawing.Point(105, 149);
             this.txtDrugs4.Name = "txtDrugs4";
@@ -2639,6 +2659,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBlood2
             // 
+            this.txtBlood2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtBlood2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBlood2.Location = new System.Drawing.Point(897, 108);
             this.txtBlood2.Name = "txtBlood2";
@@ -2658,6 +2679,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtInjection2
             // 
+            this.txtInjection2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtInjection2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtInjection2.Location = new System.Drawing.Point(482, 108);
             this.txtInjection2.Name = "txtInjection2";
@@ -2734,6 +2756,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtDrugs2
             // 
+            this.txtDrugs2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDrugs2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDrugs2.Location = new System.Drawing.Point(105, 71);
             this.txtDrugs2.Name = "txtDrugs2";
@@ -2900,6 +2923,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAgeYear
             // 
+            this.txtAgeYear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAgeYear.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAgeYear.Location = new System.Drawing.Point(365, 352);
             this.txtAgeYear.Name = "txtAgeYear";
@@ -2918,6 +2942,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboState
             // 
+            this.cboState.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboState.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboState.FormattingEnabled = true;
             this.cboState.Location = new System.Drawing.Point(365, 80);
@@ -3022,6 +3047,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboOrganisationUnit
             // 
+            this.cboOrganisationUnit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboOrganisationUnit.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboOrganisationUnit.FormattingEnabled = true;
             this.cboOrganisationUnit.Location = new System.Drawing.Point(365, 81);
@@ -3148,6 +3174,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxCauseofInjury
             // 
+            this.richTextBoxCauseofInjury.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxCauseofInjury.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxCauseofInjury.Location = new System.Drawing.Point(380, 553);
             this.richTextBoxCauseofInjury.Name = "richTextBoxCauseofInjury";
@@ -3157,6 +3184,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxComorbid2
             // 
+            this.richTextBoxComorbid2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxComorbid2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxComorbid2.Location = new System.Drawing.Point(380, 411);
             this.richTextBoxComorbid2.Name = "richTextBoxComorbid2";
@@ -3166,6 +3194,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxComorbid1
             // 
+            this.richTextBoxComorbid1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxComorbid1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxComorbid1.Location = new System.Drawing.Point(380, 267);
             this.richTextBoxComorbid1.Name = "richTextBoxComorbid1";
@@ -3175,6 +3204,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxDiagnosis
             // 
+            this.richTextBoxDiagnosis.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxDiagnosis.Location = new System.Drawing.Point(380, 128);
             this.richTextBoxDiagnosis.Name = "richTextBoxDiagnosis";
@@ -3338,6 +3368,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCOD1cCodeText
             // 
+            this.txtCOD1cCodeText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCOD1cCodeText.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCOD1cCodeText.Location = new System.Drawing.Point(379, 537);
             this.txtCOD1cCodeText.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -3358,6 +3389,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCOD1aCodeText
             // 
+            this.txtCOD1aCodeText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCOD1aCodeText.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCOD1aCodeText.Location = new System.Drawing.Point(379, 121);
             this.txtCOD1aCodeText.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -3376,6 +3408,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCOD1b
             // 
+            this.txtCOD1b.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCOD1b.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCOD1b.Location = new System.Drawing.Point(379, 374);
             this.txtCOD1b.Name = "txtCOD1b";
@@ -3401,6 +3434,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxCOD1b
             // 
+            this.richTextBoxCOD1b.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxCOD1b.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxCOD1b.Location = new System.Drawing.Point(379, 218);
             this.richTextBoxCOD1b.Name = "richTextBoxCOD1b";
@@ -3559,6 +3593,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCOD1dCodeText
             // 
+            this.txtCOD1dCodeText.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCOD1dCodeText.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCOD1dCodeText.Location = new System.Drawing.Point(373, 120);
             this.txtCOD1dCodeText.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
@@ -3569,6 +3604,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCodPartII
             // 
+            this.txtCodPartII.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCodPartII.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCodPartII.Location = new System.Drawing.Point(373, 379);
             this.txtCodPartII.Name = "txtCodPartII";
@@ -3605,6 +3641,7 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxCODPartII
             // 
+            this.richTextBoxCODPartII.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxCODPartII.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxCODPartII.Location = new System.Drawing.Point(373, 224);
             this.richTextBoxCODPartII.Name = "richTextBoxCODPartII";

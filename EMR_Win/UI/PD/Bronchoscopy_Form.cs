@@ -222,10 +222,14 @@ namespace EMR_Win.UI.PD
             UtilitySystem.vTID = Int32.Parse(param[1].ToString());
             vNewID = Int32.Parse(param[1].ToString());
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Bronchoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_Bronchoscopy_Tmp (DeptID, BranchID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'B-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            UtilitySql.ExecSql("Insert Into PD_Bronchoscopy_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 60, " + vNewID + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
         }
@@ -237,7 +241,13 @@ namespace EMR_Win.UI.PD
                 bsEntryTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM PD_Bronchoscopy_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
 
-                UtilitySql.AppendProcedure("PD_Bronchoscopy_Confirm", 0, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                string docId = this.txtDocID.Text;
+                if (string.IsNullOrEmpty(docId) && bsEntryTmp.Current is DataRowView row)
+                {
+                    docId = row["DocID"].ToString();
+                }
+
+                UtilitySql.AppendProcedure("PD_Bronchoscopy_Confirm", 0, docId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
@@ -442,7 +452,7 @@ namespace EMR_Win.UI.PD
                 vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
                 this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
                 this.btnUpDown.Tag = "2";
-                this.splitContainerBody.SplitterDistance = 40;
+                this.splitContainerBody.SplitterDistance = 35;
             }
             else
             {

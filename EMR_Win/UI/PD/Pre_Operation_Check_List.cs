@@ -422,13 +422,17 @@ namespace EMR_Win.UI.PD
             UtilitySystem.Sys_ConsultID = Int32.Parse(param[1].ToString());
             vNewID = Int32.Parse(param[1].ToString());
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Pre_Operation_Check_List_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Delete From PD_Pre_Operation_Check_List_Tmp Where UserID=" + UtilitySystem.Sys_UserID + " And ISNULL(DocID, 0) <> 0");
 
             UtilitySql.ExecSql(
                 "Insert Into PD_Pre_Operation_Check_List_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, CreateUser, CreateDT, PatientID, UserID, Updated) " +
-                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 18, " + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 18, " + vDocNo + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
 

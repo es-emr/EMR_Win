@@ -122,6 +122,7 @@ namespace EMR_Win.UI
             this.toolStripMenuItemNew = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemPrint = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newDocumentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip.SuspendLayout();
             this.ctxMenuOptions.SuspendLayout();
             this.settingMenuStrip.SuspendLayout();
@@ -995,29 +996,36 @@ namespace EMR_Win.UI
             this.contextMenuStripDocument.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStripDocument.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripMenuItemNew,
+            this.newDocumentToolStripMenuItem,
             this.toolStripMenuItemPrint,
             this.deleteToolStripMenuItem});
             this.contextMenuStripDocument.Name = "ctxMenuOptions";
-            this.contextMenuStripDocument.Size = new System.Drawing.Size(108, 70);
+            this.contextMenuStripDocument.Size = new System.Drawing.Size(181, 114);
             this.contextMenuStripDocument.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.contextMenuStripDocument_ItemClicked);
             // 
             // toolStripMenuItemNew
             // 
             this.toolStripMenuItemNew.Name = "toolStripMenuItemNew";
-            this.toolStripMenuItemNew.Size = new System.Drawing.Size(107, 22);
-            this.toolStripMenuItemNew.Text = "&New";
+            this.toolStripMenuItemNew.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItemNew.Text = "New &Scan";
             // 
             // toolStripMenuItemPrint
             // 
             this.toolStripMenuItemPrint.Name = "toolStripMenuItemPrint";
-            this.toolStripMenuItemPrint.Size = new System.Drawing.Size(107, 22);
+            this.toolStripMenuItemPrint.Size = new System.Drawing.Size(180, 22);
             this.toolStripMenuItemPrint.Text = "&Print";
             // 
             // deleteToolStripMenuItem
             // 
             this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(107, 22);
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.deleteToolStripMenuItem.Text = "&Delete";
+            // 
+            // newDocumentToolStripMenuItem
+            // 
+            this.newDocumentToolStripMenuItem.Name = "newDocumentToolStripMenuItem";
+            this.newDocumentToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newDocumentToolStripMenuItem.Text = "New &Document";
             // 
             // Medical_Record_Document
             // 
@@ -1145,6 +1153,7 @@ namespace EMR_Win.UI
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem dentalProcedureToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dentalDiagnosisToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newDocumentToolStripMenuItem;
     }
 }
 

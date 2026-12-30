@@ -29,6 +29,8 @@ namespace EMR_Win.UI.PD
         private bool _syncing = false;
         private bool _isSyncing = false;
 
+        int _docId;
+
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
 
@@ -102,10 +104,11 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        public Medical_Discharge_Record(Medical_Record_Document parent)
+        public Medical_Discharge_Record(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
             _parent = parent;
+            _docId = docId;
         }
 
         public Medical_Discharge_Record(Medical_Record_Document_SSC parent)
@@ -176,12 +179,24 @@ namespace EMR_Win.UI.PD
             EnableTransparentControls(this);
 
             Default_Load();
-            Bind_Data();
-
-            Reload_Data();
+            
+            if (_docId > 0)
+            {
+                Load_Entry(_docId);
+            }
+            else
+            {
+                btnAdd_Click(sender, e);
+            }
 
             gPanelFill.ResumeLayout();
             gradientPanelTop.ResumeLayout();
+        }
+
+        private void Load_Entry(int docId)
+        {
+            UtilitySql.AppendProcedure("PD_MedicalDischargeRecord_EditInsert", UtilitySystem.Sys_ConsultID, docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void MakeTabPagesTransparent(TabControl tabControl)
@@ -1159,12 +1174,16 @@ namespace EMR_Win.UI.PD
 
             UtilitySystem.Sys_DocID = vNewID;
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Delete From PD_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Delete From PD_MDR_Detail_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_MedicalDischargeRecord_Tmp (DeptID, BranchID, ConsultID, DocID, DocTypeID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, 'M-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + UtilitySystem.Sys_ConsultID + ", " + vNewID + ", 106, '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             UtilitySql.ExecSql("Update PD_MedicalDischargeRecord_Tmp Set RegNo=p.RegNo, PatientName=p.Patient_Name, GenderID=p.Sex, GenderName=Case When p.Sex=1 Then 'Male' Else 'Female' End, " +
                             " Age=p.Age, Address=p.Address, PhNum=p.Phone From PD_MedicalDischargeRecord_Tmp tmp Join Patient p On tmp.PatientID=p.PatientID Where tmp.UserID=" + UtilitySystem.Sys_UserID);

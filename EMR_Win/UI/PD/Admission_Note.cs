@@ -418,10 +418,14 @@ namespace EMR_Win.UI.PD
             UtilitySql.ReturnProcedure("GetLastID", param);
             vNewID = Int32.Parse(param[1].ToString());
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Admission_Note_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_Admission_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'D-" + vNewID + "', 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", '" + vDocNo + "', 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             UtilitySql.ExecSql("Update PD_Admission_Note_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID] " +
                                 " From PD_Admission_Note_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +

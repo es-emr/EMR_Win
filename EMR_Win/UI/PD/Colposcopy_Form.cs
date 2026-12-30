@@ -253,6 +253,10 @@ namespace EMR_Win.UI.PD
             vNewID = Int32.Parse(param[1].ToString());
             _docId = vNewID;
 
+            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            DocShort = DocShort == "" ? "D" : DocShort;
+            string vDocNo = DocShort + "-" + vNewID;
+
             UtilitySql.ExecSql("Delete From PD_Photo_Colposcopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             UtilitySql.ExecSql("Delete From PD_Colposcopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
             lstPhoto.Items.Clear();
@@ -269,7 +273,7 @@ namespace EMR_Win.UI.PD
                 "Biopsy_YES, Biopsy_NO, LLETZ_YES, LLETZ_NO, HPE_YES, HPE_NO, " +
                 "CreateUser, CreateDT, UserID, Updated) " +
                 "Values (" +
-                UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 0, " + vNewID + ", " + DocTypeID + ", 'CP-" + vNewID + "', " +
+                UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 0, " + vNewID + ", " + DocTypeID + ", '" + vDocNo + "', " +
                 "cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " +
                 "N'" + defaultConsent.Replace("'", "''") + "', " +
                 "N'" + defaultPreparation.Replace("'", "''") + "', " +

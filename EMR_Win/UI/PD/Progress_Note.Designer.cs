@@ -31,6 +31,7 @@ namespace EMR_Win.UI.PD
         {
             this.components = new System.ComponentModel.Container();
             this.gradientPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.txtDocNo = new System.Windows.Forms.TextBox();
             this.btnDocNo = new System.Windows.Forms.Button();
@@ -67,7 +68,6 @@ namespace EMR_Win.UI.PD
             this.label2 = new System.Windows.Forms.Label();
             this.lblFinding = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.gradientPanelHeader.SuspendLayout();
             this.gradientPanelBody.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -111,6 +111,16 @@ namespace EMR_Win.UI.PD
             this.gradientPanelHeader.Size = new System.Drawing.Size(1460, 154);
             this.gradientPanelHeader.TabIndex = 1;
             // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(541, 10);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(68, 23);
+            this.chkUpdated.TabIndex = 135;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
@@ -131,6 +141,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtDocNo
             // 
+            this.txtDocNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDocNo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDocNo.Location = new System.Drawing.Point(707, 112);
             this.txtDocNo.Multiline = true;
@@ -233,6 +244,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtPatientRegNo
             // 
+            this.txtPatientRegNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPatientRegNo.Location = new System.Drawing.Point(707, 38);
             this.txtPatientRegNo.Multiline = true;
             this.txtPatientRegNo.Name = "txtPatientRegNo";
@@ -249,6 +261,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboANSpecialIncharge
             // 
+            this.cboANSpecialIncharge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboANSpecialIncharge.FormattingEnabled = true;
             this.cboANSpecialIncharge.Location = new System.Drawing.Point(302, 56);
             this.cboANSpecialIncharge.Name = "cboANSpecialIncharge";
@@ -436,6 +449,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboPNSeenBy
             // 
+            this.cboPNSeenBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboPNSeenBy.FormattingEnabled = true;
             this.cboPNSeenBy.Location = new System.Drawing.Point(228, 326);
             this.cboPNSeenBy.Name = "cboPNSeenBy";
@@ -471,16 +485,6 @@ namespace EMR_Win.UI.PD
             this.lblFinding.Size = new System.Drawing.Size(54, 24);
             this.lblFinding.TabIndex = 2;
             this.lblFinding.Text = "Finding";
-            // 
-            // chkUpdated
-            // 
-            this.chkUpdated.AutoSize = true;
-            this.chkUpdated.Location = new System.Drawing.Point(541, 10);
-            this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(68, 23);
-            this.chkUpdated.TabIndex = 135;
-            this.chkUpdated.Text = "Updated";
-            this.chkUpdated.UseVisualStyleBackColor = true;
             // 
             // Progress_Note
             // 

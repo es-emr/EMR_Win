@@ -35,6 +35,9 @@ namespace EMR_Win.UI
             int iPatientID = Convert.ToInt32(strPatientID);
 
             UtilitySystem.Sys_DocID = UtilitySystem.Sys_DocID > 0 ? UtilitySystem.Sys_DocID : 0;
+            string strConsultID = UtilitySql.fExecSql("Select ConsultID From Patient_Documents Where DocID=" + UtilitySystem.Sys_DocID);
+            strConsultID = strConsultID != "" ? strConsultID : "0";
+            UtilitySystem.Sys_ConsultID = Convert.ToInt32(strConsultID);
 
             switch (iDocTypeID)
             {
@@ -112,7 +115,7 @@ namespace EMR_Win.UI
 
                 case 56:
                 case 101:
-                    Form frm56 = new EMR_Win.UI.PD.Colonoscopy_Form(this, UtilitySystem.Sys_PatientID);
+                    Form frm56 = new EMR_Win.UI.PD.Colonoscopy_Form(this, UtilitySystem.Sys_DocID);
                     frm56.MdiParent = this;
                     frm56.Dock = DockStyle.Fill;
                     frm56.Show();
@@ -203,7 +206,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 106:
-                    Form frm106 = new EMR_Win.UI.PD.Medical_Discharge_Record(this);
+                    Form frm106 = new EMR_Win.UI.PD.Medical_Discharge_Record(this, UtilitySystem.Sys_DocID);
                     frm106.MdiParent = this;
                     frm106.Dock = DockStyle.Fill;
                     frm106.Show();
@@ -340,24 +343,34 @@ namespace EMR_Win.UI
             vText = "Patient Documents";
 
             TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+            nodeParent.ForeColor = Color.DodgerBlue;
 
             dtTreeParent = new DataTable();
             dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
 
             dtTreeChild = new DataTable();
 
-            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+            //TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+            TreeNode nodeChild;
 
+            bool templateExist = false;
             foreach (DataRow parent in dtTreeParent.Rows)
             {
+                templateExist = Convert.ToBoolean(parent["TemplateExist"]);
+
                 nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+                if (templateExist)
+                {
+                    nodeParent.ForeColor = Color.MediumVioletRed;
+                }
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
                                                     " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
-                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                    nodeChild = nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                    nodeChild.ForeColor = Color.DarkBlue;
                 }
 
                 dtTreeChild = UtilitySql.GetDataTable("Select DocID, DocDate, DocNo " +
@@ -365,7 +378,8 @@ namespace EMR_Win.UI
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
-                    nodeParent.Nodes.Add("d-" + child["DocID"].ToString(), child["DocNo"].ToString());
+                    nodeChild = nodeParent.Nodes.Add("d-" + child["DocID"].ToString(), child["DocNo"].ToString());
+                    nodeChild.ForeColor = Color.DarkGreen;
                 }
             }
 
@@ -374,7 +388,7 @@ namespace EMR_Win.UI
             //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
             //}
 
-            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+            //ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
 
             trvDoc.ExpandAll();
         }
@@ -1143,7 +1157,11 @@ namespace EMR_Win.UI
             // Use a switch statement to run different code for each option
             switch (selectedText)
             {
-                case "&New":
+                case "New &Scan":
+                    btnAddScan_Click(sender, e);
+                    break;
+
+                case "New &Document":
                     btnAddDoc_Click(sender, e);
                     break;
 

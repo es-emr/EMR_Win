@@ -363,6 +363,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtRemark
             // 
+            this.txtRemark.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtRemark.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRemark.Location = new System.Drawing.Point(1001, 125);
             this.txtRemark.Name = "txtRemark";
@@ -371,6 +372,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtProcedure
             // 
+            this.txtProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtProcedure.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtProcedure.Location = new System.Drawing.Point(106, 120);
             this.txtProcedure.Multiline = true;
@@ -584,6 +586,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAdditionalProcedure
             // 
+            this.txtAdditionalProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAdditionalProcedure.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAdditionalProcedure.Location = new System.Drawing.Point(576, 86);
             this.txtAdditionalProcedure.Multiline = true;
@@ -785,6 +788,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtChestPADesp
             // 
+            this.txtChestPADesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtChestPADesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtChestPADesp.Location = new System.Drawing.Point(338, 112);
             this.txtChestPADesp.Name = "txtChestPADesp";
@@ -854,6 +858,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAbdomenGUDDesp
             // 
+            this.txtAbdomenGUDDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAbdomenGUDDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAbdomenGUDDesp.Location = new System.Drawing.Point(329, 118);
             this.txtAbdomenGUDDesp.Name = "txtAbdomenGUDDesp";
@@ -993,6 +998,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtShoulderAPDesp
             // 
+            this.txtShoulderAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtShoulderAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtShoulderAPDesp.Location = new System.Drawing.Point(329, 464);
             this.txtShoulderAPDesp.Name = "txtShoulderAPDesp";
@@ -1009,6 +1015,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtHumerusAPDesp
             // 
+            this.txtHumerusAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHumerusAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHumerusAPDesp.Location = new System.Drawing.Point(329, 386);
             this.txtHumerusAPDesp.Name = "txtHumerusAPDesp";
@@ -1055,6 +1062,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtElbowAPDesp
             // 
+            this.txtElbowAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtElbowAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtElbowAPDesp.Location = new System.Drawing.Point(329, 308);
             this.txtElbowAPDesp.Name = "txtElbowAPDesp";
@@ -1063,6 +1071,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtForearmAPDesp
             // 
+            this.txtForearmAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtForearmAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtForearmAPDesp.Location = new System.Drawing.Point(329, 229);
             this.txtForearmAPDesp.Name = "txtForearmAPDesp";
@@ -1117,6 +1126,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtHandObliqueDesp
             // 
+            this.txtHandObliqueDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHandObliqueDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHandObliqueDesp.Location = new System.Drawing.Point(329, 151);
             this.txtHandObliqueDesp.Name = "txtHandObliqueDesp";
@@ -1163,6 +1173,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtFingerLateralDesp
             // 
+            this.txtFingerLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtFingerLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFingerLateralDesp.Location = new System.Drawing.Point(329, 73);
             this.txtFingerLateralDesp.Name = "txtFingerLateralDesp";
@@ -1258,6 +1269,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtSacroiliacAPDesp
             // 
+            this.txtSacroiliacAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtSacroiliacAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSacroiliacAPDesp.Location = new System.Drawing.Point(211, 461);
             this.txtSacroiliacAPDesp.Name = "txtSacroiliacAPDesp";
@@ -1320,6 +1332,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtHipLateralDesp
             // 
+            this.txtHipLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHipLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHipLateralDesp.Location = new System.Drawing.Point(854, 302);
             this.txtHipLateralDesp.Name = "txtHipLateralDesp";
@@ -1356,6 +1369,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtKneeLateralDesp
             // 
+            this.txtKneeLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtKneeLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKneeLateralDesp.Location = new System.Drawing.Point(854, 224);
             this.txtKneeLateralDesp.Name = "txtKneeLateralDesp";
@@ -1402,6 +1416,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAnkleLateralDesp
             // 
+            this.txtAnkleLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAnkleLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAnkleLateralDesp.Location = new System.Drawing.Point(854, 146);
             this.txtAnkleLateralDesp.Name = "txtAnkleLateralDesp";
@@ -1410,6 +1425,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtFootObliqueDesp
             // 
+            this.txtFootObliqueDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtFootObliqueDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFootObliqueDesp.Location = new System.Drawing.Point(854, 68);
             this.txtFootObliqueDesp.Name = "txtFootObliqueDesp";
@@ -1456,6 +1472,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtPelvisFlogLegDesp
             // 
+            this.txtPelvisFlogLegDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPelvisFlogLegDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPelvisFlogLegDesp.Location = new System.Drawing.Point(211, 383);
             this.txtPelvisFlogLegDesp.Name = "txtPelvisFlogLegDesp";
@@ -1510,6 +1527,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtHipAPDesp
             // 
+            this.txtHipAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHipAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHipAPDesp.Location = new System.Drawing.Point(211, 305);
             this.txtHipAPDesp.Name = "txtHipAPDesp";
@@ -1518,6 +1536,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtKneeAPDesp
             // 
+            this.txtKneeAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtKneeAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtKneeAPDesp.Location = new System.Drawing.Point(211, 227);
             this.txtKneeAPDesp.Name = "txtKneeAPDesp";
@@ -1564,6 +1583,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAnkleAPDesp
             // 
+            this.txtAnkleAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAnkleAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAnkleAPDesp.Location = new System.Drawing.Point(211, 149);
             this.txtAnkleAPDesp.Name = "txtAnkleAPDesp";
@@ -1572,6 +1592,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtFootAPDesp
             // 
+            this.txtFootAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtFootAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtFootAPDesp.Location = new System.Drawing.Point(211, 71);
             this.txtFootAPDesp.Name = "txtFootAPDesp";
@@ -1639,6 +1660,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtNasalLateralDesp
             // 
+            this.txtNasalLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtNasalLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNasalLateralDesp.Location = new System.Drawing.Point(469, 285);
             this.txtNasalLateralDesp.Name = "txtNasalLateralDesp";
@@ -1655,6 +1677,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtSkullPADesp
             // 
+            this.txtSkullPADesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtSkullPADesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSkullPADesp.Location = new System.Drawing.Point(469, 192);
             this.txtSkullPADesp.Name = "txtSkullPADesp";
@@ -1701,6 +1724,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtMandibleObliqueDesp
             // 
+            this.txtMandibleObliqueDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtMandibleObliqueDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMandibleObliqueDesp.Location = new System.Drawing.Point(469, 97);
             this.txtMandibleObliqueDesp.Name = "txtMandibleObliqueDesp";
@@ -1800,6 +1824,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCoccyxAPDesp
             // 
+            this.txtCoccyxAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCoccyxAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCoccyxAPDesp.Location = new System.Drawing.Point(444, 471);
             this.txtCoccyxAPDesp.Name = "txtCoccyxAPDesp";
@@ -1816,6 +1841,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtSacrumAPDesp
             // 
+            this.txtSacrumAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtSacrumAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSacrumAPDesp.Location = new System.Drawing.Point(444, 393);
             this.txtSacrumAPDesp.Name = "txtSacrumAPDesp";
@@ -1862,6 +1888,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtThoracolumberAPDesp
             // 
+            this.txtThoracolumberAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtThoracolumberAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtThoracolumberAPDesp.Location = new System.Drawing.Point(444, 315);
             this.txtThoracolumberAPDesp.Name = "txtThoracolumberAPDesp";
@@ -1870,6 +1897,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtThoracicAPDesp
             // 
+            this.txtThoracicAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtThoracicAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtThoracicAPDesp.Location = new System.Drawing.Point(444, 236);
             this.txtThoracicAPDesp.Name = "txtThoracicAPDesp";
@@ -1924,6 +1952,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtLumberAPDesp
             // 
+            this.txtLumberAPDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtLumberAPDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtLumberAPDesp.Location = new System.Drawing.Point(444, 158);
             this.txtLumberAPDesp.Name = "txtLumberAPDesp";
@@ -1970,6 +1999,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCervicleLateralDesp
             // 
+            this.txtCervicleLateralDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCervicleLateralDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCervicleLateralDesp.Location = new System.Drawing.Point(444, 80);
             this.txtCervicleLateralDesp.Name = "txtCervicleLateralDesp";
@@ -2033,6 +2063,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtIntraVenusUrogramDesp
             // 
+            this.txtIntraVenusUrogramDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtIntraVenusUrogramDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtIntraVenusUrogramDesp.Location = new System.Drawing.Point(357, 196);
             this.txtIntraVenusUrogramDesp.Name = "txtIntraVenusUrogramDesp";
@@ -2059,6 +2090,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBarriumMealDesp
             // 
+            this.txtBarriumMealDesp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtBarriumMealDesp.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBarriumMealDesp.Location = new System.Drawing.Point(357, 100);
             this.txtBarriumMealDesp.Name = "txtBarriumMealDesp";

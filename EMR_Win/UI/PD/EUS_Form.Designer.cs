@@ -36,9 +36,11 @@ namespace EMR_Win.UI.PD
             this.splitContainerBody = new System.Windows.Forms.SplitContainer();
             this.lstPhoto = new System.Windows.Forms.ListView();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtFindingOther = new System.Windows.Forms.TextBox();
             this.btnUpDown = new System.Windows.Forms.Button();
             this.rtxtFollowup = new System.Windows.Forms.RichTextBox();
-            this.label25 = new System.Windows.Forms.Label();
+            this.lblSuggest = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.txtComplication = new System.Windows.Forms.TextBox();
             this.rtxtTherapeuticProcedure = new System.Windows.Forms.RichTextBox();
@@ -86,13 +88,14 @@ namespace EMR_Win.UI.PD
             this.txtWard = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtDocNo = new System.Windows.Forms.TextBox();
+            this.cboSuggest = new System.Windows.Forms.ComboBox();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.btnDelete = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).BeginInit();
             this.splitContainerBody.Panel1.SuspendLayout();
             this.splitContainerBody.Panel2.SuspendLayout();
@@ -171,9 +174,11 @@ namespace EMR_Win.UI.PD
             this.panelBody.AutoScroll = true;
             this.panelBody.Color1 = System.Drawing.Color.White;
             this.panelBody.Color2 = System.Drawing.Color.White;
+            this.panelBody.Controls.Add(this.label3);
+            this.panelBody.Controls.Add(this.txtFindingOther);
             this.panelBody.Controls.Add(this.btnUpDown);
             this.panelBody.Controls.Add(this.rtxtFollowup);
-            this.panelBody.Controls.Add(this.label25);
+            this.panelBody.Controls.Add(this.lblSuggest);
             this.panelBody.Controls.Add(this.label24);
             this.panelBody.Controls.Add(this.txtComplication);
             this.panelBody.Controls.Add(this.rtxtTherapeuticProcedure);
@@ -217,12 +222,35 @@ namespace EMR_Win.UI.PD
             this.panelBody.Controls.Add(this.txtWard);
             this.panelBody.Controls.Add(this.label1);
             this.panelBody.Controls.Add(this.txtDocNo);
+            this.panelBody.Controls.Add(this.cboSuggest);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 0);
             this.panelBody.Margin = new System.Windows.Forms.Padding(2);
             this.panelBody.Name = "panelBody";
             this.panelBody.Size = new System.Drawing.Size(1225, 580);
             this.panelBody.TabIndex = 2;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(34, 637);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(81, 21);
+            this.label3.TabIndex = 99;
+            this.label3.Text = "Finding Other";
+            // 
+            // txtFindingOther
+            // 
+            this.txtFindingOther.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtFindingOther.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFindingOther.Location = new System.Drawing.Point(38, 661);
+            this.txtFindingOther.Margin = new System.Windows.Forms.Padding(2);
+            this.txtFindingOther.Name = "txtFindingOther";
+            this.txtFindingOther.Size = new System.Drawing.Size(496, 28);
+            this.txtFindingOther.TabIndex = 98;
             // 
             // btnUpDown
             // 
@@ -246,18 +274,22 @@ namespace EMR_Win.UI.PD
             this.rtxtFollowup.Size = new System.Drawing.Size(470, 62);
             this.rtxtFollowup.TabIndex = 78;
             this.rtxtFollowup.Text = "";
+            this.toolTip1.SetToolTip(this.rtxtFollowup, "Dbl Click To Show Suggest");
+            this.rtxtFollowup.DoubleClick += new System.EventHandler(this.rtxtFollowup_DoubleClick);
             // 
-            // label25
+            // lblSuggest
             // 
-            this.label25.AutoSize = true;
-            this.label25.BackColor = System.Drawing.Color.Transparent;
-            this.label25.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label25.Location = new System.Drawing.Point(692, 605);
-            this.label25.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(50, 21);
-            this.label25.TabIndex = 77;
-            this.label25.Text = "Suggest";
+            this.lblSuggest.AutoSize = true;
+            this.lblSuggest.BackColor = System.Drawing.Color.Transparent;
+            this.lblSuggest.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSuggest.Location = new System.Drawing.Point(692, 605);
+            this.lblSuggest.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblSuggest.Name = "lblSuggest";
+            this.lblSuggest.Size = new System.Drawing.Size(50, 21);
+            this.lblSuggest.TabIndex = 77;
+            this.lblSuggest.Text = "Suggest";
+            this.toolTip1.SetToolTip(this.lblSuggest, "Dbl Click To Clear Suggest");
+            this.lblSuggest.DoubleClick += new System.EventHandler(this.lblSuggest_DoubleClick);
             // 
             // label24
             // 
@@ -273,6 +305,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtComplication
             // 
+            this.txtComplication.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtComplication.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtComplication.Location = new System.Drawing.Point(696, 574);
             this.txtComplication.Margin = new System.Windows.Forms.Padding(2);
@@ -316,6 +349,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBiopsiesSite
             // 
+            this.txtBiopsiesSite.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtBiopsiesSite.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBiopsiesSite.Location = new System.Drawing.Point(696, 431);
             this.txtBiopsiesSite.Margin = new System.Windows.Forms.Padding(2);
@@ -351,7 +385,7 @@ namespace EMR_Win.UI.PD
             this.rtxtFinding.Location = new System.Drawing.Point(38, 318);
             this.rtxtFinding.Margin = new System.Windows.Forms.Padding(2);
             this.rtxtFinding.Name = "rtxtFinding";
-            this.rtxtFinding.Size = new System.Drawing.Size(496, 361);
+            this.rtxtFinding.Size = new System.Drawing.Size(496, 308);
             this.rtxtFinding.TabIndex = 56;
             this.rtxtFinding.Text = "";
             // 
@@ -369,6 +403,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtProcedure
             // 
+            this.rtxtProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.rtxtProcedure.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtProcedure.Location = new System.Drawing.Point(696, 253);
             this.rtxtProcedure.Margin = new System.Windows.Forms.Padding(2);
@@ -391,6 +426,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtConsent
             // 
+            this.rtxtConsent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.rtxtConsent.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtConsent.Location = new System.Drawing.Point(38, 225);
             this.rtxtConsent.Margin = new System.Windows.Forms.Padding(2);
@@ -806,6 +842,18 @@ namespace EMR_Win.UI.PD
             this.txtDocNo.Size = new System.Drawing.Size(160, 28);
             this.txtDocNo.TabIndex = 0;
             // 
+            // cboSuggest
+            // 
+            this.cboSuggest.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboSuggest.FormattingEnabled = true;
+            this.cboSuggest.Location = new System.Drawing.Point(695, 629);
+            this.cboSuggest.Margin = new System.Windows.Forms.Padding(2);
+            this.cboSuggest.Name = "cboSuggest";
+            this.cboSuggest.Size = new System.Drawing.Size(470, 29);
+            this.cboSuggest.TabIndex = 100;
+            this.cboSuggest.Visible = false;
+            this.cboSuggest.SelectedValueChanged += new System.EventHandler(this.cboSuggest_SelectedValueChanged);
+            // 
             // panelTop
             // 
             this.panelTop.Angle = 90F;
@@ -822,6 +870,18 @@ namespace EMR_Win.UI.PD
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1225, 41);
             this.panelTop.TabIndex = 0;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(1045, 2);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(44, 36);
+            this.btnDelete.TabIndex = 33;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnSave
             // 
@@ -877,18 +937,6 @@ namespace EMR_Win.UI.PD
             this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
             this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
             // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(1045, 2);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(44, 36);
-            this.btnDelete.TabIndex = 33;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
             // EUS_Form
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -932,7 +980,7 @@ namespace EMR_Win.UI.PD
         private System.Windows.Forms.ListView lstPhoto;
         private Controls.GradientPanel panelBody;
         private System.Windows.Forms.RichTextBox rtxtFollowup;
-        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.Label lblSuggest;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.TextBox txtComplication;
         private System.Windows.Forms.RichTextBox rtxtTherapeuticProcedure;
@@ -983,5 +1031,8 @@ namespace EMR_Win.UI.PD
         private System.Windows.Forms.Button btnUpDown;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox txtFindingOther;
+        private System.Windows.Forms.ComboBox cboSuggest;
     }
 }

@@ -473,8 +473,12 @@ namespace EMR_Win.UI.PD
                 vNewID = Convert.ToInt32(param[1].ToString());
                 dgvEntry[4, vRowIndex].Value = vNewID;
                 txtDocID.Text = vNewID.ToString();
-                dgvEntry[5, vRowIndex].Value = "D-" + txtDocID.Text;
-                txtDocNo.Text = "D-" + txtDocID.Text;
+
+                string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+                DocShort = DocShort == "" ? "D" : DocShort;
+                string vDocNo = DocShort + "-" + vNewID;
+                txtDocNo.Text = vDocNo;
+                dgvEntry[5, vRowIndex].Value = vDocNo;
             }
 
             //DocTypeID
