@@ -31,6 +31,7 @@ namespace EMR_Win.UI.PD
         {
             this.components = new System.ComponentModel.Container();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
@@ -90,7 +91,6 @@ namespace EMR_Win.UI.PD
             this.lstPhoto = new System.Windows.Forms.ListView();
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.btnDelete = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).BeginInit();
@@ -115,6 +115,18 @@ namespace EMR_Win.UI.PD
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1257, 43);
             this.panelTop.TabIndex = 1;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(1069, 5);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(44, 36);
+            this.btnDelete.TabIndex = 33;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnSave
             // 
@@ -249,7 +261,7 @@ namespace EMR_Win.UI.PD
             this.panelBody.Location = new System.Drawing.Point(0, 0);
             this.panelBody.Margin = new System.Windows.Forms.Padding(2);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1257, 578);
+            this.panelBody.Size = new System.Drawing.Size(1257, 566);
             this.panelBody.TabIndex = 3;
             // 
             // txtAssistant
@@ -804,7 +816,7 @@ namespace EMR_Win.UI.PD
             // 
             this.splitContainerBody.Panel2.Controls.Add(this.panelBody);
             this.splitContainerBody.Size = new System.Drawing.Size(1257, 609);
-            this.splitContainerBody.SplitterDistance = 28;
+            this.splitContainerBody.SplitterDistance = 40;
             this.splitContainerBody.SplitterWidth = 3;
             this.splitContainerBody.TabIndex = 112;
             // 
@@ -827,18 +839,6 @@ namespace EMR_Win.UI.PD
             this.txtPatientID.Name = "txtPatientID";
             this.txtPatientID.Size = new System.Drawing.Size(90, 30);
             this.txtPatientID.TabIndex = 95;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(1069, 5);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(44, 36);
-            this.btnDelete.TabIndex = 33;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // Bronchoscopy_Form
             // 
