@@ -56,6 +56,7 @@ namespace EMR_Win.UI.PD
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_OGDS_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void lblTitle_DoubleClick(object sender, EventArgs e)
@@ -185,7 +186,13 @@ namespace EMR_Win.UI.PD
             bsEntryTmp.EndEdit();
             UtilitySql.SaveData("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, dtEntryTmp);
 
-            UtilitySql.AppendProcedure("Patient_Documents_Confirm", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+            string docId = this.txtDocID.Text;
+            if (string.IsNullOrEmpty(docId) && bsEntryTmp.Current is DataRowView row)
+            {
+                docId = row["DocID"].ToString();
+            }
+
+            UtilitySql.AppendProcedure("Patient_Documents_Confirm", docId, UtilitySystem.Sys_UserID);
 
             this.Invalidate();
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -218,8 +225,8 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql("Delete From PD_OGDS_Form_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_OGDS_Form_Tmp (DocID, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + vNewID + ", 3, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+            UtilitySql.ExecSql("Insert Into PD_OGDS_Form_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, PatientID, DocDate, DocTime, UserID, Deleted) " +
+                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 3, " + vNewID + ", 'D-" + vNewID + "', " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
         }

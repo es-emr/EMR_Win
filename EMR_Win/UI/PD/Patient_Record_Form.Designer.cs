@@ -699,6 +699,7 @@
             // 
             // txtPresentCO
             // 
+            this.txtPresentCO.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPresentCO.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtPresentCO.Location = new System.Drawing.Point(190, 11);
             this.txtPresentCO.Name = "txtPresentCO";
@@ -743,6 +744,7 @@
             // 
             // txtExam_Temp
             // 
+            this.txtExam_Temp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_Temp.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_Temp.Location = new System.Drawing.Point(190, 123);
             this.txtExam_Temp.Name = "txtExam_Temp";
@@ -760,6 +762,7 @@
             // 
             // txtExam_BP1
             // 
+            this.txtExam_BP1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_BP1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_BP1.Location = new System.Drawing.Point(365, 123);
             this.txtExam_BP1.Name = "txtExam_BP1";
@@ -777,6 +780,7 @@
             // 
             // txtExam_BP2
             // 
+            this.txtExam_BP2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_BP2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_BP2.Location = new System.Drawing.Point(475, 123);
             this.txtExam_BP2.Name = "txtExam_BP2";
@@ -794,6 +798,7 @@
             // 
             // txtExam_PR
             // 
+            this.txtExam_PR.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_PR.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_PR.Location = new System.Drawing.Point(665, 123);
             this.txtExam_PR.Name = "txtExam_PR";
@@ -837,6 +842,7 @@
             // 
             // txtExam_Lungs
             // 
+            this.txtExam_Lungs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_Lungs.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_Lungs.Location = new System.Drawing.Point(190, 197);
             this.txtExam_Lungs.Name = "txtExam_Lungs";
@@ -871,6 +877,7 @@
             // 
             // txtExam_Others
             // 
+            this.txtExam_Others.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtExam_Others.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtExam_Others.Location = new System.Drawing.Point(190, 271);
             this.txtExam_Others.Name = "txtExam_Others";
@@ -917,6 +924,7 @@
             // 
             // txtHaematology
             // 
+            this.txtHaematology.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHaematology.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtHaematology.Location = new System.Drawing.Point(15, 432);
             this.txtHaematology.Multiline = true;
@@ -965,6 +973,7 @@
             // 
             // txtCardiacProfile
             // 
+            this.txtCardiacProfile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCardiacProfile.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtCardiacProfile.Location = new System.Drawing.Point(325, 432);
             this.txtCardiacProfile.Multiline = true;
@@ -1022,6 +1031,7 @@
             // 
             // txtLipidProfile
             // 
+            this.txtLipidProfile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtLipidProfile.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtLipidProfile.Location = new System.Drawing.Point(635, 432);
             this.txtLipidProfile.Multiline = true;
@@ -1060,6 +1070,7 @@
             // 
             // txtAutoimmune
             // 
+            this.txtAutoimmune.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtAutoimmune.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtAutoimmune.Location = new System.Drawing.Point(945, 432);
             this.txtAutoimmune.Multiline = true;
@@ -1131,10 +1142,10 @@
             this.tabPage2.Controls.Add(this.txtImagingMRI);
             this.tabPage2.Controls.Add(this.lblImagingOthers);
             this.tabPage2.Controls.Add(this.txtImagingOthers);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Location = new System.Drawing.Point(4, 33);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1278, 645);
+            this.tabPage2.Size = new System.Drawing.Size(1278, 634);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Page 2";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1151,6 +1162,7 @@
             // 
             // txtIronStudy
             // 
+            this.txtIronStudy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtIronStudy.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtIronStudy.Location = new System.Drawing.Point(15, 38);
             this.txtIronStudy.Multiline = true;
@@ -1199,6 +1211,7 @@
             // 
             // txtRoutineExam
             // 
+            this.txtRoutineExam.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtRoutineExam.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtRoutineExam.Location = new System.Drawing.Point(15, 286);
             this.txtRoutineExam.Multiline = true;
@@ -1237,6 +1250,7 @@
             // 
             // txtMolecularDiagnosis
             // 
+            this.txtMolecularDiagnosis.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtMolecularDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtMolecularDiagnosis.Location = new System.Drawing.Point(325, 38);
             this.txtMolecularDiagnosis.Multiline = true;
@@ -1285,6 +1299,7 @@
             // 
             // txtHormones
             // 
+            this.txtHormones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtHormones.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtHormones.Location = new System.Drawing.Point(325, 286);
             this.txtHormones.Multiline = true;
@@ -1304,6 +1319,7 @@
             // 
             // txtUrinalysis
             // 
+            this.txtUrinalysis.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtUrinalysis.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtUrinalysis.Location = new System.Drawing.Point(635, 148);
             this.txtUrinalysis.Multiline = true;
@@ -1342,6 +1358,7 @@
             // 
             // txtImmunoAssay
             // 
+            this.txtImmunoAssay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtImmunoAssay.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtImmunoAssay.Location = new System.Drawing.Point(635, 358);
             this.txtImmunoAssay.Multiline = true;
@@ -1371,6 +1388,7 @@
             // 
             // txtCytology
             // 
+            this.txtCytology.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCytology.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtCytology.Location = new System.Drawing.Point(945, 64);
             this.txtCytology.Multiline = true;
@@ -1409,6 +1427,7 @@
             // 
             // txtImmunohistochemistry
             // 
+            this.txtImmunohistochemistry.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtImmunohistochemistry.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtImmunohistochemistry.Location = new System.Drawing.Point(945, 284);
             this.txtImmunohistochemistry.Multiline = true;
@@ -1456,6 +1475,7 @@
             // 
             // txtImagingUSG
             // 
+            this.txtImagingUSG.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtImagingUSG.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtImagingUSG.Location = new System.Drawing.Point(190, 517);
             this.txtImagingUSG.Name = "txtImagingUSG";
@@ -1490,6 +1510,7 @@
             // 
             // txtImagingCT
             // 
+            this.txtImagingCT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtImagingCT.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtImagingCT.Location = new System.Drawing.Point(190, 591);
             this.txtImagingCT.Name = "txtImagingCT";
@@ -1578,9 +1599,9 @@
             this.tabPage3.Controls.Add(this.txtRemark_Transfer);
             this.tabPage3.Controls.Add(this.lblRemarkExpire);
             this.tabPage3.Controls.Add(this.txtRemark_Expire);
-            this.tabPage3.Location = new System.Drawing.Point(4, 22);
+            this.tabPage3.Location = new System.Drawing.Point(4, 33);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(1278, 645);
+            this.tabPage3.Size = new System.Drawing.Size(1278, 634);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Page 3";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -1606,6 +1627,7 @@
             // 
             // txtECG
             // 
+            this.txtECG.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtECG.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtECG.Location = new System.Drawing.Point(210, 39);
             this.txtECG.Name = "txtECG";
@@ -1640,6 +1662,7 @@
             // 
             // txtFibroscan
             // 
+            this.txtFibroscan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtFibroscan.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtFibroscan.Location = new System.Drawing.Point(210, 111);
             this.txtFibroscan.Name = "txtFibroscan";
@@ -1684,6 +1707,7 @@
             // 
             // txtTypeofOperation
             // 
+            this.txtTypeofOperation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtTypeofOperation.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtTypeofOperation.Location = new System.Drawing.Point(210, 217);
             this.txtTypeofOperation.Name = "txtTypeofOperation";
@@ -1719,6 +1743,7 @@
             // 
             // txtPostOPCondition
             // 
+            this.txtPostOPCondition.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPostOPCondition.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtPostOPCondition.Location = new System.Drawing.Point(210, 307);
             this.txtPostOPCondition.Multiline = true;
@@ -1766,6 +1791,7 @@
             // 
             // txtDC_Temp
             // 
+            this.txtDC_Temp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDC_Temp.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtDC_Temp.Location = new System.Drawing.Point(210, 485);
             this.txtDC_Temp.Name = "txtDC_Temp";
@@ -1783,6 +1809,7 @@
             // 
             // txtDC_BP1
             // 
+            this.txtDC_BP1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDC_BP1.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtDC_BP1.Location = new System.Drawing.Point(380, 485);
             this.txtDC_BP1.Name = "txtDC_BP1";
@@ -1800,6 +1827,7 @@
             // 
             // txtDC_BP2
             // 
+            this.txtDC_BP2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDC_BP2.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtDC_BP2.Location = new System.Drawing.Point(490, 485);
             this.txtDC_BP2.Name = "txtDC_BP2";
@@ -1817,6 +1845,7 @@
             // 
             // txtDC_PR
             // 
+            this.txtDC_PR.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDC_PR.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtDC_PR.Location = new System.Drawing.Point(680, 485);
             this.txtDC_PR.Name = "txtDC_PR";
@@ -1860,6 +1889,7 @@
             // 
             // txtDC_Lungs
             // 
+            this.txtDC_Lungs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtDC_Lungs.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold);
             this.txtDC_Lungs.Location = new System.Drawing.Point(210, 557);
             this.txtDC_Lungs.Name = "txtDC_Lungs";

@@ -237,6 +237,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtEDOB
             // 
+            this.txtEDOB.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtEDOB.Enabled = false;
             this.txtEDOB.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEDOB.Location = new System.Drawing.Point(137, 327);
@@ -258,6 +259,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboEType
             // 
+            this.cboEType.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboEType.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEType.FormattingEnabled = true;
             this.cboEType.Location = new System.Drawing.Point(137, 231);
@@ -279,6 +281,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboEProcedure
             // 
+            this.cboEProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboEProcedure.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEProcedure.FormattingEnabled = true;
             this.cboEProcedure.Location = new System.Drawing.Point(503, 231);
@@ -497,6 +500,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtEName
             // 
+            this.txtEName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtEName.Enabled = false;
             this.txtEName.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEName.Location = new System.Drawing.Point(137, 126);

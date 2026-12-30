@@ -20,6 +20,8 @@ namespace EMR_Win.UI.PD
         BindingSource bsEntryTmp;
         private Medical_Record_GI frmMedicalRecordGI;
 
+        bool _skip = false;
+
         public Colonoscopy_Form()
         {
             InitializeComponent();
@@ -42,6 +44,7 @@ namespace EMR_Win.UI.PD
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Colonoscopy_EditInsert", 0, docId, UtilitySystem.Sys_UserID);
+            Reload_Data();
         }
 
         private void lblTitle_DoubleClick(object sender, EventArgs e)
@@ -112,10 +115,13 @@ namespace EMR_Win.UI.PD
             {
                 btnAdd_Click(sender, e);
             }
+
+            _skip = false;
         }
 
         private void Default_Load() 
         {
+            _skip = true;
             this.cboEndoscopist.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Endoscopist,0)<>0 Order By Person_Name", 0);
             this.cboEndoscopist.ValueMember = "Person_ID";
             this.cboEndoscopist.DisplayMember = "Person_Name";
@@ -123,6 +129,8 @@ namespace EMR_Win.UI.PD
             this.cboAssistant.DataSource = UtilitySql.GetDataTable("Select Person_ID, Person_Name From Person Where IsNull(Is_Assistant,0)<>0 Order By Person_Name", 0);
             this.cboAssistant.ValueMember = "Person_ID";
             this.cboAssistant.DisplayMember = "Person_Name";
+
+            UtilitySql.FillCombo(cboSuggest, "SuggestID", "SuggestName", "Select SuggestID, Name As SuggestName From Suggest Order By Name");
 
             dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_Colonoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
             bsEntryTmp = new BindingSource();
@@ -171,6 +179,8 @@ namespace EMR_Win.UI.PD
             this.rtxtSigmoidColon.DataBindings.Add("Text", bsEntryTmp, "Sigmoid_Colon", true);
             this.rtxtRectum.DataBindings.Add("Text", bsEntryTmp, "Rectum", true);
             this.rtxtAnalCanal.DataBindings.Add("Text", bsEntryTmp, "Anal_Canal", true);
+
+            this.txtFindingOther.DataBindings.Add("Text", bsEntryTmp, "Finding_Other", true);
 
             this.rtxtDiagnosis.DataBindings.Add("Text", bsEntryTmp, "Diagnosis", true);
             this.txtBiopsiesSite.DataBindings.Add("Text", bsEntryTmp, "Biopsy_Desp", true);
@@ -413,8 +423,8 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql("Delete From PD_Colonoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_Colonoscopy_Tmp (DeptID, BranchID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", 'C-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            UtilitySql.ExecSql("Insert Into PD_Colonoscopy_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 101, " + vNewID + ", 'D-" + vNewID + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
             Reload_Data();
         }
@@ -426,7 +436,13 @@ namespace EMR_Win.UI.PD
                 bsEntryTmp.EndEdit();
                 UtilitySql.SaveData("SELECT * FROM PD_Colonoscopy_Tmp WHERE UserID = " + UtilitySystem.Sys_UserID, dtEntryTmp);
 
-                UtilitySql.AppendProcedure("PD_Colonoscopy_Confirm", 0, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                string docId = this.txtDocID.Text;
+                if (string.IsNullOrEmpty(docId) && bsEntryTmp.Current is DataRowView row)
+                {
+                    docId = row["DocID"].ToString();
+                }
+
+                UtilitySql.AppendProcedure("PD_Colonoscopy_Confirm", 0, docId, UtilitySystem.Sys_UserID);
 
                 this.Invalidate();
 
@@ -579,6 +595,33 @@ namespace EMR_Win.UI.PD
                 }
 
                 btnAdd_Click(sender, e);
+            }
+        }
+
+        private void rtxtFollowup_DoubleClick(object sender, EventArgs e)
+        {
+            this.cboSuggest.Visible = true;
+            this.cboSuggest.Focus();
+            this.rtxtFollowup.Visible = false;
+        }
+
+        private void cboSuggest_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if (_skip) { return; }
+            if (this.cboSuggest.Text != "")
+            {
+                this.rtxtFollowup.Text += UtilitySql.fExecSql("Select Description From Suggest Where SuggestID=" + cboSuggest.SelectedValue.ToString());
+            }
+            this.rtxtFollowup.Visible = true;
+            this.rtxtFollowup.Focus();
+            this.cboSuggest.Visible = false;
+        }
+
+        private void lblSuggest_DoubleClick(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure to clear this suggest?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            {
+                this.rtxtFollowup.Text = null;
             }
         }
     }

@@ -32,6 +32,7 @@ namespace EMR_Win.UI.PD
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OGDS_Form));
             this.gradientPanelHeader = new EMR_Win.Controls.GradientPanel();
+            this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.txtPatientBedNo = new System.Windows.Forms.TextBox();
             this.txtPatientRegNo = new System.Windows.Forms.TextBox();
@@ -117,7 +118,6 @@ namespace EMR_Win.UI.PD
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.chkUpdated = new System.Windows.Forms.CheckBox();
             this.gradientPanelHeader.SuspendLayout();
             this.gradientPanelBody.SuspendLayout();
             this.SuspendLayout();
@@ -154,6 +154,18 @@ namespace EMR_Win.UI.PD
             this.gradientPanelHeader.Size = new System.Drawing.Size(1095, 113);
             this.gradientPanelHeader.TabIndex = 1;
             // 
+            // chkUpdated
+            // 
+            this.chkUpdated.AutoSize = true;
+            this.chkUpdated.Location = new System.Drawing.Point(785, 61);
+            this.chkUpdated.Margin = new System.Windows.Forms.Padding(2);
+            this.chkUpdated.Name = "chkUpdated";
+            this.chkUpdated.Size = new System.Drawing.Size(67, 17);
+            this.chkUpdated.TabIndex = 82;
+            this.chkUpdated.Text = "Updated";
+            this.chkUpdated.UseVisualStyleBackColor = true;
+            this.chkUpdated.Visible = false;
+            // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
@@ -184,6 +196,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtPatientRegNo
             // 
+            this.txtPatientRegNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtPatientRegNo.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPatientRegNo.Location = new System.Drawing.Point(530, 31);
             this.txtPatientRegNo.Margin = new System.Windows.Forms.Padding(2);
@@ -204,6 +217,7 @@ namespace EMR_Win.UI.PD
             // 
             // cboANSpecialIncharge
             // 
+            this.cboANSpecialIncharge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.cboANSpecialIncharge.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboANSpecialIncharge.FormattingEnabled = true;
             this.cboANSpecialIncharge.Location = new System.Drawing.Point(257, 38);
@@ -658,6 +672,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSAntrum
             // 
+            this.txtOGDSAntrum.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSAntrum.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSAntrum.Location = new System.Drawing.Point(146, 458);
             this.txtOGDSAntrum.Margin = new System.Windows.Forms.Padding(2);
@@ -708,6 +723,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSDiagnosis
             // 
+            this.txtOGDSDiagnosis.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSDiagnosis.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSDiagnosis.Location = new System.Drawing.Point(698, 458);
             this.txtOGDSDiagnosis.Margin = new System.Windows.Forms.Padding(2);
@@ -728,6 +744,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSBiopsy_Desp
             // 
+            this.txtOGDSBiopsy_Desp.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSBiopsy_Desp.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSBiopsy_Desp.Location = new System.Drawing.Point(698, 396);
             this.txtOGDSBiopsy_Desp.Margin = new System.Windows.Forms.Padding(2);
@@ -738,6 +755,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSInstrument
             // 
+            this.txtOGDSInstrument.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSInstrument.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSInstrument.Location = new System.Drawing.Point(146, 204);
             this.txtOGDSInstrument.Margin = new System.Windows.Forms.Padding(2);
@@ -748,6 +766,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSFundus
             // 
+            this.txtOGDSFundus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSFundus.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSFundus.Location = new System.Drawing.Point(148, 399);
             this.txtOGDSFundus.Margin = new System.Windows.Forms.Padding(2);
@@ -788,6 +807,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSReferred_By
             // 
+            this.txtOGDSReferred_By.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSReferred_By.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSReferred_By.Location = new System.Drawing.Point(146, 7);
             this.txtOGDSReferred_By.Margin = new System.Windows.Forms.Padding(2);
@@ -798,6 +818,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOGDSEsophagus
             // 
+            this.txtOGDSEsophagus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOGDSEsophagus.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOGDSEsophagus.Location = new System.Drawing.Point(146, 306);
             this.txtOGDSEsophagus.Margin = new System.Windows.Forms.Padding(2);
@@ -1202,18 +1223,6 @@ namespace EMR_Win.UI.PD
             this.label1.Size = new System.Drawing.Size(87, 24);
             this.label1.TabIndex = 2;
             this.label1.Text = "Referred by :";
-            // 
-            // chkUpdated
-            // 
-            this.chkUpdated.AutoSize = true;
-            this.chkUpdated.Location = new System.Drawing.Point(785, 61);
-            this.chkUpdated.Margin = new System.Windows.Forms.Padding(2);
-            this.chkUpdated.Name = "chkUpdated";
-            this.chkUpdated.Size = new System.Drawing.Size(67, 17);
-            this.chkUpdated.TabIndex = 82;
-            this.chkUpdated.Text = "Updated";
-            this.chkUpdated.UseVisualStyleBackColor = true;
-            this.chkUpdated.Visible = false;
             // 
             // OGDS_Form
             // 

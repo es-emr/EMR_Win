@@ -430,6 +430,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtCheckedByNurse
             // 
+            this.txtCheckedByNurse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtCheckedByNurse.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCheckedByNurse.Location = new System.Drawing.Point(1083, 263);
             this.txtCheckedByNurse.Name = "txtCheckedByNurse";
@@ -467,6 +468,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtRespiratoryRate
             // 
+            this.txtRespiratoryRate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtRespiratoryRate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRespiratoryRate.Location = new System.Drawing.Point(1083, 137);
             this.txtRespiratoryRate.Name = "txtRespiratoryRate";
@@ -503,6 +505,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtTemperature
             // 
+            this.txtTemperature.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtTemperature.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTemperature.Location = new System.Drawing.Point(1083, 53);
             this.txtTemperature.Name = "txtTemperature";
@@ -521,6 +524,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtRemark
             // 
+            this.txtRemark.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtRemark.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRemark.Location = new System.Drawing.Point(846, 389);
             this.txtRemark.Multiline = true;
@@ -538,6 +542,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtOmitFeeds6Hr
             // 
+            this.txtOmitFeeds6Hr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.txtOmitFeeds6Hr.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtOmitFeeds6Hr.Location = new System.Drawing.Point(846, 305);
             this.txtOmitFeeds6Hr.Name = "txtOmitFeeds6Hr";
