@@ -35,20 +35,14 @@ namespace EMR_Win.UI.PD
             this.splitContainerBody = new System.Windows.Forms.SplitContainer();
             this.lstPhoto = new System.Windows.Forms.ListView();
             this.txtPatientID = new System.Windows.Forms.TextBox();
-            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.panelTop = new EMR_Win.Controls.GradientPanel();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnPrint = new System.Windows.Forms.Button();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.lblTitle = new System.Windows.Forms.Label();
             this.panelBody = new EMR_Win.Controls.GradientPanel();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.optBronchoBiopsyYES = new System.Windows.Forms.RadioButton();
+            this.optBronchoBiopsyNO = new System.Windows.Forms.RadioButton();
             this.txtAssistant = new System.Windows.Forms.TextBox();
             this.cboAssistant = new System.Windows.Forms.ComboBox();
             this.txtEndoscopist = new System.Windows.Forms.TextBox();
             this.cboEndoscopist = new System.Windows.Forms.ComboBox();
-            this.optBronchoBiopsyYES = new System.Windows.Forms.RadioButton();
-            this.optBronchoBiopsyNO = new System.Windows.Forms.RadioButton();
             this.richTextBoxBronchoSigmoid_Colon = new System.Windows.Forms.RichTextBox();
             this.richTextBoxBronchoPreparation = new System.Windows.Forms.RichTextBox();
             this.richTextBoxBronchoConsent = new System.Windows.Forms.RichTextBox();
@@ -68,7 +62,6 @@ namespace EMR_Win.UI.PD
             this.label19 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -91,14 +84,21 @@ namespace EMR_Win.UI.PD
             this.txtColoBowel = new System.Windows.Forms.TextBox();
             this.txtBronchoAnnal_Canal = new System.Windows.Forms.TextBox();
             this.txtDocNo = new System.Windows.Forms.TextBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label16 = new System.Windows.Forms.Label();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.panelTop = new EMR_Win.Controls.GradientPanel();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).BeginInit();
             this.splitContainerBody.Panel1.SuspendLayout();
             this.splitContainerBody.Panel2.SuspendLayout();
             this.splitContainerBody.SuspendLayout();
-            this.panelTop.SuspendLayout();
             this.panelBody.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.panelTop.SuspendLayout();
             this.SuspendLayout();
             // 
             // chkUpdated
@@ -167,88 +167,6 @@ namespace EMR_Win.UI.PD
             this.txtPatientID.Size = new System.Drawing.Size(90, 30);
             this.txtPatientID.TabIndex = 95;
             // 
-            // panelTop
-            // 
-            this.panelTop.Angle = 90F;
-            this.panelTop.Color1 = System.Drawing.Color.White;
-            this.panelTop.Color2 = System.Drawing.Color.White;
-            this.panelTop.Controls.Add(this.btnDelete);
-            this.panelTop.Controls.Add(this.btnSave);
-            this.panelTop.Controls.Add(this.btnPrint);
-            this.panelTop.Controls.Add(this.btnAdd);
-            this.panelTop.Controls.Add(this.lblTitle);
-            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(2);
-            this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1257, 43);
-            this.panelTop.TabIndex = 1;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(1069, 5);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(44, 36);
-            this.btnDelete.TabIndex = 33;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // btnSave
-            // 
-            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
-            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSave.Location = new System.Drawing.Point(1200, 5);
-            this.btnSave.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(44, 36);
-            this.btnSave.TabIndex = 32;
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // btnPrint
-            // 
-            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintYellow;
-            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnPrint.Location = new System.Drawing.Point(1139, 5);
-            this.btnPrint.Margin = new System.Windows.Forms.Padding(2);
-            this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(44, 36);
-            this.btnPrint.TabIndex = 31;
-            this.btnPrint.UseVisualStyleBackColor = true;
-            // 
-            // btnAdd
-            // 
-            this.btnAdd.BackgroundImage = global::EMR_Win.Properties.Resources.AddDoc;
-            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAdd.Location = new System.Drawing.Point(993, 5);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(44, 36);
-            this.btnAdd.TabIndex = 30;
-            this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // 
-            // lblTitle
-            // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.ForeColor = System.Drawing.Color.Green;
-            this.lblTitle.Location = new System.Drawing.Point(8, 7);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(179, 27);
-            this.lblTitle.TabIndex = 29;
-            this.lblTitle.Tag = "1";
-            this.lblTitle.Text = "<< Bronchoscopy Report";
-            this.toolTip1.SetToolTip(this.lblTitle, "Dbl Click To Show/Hide Patient Info");
-            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
-            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
-            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
-            // 
             // panelBody
             // 
             this.panelBody.Angle = 90F;
@@ -309,51 +227,15 @@ namespace EMR_Win.UI.PD
             this.panelBody.Size = new System.Drawing.Size(1257, 596);
             this.panelBody.TabIndex = 3;
             // 
-            // txtAssistant
+            // groupBox1
             // 
-            this.txtAssistant.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
-            this.txtAssistant.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAssistant.Location = new System.Drawing.Point(406, 51);
-            this.txtAssistant.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAssistant.Name = "txtAssistant";
-            this.txtAssistant.Size = new System.Drawing.Size(186, 30);
-            this.txtAssistant.TabIndex = 95;
-            this.toolTip1.SetToolTip(this.txtAssistant, "Dbl Click To Show Assistant List");
-            this.txtAssistant.DoubleClick += new System.EventHandler(this.txtAssistant_DoubleClick);
-            // 
-            // cboAssistant
-            // 
-            this.cboAssistant.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboAssistant.FormattingEnabled = true;
-            this.cboAssistant.Location = new System.Drawing.Point(406, 50);
-            this.cboAssistant.Margin = new System.Windows.Forms.Padding(2);
-            this.cboAssistant.Name = "cboAssistant";
-            this.cboAssistant.Size = new System.Drawing.Size(186, 32);
-            this.cboAssistant.TabIndex = 111;
-            this.cboAssistant.SelectedValueChanged += new System.EventHandler(this.cboAssistant_SelectedValueChanged);
-            // 
-            // txtEndoscopist
-            // 
-            this.txtEndoscopist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
-            this.txtEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEndoscopist.Location = new System.Drawing.Point(146, 48);
-            this.txtEndoscopist.Margin = new System.Windows.Forms.Padding(2);
-            this.txtEndoscopist.Name = "txtEndoscopist";
-            this.txtEndoscopist.Size = new System.Drawing.Size(196, 30);
-            this.txtEndoscopist.TabIndex = 95;
-            this.toolTip1.SetToolTip(this.txtEndoscopist, "Dbl Click To Show Endoscopist List");
-            this.txtEndoscopist.DoubleClick += new System.EventHandler(this.txtEndoscopist_DoubleClick);
-            // 
-            // cboEndoscopist
-            // 
-            this.cboEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboEndoscopist.FormattingEnabled = true;
-            this.cboEndoscopist.Location = new System.Drawing.Point(146, 47);
-            this.cboEndoscopist.Margin = new System.Windows.Forms.Padding(2);
-            this.cboEndoscopist.Name = "cboEndoscopist";
-            this.cboEndoscopist.Size = new System.Drawing.Size(196, 32);
-            this.cboEndoscopist.TabIndex = 111;
-            this.cboEndoscopist.TextChanged += new System.EventHandler(this.cboEndoscopist_TextChanged);
+            this.groupBox1.Controls.Add(this.optBronchoBiopsyYES);
+            this.groupBox1.Controls.Add(this.optBronchoBiopsyNO);
+            this.groupBox1.Location = new System.Drawing.Point(804, 362);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(404, 39);
+            this.groupBox1.TabIndex = 112;
+            this.groupBox1.TabStop = false;
             // 
             // optBronchoBiopsyYES
             // 
@@ -383,9 +265,55 @@ namespace EMR_Win.UI.PD
             this.optBronchoBiopsyNO.Text = "NO";
             this.optBronchoBiopsyNO.UseVisualStyleBackColor = false;
             // 
+            // txtAssistant
+            // 
+            this.txtAssistant.BackColor = System.Drawing.SystemColors.Window;
+            this.txtAssistant.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAssistant.Location = new System.Drawing.Point(406, 51);
+            this.txtAssistant.Margin = new System.Windows.Forms.Padding(2);
+            this.txtAssistant.Name = "txtAssistant";
+            this.txtAssistant.Size = new System.Drawing.Size(186, 30);
+            this.txtAssistant.TabIndex = 95;
+            this.toolTip1.SetToolTip(this.txtAssistant, "Dbl Click To Show Assistant List");
+            this.txtAssistant.DoubleClick += new System.EventHandler(this.txtAssistant_DoubleClick);
+            // 
+            // cboAssistant
+            // 
+            this.cboAssistant.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboAssistant.FormattingEnabled = true;
+            this.cboAssistant.Location = new System.Drawing.Point(406, 50);
+            this.cboAssistant.Margin = new System.Windows.Forms.Padding(2);
+            this.cboAssistant.Name = "cboAssistant";
+            this.cboAssistant.Size = new System.Drawing.Size(186, 32);
+            this.cboAssistant.TabIndex = 111;
+            this.cboAssistant.SelectedValueChanged += new System.EventHandler(this.cboAssistant_SelectedValueChanged);
+            // 
+            // txtEndoscopist
+            // 
+            this.txtEndoscopist.BackColor = System.Drawing.SystemColors.Window;
+            this.txtEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEndoscopist.Location = new System.Drawing.Point(146, 48);
+            this.txtEndoscopist.Margin = new System.Windows.Forms.Padding(2);
+            this.txtEndoscopist.Name = "txtEndoscopist";
+            this.txtEndoscopist.Size = new System.Drawing.Size(196, 30);
+            this.txtEndoscopist.TabIndex = 95;
+            this.toolTip1.SetToolTip(this.txtEndoscopist, "Dbl Click To Show Endoscopist List");
+            this.txtEndoscopist.DoubleClick += new System.EventHandler(this.txtEndoscopist_DoubleClick);
+            // 
+            // cboEndoscopist
+            // 
+            this.cboEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboEndoscopist.FormattingEnabled = true;
+            this.cboEndoscopist.Location = new System.Drawing.Point(146, 47);
+            this.cboEndoscopist.Margin = new System.Windows.Forms.Padding(2);
+            this.cboEndoscopist.Name = "cboEndoscopist";
+            this.cboEndoscopist.Size = new System.Drawing.Size(196, 32);
+            this.cboEndoscopist.TabIndex = 111;
+            this.cboEndoscopist.TextChanged += new System.EventHandler(this.cboEndoscopist_TextChanged);
+            // 
             // richTextBoxBronchoSigmoid_Colon
             // 
-            this.richTextBoxBronchoSigmoid_Colon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.richTextBoxBronchoSigmoid_Colon.BackColor = System.Drawing.SystemColors.Window;
             this.richTextBoxBronchoSigmoid_Colon.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxBronchoSigmoid_Colon.Location = new System.Drawing.Point(194, 442);
             this.richTextBoxBronchoSigmoid_Colon.Margin = new System.Windows.Forms.Padding(2);
@@ -396,7 +324,6 @@ namespace EMR_Win.UI.PD
             // 
             // richTextBoxBronchoPreparation
             // 
-            this.richTextBoxBronchoPreparation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
             this.richTextBoxBronchoPreparation.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxBronchoPreparation.Location = new System.Drawing.Point(194, 159);
             this.richTextBoxBronchoPreparation.Margin = new System.Windows.Forms.Padding(2);
@@ -612,18 +539,6 @@ namespace EMR_Win.UI.PD
             this.label17.TabIndex = 96;
             this.label17.Text = "DIAGNOSIS :";
             // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.BackColor = System.Drawing.Color.Transparent;
-            this.label16.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(674, 444);
-            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(130, 24);
-            this.label16.TabIndex = 96;
-            this.label16.Text = "Addition: Procedure";
-            // 
             // label15
             // 
             this.label15.AutoSize = true;
@@ -770,7 +685,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBronchoCOMMENTS
             // 
-            this.txtBronchoCOMMENTS.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtBronchoCOMMENTS.BackColor = System.Drawing.SystemColors.Window;
             this.txtBronchoCOMMENTS.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBronchoCOMMENTS.Location = new System.Drawing.Point(802, 508);
             this.txtBronchoCOMMENTS.Margin = new System.Windows.Forms.Padding(2);
@@ -789,7 +704,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBronchoAdditional_Procedure
             // 
-            this.txtBronchoAdditional_Procedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtBronchoAdditional_Procedure.BackColor = System.Drawing.SystemColors.Window;
             this.txtBronchoAdditional_Procedure.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBronchoAdditional_Procedure.Location = new System.Drawing.Point(802, 443);
             this.txtBronchoAdditional_Procedure.Margin = new System.Windows.Forms.Padding(2);
@@ -808,7 +723,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBronchoOthers
             // 
-            this.txtBronchoOthers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtBronchoOthers.BackColor = System.Drawing.SystemColors.Window;
             this.txtBronchoOthers.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBronchoOthers.Location = new System.Drawing.Point(802, 280);
             this.txtBronchoOthers.Margin = new System.Windows.Forms.Padding(2);
@@ -836,7 +751,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBronchoAnnal_Canal
             // 
-            this.txtBronchoAnnal_Canal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtBronchoAnnal_Canal.BackColor = System.Drawing.SystemColors.Window;
             this.txtBronchoAnnal_Canal.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBronchoAnnal_Canal.Location = new System.Drawing.Point(194, 345);
             this.txtBronchoAnnal_Canal.Margin = new System.Windows.Forms.Padding(2);
@@ -853,15 +768,99 @@ namespace EMR_Win.UI.PD
             this.txtDocNo.Size = new System.Drawing.Size(196, 30);
             this.txtDocNo.TabIndex = 95;
             // 
-            // groupBox1
+            // label16
             // 
-            this.groupBox1.Controls.Add(this.optBronchoBiopsyYES);
-            this.groupBox1.Controls.Add(this.optBronchoBiopsyNO);
-            this.groupBox1.Location = new System.Drawing.Point(804, 362);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(404, 39);
-            this.groupBox1.TabIndex = 112;
-            this.groupBox1.TabStop = false;
+            this.label16.AutoSize = true;
+            this.label16.BackColor = System.Drawing.Color.Transparent;
+            this.label16.Font = new System.Drawing.Font("Pyidaungsu", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.Location = new System.Drawing.Point(674, 444);
+            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(130, 24);
+            this.label16.TabIndex = 96;
+            this.label16.Text = "Addition: Procedure";
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.Green;
+            this.lblTitle.Location = new System.Drawing.Point(8, 7);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(179, 27);
+            this.lblTitle.TabIndex = 29;
+            this.lblTitle.Tag = "1";
+            this.lblTitle.Text = "<< Bronchoscopy Report";
+            this.toolTip1.SetToolTip(this.lblTitle, "Dbl Click To Show/Hide Patient Info");
+            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
+            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
+            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
+            // 
+            // panelTop
+            // 
+            this.panelTop.Angle = 90F;
+            this.panelTop.Color1 = System.Drawing.Color.White;
+            this.panelTop.Color2 = System.Drawing.Color.White;
+            this.panelTop.Controls.Add(this.btnDelete);
+            this.panelTop.Controls.Add(this.btnSave);
+            this.panelTop.Controls.Add(this.btnPrint);
+            this.panelTop.Controls.Add(this.btnAdd);
+            this.panelTop.Controls.Add(this.lblTitle);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(2);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(1257, 43);
+            this.panelTop.TabIndex = 1;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::EMR_Win.Properties.Resources.DeleteCrossRedRoundCorner;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(1069, 5);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(44, 36);
+            this.btnDelete.TabIndex = 33;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // btnSave
+            // 
+            this.btnSave.BackgroundImage = global::EMR_Win.Properties.Resources.Save;
+            this.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnSave.Location = new System.Drawing.Point(1200, 5);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(44, 36);
+            this.btnSave.TabIndex = 32;
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // btnPrint
+            // 
+            this.btnPrint.BackgroundImage = global::EMR_Win.Properties.Resources.PrintYellow;
+            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnPrint.Location = new System.Drawing.Point(1139, 5);
+            this.btnPrint.Margin = new System.Windows.Forms.Padding(2);
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Size = new System.Drawing.Size(44, 36);
+            this.btnPrint.TabIndex = 31;
+            this.btnPrint.UseVisualStyleBackColor = true;
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.BackgroundImage = global::EMR_Win.Properties.Resources.AddDoc;
+            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAdd.Location = new System.Drawing.Point(993, 5);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(44, 36);
+            this.btnAdd.TabIndex = 30;
+            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // Bronchoscopy_Form
             // 
@@ -881,12 +880,12 @@ namespace EMR_Win.UI.PD
             this.splitContainerBody.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerBody)).EndInit();
             this.splitContainerBody.ResumeLayout(false);
-            this.panelTop.ResumeLayout(false);
-            this.panelTop.PerformLayout();
             this.panelBody.ResumeLayout(false);
             this.panelBody.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.panelTop.ResumeLayout(false);
+            this.panelTop.PerformLayout();
             this.ResumeLayout(false);
 
         }

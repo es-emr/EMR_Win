@@ -255,7 +255,7 @@ namespace EMR_Win.UI.PD
             // 
             this.splitContainerBody.Panel2.Controls.Add(this.panelBody);
             this.splitContainerBody.Size = new System.Drawing.Size(1278, 749);
-            this.splitContainerBody.SplitterDistance = 35;
+            this.splitContainerBody.SplitterDistance = 41;
             this.splitContainerBody.SplitterWidth = 3;
             this.splitContainerBody.TabIndex = 94;
             // 
@@ -344,7 +344,7 @@ namespace EMR_Win.UI.PD
             this.panelBody.Location = new System.Drawing.Point(0, 0);
             this.panelBody.Margin = new System.Windows.Forms.Padding(2);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1278, 711);
+            this.panelBody.Size = new System.Drawing.Size(1278, 705);
             this.panelBody.TabIndex = 2;
             // 
             // txtFindingOther
@@ -384,7 +384,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtAnalCanal
             // 
-            this.rtxtAnalCanal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtAnalCanal.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtAnalCanal.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtAnalCanal.Location = new System.Drawing.Point(45, 617);
             this.rtxtAnalCanal.Margin = new System.Windows.Forms.Padding(2);
@@ -429,7 +429,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtSigmoidColon
             // 
-            this.rtxtSigmoidColon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtSigmoidColon.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtSigmoidColon.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtSigmoidColon.Location = new System.Drawing.Point(45, 513);
             this.rtxtSigmoidColon.Margin = new System.Windows.Forms.Padding(2);
@@ -474,7 +474,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtTransversseColon
             // 
-            this.rtxtTransversseColon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtTransversseColon.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtTransversseColon.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtTransversseColon.Location = new System.Drawing.Point(48, 408);
             this.rtxtTransversseColon.Margin = new System.Windows.Forms.Padding(2);
@@ -574,7 +574,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtComplication
             // 
-            this.txtComplication.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtComplication.BackColor = System.Drawing.SystemColors.Window;
             this.txtComplication.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtComplication.Location = new System.Drawing.Point(640, 574);
             this.txtComplication.Margin = new System.Windows.Forms.Padding(2);
@@ -618,7 +618,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtBiopsiesSite
             // 
-            this.txtBiopsiesSite.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtBiopsiesSite.BackColor = System.Drawing.SystemColors.Window;
             this.txtBiopsiesSite.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtBiopsiesSite.Location = new System.Drawing.Point(640, 433);
             this.txtBiopsiesSite.Margin = new System.Windows.Forms.Padding(2);
@@ -672,7 +672,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtCaecum
             // 
-            this.rtxtCaecum.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtCaecum.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtCaecum.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtCaecum.Location = new System.Drawing.Point(48, 300);
             this.rtxtCaecum.Margin = new System.Windows.Forms.Padding(2);
@@ -717,7 +717,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtProcedure
             // 
-            this.rtxtProcedure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtProcedure.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtProcedure.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtProcedure.Location = new System.Drawing.Point(640, 249);
             this.rtxtProcedure.Margin = new System.Windows.Forms.Padding(2);
@@ -740,7 +740,7 @@ namespace EMR_Win.UI.PD
             // 
             // rtxtConsent
             // 
-            this.rtxtConsent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.rtxtConsent.BackColor = System.Drawing.SystemColors.Window;
             this.rtxtConsent.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rtxtConsent.Location = new System.Drawing.Point(47, 194);
             this.rtxtConsent.Margin = new System.Windows.Forms.Padding(2);
@@ -874,7 +874,7 @@ namespace EMR_Win.UI.PD
             this.chkBody.AutoSize = true;
             this.chkBody.BackColor = System.Drawing.Color.Transparent;
             this.chkBody.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkBody.Location = new System.Drawing.Point(913, 107);
+            this.chkBody.Location = new System.Drawing.Point(928, 106);
             this.chkBody.Margin = new System.Windows.Forms.Padding(2);
             this.chkBody.Name = "chkBody";
             this.chkBody.Size = new System.Drawing.Size(56, 25);
@@ -887,7 +887,7 @@ namespace EMR_Win.UI.PD
             this.chkAntrum.AutoSize = true;
             this.chkAntrum.BackColor = System.Drawing.Color.Transparent;
             this.chkAntrum.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkAntrum.Location = new System.Drawing.Point(913, 78);
+            this.chkAntrum.Location = new System.Drawing.Point(928, 77);
             this.chkAntrum.Margin = new System.Windows.Forms.Padding(2);
             this.chkAntrum.Name = "chkAntrum";
             this.chkAntrum.Size = new System.Drawing.Size(68, 25);
@@ -1048,7 +1048,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAssistant
             // 
-            this.txtAssistant.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtAssistant.BackColor = System.Drawing.SystemColors.Window;
             this.txtAssistant.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAssistant.Location = new System.Drawing.Point(378, 52);
             this.txtAssistant.Margin = new System.Windows.Forms.Padding(2);
@@ -1097,7 +1097,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtEndoscopist
             // 
-            this.txtEndoscopist.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtEndoscopist.BackColor = System.Drawing.SystemColors.Window;
             this.txtEndoscopist.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtEndoscopist.Location = new System.Drawing.Point(118, 51);
             this.txtEndoscopist.Margin = new System.Windows.Forms.Padding(2);
