@@ -109,6 +109,14 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Emergency_Service_Record(int docId)
+        {
+            InitializeComponent();
+            BuildComaScaleGrid();
+            BuildPhysicalExamRows();
+            _docId = docId;
+        }
+
         private void BuildComaScaleGrid()
         {
             tabPage2.SuspendLayout();

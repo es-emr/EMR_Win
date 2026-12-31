@@ -49,8 +49,13 @@ namespace EMR_Win.UI.PD
         public Operation_Note(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
-
             _parent = parent;
+            _docId = docId;
+        }
+
+        public Operation_Note(int docId)
+        {
+            InitializeComponent();
             _docId = docId;
         }
 

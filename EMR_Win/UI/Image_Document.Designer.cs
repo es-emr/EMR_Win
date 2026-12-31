@@ -31,7 +31,6 @@ namespace EMR_Win.UI
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.lblVistConsult = new System.Windows.Forms.Label();
             this.btnVisitSearch = new System.Windows.Forms.Button();
@@ -46,6 +45,8 @@ namespace EMR_Win.UI
             this.dgVisitCboPatientType = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.lblDoc = new System.Windows.Forms.Label();
             this.btnTrashBin = new System.Windows.Forms.Button();
+            this.cboDocType = new System.Windows.Forms.ComboBox();
+            this.label54 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.dtpDocDT = new System.Windows.Forms.DateTimePicker();
             this.lblFileCount = new System.Windows.Forms.Label();
@@ -53,14 +54,13 @@ namespace EMR_Win.UI
             this.btnSaveImage = new System.Windows.Forms.Button();
             this.label55 = new System.Windows.Forms.Label();
             this.txtDescription = new System.Windows.Forms.TextBox();
-            this.label54 = new System.Windows.Forms.Label();
-            this.cboDocType = new System.Windows.Forms.ComboBox();
             this.lblPage = new System.Windows.Forms.Label();
             this.lblPhotoTitle = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.btnSaveToFile = new System.Windows.Forms.Button();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnAddScan = new System.Windows.Forms.Button();
+            this.imageSliderPhoto = new EMR_Win.ImageSlider();
             this.label3 = new System.Windows.Forms.Label();
             this.txtBrowse = new System.Windows.Forms.TextBox();
             this.btnBrowse = new System.Windows.Forms.Button();
@@ -68,7 +68,6 @@ namespace EMR_Win.UI
             this.rdoChoose = new System.Windows.Forms.RadioButton();
             this.rdoScan = new System.Windows.Forms.RadioButton();
             this.lblBrowse = new System.Windows.Forms.Label();
-            this.imageSliderPhoto = new EMR_Win.ImageSlider();
             this.panelTop = new EMR_Win.Controls.GradientPanel();
             this.btnClose = new System.Windows.Forms.Button();
             this.picPatientImg = new System.Windows.Forms.PictureBox();
@@ -93,6 +92,7 @@ namespace EMR_Win.UI
             this.txtPatientID = new System.Windows.Forms.TextBox();
             this.txtRegNo = new System.Windows.Forms.TextBox();
             this.txtDocNo = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -118,17 +118,16 @@ namespace EMR_Win.UI
             this.splitContainer1.Panel1.Controls.Add(this.dgvVisitConsult);
             this.splitContainer1.Panel1.Controls.Add(this.lblDoc);
             this.splitContainer1.Panel1.Controls.Add(this.btnTrashBin);
-            this.splitContainer1.Panel1.Controls.Add(this.cboDocType);
             this.splitContainer1.Panel1.Controls.Add(this.label54);
             // 
             // splitContainer1.Panel2
             // 
-            this.splitContainer1.Panel2.Controls.Add(this.label1);
             this.splitContainer1.Panel2.Controls.Add(this.dtpDocDT);
             this.splitContainer1.Panel2.Controls.Add(this.lblFileCount);
             this.splitContainer1.Panel2.Controls.Add(this.lbFileCountDesp);
             this.splitContainer1.Panel2.Controls.Add(this.btnSaveImage);
             this.splitContainer1.Panel2.Controls.Add(this.label55);
+            this.splitContainer1.Panel2.Controls.Add(this.cboDocType);
             this.splitContainer1.Panel2.Controls.Add(this.txtDescription);
             this.splitContainer1.Panel2.Controls.Add(this.lblPage);
             this.splitContainer1.Panel2.Controls.Add(this.lblPhotoTitle);
@@ -142,7 +141,9 @@ namespace EMR_Win.UI
             this.splitContainer1.Panel2.Controls.Add(this.btnBrowse);
             this.splitContainer1.Panel2.Controls.Add(this.gBoxByType);
             this.splitContainer1.Panel2.Controls.Add(this.lblBrowse);
-            this.splitContainer1.Size = new System.Drawing.Size(1292, 705);
+            this.splitContainer1.Panel2.Controls.Add(this.label2);
+            this.splitContainer1.Panel2.Controls.Add(this.label1);
+            this.splitContainer1.Size = new System.Drawing.Size(1292, 623);
             this.splitContainer1.SplitterDistance = 472;
             this.splitContainer1.TabIndex = 46;
             // 
@@ -187,14 +188,6 @@ namespace EMR_Win.UI
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.PaleTurquoise;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvVisitConsult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvVisitConsult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvVisitConsult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvVisitConsult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgVisitTxtConsultID,
@@ -301,13 +294,34 @@ namespace EMR_Win.UI
             this.btnTrashBin.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnTrashBin.UseVisualStyleBackColor = true;
             // 
+            // cboDocType
+            // 
+            this.cboDocType.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboDocType.FormattingEnabled = true;
+            this.cboDocType.Location = new System.Drawing.Point(551, 123);
+            this.cboDocType.Name = "cboDocType";
+            this.cboDocType.Size = new System.Drawing.Size(220, 32);
+            this.cboDocType.TabIndex = 128;
+            // 
+            // label54
+            // 
+            this.label54.AutoSize = true;
+            this.label54.BackColor = System.Drawing.Color.Transparent;
+            this.label54.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label54.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.label54.Location = new System.Drawing.Point(186, 113);
+            this.label54.Name = "label54";
+            this.label54.Size = new System.Drawing.Size(107, 24);
+            this.label54.TabIndex = 129;
+            this.label54.Text = "Document Type";
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label1.Location = new System.Drawing.Point(547, 24);
+            this.label1.Location = new System.Drawing.Point(546, 35);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(109, 26);
             this.label1.TabIndex = 136;
@@ -349,11 +363,13 @@ namespace EMR_Win.UI
             // 
             this.btnSaveImage.BackgroundImage = global::EMR_Win.Properties.Resources.Save_as;
             this.btnSaveImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnSaveImage.Location = new System.Drawing.Point(551, 190);
+            this.btnSaveImage.Location = new System.Drawing.Point(551, 256);
             this.btnSaveImage.Name = "btnSaveImage";
             this.btnSaveImage.Size = new System.Drawing.Size(52, 36);
             this.btnSaveImage.TabIndex = 133;
             this.btnSaveImage.UseVisualStyleBackColor = true;
+            this.btnSaveImage.Visible = false;
+            this.btnSaveImage.Click += new System.EventHandler(this.btnSaveImage_Click);
             // 
             // label55
             // 
@@ -361,7 +377,7 @@ namespace EMR_Win.UI
             this.label55.BackColor = System.Drawing.Color.Transparent;
             this.label55.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label55.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label55.Location = new System.Drawing.Point(547, 117);
+            this.label55.Location = new System.Drawing.Point(548, 158);
             this.label55.Name = "label55";
             this.label55.Size = new System.Drawing.Size(78, 24);
             this.label55.TabIndex = 130;
@@ -370,31 +386,10 @@ namespace EMR_Win.UI
             // txtDescription
             // 
             this.txtDescription.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDescription.Location = new System.Drawing.Point(551, 144);
+            this.txtDescription.Location = new System.Drawing.Point(551, 176);
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.Size = new System.Drawing.Size(220, 33);
             this.txtDescription.TabIndex = 131;
-            // 
-            // label54
-            // 
-            this.label54.AutoSize = true;
-            this.label54.BackColor = System.Drawing.Color.Transparent;
-            this.label54.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label54.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label54.Location = new System.Drawing.Point(186, 113);
-            this.label54.Name = "label54";
-            this.label54.Size = new System.Drawing.Size(107, 24);
-            this.label54.TabIndex = 129;
-            this.label54.Text = "Document Type";
-            // 
-            // cboDocType
-            // 
-            this.cboDocType.Font = new System.Drawing.Font("Pyidaungsu", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboDocType.FormattingEnabled = true;
-            this.cboDocType.Location = new System.Drawing.Point(190, 149);
-            this.cboDocType.Name = "cboDocType";
-            this.cboDocType.Size = new System.Drawing.Size(199, 32);
-            this.cboDocType.TabIndex = 128;
             // 
             // lblPage
             // 
@@ -467,6 +462,22 @@ namespace EMR_Win.UI
             this.btnAddScan.TabIndex = 123;
             this.btnAddScan.UseVisualStyleBackColor = true;
             this.btnAddScan.Click += new System.EventHandler(this.btnAddScan_Click);
+            // 
+            // imageSliderPhoto
+            // 
+            this.imageSliderPhoto.Animation = true;
+            this.imageSliderPhoto.CaptionAnimationSpeed = 1;
+            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Black;
+            this.imageSliderPhoto.CaptionHeight = 50;
+            this.imageSliderPhoto.CaptionOpacity = 100;
+            this.imageSliderPhoto.CaptionTextLeft = 20;
+            this.imageSliderPhoto.CurrentCaption = null;
+            this.imageSliderPhoto.CurrentImage = null;
+            this.imageSliderPhoto.Location = new System.Drawing.Point(171, 179);
+            this.imageSliderPhoto.Name = "imageSliderPhoto";
+            this.imageSliderPhoto.PhotoIndex = 0;
+            this.imageSliderPhoto.Size = new System.Drawing.Size(347, 453);
+            this.imageSliderPhoto.TabIndex = 122;
             // 
             // label3
             // 
@@ -549,22 +560,6 @@ namespace EMR_Win.UI
             this.lblBrowse.TabIndex = 120;
             this.lblBrowse.Text = "Selected Image";
             this.lblBrowse.Visible = false;
-            // 
-            // imageSliderPhoto
-            // 
-            this.imageSliderPhoto.Animation = true;
-            this.imageSliderPhoto.CaptionAnimationSpeed = 1;
-            this.imageSliderPhoto.CaptionBackgrounColor = System.Drawing.Color.Black;
-            this.imageSliderPhoto.CaptionHeight = 50;
-            this.imageSliderPhoto.CaptionOpacity = 100;
-            this.imageSliderPhoto.CaptionTextLeft = 20;
-            this.imageSliderPhoto.CurrentCaption = null;
-            this.imageSliderPhoto.CurrentImage = null;
-            this.imageSliderPhoto.Location = new System.Drawing.Point(171, 179);
-            this.imageSliderPhoto.Name = "imageSliderPhoto";
-            this.imageSliderPhoto.PhotoIndex = 0;
-            this.imageSliderPhoto.Size = new System.Drawing.Size(347, 453);
-            this.imageSliderPhoto.TabIndex = 122;
             // 
             // panelTop
             // 
@@ -834,12 +829,24 @@ namespace EMR_Win.UI
             this.txtDocNo.Size = new System.Drawing.Size(23, 25);
             this.txtDocNo.TabIndex = 66;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.label2.Location = new System.Drawing.Point(547, 100);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(110, 26);
+            this.label2.TabIndex = 137;
+            this.label2.Text = "Document Type";
+            // 
             // Image_Document
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(5F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1292, 831);
+            this.ClientSize = new System.Drawing.Size(1292, 749);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.panelTop);
             this.Font = new System.Drawing.Font("Pyidaungsu", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -927,5 +934,6 @@ namespace EMR_Win.UI
         private System.Windows.Forms.TextBox txtDocNo;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DateTimePicker dtpDocDT;
+        private System.Windows.Forms.Label label2;
     }
 }

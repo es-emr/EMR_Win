@@ -48,8 +48,13 @@ namespace EMR_Win.UI.PD
         public Pre_Operation_Check_List(Medical_Record_Document parent, int docId)
         {
             InitializeComponent();
-
             _parent = parent;
+            _docId = docId;
+        }
+
+        public Pre_Operation_Check_List(int docId)
+        {
+            InitializeComponent();
             _docId = docId;
         }
 

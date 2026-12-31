@@ -51,6 +51,12 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Patient_Record_Form(int docId)
+        {
+            InitializeComponent();
+            _docId = docId;
+        }
+
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Patient_Record_Form_EditInsert", docId, UtilitySystem.Sys_UserID);

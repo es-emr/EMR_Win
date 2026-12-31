@@ -52,6 +52,12 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Anaesthetic_Record_Sheet(int docId)
+        {
+            InitializeComponent();
+            _docId = docId;
+        }
+
         private void Anaesthetic_Record_Sheet_Load(object sender, EventArgs e)
         {
             Customize_Theme();

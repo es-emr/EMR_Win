@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using WIA;
+using System.IO;
 using System.Drawing.Imaging;
 using System.Data.SqlClient;
 
@@ -56,6 +58,11 @@ namespace EMR_Win.UI
             this.cboDocType.DataSource = UtilitySql.GetDataTable("Select Category_ID, CategoryDesp From Category Where IsNull(Active,0)<>0 Order By CategoryDesp", 0);
             this.cboDocType.ValueMember = "Category_ID";
             this.cboDocType.DisplayMember = "CategoryDesp";
+
+            if (UtilitySystem.Sys_DocTypeID > 0)
+            {
+                this.cboDocType.SelectedValue = UtilitySystem.Sys_DocTypeID;
+            }
 
             DateTime dtFrom, dtTo;
             dtFrom = DateTime.Today;
@@ -122,14 +129,12 @@ namespace EMR_Win.UI
 
             dtTreeChild = new DataTable();
 
-            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
-
             foreach (DataRow parent in dtTreeParent.Rows)
             {
                 nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
-                                                    " From [PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text + 
+                                                    " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text + 
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
@@ -141,8 +146,6 @@ namespace EMR_Win.UI
             //{
             //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
             //}
-
-            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
 
             trvDoc.ExpandAll();
         }
@@ -188,7 +191,7 @@ namespace EMR_Win.UI
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-
+            
         }
 
         private void rdoScan_CheckedChanged(object sender, EventArgs e)
@@ -241,12 +244,17 @@ namespace EMR_Win.UI
                     GetCategory = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
                     this.txtCategoryID.Text = GetCategory.ToString();
                 }
-                else if (strNodeKey.StartsWith("c-"))
+                else
                 {
                     vDoc = strNodeText;
-                    GetDoc = Convert.ToInt32(strNodeKey.Substring(2, strNodeKey.Length - 2));
+                    var vArray = strNodeKey.Split('-');
+                    GetDoc = Convert.ToInt32(vArray[1]);
+                    GetDoc = GetDoc > 0 ? GetDoc : 0;
                     this.txtDocID.Text = GetDoc.ToString();
-                    this.txtDocNo.Text = GetDoc.ToString();
+                    this.txtDocNo.Text = UtilitySql.fExecSql("Select DocNo From EMR_IMG..PD_Photo Where DocID=" + GetDoc);
+                    this.txtConsultID.Text = UtilitySql.fExecSql("Select isnull(ConsultID,0) From EMR_IMG..PD_Photo Where DocID=" + GetDoc);
+                    UtilitySql.AppendProcedure("PD_Photo_EditInsert", txtConsultID.Text, txtDocID.Text, UtilitySystem.Sys_UserID);
+                    LoadImagesFromDatabase_ImageSlider();
                 }
 
                 this.lblPhotoTitle.Text = vDoc + " - " + vCategory;
@@ -264,7 +272,214 @@ namespace EMR_Win.UI
 
         private void btnAddScan_Click(object sender, EventArgs e)
         {
+            ScanAndUpload();
+            UtilitySql.AppendProcedure("PD_Photo_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
+        }
 
+        private void ScanAndUpload()
+        {
+            byte[] jpgBytes;
+
+            try
+            {
+                //WIA.CommonDialog dialog = new WIA.CommonDialog();
+
+                //// Use correct JPEG GUID format
+                //const string wiaFormatJPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+
+                //ImageFile image = dialog.ShowAcquireImage(
+                //    WiaDeviceType.ScannerDeviceType,
+                //    WiaImageIntent.ColorIntent,
+                //    WiaImageBias.MinimizeSize,
+                //    wiaFormatJPEG,
+                //    false, true, false);
+
+                DeviceManager manager = new DeviceManager();
+                DeviceInfo scannerInfo = null;
+
+                // Get first scanner
+                foreach (DeviceInfo info in manager.DeviceInfos)
+                {
+                    if (info.Type == WiaDeviceType.ScannerDeviceType)
+                    {
+                        scannerInfo = info;
+                        break;
+                    }
+                }
+
+                if (scannerInfo == null)
+                {
+                    MessageBox.Show("No scanner found.");
+                    return;
+                }
+
+                Device device = scannerInfo.Connect();
+                Item item = device.Items[1];
+
+                // WIA property IDs
+                const int WIA_HORIZONTAL_DPI = 6147;
+                const int WIA_VERTICAL_DPI = 6148;
+                const int WIA_HORIZONTAL_EXTENT = 6151;
+                const int WIA_VERTICAL_EXTENT = 6152;
+
+                //// Set resolution to 100 DPI
+                //item.Properties[WIA_HORIZONTAL_DPI].set_Value(100);
+                //item.Properties[WIA_VERTICAL_DPI].set_Value(100);
+
+                //// Optional: set scan area size (in pixels)
+                //// Example: 8.27 x 11.69 in (A4) at 100 DPI
+                //item.Properties[WIA_HORIZONTAL_EXTENT].set_Value(827);
+                //item.Properties[WIA_VERTICAL_EXTENT].set_Value(1169);
+
+                try
+                {
+                    bool hFound = false;
+                    bool vFound = false;
+
+                    foreach (Property prop in item.Properties)
+                    {
+                        if (prop.PropertyID == WIA_HORIZONTAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            hFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_DPI)
+                        {
+                            prop.set_Value(100);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_HORIZONTAL_EXTENT)
+                        {
+                            prop.set_Value(827);
+                            vFound = true;
+                        }
+
+                        if (prop.PropertyID == WIA_VERTICAL_EXTENT)
+                        {
+                            prop.set_Value(1169);
+                            vFound = true;
+                        }
+                    }
+
+                    //MessageBox.Show($"H-DPI found: {hFound}, V-DPI found: {vFound}");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+
+                // Transfer as JPEG
+                const string WIA_FORMAT_JPEG = "{B96B3CAE-0728-11D3-9D7B-0000F81EF32E}";
+
+                ImageFile image = (ImageFile)item.Transfer(WIA_FORMAT_JPEG);
+
+                if (image == null)
+                {
+                    return;
+                }
+                else
+                {
+                    byte[] bmpBytes = (byte[])image.FileData.get_BinaryData();
+
+                    using (var msIn = new MemoryStream(bmpBytes))
+                    using (var bmp = new Bitmap(msIn))
+                    using (var msOut = new MemoryStream())
+                    {
+                        // keep 100 DPI
+                        bmp.SetResolution(100, 100);
+
+                        // save as JPEG with quality 85
+                        var jpgEncoder = ImageCodecInfo.GetImageEncoders()
+                            .First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+                        var encParams = new EncoderParameters(1);
+                        encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 85L);
+
+                        bmp.Save(msOut, jpgEncoder, encParams);
+
+                        jpgBytes = msOut.ToArray();
+
+                        // save jpgBytes to SQL Server VARBINARY(MAX)
+                    }
+                }
+
+                string tempPath = Path.Combine(Path.GetTempPath(), "scan.jpg");
+
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+                image.SaveFile(tempPath);
+
+                byte[] bytes = File.ReadAllBytes(tempPath);
+
+                string fileName = Guid.NewGuid() + ".jpg";
+
+                this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+                int docId = Convert.ToInt32(this.txtDocID.Text);
+                string NewDocID = "0";
+
+                Object[] paramTran = { "DocID", NewDocID };
+                UtilitySql.ReturnProcedure("GetLastID", paramTran);
+                NewDocID = paramTran[1].ToString();
+                UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
+                this.txtDocID.Text = NewDocID;
+                docId = Convert.ToInt32(NewDocID);
+
+                int docTypeId = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : UtilitySystem.Sys_DocTypeID;
+                int consultId = UtilitySystem.Sys_ConsultID;
+                int patientId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select PatientID From PD_Photo_Tmp Where UserID=" + UtilitySystem.Sys_UserID + "),0)"));
+
+                string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + docTypeId);
+                DocShort = DocShort == "" ? "I" : DocShort;
+                string NewDocNo = DocShort + "-" + NewDocID;
+
+                //dUtil.ExecSql("Delete From PD_Photo_Tmp Where UserID=" + userId + " And DocID=" + docId);
+                //UtilitySql.ExecSql("Delete From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+
+                int procedureId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Procedure_ID) From Category_Procedures Where Category_ID=" + docTypeId + "), 0)"));
+                int labelId = Convert.ToInt32(UtilitySql.fExecSql("Select isnull((Select Min(Label_ID) From Procedures_Label Where Procedure_ID=" + procedureId + "), 0)"));
+
+                int photoSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where DocID=" + txtDocID.Text + " And UserID=" + UtilitySystem.Sys_UserID));
+
+                string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
+
+                photoSr++;
+
+                using (SqlConnection con = new SqlConnection(UtilitySql.Sql_CnnStr))
+                {
+                    con.Open();
+
+                    SqlCommand cmd = new SqlCommand(@"
+                    INSERT INTO PD_Photo_Tmp
+                    (DocID, DocNo, DocTypeID, ConsultID, PatientID, PhotoSr, Procedure_ID, Label_ID, Description, Photo, MultiSelected, MainSelected, UserID, Updated)
+                    VALUES
+                    (@DocID, @DocNo, @DocTypeID, @ConsultID, @PatientID, @PhotoSr, @Procedure_ID, @Label_ID, @Desc, @Photo, 0, 1, @UserID, 1)", con);
+
+                    cmd.Parameters.AddWithValue("@DocID", docId);
+                    cmd.Parameters.AddWithValue("@DocNo", NewDocNo);
+                    cmd.Parameters.AddWithValue("@DocTypeID", docTypeId);
+                    cmd.Parameters.AddWithValue("@ConsultID", consultId);
+                    cmd.Parameters.AddWithValue("@PatientID", patientId);
+                    cmd.Parameters.AddWithValue("@PhotoSr", photoSr);
+                    cmd.Parameters.AddWithValue("@Procedure_ID", procedureId);
+                    cmd.Parameters.AddWithValue("@Label_ID", labelId);
+                    cmd.Parameters.AddWithValue("@Desc", strDesp);
+                    cmd.Parameters.Add("@Photo", SqlDbType.VarBinary).Value = jpgBytes;
+                    cmd.Parameters.AddWithValue("@UserID", UtilitySystem.Sys_UserID);
+
+                    cmd.ExecuteNonQuery();
+
+                }
+
+                LoadImagesFromDatabase_ImageSlider();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Scan failed: " + ex.Message);
+            }
         }
 
         private void btnSaveToFile_Click(object sender, EventArgs e)
@@ -379,7 +594,7 @@ namespace EMR_Win.UI
         {
             byte[] jpgBytes;
 
-            int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : 106;
+            int iDocTypeID = this.cboDocType.SelectedValue != null ? Convert.ToInt32(this.cboDocType.SelectedValue.ToString()) : UtilitySystem.Sys_DocTypeID;
             string strDesp = this.txtDescription.Text != "" ? this.txtDescription.Text : fileName;
 
             using (var msIn = new MemoryStream(imageBytes))
@@ -408,6 +623,21 @@ namespace EMR_Win.UI
                 {
                     fileSr = Convert.ToInt32(UtilitySql.fExecSql("Select Count(*) From PD_Photo_MedicalDischargeRecord_Tmp Where UserID=" + UtilitySystem.Sys_UserID)) + 1;
 
+                    this.txtDocID.Text = this.txtDocID.Text != "" ? this.txtDocID.Text : "0";
+                    int docId = Convert.ToInt32(this.txtDocID.Text);
+                    string NewDocID = "0";
+
+                    Object[] paramTran = { "DocID", NewDocID };
+                    UtilitySql.ReturnProcedure("GetLastID", paramTran);
+                    NewDocID = paramTran[1].ToString();
+                    UtilitySystem.Sys_DocID = Convert.ToInt32(NewDocID);
+                    this.txtDocID.Text = NewDocID;
+                    docId = Convert.ToInt32(NewDocID);
+
+                    string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + iDocTypeID);
+                    DocShort = DocShort == "" ? "I" : DocShort;
+                    string NewDocNo = DocShort + "-" + NewDocID;
+
                     string queryInsert = "INSERT INTO PD_Photo_Tmp (DocID, DocTypeID, DocDate, DocNo, ConsultID, PatientID, " +
                                 " PhotoSr, Description, Photo, MultiSelected, MainSelected, UserID, Updated) " +
                                 " VALUES (@DocID, @DocTypeID, @DocDate, @DocNo, @ConsultID, @PatientID, " +
@@ -415,7 +645,8 @@ namespace EMR_Win.UI
 
                     using (SqlCommand command = new SqlCommand(queryInsert, connection))
                     {
-                        command.Parameters.AddWithValue("@DocID", this.txtDocID.Text);
+                        command.Parameters.AddWithValue("@DocID", NewDocID);
+                        command.Parameters.AddWithValue("@DocNo", NewDocNo);
                         command.Parameters.AddWithValue("@DocTypeID", iDocTypeID);
                         command.Parameters.AddWithValue("@DocDate", this.dtpDocDT.Value.ToString("dd-MMM-yyyy"));
                         command.Parameters.AddWithValue("@DocNo", this.txtDocNo.Text);
@@ -448,6 +679,8 @@ namespace EMR_Win.UI
                         command.ExecuteNonQuery();
                     }
                 }
+
+                UtilitySql.AppendProcedure("PD_Photo_Confirm", UtilitySystem.Sys_ConsultID, this.txtDocID.Text, UtilitySystem.Sys_UserID);
             }
             return fileSr;
         }
@@ -537,5 +770,9 @@ namespace EMR_Win.UI
             }
         }
 
+        private void btnSaveImage_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

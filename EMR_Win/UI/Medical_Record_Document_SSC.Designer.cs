@@ -705,7 +705,7 @@ namespace EMR_Win.UI
             // 
             // txtConsultID
             // 
-            this.txtConsultID.Location = new System.Drawing.Point(46, 80);
+            this.txtConsultID.Location = new System.Drawing.Point(46, 67);
             this.txtConsultID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtConsultID.Name = "txtConsultID";
             this.txtConsultID.Size = new System.Drawing.Size(26, 33);
@@ -713,7 +713,7 @@ namespace EMR_Win.UI
             // 
             // txtDocTypeID
             // 
-            this.txtDocTypeID.Location = new System.Drawing.Point(19, 80);
+            this.txtDocTypeID.Location = new System.Drawing.Point(19, 67);
             this.txtDocTypeID.Margin = new System.Windows.Forms.Padding(1, 2, 1, 2);
             this.txtDocTypeID.Name = "txtDocTypeID";
             this.txtDocTypeID.Size = new System.Drawing.Size(26, 33);

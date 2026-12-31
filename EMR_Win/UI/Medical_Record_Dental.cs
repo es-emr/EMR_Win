@@ -880,5 +880,17 @@ namespace EMR_Win.UI
         {
             lbAppointment.Font = new Font(lbAppointment.Font, FontStyle.Regular);
         }
+
+        public void Left_Show_Hide(bool vStatus)
+        {
+            if (vStatus)
+            {
+                panelLeft.Width = 338;
+            }
+            else
+            {
+                panelLeft.Width = 0;
+            }
+        }
     }
 }

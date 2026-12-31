@@ -1535,5 +1535,37 @@ namespace EMR_Win.UI
                 }
             }
         }
+
+        private void lblTitle_DoubleClick(object sender, EventArgs e)
+        {
+            if (lblTitle.Tag == "1")
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(false);
+                }
+                lblTitle.Tag = "2";
+                lblTitle.Text = ">> " + lblTitle.Text.Substring(3);
+            }
+            else
+            {
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Left_Show_Hide(true);
+                }
+                lblTitle.Tag = "1";
+                lblTitle.Text = "<< " + lblTitle.Text.Substring(3);
+            }
+        }
+
+        private void lblTitle_MouseHover(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Underline);
+        }
+
+        private void lblTitle_MouseLeave(object sender, EventArgs e)
+        {
+            lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
+        }
     }
 }

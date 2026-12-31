@@ -153,13 +153,13 @@ namespace EMR_Win.UI
                 gradientHeader.Angle = 90f;
 
                 // gPanelInfo
-                gradientPanel2.Color1 = Color.Azure;
-                gradientPanel2.Color2 = Color.CadetBlue;
-                gradientPanel2.Angle = 90f;
+                gPanelObservation.Color1 = Color.Azure;
+                gPanelObservation.Color2 = Color.CadetBlue;
+                gPanelObservation.Angle = 90f;
 
-                gradientPanel3.Color1 = Color.Azure;
-                gradientPanel3.Color2 = Color.CadetBlue;
-                gradientPanel3.Angle = 90f;
+                gPanelConsultation.Color1 = Color.Azure;
+                gPanelConsultation.Color2 = Color.CadetBlue;
+                gPanelConsultation.Angle = 90f;
 
                 gradientPanelLabResult.Color1 = Color.Azure;
                 gradientPanelLabResult.Color2 = Color.CadetBlue;

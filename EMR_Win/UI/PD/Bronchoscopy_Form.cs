@@ -37,6 +37,12 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Bronchoscopy_Form(int docId)
+        {
+            InitializeComponent();
+            _docId = docId;
+        }
+
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Bronchoscopy_EditInsert", 0, docId, UtilitySystem.Sys_UserID);

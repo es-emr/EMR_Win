@@ -36,6 +36,14 @@ namespace EMR_Win.UI.PD
             Load_Entry(_docId);
         }
 
+        public Patient_Summary_Form(int docId)
+        {
+            InitializeComponent();
+            lblTitle.Tag = "1";
+            _docId = docId;
+            Load_Entry(_docId);
+        }
+
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Summary_EditInsert", 0, docId, UtilitySystem.Sys_UserID);

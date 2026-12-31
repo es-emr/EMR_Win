@@ -41,6 +41,13 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public DBE_Form(int docId)
+        {
+            InitializeComponent();
+            lblTitle.Tag = "1";
+            _docId = docId;
+        }
+
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_DBE_EditInsert", 0, docId, UtilitySystem.Sys_UserID);

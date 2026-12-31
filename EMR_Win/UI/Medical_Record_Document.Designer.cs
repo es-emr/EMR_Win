@@ -559,7 +559,6 @@ namespace EMR_Win.UI
             this.trvDoc.TabIndex = 42;
             this.trvDoc.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.trvDoc_AfterSelect);
             this.trvDoc.MouseClick += new System.Windows.Forms.MouseEventHandler(this.trvDoc_MouseClick);
-            this.trvDoc.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.trvDoc_MouseDoubleClick);
             // 
             // panelLeftFillTop
             // 

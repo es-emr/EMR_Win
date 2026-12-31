@@ -51,8 +51,14 @@ namespace EMR_Win.UI.PD
         {
             InitializeComponent();
             Initialize_Chart();
-
             _parent = parent;
+            _docId = docId;
+        }
+
+        public Radiographic_Exam(int docId)
+        {
+            InitializeComponent();
+            Initialize_Chart();
             _docId = docId;
         }
 

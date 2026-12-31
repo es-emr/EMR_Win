@@ -67,6 +67,15 @@ namespace EMR_Win.UI.PD
             Load_Entry(_patientId);
         }
 
+        public Treatment_Chart(int patientId)
+        {
+            InitializeComponent();
+            Default_Load();
+            Init_Chart();
+            _patientId = patientId;
+            Load_Entry(_patientId);
+        }
+
         private void Init_Chart()
         {
             chartDiabetes = new Chart

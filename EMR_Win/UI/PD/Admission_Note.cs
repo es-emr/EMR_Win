@@ -53,6 +53,12 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Admission_Note(int docId)
+        {
+            InitializeComponent();
+            _docId = docId;
+        }
+
         public void Load_Entry(int docId)
         {
             UtilitySql.AppendProcedure("PD_Admission_Note_EditInsert", docId, UtilitySystem.Sys_UserID);

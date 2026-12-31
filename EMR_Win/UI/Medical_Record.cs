@@ -84,6 +84,7 @@ namespace EMR_Win.UI
             this.picLogo.BackgroundImage = Image.FromFile(UtilitySystem.LogoPath);
 
             Load_Setting();
+            Load_Buttons(false);
 
             DateTime dtFrom, dtTo;
             dtFrom = DateTime.Today;
@@ -478,8 +479,9 @@ namespace EMR_Win.UI
             }
         }
 
-        private void Fill_Tree()
+        public void Fill_Tree()
         {
+            this.txtPatientID.Text = this.txtPatientID.Text != "" ? this.txtPatientID.Text : "0";
             this.trvDoc.Nodes.Clear();
             string vKey, vText;
 
@@ -487,24 +489,43 @@ namespace EMR_Win.UI
             vText = "Patient Documents";
 
             TreeNode nodeParent = trvDoc.Nodes.Add(vKey, vText);
+            nodeParent.ForeColor = Color.DodgerBlue;
 
             dtTreeParent = new DataTable();
             dtTreeParent = UtilitySql.GetDataTable("Select * From [Category] Where isnull(Active,0)<>0 Order By CategoryDesp", fillOptions.normal);
 
             dtTreeChild = new DataTable();
 
-            TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+            //TreeNode nodeSummray = trvDoc.Nodes.Add("p-0", "Summary Form");
+            TreeNode nodeChild;
 
+            bool templateExist = false;
             foreach (DataRow parent in dtTreeParent.Rows)
             {
+                templateExist = Convert.ToBoolean(parent["TemplateExist"]);
+
                 nodeParent = trvDoc.Nodes.Add("p-" + parent["Category_ID"].ToString(), parent["CategoryDesp"].ToString());
+                if (templateExist)
+                {
+                    nodeParent.ForeColor = Color.MediumVioletRed;
+                }
 
                 dtTreeChild = UtilitySql.GetDataTable("Select *, convert(char(11),DocDate,13) + '-' + isnull(DocNo,DocID) As Desp " +
                                                     " From EMR_IMG..[PD_Photo] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
                                                     " Order By DocDate,DocNo", fillOptions.normal);
                 foreach (DataRow child in dtTreeChild.Rows)
                 {
-                    nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                    nodeChild = nodeParent.Nodes.Add("c-" + child["DocID"].ToString(), child["Desp"].ToString());
+                    nodeChild.ForeColor = Color.DarkBlue;
+                }
+
+                dtTreeChild = UtilitySql.GetDataTable("Select DocID, DocDate, DocNo " +
+                                                    " From [Patient_Documents] Where DocTypeID=" + parent["Category_ID"].ToString() + " And PatientID=" + this.txtPatientID.Text +
+                                                    " Order By DocDate,DocNo", fillOptions.normal);
+                foreach (DataRow child in dtTreeChild.Rows)
+                {
+                    nodeChild = nodeParent.Nodes.Add("d-" + child["DocID"].ToString(), child["DocNo"].ToString());
+                    nodeChild.ForeColor = Color.DarkGreen;
                 }
             }
 
@@ -513,7 +534,7 @@ namespace EMR_Win.UI
             //    ColorNodes(rootNode, Color.MediumVioletRed, Color.DodgerBlue);
             //}
 
-            ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
+            //ColorNodes(nodeSummray, Color.MediumVioletRed, Color.DodgerBlue);
 
             trvDoc.ExpandAll();
         }
@@ -822,12 +843,22 @@ namespace EMR_Win.UI
                 Fill_Tree();
 
                 Load_BMI_Condition();
+
+                Load_Buttons(true);
             }
             else
             {
                 MessageBox.Show("Patient Not Found!");
             }
 
+        }
+
+        private void Load_Buttons(bool vStatus)
+        {
+            btnAddScan.Enabled = vStatus;
+            btnAddDoc.Enabled = vStatus;
+            btnPrint.Enabled = vStatus;
+            btnTrashBin.Enabled = vStatus;
         }
 
         private void Load_BMI_Condition()
@@ -2160,6 +2191,25 @@ namespace EMR_Win.UI
 
         private void btnAddScan_Click(object sender, EventArgs e)
         {
+            string eKey = trvDoc.SelectedNode.Name;
+            if (eKey.StartsWith("p-"))
+            {
+                this.txtDocTypeID.Text = eKey.Substring(2);
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+            }
+            else
+            {
+                var vArray = eKey.Split('-');
+                this.txtDocID.Text = vArray[1];
+                this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
+                this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
+
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+            }
+
             Form frmPopup = new Image_Document();
             frmPopup.ShowDialog();
         }
@@ -2257,7 +2307,212 @@ namespace EMR_Win.UI
 
         private void btnAddDoc_Click(object sender, EventArgs e)
         {
+            int vNewID = 0;
 
+            string eKey = trvDoc.SelectedNode.Name;
+            if (eKey.StartsWith("p-"))
+            {
+                //Object[] param = { "DocID", vNewID };
+                //UtilitySql.ReturnProcedure("GetLastID", param);
+                //vNewID = Int32.Parse(param[1].ToString());
+
+                //UtilitySystem.Sys_DocID = vNewID;
+                //txtDocID.Text = vNewID.ToString();
+
+                this.txtDocTypeID.Text = eKey.Substring(2);
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+
+                Load_Entry_Form(UtilitySystem.Sys_DocTypeID);
+            }
+            else
+            {
+                var vArray = eKey.Split('-');
+                this.txtDocID.Text = vArray[1];
+                this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
+                this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
+
+                //Object[] param = { "DocID", vNewID };
+                //UtilitySql.ReturnProcedure("GetLastID", param);
+                //vNewID = Int32.Parse(param[1].ToString());
+
+                //UtilitySystem.Sys_DocID = vNewID;
+                //txtDocID.Text = vNewID.ToString();
+
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+
+                Load_Entry_Form(UtilitySystem.Sys_DocTypeID);
+            }
+        }
+
+        private void Load_Entry_Form(int iDocTypeID)
+        {
+
+            this.txtDocTypeID.Text = iDocTypeID.ToString();
+
+            foreach (Form children in this.MdiChildren)
+            {
+                children.Close();
+            }
+
+            string strPatientID = txtPatientID.Text;
+            strPatientID = strPatientID != "" ? strPatientID : "0";
+            int iPatientID = Convert.ToInt32(strPatientID);
+
+            UtilitySystem.Sys_DocID = UtilitySystem.Sys_DocID > 0 ? UtilitySystem.Sys_DocID : 0;
+            string strConsultID = UtilitySql.fExecSql("Select ConsultID From Patient_Documents Where DocID=" + UtilitySystem.Sys_DocID);
+            strConsultID = strConsultID != "" ? strConsultID : "0";
+            UtilitySystem.Sys_ConsultID = Convert.ToInt32(strConsultID);
+
+            switch (iDocTypeID)
+            {
+                case 2:
+                    Form frm2 = new EMR_Win.UI.PD.Emergency_Service_Record(UtilitySystem.Sys_DocID);
+                    frm2.ShowDialog();
+                    frm2.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 3:
+                    Form frm3 = new EMR_Win.UI.PD.Admission_Note(UtilitySystem.Sys_DocID);
+                    frm3.ShowDialog();
+                    frm3.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 5:
+                    Form frm5 = new EMR_Win.UI.PD.Treatment_Chart(UtilitySystem.Sys_DocID);
+                    frm5.ShowDialog();
+                    frm5.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 6:
+                    Form frm6 = new EMR_Win.UI.PD.Progress_Note(UtilitySystem.Sys_DocID);
+                    frm6.ShowDialog();
+                    frm6.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 9:
+                    Form frm9 = new EMR_Win.UI.PD.Operation_Note(UtilitySystem.Sys_DocID);
+                    frm9.ShowDialog();
+                    frm9.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 17:
+                    Form frm17 = new EMR_Win.UI.PD.Anaesthetic_Record_Sheet(UtilitySystem.Sys_DocID);
+                    frm17.ShowDialog();
+                    frm17.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 18:
+                    Form frm18 = new EMR_Win.UI.PD.Pre_Operation_Check_List(UtilitySystem.Sys_DocID);
+                    frm18.ShowDialog();
+                    frm18.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 50:
+                    Form frm50 = new EMR_Win.UI.PD.Diabetes_Control_Chart(UtilitySystem.Sys_PatientID);
+                    frm50.ShowDialog();
+                    frm50.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 56:
+                case 101:
+                    Form frm56 = new EMR_Win.UI.PD.Colonoscopy_Form(UtilitySystem.Sys_DocID);
+                    frm56.ShowDialog();
+                    frm56.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 60:
+                    Form frm60 = new EMR_Win.UI.PD.Bronchoscopy_Form(UtilitySystem.Sys_DocID);
+                    frm60.ShowDialog();
+                    frm60.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 73:
+                    Form frm73 = new EMR_Win.UI.PD.RBS_Chart(UtilitySystem.Sys_PatientID);
+                    frm73.ShowDialog();
+                    frm73.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 74:
+                    Form frm74 = new EMR_Win.UI.PD.Radiographic_Exam(UtilitySystem.Sys_DocID);
+                    frm74.ShowDialog();
+                    frm74.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 100:
+                    Form frm100 = new EMR_Win.UI.PD.Gastroscopy_Form(UtilitySystem.Sys_DocID);
+                    frm100.ShowDialog();
+                    frm100.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 59:
+                    Form frm59 = new EMR_Win.UI.PD.Colposcopy_Form(UtilitySystem.Sys_DocID);
+                    frm59.ShowDialog();
+                    frm59.WindowState = FormWindowState.Maximized;
+
+
+                    break;
+
+                case 102:
+                    Form frm102 = new EMR_Win.UI.PD.ERCP_Form(UtilitySystem.Sys_DocID);
+                    frm102.ShowDialog();
+                    frm102.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 103:
+                    Form frm103 = new EMR_Win.UI.PD.DBE_Form(UtilitySystem.Sys_DocID);
+                    frm103.ShowDialog();
+                    frm103.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 104:
+                    Form frm104 = new EMR_Win.UI.PD.EUS_Form(UtilitySystem.Sys_DocID);
+                    frm104.ShowDialog();
+                    frm104.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 105:
+                    Form frm105 = new EMR_Win.UI.PD.Patient_Summary_Form(UtilitySystem.Sys_DocID);
+                    frm105.ShowDialog();
+                    frm105.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 106:
+                    Form frm106 = new EMR_Win.UI.PD.Medical_Discharge_Record(UtilitySystem.Sys_DocID);
+                    frm106.ShowDialog();
+                    frm106.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                case 109:
+                    Form frm109 = new EMR_Win.UI.PD.Patient_Record_Form(UtilitySystem.Sys_DocID);
+                    frm109.ShowDialog();
+                    frm109.WindowState = FormWindowState.Maximized;
+
+                    break;
+
+                default:
+                    break;
+            }
         }
 
         private void btnTrashBin_Click(object sender, EventArgs e)
@@ -2718,6 +2973,78 @@ namespace EMR_Win.UI
         private void btnPrint_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void trvDoc_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                //trvDoc_AfterSelect(sender, e);
+                contextMenuStripDocument.Show(trvDoc, new Point(e.X, e.Y));
+            }
+        }
+
+        private void contextMenuStripDocument_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            // Get the exact text of the clicked option
+            string selectedText = e.ClickedItem.Text;
+
+            // Use a switch statement to run different code for each option
+            switch (selectedText)
+            {
+                case "New &Scan":
+                    btnAddScan_Click(sender, e);
+                    break;
+
+                case "New &Document":
+                    btnAddDoc_Click(sender, e);
+                    break;
+
+                case "&Print":
+                    btnPrint_Click(sender, e);
+                    break;
+
+                case "&Delete":
+                    btnTrashBin_Click(sender, e);
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown option clicked.");
+                    break;
+            }
+        }
+
+        private void trvDoc_DoubleClick(object sender, EventArgs e)
+        {
+            string strNodeKey = "", strNodeText = "";
+            int GetCategory = 0, GetDoc = 0;
+            string vCategory = "", vDoc = "";
+
+            if (trvDoc.SelectedNode == null) { return; }
+
+            try
+            {
+                this.txtDocID.Text = "0";
+
+                string eKey = trvDoc.SelectedNode.Name;
+                if (!eKey.StartsWith("p-"))
+                {
+                    this.txtDocID.Text = eKey.Substring(2);
+                    this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
+                    this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                    this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
+                    UtilitySystem.Sys_DocID = Convert.ToInt32(this.txtDocID.Text);
+                    UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+
+                    UtilitySql.AppendProcedure("Paitent_Documents_EditInsert", this.txtDocID.Text, UtilitySystem.Sys_UserID);
+                    Load_Entry_Form(UtilitySystem.Sys_DocTypeID);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
+            }
         }
     }
 }   

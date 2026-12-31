@@ -111,6 +111,12 @@ namespace EMR_Win.UI.PD
             _docId = docId;
         }
 
+        public Medical_Discharge_Record(int docId)
+        {
+            InitializeComponent();
+            _docId = docId;
+        }
+
         public Medical_Discharge_Record(Medical_Record_Document_SSC parent)
         {
             InitializeComponent();
@@ -1821,7 +1827,15 @@ namespace EMR_Win.UI.PD
             btnExpand.Visible = true;
             btnExpand.Focus();
             btnCollapse.Visible = false;
-            _parent.panelLeft.Width = 0;
+
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(false);
+            }
+            if (_parentSSC != null && !_parentSSC.IsDisposed && _parentSSC.IsHandleCreated)
+            {
+                _parentSSC.panelLeft.Width = 0;
+            }
         }
 
         private void btnExpand_Click(object sender, EventArgs e)
@@ -1829,7 +1843,15 @@ namespace EMR_Win.UI.PD
             btnCollapse.Visible = true;
             btnCollapse.Focus();
             btnExpand.Visible = false;
-            _parent.panelLeft.Width = 380;
+
+            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            {
+                _parent.Left_Show_Hide(true);
+            }
+            if (_parentSSC != null && !_parentSSC.IsDisposed && _parentSSC.IsHandleCreated)
+            {
+                _parentSSC.panelLeft.Width = 380;
+            }
         }
 
         private void cboMState_SelectedValueChanged(object sender, EventArgs e)

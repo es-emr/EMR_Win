@@ -330,7 +330,6 @@ namespace EMR_Win.UI
             {
                 panelLeft.Width = 0;
             }
-            
         }
 
         public void Fill_Tree()
@@ -1043,6 +1042,25 @@ namespace EMR_Win.UI
 
         private void btnAddScan_Click(object sender, EventArgs e)
         {
+            string eKey = trvDoc.SelectedNode.Name;
+            if (eKey.StartsWith("p-"))
+            {
+                this.txtDocTypeID.Text = eKey.Substring(2);
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+            }
+            else
+            {
+                var vArray = eKey.Split('-');
+                this.txtDocID.Text = vArray[1];
+                this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
+                this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
+
+                UtilitySystem.Sys_DocID = 0;
+                UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
+            }
+
             Form frmPopup = new Image_Document();
             frmPopup.ShowDialog();
         }
@@ -1067,9 +1085,10 @@ namespace EMR_Win.UI
 
                 Set_Entry_Form(UtilitySystem.Sys_DocTypeID);
             }
-            else if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
+            else
             {
-                this.txtDocID.Text = eKey.Substring(2);
+                var vArray = eKey.Split('-');
+                this.txtDocID.Text = vArray[1];
                 this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
                 this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
                 this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
@@ -1120,7 +1139,7 @@ namespace EMR_Win.UI
                 this.txtDocID.Text = "0";
 
                 string eKey = e.Node.Name;
-                if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
+                if (!eKey.StartsWith("p-"))
                 {
                     this.txtDocID.Text = eKey.Substring(2);
                     this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
@@ -1176,37 +1195,6 @@ namespace EMR_Win.UI
                 default:
                     MessageBox.Show("Unknown option clicked.");
                     break;
-            }
-        }
-
-        private void trvDoc_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            string strNodeKey = "", strNodeText = "";
-            int GetCategory = 0, GetDoc = 0;
-            string vCategory = "", vDoc = "";
-
-            try
-            {
-                this.txtDocID.Text = "0";
-
-                string eKey = trvDoc.SelectedNode.Name;
-                if ((eKey.StartsWith("c-")) || (eKey.StartsWith("d-")))
-                {
-                    this.txtDocID.Text = eKey.Substring(2);
-                    this.txtDocID.Text = txtDocID.Text != "" ? txtDocID.Text : "0";
-                    this.txtDocTypeID.Text = UtilitySql.fExecSql("Select DocTypeID From Patient_Documents Where DocID=" + this.txtDocID.Text);
-                    this.txtDocTypeID.Text = txtDocTypeID.Text != "" ? txtDocTypeID.Text : "0";
-                    UtilitySystem.Sys_DocID = Convert.ToInt32(this.txtDocID.Text);
-                    UtilitySystem.Sys_DocTypeID = Convert.ToInt32(this.txtDocTypeID.Text);
-
-                    UtilitySql.AppendProcedure("Paitent_Documents_EditInsert", this.txtDocID.Text, UtilitySystem.Sys_UserID);
-                    Set_Entry_Form(UtilitySystem.Sys_DocTypeID);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
         }
     }

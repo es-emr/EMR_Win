@@ -77,8 +77,8 @@ namespace EMR_Win.UI
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.splitLeftRight = new System.Windows.Forms.SplitContainer();
             this.pnlEntryArea = new EMR_Win.Controls.GradientPanel();
@@ -164,8 +164,8 @@ namespace EMR_Win.UI
             // splitMain.Panel2
             // 
             this.splitMain.Panel2.Controls.Add(this.pnlClinicalNotes);
-            this.splitMain.Size = new System.Drawing.Size(1384, 603);
-            this.splitMain.SplitterDistance = 1116;
+            this.splitMain.Size = new System.Drawing.Size(1370, 603);
+            this.splitMain.SplitterDistance = 1104;
             this.splitMain.TabIndex = 0;
             // 
             // splitLeftRight
@@ -182,13 +182,14 @@ namespace EMR_Win.UI
             // splitLeftRight.Panel2
             // 
             this.splitLeftRight.Panel2.Controls.Add(this.pnlGridArea);
-            this.splitLeftRight.Size = new System.Drawing.Size(1116, 603);
-            this.splitLeftRight.SplitterDistance = 660;
+            this.splitLeftRight.Size = new System.Drawing.Size(1104, 603);
+            this.splitLeftRight.SplitterDistance = 652;
             this.splitLeftRight.TabIndex = 0;
             // 
             // pnlEntryArea
             // 
             this.pnlEntryArea.Angle = 90F;
+            this.pnlEntryArea.AutoScroll = true;
             this.pnlEntryArea.Color1 = System.Drawing.Color.White;
             this.pnlEntryArea.Color2 = System.Drawing.Color.White;
             this.pnlEntryArea.Controls.Add(this.lblEntryTitle);
@@ -213,7 +214,7 @@ namespace EMR_Win.UI
             this.pnlEntryArea.Location = new System.Drawing.Point(373, 0);
             this.pnlEntryArea.Name = "pnlEntryArea";
             this.pnlEntryArea.Padding = new System.Windows.Forms.Padding(6);
-            this.pnlEntryArea.Size = new System.Drawing.Size(287, 603);
+            this.pnlEntryArea.Size = new System.Drawing.Size(279, 603);
             this.pnlEntryArea.TabIndex = 0;
             // 
             // lblEntryTitle
@@ -223,7 +224,7 @@ namespace EMR_Win.UI
             this.lblEntryTitle.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEntryTitle.Location = new System.Drawing.Point(6, 6);
             this.lblEntryTitle.Name = "lblEntryTitle";
-            this.lblEntryTitle.Size = new System.Drawing.Size(275, 27);
+            this.lblEntryTitle.Size = new System.Drawing.Size(267, 27);
             this.lblEntryTitle.TabIndex = 0;
             this.lblEntryTitle.Text = "CHARTING ENTRY";
             // 
@@ -468,15 +469,15 @@ namespace EMR_Win.UI
             this.pnlGridArea.Location = new System.Drawing.Point(0, 0);
             this.pnlGridArea.Name = "pnlGridArea";
             this.pnlGridArea.Padding = new System.Windows.Forms.Padding(6);
-            this.pnlGridArea.Size = new System.Drawing.Size(452, 603);
+            this.pnlGridArea.Size = new System.Drawing.Size(448, 603);
             this.pnlGridArea.TabIndex = 0;
             // 
             // dgvExamItems
             // 
             this.dgvExamItems.AllowUserToAddRows = false;
-            dataGridViewCellStyle31.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
-            dataGridViewCellStyle31.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvExamItems.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle31;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(224)))), ((int)(((byte)(223)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvExamItems.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvExamItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvExamItems.ColumnHeadersHeight = 30;
             this.dgvExamItems.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -484,12 +485,12 @@ namespace EMR_Win.UI
             this.dgvExamItems.MultiSelect = false;
             this.dgvExamItems.Name = "dgvExamItems";
             this.dgvExamItems.ReadOnly = true;
-            dataGridViewCellStyle32.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvExamItems.RowsDefaultCellStyle = dataGridViewCellStyle32;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvExamItems.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvExamItems.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvExamItems.RowTemplate.Height = 26;
             this.dgvExamItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvExamItems.Size = new System.Drawing.Size(440, 459);
+            this.dgvExamItems.Size = new System.Drawing.Size(436, 459);
             this.dgvExamItems.TabIndex = 0;
             this.dgvExamItems.SelectionChanged += new System.EventHandler(this.dgvExamItems_SelectionChanged);
             // 
@@ -507,7 +508,7 @@ namespace EMR_Win.UI
             this.pnlSummary.Location = new System.Drawing.Point(6, 489);
             this.pnlSummary.Name = "pnlSummary";
             this.pnlSummary.Padding = new System.Windows.Forms.Padding(6);
-            this.pnlSummary.Size = new System.Drawing.Size(440, 108);
+            this.pnlSummary.Size = new System.Drawing.Size(436, 108);
             this.pnlSummary.TabIndex = 1;
             // 
             // lblTotalPlanned
@@ -578,7 +579,7 @@ namespace EMR_Win.UI
             this.lblGridTitle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblGridTitle.Location = new System.Drawing.Point(6, 6);
             this.lblGridTitle.Name = "lblGridTitle";
-            this.lblGridTitle.Size = new System.Drawing.Size(440, 24);
+            this.lblGridTitle.Size = new System.Drawing.Size(436, 24);
             this.lblGridTitle.TabIndex = 2;
             this.lblGridTitle.Text = "VISIT PROCEDURES && DIAGNOSIS (Click row to edit)";
             // 
@@ -597,7 +598,7 @@ namespace EMR_Win.UI
             this.pnlClinicalNotes.Location = new System.Drawing.Point(0, 0);
             this.pnlClinicalNotes.Name = "pnlClinicalNotes";
             this.pnlClinicalNotes.Padding = new System.Windows.Forms.Padding(10);
-            this.pnlClinicalNotes.Size = new System.Drawing.Size(264, 603);
+            this.pnlClinicalNotes.Size = new System.Drawing.Size(262, 603);
             this.pnlClinicalNotes.TabIndex = 0;
             // 
             // txtHistory
@@ -609,7 +610,7 @@ namespace EMR_Win.UI
             this.txtHistory.Name = "txtHistory";
             this.txtHistory.ReadOnly = true;
             this.txtHistory.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtHistory.Size = new System.Drawing.Size(244, 329);
+            this.txtHistory.Size = new System.Drawing.Size(242, 329);
             this.txtHistory.TabIndex = 0;
             this.txtHistory.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtHistory_MouseUp);
             // 
@@ -620,7 +621,7 @@ namespace EMR_Win.UI
             this.lblHistory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblHistory.Location = new System.Drawing.Point(10, 242);
             this.lblHistory.Name = "lblHistory";
-            this.lblHistory.Size = new System.Drawing.Size(244, 22);
+            this.lblHistory.Size = new System.Drawing.Size(242, 22);
             this.lblHistory.TabIndex = 1;
             this.lblHistory.Text = "HISTORICAL DIAGNOSIS:";
             this.lblHistory.DoubleClick += new System.EventHandler(this.lblHistory_DoubleClick);
@@ -635,7 +636,7 @@ namespace EMR_Win.UI
             this.txtClinicalFindings.Multiline = true;
             this.txtClinicalFindings.Name = "txtClinicalFindings";
             this.txtClinicalFindings.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtClinicalFindings.Size = new System.Drawing.Size(244, 110);
+            this.txtClinicalFindings.Size = new System.Drawing.Size(242, 110);
             this.txtClinicalFindings.TabIndex = 2;
             this.txtClinicalFindings.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtClinicalFindings_MouseUp);
             // 
@@ -646,7 +647,7 @@ namespace EMR_Win.UI
             this.lblClinicalFindings.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblClinicalFindings.Location = new System.Drawing.Point(10, 110);
             this.lblClinicalFindings.Name = "lblClinicalFindings";
-            this.lblClinicalFindings.Size = new System.Drawing.Size(244, 22);
+            this.lblClinicalFindings.Size = new System.Drawing.Size(242, 22);
             this.lblClinicalFindings.TabIndex = 3;
             this.lblClinicalFindings.Text = "CLINICAL FINDINGS:";
             this.lblClinicalFindings.DoubleClick += new System.EventHandler(this.lblClinicalFindings_DoubleClick);
@@ -661,7 +662,7 @@ namespace EMR_Win.UI
             this.txtChiefComplaint.Multiline = true;
             this.txtChiefComplaint.Name = "txtChiefComplaint";
             this.txtChiefComplaint.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtChiefComplaint.Size = new System.Drawing.Size(244, 80);
+            this.txtChiefComplaint.Size = new System.Drawing.Size(242, 80);
             this.txtChiefComplaint.TabIndex = 4;
             this.txtChiefComplaint.MouseUp += new System.Windows.Forms.MouseEventHandler(this.txtChiefComplaint_MouseUp);
             // 
@@ -672,7 +673,7 @@ namespace EMR_Win.UI
             this.lblChiefComplaint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblChiefComplaint.Location = new System.Drawing.Point(10, 10);
             this.lblChiefComplaint.Name = "lblChiefComplaint";
-            this.lblChiefComplaint.Size = new System.Drawing.Size(244, 20);
+            this.lblChiefComplaint.Size = new System.Drawing.Size(242, 20);
             this.lblChiefComplaint.TabIndex = 5;
             this.lblChiefComplaint.Text = "CHIEF COMPLAINT:";
             this.lblChiefComplaint.DoubleClick += new System.EventHandler(this.lblChiefComplaint_DoubleClick);
@@ -702,7 +703,7 @@ namespace EMR_Win.UI
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Padding = new System.Windows.Forms.Padding(12, 8, 12, 8);
-            this.pnlHeader.Size = new System.Drawing.Size(1384, 78);
+            this.pnlHeader.Size = new System.Drawing.Size(1370, 78);
             this.pnlHeader.TabIndex = 1;
             // 
             // btnNewVisit
@@ -787,9 +788,12 @@ namespace EMR_Win.UI
             this.lblTitle.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.Location = new System.Drawing.Point(12, 6);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(388, 33);
+            this.lblTitle.Size = new System.Drawing.Size(411, 33);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "Dental Clinic - Patient Diagnosis && Exam Entry";
+            this.lblTitle.Text = "<< Dental Clinic - Patient Diagnosis && Exam Entry";
+            this.lblTitle.DoubleClick += new System.EventHandler(this.lblTitle_DoubleClick);
+            this.lblTitle.MouseLeave += new System.EventHandler(this.lblTitle_MouseLeave);
+            this.lblTitle.MouseHover += new System.EventHandler(this.lblTitle_MouseHover);
             // 
             // lblPatientInfo
             // 
@@ -854,7 +858,7 @@ namespace EMR_Win.UI
             // 
             // Dental_Exam_Entry
             // 
-            this.ClientSize = new System.Drawing.Size(1384, 681);
+            this.ClientSize = new System.Drawing.Size(1370, 681);
             this.Controls.Add(this.splitMain);
             this.Controls.Add(this.pnlHeader);
             this.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

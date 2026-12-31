@@ -98,12 +98,21 @@ namespace EMR_Win.UI
             btnSearch.Focus();
 
             if (UtilitySystem.Sys_DeptID == 2)
-            {
+            {                
+                rdoByDocument.Checked = true;
+
                 gboxByType.Visible = false;
                 groupBoxStatus.Visible = true;
 
                 dgvPatient.Visible = false;
                 dgvDocument.Visible = true;
+
+                bsPatient = new BindingSource();
+                dtPatient = new DataTable();
+
+                dtPatient = UtilitySql.GetDataTable("Select * From Patient_List_Tmp Where User_ID=" + UtilitySystem.Sys_UserID + " Order By REG_DATE, REGNO, U_ADMISSION_ID", fillOptions.normal);
+                bsPatient.DataSource = dtPatient;
+                dgvPatient.DataSource = bsPatient;
 
                 bsDocument = new BindingSource();
                 dtDocument = new DataTable();
@@ -118,6 +127,8 @@ namespace EMR_Win.UI
             }
             else if (UtilitySystem.Sys_DeptID == 6)
             {
+                rdoByRegister.Checked = true;
+
                 gboxByType.Visible = true;
                 groupBoxStatus.Visible = false;
 
@@ -148,6 +159,8 @@ namespace EMR_Win.UI
             }
             else
             {
+                rdoByRegister.Checked = true;
+
                 gboxByType.Visible = true;
                 groupBoxStatus.Visible = false;
 
@@ -954,7 +967,7 @@ namespace EMR_Win.UI
                 this.dgvDocument.Visible = false;
                 this.dgvAppointment.Visible = true;
             }
-            btnSearch_Click(sender, e);
+            //btnSearch_Click(sender, e);
         }
     }
 }

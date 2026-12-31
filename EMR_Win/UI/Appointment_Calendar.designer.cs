@@ -60,11 +60,6 @@ namespace EMR_Win.UI
             this.lblSearch = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dgvAppointments = new System.Windows.Forms.DataGridView();
-            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.label1 = new System.Windows.Forms.Label();
-            this.pnlTopFilter = new System.Windows.Forms.Panel();
-            this.lbGolfClub = new System.Windows.Forms.Label();
-            this.cboDoctor = new System.Windows.Forms.ComboBox();
             this.AppID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PatientID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AppDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -78,6 +73,11 @@ namespace EMR_Win.UI
             this.ContactNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ContactEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.label1 = new System.Windows.Forms.Label();
+            this.pnlTopFilter = new System.Windows.Forms.Panel();
+            this.lbGolfClub = new System.Windows.Forms.Label();
+            this.cboDoctor = new System.Windows.Forms.ComboBox();
             this.panelTop.SuspendLayout();
             this.panelBody.SuspendLayout();
             this.panelByCalendar.SuspendLayout();
@@ -90,6 +90,7 @@ namespace EMR_Win.UI
             // 
             // flowLayoutPanel1
             // 
+            this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(20, 0);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -214,7 +215,7 @@ namespace EMR_Win.UI
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 65);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1564, 47);
+            this.panelTop.Size = new System.Drawing.Size(1350, 47);
             this.panelTop.TabIndex = 15;
             // 
             // rdoByList
@@ -251,7 +252,7 @@ namespace EMR_Win.UI
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 112);
             this.panelBody.Name = "panelBody";
-            this.panelBody.Size = new System.Drawing.Size(1564, 823);
+            this.panelBody.Size = new System.Drawing.Size(1350, 823);
             this.panelBody.TabIndex = 16;
             // 
             // panelByCalendar
@@ -261,17 +262,18 @@ namespace EMR_Win.UI
             this.panelByCalendar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelByCalendar.Location = new System.Drawing.Point(0, 0);
             this.panelByCalendar.Name = "panelByCalendar";
-            this.panelByCalendar.Size = new System.Drawing.Size(1564, 823);
+            this.panelByCalendar.Size = new System.Drawing.Size(1350, 823);
             this.panelByCalendar.TabIndex = 128;
             // 
             // panelBodyFill
             // 
+            this.panelBodyFill.AutoScroll = true;
             this.panelBodyFill.Controls.Add(this.flowLayoutPanel1);
             this.panelBodyFill.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBodyFill.Location = new System.Drawing.Point(0, 22);
             this.panelBodyFill.Name = "panelBodyFill";
             this.panelBodyFill.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
-            this.panelBodyFill.Size = new System.Drawing.Size(1564, 801);
+            this.panelBodyFill.Size = new System.Drawing.Size(1350, 801);
             this.panelBodyFill.TabIndex = 9;
             // 
             // panelBodyTop
@@ -286,7 +288,7 @@ namespace EMR_Win.UI
             this.panelBodyTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelBodyTop.Location = new System.Drawing.Point(0, 0);
             this.panelBodyTop.Name = "panelBodyTop";
-            this.panelBodyTop.Size = new System.Drawing.Size(1564, 22);
+            this.panelBodyTop.Size = new System.Drawing.Size(1350, 22);
             this.panelBodyTop.TabIndex = 8;
             // 
             // panelByList
@@ -303,7 +305,7 @@ namespace EMR_Win.UI
             this.panelByList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelByList.Location = new System.Drawing.Point(0, 0);
             this.panelByList.Name = "panelByList";
-            this.panelByList.Size = new System.Drawing.Size(1564, 823);
+            this.panelByList.Size = new System.Drawing.Size(1350, 823);
             this.panelByList.TabIndex = 129;
             this.panelByList.Visible = false;
             // 
@@ -434,64 +436,9 @@ namespace EMR_Win.UI
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAppointments.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAppointments.Size = new System.Drawing.Size(1175, 714);
+            this.dgvAppointments.Size = new System.Drawing.Size(961, 714);
             this.dgvAppointments.TabIndex = 6;
             this.dgvAppointments.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAppointments_CellDoubleClick);
-            // 
-            // label1
-            // 
-            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(84)))), ((int)(((byte)(124)))));
-            this.label1.Location = new System.Drawing.Point(14, 11);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(276, 38);
-            this.label1.TabIndex = 127;
-            this.label1.Text = "Appointment Calendar";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.toolTip1.SetToolTip(this.label1, "Dbl Click To Current Month");
-            // 
-            // pnlTopFilter
-            // 
-            this.pnlTopFilter.Controls.Add(this.label1);
-            this.pnlTopFilter.Controls.Add(this.lbGolfClub);
-            this.pnlTopFilter.Controls.Add(this.cboDoctor);
-            this.pnlTopFilter.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTopFilter.Location = new System.Drawing.Point(0, 0);
-            this.pnlTopFilter.Name = "pnlTopFilter";
-            this.pnlTopFilter.Size = new System.Drawing.Size(1564, 65);
-            this.pnlTopFilter.TabIndex = 17;
-            // 
-            // lbGolfClub
-            // 
-            this.lbGolfClub.AutoSize = true;
-            this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbGolfClub.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lbGolfClub.Location = new System.Drawing.Point(368, 18);
-            this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lbGolfClub.Name = "lbGolfClub";
-            this.lbGolfClub.Size = new System.Drawing.Size(58, 27);
-            this.lbGolfClub.TabIndex = 22;
-            this.lbGolfClub.Text = "Doctor";
-            this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cboDoctor
-            // 
-            this.cboDoctor.BackColor = System.Drawing.Color.White;
-            this.cboDoctor.DropDownHeight = 217;
-            this.cboDoctor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboDoctor.DropDownWidth = 121;
-            this.cboDoctor.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboDoctor.ForeColor = System.Drawing.Color.Black;
-            this.cboDoctor.FormattingEnabled = true;
-            this.cboDoctor.IntegralHeight = false;
-            this.cboDoctor.ItemHeight = 27;
-            this.cboDoctor.Location = new System.Drawing.Point(434, 15);
-            this.cboDoctor.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.cboDoctor.MaxDropDownItems = 5;
-            this.cboDoctor.Name = "cboDoctor";
-            this.cboDoctor.Size = new System.Drawing.Size(277, 35);
-            this.cboDoctor.TabIndex = 21;
-            this.cboDoctor.SelectedValueChanged += new System.EventHandler(this.cboDoctor_SelectedValueChanged);
             // 
             // AppID
             // 
@@ -589,18 +536,73 @@ namespace EMR_Win.UI
             this.Remark.Name = "Remark";
             this.Remark.ReadOnly = true;
             // 
-            // Appointment_CalendarCalendar
+            // label1
+            // 
+            this.label1.Font = new System.Drawing.Font("Pyidaungsu", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(7)))), ((int)(((byte)(84)))), ((int)(((byte)(124)))));
+            this.label1.Location = new System.Drawing.Point(14, 11);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(276, 38);
+            this.label1.TabIndex = 127;
+            this.label1.Text = "Appointment Calendar";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.toolTip1.SetToolTip(this.label1, "Dbl Click To Current Month");
+            // 
+            // pnlTopFilter
+            // 
+            this.pnlTopFilter.Controls.Add(this.label1);
+            this.pnlTopFilter.Controls.Add(this.lbGolfClub);
+            this.pnlTopFilter.Controls.Add(this.cboDoctor);
+            this.pnlTopFilter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTopFilter.Location = new System.Drawing.Point(0, 0);
+            this.pnlTopFilter.Name = "pnlTopFilter";
+            this.pnlTopFilter.Size = new System.Drawing.Size(1350, 65);
+            this.pnlTopFilter.TabIndex = 17;
+            // 
+            // lbGolfClub
+            // 
+            this.lbGolfClub.AutoSize = true;
+            this.lbGolfClub.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbGolfClub.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lbGolfClub.Location = new System.Drawing.Point(368, 18);
+            this.lbGolfClub.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbGolfClub.Name = "lbGolfClub";
+            this.lbGolfClub.Size = new System.Drawing.Size(58, 27);
+            this.lbGolfClub.TabIndex = 22;
+            this.lbGolfClub.Text = "Doctor";
+            this.lbGolfClub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // cboDoctor
+            // 
+            this.cboDoctor.BackColor = System.Drawing.Color.White;
+            this.cboDoctor.DropDownHeight = 217;
+            this.cboDoctor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDoctor.DropDownWidth = 121;
+            this.cboDoctor.Font = new System.Drawing.Font("Pyidaungsu", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboDoctor.ForeColor = System.Drawing.Color.Black;
+            this.cboDoctor.FormattingEnabled = true;
+            this.cboDoctor.IntegralHeight = false;
+            this.cboDoctor.ItemHeight = 27;
+            this.cboDoctor.Location = new System.Drawing.Point(434, 15);
+            this.cboDoctor.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.cboDoctor.MaxDropDownItems = 5;
+            this.cboDoctor.Name = "cboDoctor";
+            this.cboDoctor.Size = new System.Drawing.Size(277, 35);
+            this.cboDoctor.TabIndex = 21;
+            this.cboDoctor.SelectedValueChanged += new System.EventHandler(this.cboDoctor_SelectedValueChanged);
+            // 
+            // Appointment_Calendar
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 27F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1564, 935);
+            this.ClientSize = new System.Drawing.Size(1350, 935);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.pnlTopFilter);
             this.Font = new System.Drawing.Font("Pyidaungsu", 12F);
             this.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
-            this.Name = "Appointment_CalendarCalendar";
+            this.Name = "Appointment_Calendar";
             this.Text = "Appointment Calendar";
             this.Load += new System.EventHandler(this.Appointment_Calendar_Load);
             this.panelTop.ResumeLayout(false);
