@@ -439,7 +439,7 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Delete From PD_Operation_Note_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
             UtilitySql.ExecSql("Insert Into PD_Operation_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vDocNo + ", '" + vDocNo + "', 9, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+                   "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", '" + vDocNo + "', 9, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
             Reload_Data();
         }

@@ -234,8 +234,18 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql("Delete From PD_Bronchoscopy_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_Bronchoscopy_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 60, " + vNewID + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            string defaultConsent = "Informed consent was obtained from the patient. The patient understood, read and signed the consent form after being explained \nby the medical officer about the benefits and risks of the procedure.";
+            string defaultPreparation = "Vital signs are monitored (Temp, BP, PR, SPO2) and the bowels preparations were done.";
+
+            string sqlInsert =
+                "Insert Into PD_Bronchoscopy_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, PatientID, Consent, Preparation, UserID, Updated) " +
+                "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 60, " + vNewID + ", '" + vDocNo + "', " +
+                "cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " +
+                "N'" + defaultConsent.Replace("'", "''") + "', " +
+                "N'" + defaultPreparation.Replace("'", "''") + "', " +
+                UtilitySystem.Sys_UserID + ", 1)";
+
+            UtilitySql.ExecSql(sqlInsert);
 
             UtilitySql.ExecSql("Update PD_Bronchoscopy_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID] " +
                                 " From PD_Bronchoscopy_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +

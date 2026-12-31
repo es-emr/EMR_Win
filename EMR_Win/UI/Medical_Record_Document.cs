@@ -113,6 +113,15 @@ namespace EMR_Win.UI
 
                     break;
 
+                case 61:
+                    Form frm61 = new EMR_Win.UI.PD.OGDS_Form(this, UtilitySystem.Sys_DocID);
+                    frm61.MdiParent = this;
+                    frm61.Dock = DockStyle.Fill;
+                    frm61.Show();
+                    frm61.WindowState = FormWindowState.Maximized;
+
+                    break;
+
                 case 56:
                 case 101:
                     Form frm56 = new EMR_Win.UI.PD.Colonoscopy_Form(this, UtilitySystem.Sys_DocID);

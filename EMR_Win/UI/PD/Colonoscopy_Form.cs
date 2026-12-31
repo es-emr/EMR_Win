@@ -225,7 +225,7 @@ namespace EMR_Win.UI.PD
                 panelBody.Enabled = true;
             }
 
-            Reload_Data();
+           
         }
 
         private void LoadImagesFromDatabase()
@@ -581,7 +581,7 @@ namespace EMR_Win.UI.PD
                 vImgPath = UtilitySystem.Sys_ImagePath + @"\Button\down-arrow-2.png";
                 this.btnUpDown.BackgroundImage = new Bitmap(vImgPath);
                 this.btnUpDown.Tag = "2";
-                this.splitContainerBody.SplitterDistance = 0;
+                this.splitContainerBody.SplitterDistance = 41;
             }
             else
             {

@@ -12,10 +12,14 @@ namespace EMR_Win.UI.PD
 {
     public partial class OGDS_Form : Form
     {
+        private const int DocTypeID = 61;
+
         Medical_Record_Document _parent;
         int _docId;
         DataTable dtEntryTmp;
         BindingSource bsEntryTmp;
+        private bool _isLoading = false;
+        private bool _isDirty = false;
 
         public void Customize_Theme()
         {
@@ -30,8 +34,6 @@ namespace EMR_Win.UI.PD
                 gradientPanelBody.Color1 = Color.Azure;
                 gradientPanelBody.Color2 = Color.CadetBlue;
                 gradientPanelBody.Angle = 90f;
-
-
             }
             catch (Exception ex)
             {
@@ -68,7 +70,9 @@ namespace EMR_Win.UI.PD
 
         private void lblTitle_DoubleClick(object sender, EventArgs e)
         {
-            if (lblTitle.Tag == "1")
+            if (lblTitle.Text.Length <= 3) return;
+
+            if (lblTitle.Tag != null && lblTitle.Tag.ToString() == "1")
             {
                 if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
                 {
@@ -98,115 +102,196 @@ namespace EMR_Win.UI.PD
             lblTitle.Font = new Font(lblTitle.Font, FontStyle.Bold);
         }
 
-        private void checkBox2_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void OGDS_Form_Load(object sender, EventArgs e)
         {
             Customize_Theme();
             Default_Load();
+
             if (_docId > 0)
             {
                 Load_Entry(_docId);
             }
             else
             {
-                btnNew_Click(sender, e);
+                CreateNewEntry(false); // Form စဖွင့်ချိန် Save Changes? မမေးစေရန်
             }
         }
 
         private void Default_Load()
         {
-            string sqlDoctor = "Select 0 As Person_ID, '' As Person_Name Union Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name";
+            _isLoading = true;
+            try
+            {
+                string sqlDoctor = "Select 0 As Person_ID, '' As Person_Name Union Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name";
 
-            this.cboANAdmittedBy.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
-            this.cboANAdmittedBy.ValueMember = "Person_ID";
-            this.cboANAdmittedBy.DisplayMember = "Person_Name";
+                this.cboANAdmittedBy.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
+                this.cboANAdmittedBy.ValueMember = "Person_ID";
+                this.cboANAdmittedBy.DisplayMember = "Person_Name";
 
-            this.cboANSpecialIncharge.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
-            this.cboANSpecialIncharge.ValueMember = "Person_ID";
-            this.cboANSpecialIncharge.DisplayMember = "Person_Name";
+                this.cboANSpecialIncharge.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
+                this.cboANSpecialIncharge.ValueMember = "Person_ID";
+                this.cboANSpecialIncharge.DisplayMember = "Person_Name";
 
-            dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID= 61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryTmp = new BindingSource();
-            bsEntryTmp.DataSource = dtEntryTmp;
+                dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Tmp Where DocTypeID=" + DocTypeID + " And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                bsEntryTmp = new BindingSource();
+                bsEntryTmp.DataSource = dtEntryTmp;
 
-            Bind_Data();
+                Bind_Data();
+            }
+            finally
+            {
+                _isLoading = false;
+            }
+        }
+
+        private int GetCurrentInt(string columnName)
+        {
+            DataRowView drv = bsEntryTmp != null ? bsEntryTmp.Current as DataRowView : null;
+            if (drv != null && drv.Row.Table.Columns.Contains(columnName) && drv[columnName] != DBNull.Value)
+            {
+                return Convert.ToInt32(drv[columnName]);
+            }
+            return 0;
         }
 
         private void Bind_Data()
         {
             // Header
-            this.chkUpdated.DataBindings.Add("Checked", bsEntryTmp, "Updated", true);
+            this.chkUpdated.DataBindings.Add(new Binding("Checked", bsEntryTmp, "Updated", true, DataSourceUpdateMode.OnPropertyChanged, false));
             this.txtDocID.DataBindings.Add("Text", bsEntryTmp, "DocID", true);
-            this.txtAdmissionID.DataBindings.Add("Text", bsEntryTmp, "AdmissionID", true);
-            this.txtPatientRegNo.DataBindings.Add("Text", bsEntryTmp, "RegNo", true);
-            this.txtPatientBedNo.DataBindings.Add("Text", bsEntryTmp, "BedNo", true);
-            this.dtpDate.DataBindings.Add("Value", bsEntryTmp, "DocDate", true);
-            this.dtpTime.DataBindings.Add("Value", bsEntryTmp, "DocTime", true);
+            this.txtAdmissionID.DataBindings.Add("Text", bsEntryTmp, "AdmissionID", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtPatientRegNo.DataBindings.Add("Text", bsEntryTmp, "RegNo", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtPatientBedNo.DataBindings.Add("Text", bsEntryTmp, "BedNo", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.dtpDate.DataBindings.Add(new Binding("Value", bsEntryTmp, "DocDate", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Now));
+            this.dtpTime.DataBindings.Add(new Binding("Value", bsEntryTmp, "DocTime", true, DataSourceUpdateMode.OnPropertyChanged, DateTime.Now));
 
             // Referred By / Anaesthesia / Instrument / Indication
-            this.txtOGDSReferred_By.DataBindings.Add("Text", bsEntryTmp, "Referredby", true);
-            this.txtInjBus.DataBindings.Add("Text", bsEntryTmp, "Inj_Buscopenmg", true);       // Inj Buscopen (mg)
-            this.txtInjDZ.DataBindings.Add("Text", bsEntryTmp, "Inj_DZmg", true);            // Inj DZ (mg)
-            this.txtInjFen.DataBindings.Add("Text", bsEntryTmp, "Inj_Fentanmicrog", true);    // Inj Fentanyl
-            this.chkOGDSNoSed.DataBindings.Add("Checked", bsEntryTmp, "Ana_Nosedat", true);
-            this.chkOGDSSed.DataBindings.Add("Checked", bsEntryTmp, "Ana_Sedat", true);
-            this.txtOGDSInstrument.DataBindings.Add("Text", bsEntryTmp, "Instrument", true);
-            this.txtOGDSIndication.DataBindings.Add("Text", bsEntryTmp, "Indication", true);
+            this.txtOGDSReferred_By.DataBindings.Add("Text", bsEntryTmp, "Referredby", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtInjBus.DataBindings.Add("Text", bsEntryTmp, "Inj_Buscopenmg", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtInjDZ.DataBindings.Add("Text", bsEntryTmp, "Inj_DZmg", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtInjFen.DataBindings.Add("Text", bsEntryTmp, "Inj_Fentanmicrog", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.chkOGDSNoSed.DataBindings.Add(new Binding("Checked", bsEntryTmp, "Ana_Nosedat", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.chkOGDSSed.DataBindings.Add(new Binding("Checked", bsEntryTmp, "Ana_Sedat", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.txtOGDSInstrument.DataBindings.Add("Text", bsEntryTmp, "Instrument", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSIndication.DataBindings.Add("Text", bsEntryTmp, "Indication", true, DataSourceUpdateMode.OnPropertyChanged);
 
             // Findings
-            this.txtOGDSEsophagus.DataBindings.Add("Text", bsEntryTmp, "Esophagus", true);            // Esophagus
-            this.txtOGDSEsophago.DataBindings.Add("Text", bsEntryTmp, "Esophago_cm", true);          // Junction at (cm)
-            this.txtOGDSFundus.DataBindings.Add("Text", bsEntryTmp, "Fundus", true);               // Fundus
-            this.txtOGDSBody.DataBindings.Add("Text", bsEntryTmp, "Body", true);                 // Body
-            this.txtOGDSAntrum.DataBindings.Add("Text", bsEntryTmp, "Antrum", true);               // Antrum
-            this.txtOGDSPylorus.DataBindings.Add("Text", bsEntryTmp, "Pylorus", true);              // Pylorus
-            this.txtOGDSDuodenum.DataBindings.Add("Text", bsEntryTmp, "Duodenum", true);             // Duodenum
-            this.txtOGDSothers.DataBindings.Add("Text", bsEntryTmp, "Others", true);               // Others
+            this.txtOGDSEsophagus.DataBindings.Add("Text", bsEntryTmp, "Esophagus", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSEsophago.DataBindings.Add("Text", bsEntryTmp, "Esophago_cm", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSFundus.DataBindings.Add("Text", bsEntryTmp, "Fundus", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSBody.DataBindings.Add("Text", bsEntryTmp, "Body", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSAntrum.DataBindings.Add("Text", bsEntryTmp, "Antrum", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSPylorus.DataBindings.Add("Text", bsEntryTmp, "Pylorus", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSDuodenum.DataBindings.Add("Text", bsEntryTmp, "Duodenum", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSothers.DataBindings.Add("Text", bsEntryTmp, "Others", true, DataSourceUpdateMode.OnPropertyChanged);
 
             // Intervention
-            this.optOGDSCLO_YES.DataBindings.Add("Checked", bsEntryTmp, "CLO_YES", true);
-            this.optOGDSCLO_NO.DataBindings.Add("Checked", bsEntryTmp, "CLO_NO", true);
-            this.optOGDSResult_Positive.DataBindings.Add("Checked", bsEntryTmp, "TestPos", true);
-            this.optOGDSResult_Negative.DataBindings.Add("Checked", bsEntryTmp, "TestNega", true);
-            this.optOGDSResult_PENDING.DataBindings.Add("Checked", bsEntryTmp, "TestPending", true);
-            this.optOGDSBiopsy_YES.DataBindings.Add("Checked", bsEntryTmp, "Biopsy_YES", true);
-            this.optOGDSBiopsy_NO.DataBindings.Add("Checked", bsEntryTmp, "Biopsy_NO", true);
-            this.txtOGDSBiopsy_Desp.DataBindings.Add("Text", bsEntryTmp, "Biopsy_Desp", true);
-            this.txtOGDSAdditional_Procedure.DataBindings.Add("Text", bsEntryTmp, "Additional_Procedure", true);
-            this.txtOGDSDiagnosis.DataBindings.Add("Text", bsEntryTmp, "DIAGNOSIS", true);
-            this.txtOGDSComments.DataBindings.Add("Text", bsEntryTmp, "COMMENTS", true);
-            this.txtOGDSFollow_Up.DataBindings.Add("Text", bsEntryTmp, "Follow_Up", true);
+            this.optOGDSCLO_YES.DataBindings.Add(new Binding("Checked", bsEntryTmp, "CLO_YES", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSCLO_NO.DataBindings.Add(new Binding("Checked", bsEntryTmp, "CLO_NO", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSResult_Positive.DataBindings.Add(new Binding("Checked", bsEntryTmp, "TestPos", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSResult_Negative.DataBindings.Add(new Binding("Checked", bsEntryTmp, "TestNega", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSResult_PENDING.DataBindings.Add(new Binding("Checked", bsEntryTmp, "TestPending", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSBiopsy_YES.DataBindings.Add(new Binding("Checked", bsEntryTmp, "Biopsy_YES", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.optOGDSBiopsy_NO.DataBindings.Add(new Binding("Checked", bsEntryTmp, "Biopsy_NO", true, DataSourceUpdateMode.OnPropertyChanged, false));
+            this.txtOGDSBiopsy_Desp.DataBindings.Add("Text", bsEntryTmp, "Biopsy_Desp", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSAdditional_Procedure.DataBindings.Add("Text", bsEntryTmp, "Additional_Procedure", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSDiagnosis.DataBindings.Add("Text", bsEntryTmp, "DIAGNOSIS", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSComments.DataBindings.Add("Text", bsEntryTmp, "COMMENTS", true, DataSourceUpdateMode.OnPropertyChanged);
+            this.txtOGDSFollow_Up.DataBindings.Add("Text", bsEntryTmp, "Follow_Up", true, DataSourceUpdateMode.OnPropertyChanged);
+        }
+
+        private void DtEntryTmp_ColumnChanged(object sender, DataColumnChangeEventArgs e)
+        {
+            if (_isLoading) return;
+            if (e.Column.ColumnName == "Updated") return;
+
+            _isDirty = true;
+            if (e.Row.Table.Columns.Contains("Updated"))
+            {
+                e.Row["Updated"] = true;
+            }
         }
 
         private void Reload_Data()
         {
-            dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
-            bsEntryTmp.DataSource = dtEntryTmp;
+            _isLoading = true;
+            try
+            {
+                if (dtEntryTmp != null)
+                {
+                    dtEntryTmp.ColumnChanged -= DtEntryTmp_ColumnChanged;
+                }
+
+                dtEntryTmp = UtilitySql.GetDataTable("Select * From PD_OGDS_Tmp Where DocTypeID=" + DocTypeID + " And UserID=" + UtilitySystem.Sys_UserID, fillOptions.normal);
+                if (dtEntryTmp != null)
+                {
+                    dtEntryTmp.ColumnChanged += DtEntryTmp_ColumnChanged;
+                }
+
+                if (bsEntryTmp == null)
+                {
+                    bsEntryTmp = new BindingSource();
+                }
+                bsEntryTmp.DataSource = dtEntryTmp;
+                _isDirty = false;
+            }
+            finally
+            {
+                _isLoading = false;
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            bsEntryTmp.EndEdit();
-            UtilitySql.SaveData("Select * From PD_OGDS_Form_Tmp Where DocTypeID=61 And UserID=" + UtilitySystem.Sys_UserID, dtEntryTmp);
-
-            string docId = this.txtDocID.Text;
-            if (string.IsNullOrEmpty(docId) && bsEntryTmp.Current is DataRowView row)
+            try
             {
-                docId = row["DocID"].ToString();
+                this.Validate();
+
+                DataRowView drv = bsEntryTmp != null ? bsEntryTmp.Current as DataRowView : null;
+                if (drv == null)
+                {
+                    MessageBox.Show("No record to save.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int docId = GetCurrentInt("DocID");
+                if (docId <= 0)
+                {
+                    MessageBox.Show("DocID is empty.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                _isLoading = true;
+                try
+                {
+                    if (drv.Row.Table.Columns.Contains("Updated"))
+                    {
+                        drv["Updated"] = false;
+                    }
+                    bsEntryTmp.EndEdit();
+                }
+                finally
+                {
+                    _isLoading = false;
+                }
+
+                UtilitySql.SaveData("Select * From PD_OGDS_Tmp Where DocTypeID=" + DocTypeID + " And UserID=" + UtilitySystem.Sys_UserID, dtEntryTmp);
+
+                UtilitySql.AppendProcedure("PD_OGDS_Confirm", 0, docId, UtilitySystem.Sys_UserID);
+
+                Reload_Data();
+
+                this.Invalidate();
+                MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+                {
+                    _parent.Fill_Tree();
+                }
             }
-
-            UtilitySql.AppendProcedure("Patient_Documents_Confirm", docId, UtilitySystem.Sys_UserID);
-
-            this.Invalidate();
-            MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
+            catch (Exception ex)
             {
-                _parent.Fill_Tree();
+                MessageBox.Show(ex.Message, UtilitySystem.Msg_Title);
             }
         }
 
@@ -217,7 +302,12 @@ namespace EMR_Win.UI.PD
 
         private void btnNew_Click(object sender, EventArgs e)
         {
-            if (bsEntryTmp.Count > 0)
+            CreateNewEntry(true);
+        }
+
+        private void CreateNewEntry(bool askToSave)
+        {
+            if (askToSave && bsEntryTmp != null && bsEntryTmp.Count > 0 && _isDirty)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
@@ -229,31 +319,45 @@ namespace EMR_Win.UI.PD
             Object[] param = { "DocID", vNewID };
             UtilitySql.ReturnProcedure("GetLastID", param);
             vNewID = Int32.Parse(param[1].ToString());
+            _docId = vNewID;
 
             string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
             DocShort = DocShort == "" ? "D" : DocShort;
             string vDocNo = DocShort + "-" + vNewID;
 
-            UtilitySql.ExecSql("Delete From PD_OGDS_Form_Tmp Where DocTypeID=3 And UserID=" + UtilitySystem.Sys_UserID);
+            UtilitySql.ExecSql("Delete From PD_OGDS_Tmp Where DocTypeID=" + DocTypeID + " And UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_OGDS_Form_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, PatientID, DocDate, DocTime, UserID, Deleted) " +
-                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 3, " + vDocNo + ", '" + vDocNo + "', " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+            UtilitySql.ExecSql("Insert Into PD_OGDS_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, PatientID, DocDate, DocTime, UserID, Deleted, Updated) " +
+                               "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + DocTypeID + ", " + vNewID + ", '" + vDocNo + "', " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0, 0)");
 
             Reload_Data();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            int docId = GetCurrentInt("DocID");
+            if (docId <= 0)
+            {
+                MessageBox.Show("Pls select entry first!", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (MessageBox.Show("Are you sure to delete this document?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
-                UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + this.txtDocID.Text);
+                UtilitySql.ExecSql("Delete From Patient_Documents Where DocID=" + docId);
+                UtilitySql.ExecSql("Delete From PD_OGDS_Tmp Where DocTypeID=" + DocTypeID + " And UserID=" + UtilitySystem.Sys_UserID);
+
+                if (dtEntryTmp != null)
+                {
+                    dtEntryTmp.Clear();
+                }
 
                 if (_parent != null && !_parent.IsDisposed && _parent.IsHandleCreated)
                 {
                     _parent.Fill_Tree();
                 }
 
-                btnNew_Click(sender, e);
+                CreateNewEntry(false);
             }
         }
 
@@ -267,7 +371,7 @@ namespace EMR_Win.UI.PD
 
         private void OGDS_Form_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if ((bsEntryTmp.Count > 0) && (this.chkUpdated.Checked))
+            if ((bsEntryTmp != null) && (bsEntryTmp.Count > 0) && _isDirty)
             {
                 if (MessageBox.Show("Save Changes?", UtilitySystem.Msg_Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
