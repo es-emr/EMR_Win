@@ -64,7 +64,6 @@ namespace EMR_Win.UI.PD
             Init_Chart();
             _parent = parent;
             _patientId = patientId;
-            Load_Entry(_patientId);
         }
 
         public Treatment_Chart(int patientId)
@@ -73,7 +72,6 @@ namespace EMR_Win.UI.PD
             Default_Load();
             Init_Chart();
             _patientId = patientId;
-            Load_Entry(_patientId);
         }
 
         private void Init_Chart()
@@ -137,10 +135,10 @@ namespace EMR_Win.UI.PD
             }
         }
 
-        public void Load_Entry(int docId)
+        public void Load_Entry(int patientId)
         {
-            UtilitySql.AppendProcedure("PD_Treatment_Chart_ByPatient_EditInsert", dtpFrom.Value.ToString("dd-MMM-yyyy"), dtpTo.Value.ToString("dd-MMM-yyyy"), _patientId, UtilitySystem.Sys_UserID);
-            txtPatientID.Text = _patientId.ToString();
+            UtilitySql.AppendProcedure("PD_Treatment_Chart_ByPatient_EditInsert", dtpFrom.Value.ToString("dd-MMM-yyyy"), dtpTo.Value.ToString("dd-MMM-yyyy"), patientId, UtilitySystem.Sys_UserID);
+            txtPatientID.Text = patientId.ToString();
             txtUserID.Text = UtilitySystem.Sys_UserID.ToString();
             chkUpdated.Checked = false;
         }
@@ -174,7 +172,11 @@ namespace EMR_Win.UI.PD
             //imageSliderPhoto.ImageChanged += imageSliderPhoto_ImageChanged;
             Customize_Theme();
             Default_Load();
-            Reload_Data();
+            
+            if (_patientId > 0)
+            {
+                Load_Entry(_patientId);
+            }
         }
 
         private void Default_Load()

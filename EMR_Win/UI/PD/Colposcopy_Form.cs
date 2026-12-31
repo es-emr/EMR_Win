@@ -290,6 +290,10 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql(sqlInsert);
 
+            UtilitySql.ExecSql("Update PD_Colposcopy_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID],[UAdmissionID]=p.[U_ADMISSION_ID] " +
+                                " From PD_Colposcopy_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+                                " Where t.UserID=" + UtilitySystem.Sys_UserID);
+
             Reload_Data();
         }
 

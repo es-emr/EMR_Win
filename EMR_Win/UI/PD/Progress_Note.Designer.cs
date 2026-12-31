@@ -124,22 +124,25 @@ namespace EMR_Win.UI.PD
             // 
             // txtPNSeenBy
             // 
+            this.txtPNSeenBy.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPNSeenBy.Location = new System.Drawing.Point(228, 377);
             this.txtPNSeenBy.Name = "txtPNSeenBy";
-            this.txtPNSeenBy.Size = new System.Drawing.Size(750, 25);
+            this.txtPNSeenBy.Size = new System.Drawing.Size(750, 33);
             this.txtPNSeenBy.TabIndex = 5;
             // 
             // cboPNSeenBy
             // 
             this.cboPNSeenBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.cboPNSeenBy.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPNSeenBy.FormattingEnabled = true;
             this.cboPNSeenBy.Location = new System.Drawing.Point(228, 326);
             this.cboPNSeenBy.Name = "cboPNSeenBy";
-            this.cboPNSeenBy.Size = new System.Drawing.Size(750, 25);
+            this.cboPNSeenBy.Size = new System.Drawing.Size(750, 34);
             this.cboPNSeenBy.TabIndex = 4;
             // 
             // richTextBoxPNFinding
             // 
+            this.richTextBoxPNFinding.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBoxPNFinding.Location = new System.Drawing.Point(228, 178);
             this.richTextBoxPNFinding.Name = "richTextBoxPNFinding";
             this.richTextBoxPNFinding.Size = new System.Drawing.Size(750, 123);
@@ -292,24 +295,25 @@ namespace EMR_Win.UI.PD
             // 
             // dtTime
             // 
-            this.dtTime.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtTime.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
             this.dtTime.Location = new System.Drawing.Point(405, 108);
             this.dtTime.Name = "dtTime";
-            this.dtTime.Size = new System.Drawing.Size(130, 28);
+            this.dtTime.Size = new System.Drawing.Size(130, 33);
             this.dtTime.TabIndex = 6;
             // 
             // dtDate
             // 
-            this.dtDate.Font = new System.Drawing.Font("Pyidaungsu", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtDate.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtDate.Location = new System.Drawing.Point(302, 108);
             this.dtDate.Name = "dtDate";
-            this.dtDate.Size = new System.Drawing.Size(81, 28);
+            this.dtDate.Size = new System.Drawing.Size(81, 33);
             this.dtDate.TabIndex = 6;
             // 
             // txtPatientBedNo
             // 
+            this.txtPatientBedNo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPatientBedNo.Location = new System.Drawing.Point(707, 26);
             this.txtPatientBedNo.Multiline = true;
             this.txtPatientBedNo.Name = "txtPatientBedNo";
@@ -319,6 +323,7 @@ namespace EMR_Win.UI.PD
             // txtPatientRegNo
             // 
             this.txtPatientRegNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(244)))), ((int)(((byte)(243)))));
+            this.txtPatientRegNo.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPatientRegNo.Location = new System.Drawing.Point(302, 68);
             this.txtPatientRegNo.Multiline = true;
             this.txtPatientRegNo.Name = "txtPatientRegNo";
@@ -327,6 +332,7 @@ namespace EMR_Win.UI.PD
             // 
             // txtAdmissionID
             // 
+            this.txtAdmissionID.Font = new System.Drawing.Font("Pyidaungsu", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAdmissionID.Location = new System.Drawing.Point(302, 20);
             this.txtAdmissionID.Multiline = true;
             this.txtAdmissionID.Name = "txtAdmissionID";

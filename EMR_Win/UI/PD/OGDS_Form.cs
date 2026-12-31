@@ -330,6 +330,10 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Insert Into PD_OGDS_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, PatientID, DocDate, DocTime, UserID, Deleted, Updated) " +
                                "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + DocTypeID + ", " + vNewID + ", '" + vDocNo + "', " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0, 0)");
 
+            UtilitySql.ExecSql("Update PD_OGDS_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID],[UAdmissionID]=p.[U_ADMISSION_ID] " +
+                                " From PD_OGDS_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+                                " Where t.UserID=" + UtilitySystem.Sys_UserID);
+
             Reload_Data();
         }
 

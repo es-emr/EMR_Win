@@ -417,6 +417,10 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Insert Into PD_DBE_Tmp (DeptID, BranchID, DocTypeID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
                             " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", 103, " + vNewID + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
 
+            UtilitySql.ExecSql("Update PD_DBE_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID],[UAdmissionID]=p.[U_ADMISSION_ID] " +
+                                " From PD_DBE_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+                                " Where t.UserID=" + UtilitySystem.Sys_UserID);
+
             Reload_Data();
         }
 

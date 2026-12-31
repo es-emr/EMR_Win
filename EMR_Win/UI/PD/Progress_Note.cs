@@ -346,7 +346,7 @@ namespace EMR_Win.UI.PD
                 docId = row["DocID"].ToString();
             }
 
-            UtilitySql.AppendProcedure("Patient_Documents_Confirm", docId, UtilitySystem.Sys_UserID);
+            UtilitySql.AppendProcedure("PD_Progress_Note_Confirm", docId, UtilitySystem.Sys_UserID);
 
             this.Invalidate();
             MessageBox.Show("Save Complete.", UtilitySystem.Msg_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -386,7 +386,7 @@ namespace EMR_Win.UI.PD
             UtilitySql.ExecSql("Insert Into PD_Progress_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
                                "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", '" + vDocNo + "', 6, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
 
-            UtilitySql.ExecSql("Update PD_Progress_Note_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID] " +
+            UtilitySql.ExecSql("Update PD_Progress_Note_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID],[UAdmissionID]=p.[U_ADMISSION_ID] " +
                                 " From PD_Progress_Note_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
                                 " Where t.UserID=" + UtilitySystem.Sys_UserID);
 

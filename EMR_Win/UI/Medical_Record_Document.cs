@@ -60,7 +60,7 @@ namespace EMR_Win.UI
                     break;
 
                 case 5:
-                    Form frm5 = new EMR_Win.UI.PD.Treatment_Chart(this, UtilitySystem.Sys_DocID);
+                    Form frm5 = new EMR_Win.UI.PD.Treatment_Chart(this, UtilitySystem.Sys_PatientID);
                     frm5.MdiParent = this;
                     frm5.Dock = DockStyle.Fill;
                     frm5.Show();

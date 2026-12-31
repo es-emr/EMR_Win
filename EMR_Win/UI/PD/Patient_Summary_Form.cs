@@ -304,23 +304,27 @@ namespace EMR_Win.UI.PD
                 }
             }
 
-            int vNewID = 0;
+            //int vNewID = 0;
 
-            Object[] param = { "DocID", vNewID };
-            UtilitySql.ReturnProcedure("GetLastID", param);
-            UtilitySystem.vTID = Int32.Parse(param[1].ToString());
-            vNewID = Int32.Parse(param[1].ToString());
+            //Object[] param = { "DocID", vNewID };
+            //UtilitySql.ReturnProcedure("GetLastID", param);
+            //UtilitySystem.vTID = Int32.Parse(param[1].ToString());
+            //vNewID = Int32.Parse(param[1].ToString());
 
-            string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
-            DocShort = DocShort == "" ? "D" : DocShort;
-            string vDocNo = DocShort + "-" + vNewID;
+            //string DocShort = UtilitySql.fExecSql("Select ShortCode From Category Where Category_ID=" + UtilitySystem.Sys_DocTypeID);
+            //DocShort = DocShort == "" ? "D" : DocShort;
+            //string vDocNo = DocShort + "-" + vNewID;
 
-            UtilitySql.ExecSql("Delete From PD_Photo_DBE_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            //UtilitySql.ExecSql("Delete From PD_Photo_DBE_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Delete From PD_DBE_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
+            //UtilitySql.ExecSql("Delete From PD_DBE_Tmp Where UserID=" + UtilitySystem.Sys_UserID);
 
-            UtilitySql.ExecSql("Insert Into PD_DBE_Tmp (DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
-                            " Values (" + vNewID + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+            //UtilitySql.ExecSql("Insert Into PD_DBE_Tmp (DeptID, BranchID, DocID, DocNo, DocDate, DocTime, PatientID, UserID, Updated) " +
+            //                " Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", '" + vDocNo + "', cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_PatientID + ", " + UtilitySystem.Sys_UserID + ", 1)");
+
+            //UtilitySql.ExecSql("Update PD_DBE_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID],[UAdmissionID]=p.[U_ADMISSION_ID] " +
+            //                    " From PD_DBE_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+            //                    " Where t.UserID=" + UtilitySystem.Sys_UserID);
 
             Reload_Data();
         }
