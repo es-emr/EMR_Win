@@ -302,14 +302,6 @@ namespace EMR_Win.UI.PD
 
             string sqlDoctor = "Select 0 As Person_ID, '' As Person_Name Union Select Person_ID, Person_Name From Person Where IsNull(Is_Doctor,0)<>0 Order By Person_Name";
 
-            this.cboANAdmittedBy.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
-            this.cboANAdmittedBy.ValueMember = "Person_ID";
-            this.cboANAdmittedBy.DisplayMember = "Person_Name";
-
-            this.cboANSpecialIncharge.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
-            this.cboANSpecialIncharge.ValueMember = "Person_ID";
-            this.cboANSpecialIncharge.DisplayMember = "Person_Name";
-
             this.cboPNSeenBy.DataSource = UtilitySql.GetDataTable(sqlDoctor, 0);
             this.cboPNSeenBy.ValueMember = "Person_ID";
             this.cboPNSeenBy.DisplayMember = "Person_Name";
@@ -326,8 +318,7 @@ namespace EMR_Win.UI.PD
         {
             this.chkUpdated.DataBindings.Add("Checked", bsPDPnTmp, "Updated", true);
             this.txtDocID.DataBindings.Add("Text", bsPDPnTmp, "DocID", true);
-            this.cboANAdmittedBy.DataBindings.Add("SelectedValue", bsPDPnTmp, "AdmittedBy", true);
-            this.cboANSpecialIncharge.DataBindings.Add("SelectedValue", bsPDPnTmp, "SpecialIncharge", true);
+            this.txtDocNo.DataBindings.Add("Text", bsPDPnTmp, "DocNo", true);
             this.txtAdmissionID.DataBindings.Add("Text", bsPDPnTmp, "AdmissionID", true);
             this.txtPatientRegNo.DataBindings.Add("Text", bsPDPnTmp, "RegNo", true);
             this.txtPatientBedNo.DataBindings.Add("Text", bsPDPnTmp, "BedNo", true);
@@ -394,6 +385,10 @@ namespace EMR_Win.UI.PD
 
             UtilitySql.ExecSql("Insert Into PD_Progress_Note_Tmp (DeptID, BranchID, DocID, DocNo, DocTypeID, PatientID, DocDate, DocTime, UserID, Deleted) " +
                                "Values (" + UtilitySystem.Sys_DeptID + ", " + UtilitySystem.Sys_BranchID + ", " + vNewID + ", '" + vDocNo + "', 6, " + UtilitySystem.Sys_PatientID + ", cast(Convert(char(11), getdate(), 13) as datetime), getdate(), " + UtilitySystem.Sys_UserID + ", 0)");
+
+            UtilitySql.ExecSql("Update PD_Progress_Note_Tmp Set [PatientName]=p.[PATIENT_NAME],[RegNo]=p.[REGNO],[UCode]=p.[UCode],[AdmissionID]=p.[ADMISSION_ID] " +
+                                " From PD_Progress_Note_Tmp t Join Patient p On t.PatientID=p.[PATIENTID] " +
+                                " Where t.UserID=" + UtilitySystem.Sys_UserID);
 
             Reload_Data();
         }
